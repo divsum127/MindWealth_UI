@@ -42,8 +42,8 @@ _RUNIC_FIXTURE: dict = {
     "active_combos": [
         {"combo": "C", "status": "ACTIVE", "duration_weeks": 11, "duration_bucket": "MEDIUM",
          "hit_rate_3m": 0.83, "avg_return_3m": -22.0, "confirmed_legs": ["WTI", "CPI", "WALCL"]},
-        {"combo": "E", "status": "CONFIRMED", "duration_weeks": None, "duration_bucket": None,
-         "confirmed_legs": ["CAPE", "NFCI"]},
+        {"combo": "E", "status": "CONFIRMED_3_OF_3", "duration_weeks": None, "duration_bucket": None,
+         "confirmed_legs": ["CAPE", "NFCI", "CFTC"]},
         {"combo": "F", "status": "ACTIVE", "duration_weeks": 8, "duration_bucket": None,
          "mtm_pct": 21.8, "episode_start": "2026-03-30"},
     ],
@@ -99,7 +99,7 @@ _RUNIC_FIXTURE: dict = {
     "regime_grid": [{"dimension": "FED_CYCLE", "value": "CUTTING_EARLY"}],
     "combo_status_rows": [
         {"combo": "C", "status": "ACTIVE", "duration": "wk 11 MEDIUM"},
-        {"combo": "E", "status": "CONFIRMED 2/3"},
+        {"combo": "E", "status": "CONFIRMED_3_OF_3"},
         {"combo": "F", "status": "ACTIVE wk 8/26"},
         {"combo": "D", "status": "WATCH 2/3 CFTC"},
     ],
@@ -518,7 +518,7 @@ _SSI_SUMMARY_MOCK = {
     "short_signal_active": False,
     "inputs": {
         "hyg_lqd":   {"raw": 0.733, "vote": 1, "signal": "RISK_ON", "pctile": 62.3},
-        "dbmf_beta": {"raw": 0.263, "vote": 1, "signal": "RISK_ON", "pctile": 58.1},
+        "rbsa_cta": {"raw": 0.263, "vote": 1, "signal": "RISK_ON", "pctile": 58.1},
         "cnn_fg":    {"raw": 37.3,  "vote": 1, "signal": "NEUTRAL",  "pctile": 44.0},
         "vix_ratio": {"raw": 1.16,  "vote": 0, "signal": "RISK_OFF", "pctile": 71.2},
     },
@@ -534,12 +534,12 @@ _SSI_HISTORY_MOCK = {
         {
             "date": "2026-06-15", "ssi_level": 0.277,  "ssi_percentile_5y": 22.47,
             "ssi_multiplier": 1.2, "layer2_status": "CONFIRMED", "layer2_confirmed_count": 3,
-            "inputs": {"hyg_lqd": 0.733, "dbmf_beta": 0.285, "cnn_fg": 34.0, "vix_ratio": 1.16},
+            "inputs": {"hyg_lqd": 0.733, "rbsa_cta": 0.285, "cnn_fg": 34.0, "vix_ratio": 1.16},
         },
         {
             "date": "2026-06-19", "ssi_level": 0.2691, "ssi_percentile_5y": 21.7,
             "ssi_multiplier": 1.2, "layer2_status": "CONFIRMED", "layer2_confirmed_count": 3,
-            "inputs": {"hyg_lqd": 0.733, "dbmf_beta": 0.263, "cnn_fg": 37.3, "vix_ratio": 1.16},
+            "inputs": {"hyg_lqd": 0.733, "rbsa_cta": 0.263, "cnn_fg": 37.3, "vix_ratio": 1.16},
         },
     ],
 }
@@ -588,7 +588,7 @@ class TestSSIEndpoints(unittest.TestCase):
         self.assertFalse(body["short_signal_active"])
         inputs = body["inputs"]
         self.assertIn("hyg_lqd", inputs)
-        self.assertIn("dbmf_beta", inputs)
+        self.assertIn("rbsa_cta", inputs)
         self.assertIn("cnn_fg", inputs)
         self.assertIn("vix_ratio", inputs)
 
@@ -622,6 +622,23 @@ class TestSSIEndpoints(unittest.TestCase):
             r = self.client.get("/api/v1/macro/ssi/history?days=999")
         self.assertEqual(r.status_code, 200)
         mock_fn.assert_called_once_with(days=90)
+
+    def test_ssi_history_date_range_bypasses_day_clamp(self):
+        """start/end is the backtest path — the whole window, no 90-row cap, days ignored."""
+        with patch("api.services.macro_service.get_ssi_history",
+                   return_value=_SSI_HISTORY_MOCK) as mock_fn:
+            r = self.client.get(
+                "/api/v1/macro/ssi/history?start=2015-01-01&end=2026-09-03&days=999"
+            )
+        self.assertEqual(r.status_code, 200)
+        mock_fn.assert_called_once_with(start="2015-01-01", end="2026-09-03")
+
+    def test_ssi_history_start_only(self):
+        with patch("api.services.macro_service.get_ssi_history",
+                   return_value=_SSI_HISTORY_MOCK) as mock_fn:
+            r = self.client.get("/api/v1/macro/ssi/history?start=2020-01-01")
+        self.assertEqual(r.status_code, 200)
+        mock_fn.assert_called_once_with(start="2020-01-01", end=None)
 
     def test_ssi_history_series_structure(self):
         with patch("api.services.macro_service.get_ssi_history",

@@ -135,3 +135,29 @@ class TestPercentiles(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestHyTierUnits(unittest.TestCase):
+    """Rohit 15 Oct 4.4: HY raw is percent, gates are bps; SD leg is an OR."""
+
+    CFG = {
+        "paradigm": "DUAL",
+        "rare": {"abs_bps": 400, "sd_3y": 1.0, "high_pctile": 80},
+        "extreme": {"abs_bps": 500, "sd_3y": 2.0, "high_pctile": 95},
+    }
+
+    def test_bps_gate_fires_from_percent_input(self):
+        tier, _ = evaluate_variable_tier("HY", self.CFG, 4.10, 50.0, meta={"sd_3y_z": 0.2})
+        self.assertEqual(tier, SignalTier.RARE)
+        tier, _ = evaluate_variable_tier("HY", self.CFG, 5.20, 50.0, meta={"sd_3y_z": 0.2})
+        self.assertEqual(tier, SignalTier.EXTREME)
+
+    def test_sd_leg_is_or(self):
+        tier, _ = evaluate_variable_tier("HY", self.CFG, 3.20, 50.0, meta={"sd_3y_z": 1.2})
+        self.assertEqual(tier, SignalTier.RARE)
+        tier, _ = evaluate_variable_tier("HY", self.CFG, 3.60, 50.0, meta={"sd_3y_z": 2.3})
+        self.assertEqual(tier, SignalTier.EXTREME)
+
+    def test_normal_today(self):
+        tier, _ = evaluate_variable_tier("HY", self.CFG, 3.16, 65.4, meta={"sd_3y_z": 0.18})
+        self.assertEqual(tier, SignalTier.NORMAL)

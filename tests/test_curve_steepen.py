@@ -32,3 +32,25 @@ def test_curve_features_includes_post_trough_column():
     df = curve_features(t10y2y)
     assert "steepen_4wk_bps" in df.columns
     assert "steepen_4wk_simple_bps" in df.columns
+
+
+def test_steepen_4wk_is_plain_four_week_change_not_from_trough():
+    """Rohit 15 Oct 4.10: label uses F2a plain 4-week change, never the rise from an old trough."""
+    idx = pd.date_range("2022-01-03", periods=900, freq="B")
+    t = pd.Series(0.3, index=idx)
+    t.iloc[100:300] = -0.9          # deep inversion trough long ago
+    t.iloc[-40:-20] = 0.32
+    t.iloc[-20:] = 0.42             # +10bps over the last 20 obs
+    df = curve_features(t)
+    assert round(float(df["steepen_4wk_bps"].iloc[-1])) == 10
+    assert float(df["steepen_from_trough_bps"].iloc[-1]) > 100
+
+
+def test_curve_tier_steepening_leg_fires():
+    from src.macro_intelligence.engine.percentiles import evaluate_variable_tier
+    from src.macro_intelligence.models import SignalTier
+
+    cfg = {"rare": {"spread_bps": -30, "steepen_4wk_bps": 15}, "extreme": {"spread_bps": -80, "steepen_4wk_bps": 40}}
+    assert evaluate_variable_tier("CURVE", cfg, 42.0, 50.0, meta={"steepen_4wk_bps": 20.0})[0] == SignalTier.RARE
+    assert evaluate_variable_tier("CURVE", cfg, 42.0, 50.0, meta={"steepen_4wk_bps": 45.0})[0] == SignalTier.EXTREME
+    assert evaluate_variable_tier("CURVE", cfg, 42.0, 50.0, meta={"steepen_4wk_bps": 10.0})[0] == SignalTier.NORMAL

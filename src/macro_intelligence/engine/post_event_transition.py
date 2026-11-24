@@ -143,8 +143,8 @@ def detect_post_event_transition(as_of: str) -> dict[str, Any]:
     crossed = variables_crossed_threshold(pre_readings, post_readings)
     regime_transition = len(crossed) >= 2
 
-    pre_combos = _combo_letters(detect_named_combos(pre_date, pre_readings))
-    post_combos = _combo_letters(detect_named_combos(post_date, post_readings))
+    pre_combos = _combo_letters(detect_named_combos(pre_date, pre_readings, persist_state=False))
+    post_combos = _combo_letters(detect_named_combos(post_date, post_readings, persist_state=False))
     combo_diff = sorted(pre_combos ^ post_combos)
     combos_changed = bool(combo_diff)
 

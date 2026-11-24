@@ -329,6 +329,18 @@ def get_analog_table(combo_id: str) -> dict[str, Any]:
     return _runic_or_404(msvc.get_analog_table, combo_id)
 
 
+@router.get("/similar-conditions", operation_id="get_macro_similar_conditions",
+            summary="Closest past setups across the Runic variables, with SPX forward returns")
+def get_similar_conditions() -> dict[str, Any]:
+    """
+    Nearest past Fridays to today's variable percentiles (combo or not):
+    - Up to 5 dates from distinct episodes (26 weeks apart), 3M return matured
+    - Per variable: percentile then vs now, value then, gap
+    - Closest-on / most-different-on variables, SPX 1M / 3M / 6M, summary row
+    """
+    return _runic_or_404(msvc.get_similar_conditions)
+
+
 @router.get("/findings", operation_id="get_macro_proactive_findings",
             summary="Runic proactive scan: rare conditions found without a pre-defined combo, with analogs")
 def get_proactive_findings(
@@ -417,9 +429,9 @@ def get_ssi_summary() -> dict[str, Any]:
     - ssi_percentile_5y (rank vs last 5-years)
     - ssi_multiplier (1.0 / 1.2 / 0.8 sizing factor)
     - layer2_status (CONFIRMED / UNCONFIRMED)
-    - layer2_confirmed_count (how many of the 4 inputs agree)
+    - layer2_confirmed_count (how many of the 6 Layer 2 inputs have active gates)
     - posture (RISK_ON / RISK_OFF / NEUTRAL)
-    - per-input breakdown (hyg_lqd, dbmf_beta, cnn_fg, vix_ratio)
+    - per-input breakdown (the 6 Layer 2 gates, with a legacy fallback for old rows)
     """
     try:
         return msvc.get_ssi_summary()
@@ -428,15 +440,33 @@ def get_ssi_summary() -> dict[str, Any]:
 
 
 @router.get("/ssi/history", operation_id="get_ssi_history",
-            summary="Daily SSI time series — level, multiplier, inputs (up to 90 days)")
-def get_ssi_history(days: int = 30) -> dict[str, Any]:
+            summary="Daily SSI time series — level, multiplier, inputs (trailing window or full date range)")
+def get_ssi_history(
+    days: int = 30,
+    start: str | None = Query(None, description="ISO start date (inclusive), e.g. 2015-01-01"),
+    end: str | None = Query(None, description="ISO end date (inclusive)"),
+) -> dict[str, Any]:
     """
-    Returns chronological daily SSI series for charting.
+    Returns the chronological daily SSI series.
 
-    - `days` query param (default 30, max 90): number of calendar days to return.
-    - Each row: date, ssi_level, ssi_percentile_5y, ssi_multiplier, layer2_status,
-      layer2_confirmed_count, and the 4 raw input values.
+    Two selection modes:
+
+    - **Trailing window (charting):** `days` (default 30, max 90) returns the last N stored rows.
+    - **Date range (backtests):** pass `start` and/or `end` as ISO dates and the full window is
+      returned with **no cap** — `days` is then ignored. A strategy backtest needs the whole
+      series, and clamping it to 90 rows silently truncates the study rather than erroring.
+
+    Each row: date, ssi_level, ssi_percentile_5y, ssi_multiplier, layer2_status,
+    layer2_confirmed_count, and the 4 raw input values.
+
+    Coverage is whatever `ssi.db` holds. Rebuild it with `scripts/rebuild_ssi_history.py`
+    after any change to SSI inputs or scoring, or the series mixes vintages.
     """
+    if start or end:
+        try:
+            return msvc.get_ssi_history(start=start, end=end)
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
     if days < 1:
         days = 1
     if days > 90:

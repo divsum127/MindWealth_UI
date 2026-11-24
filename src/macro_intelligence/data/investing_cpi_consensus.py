@@ -711,10 +711,17 @@ def sync_cpi_releases_to_db() -> int:
         if item.consensus is None and item.actual is None:
             continue
         seen.add(item.release_date)
-        actual = item.actual if item.actual is not None else item.consensus
-        consensus = item.consensus if item.consensus is not None else actual
-        if actual is None or consensus is None:
-            continue
-        ingest_cpi_release(item.release_date, float(actual), float(consensus), source=item.source)
+        # Rohit 15 Oct item 2d: never copy consensus into a blank actual (that pre-filled
+        # future releases as "0.5 vs 0.5"). Store what the source gives; the calendar upsert
+        # keeps actual empty until the official release time.
+        from src.macro_intelligence.data.macro_calendar import ingest_macro_release_date
+
+        ingest_macro_release_date(
+            "CPI",
+            item.release_date,
+            source=item.source,
+            consensus=float(item.consensus) if item.consensus is not None else None,
+            actual=float(item.actual) if item.actual is not None else None,
+        )
         n += 1
     return n

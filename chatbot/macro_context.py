@@ -61,6 +61,10 @@ _MACRO_LEGEND = (
     "sentiment gate passed; it is not a directional view on its own.\n"
     "- 'vix_bypass' true means the SSI multiplier is being discarded for sizing "
     "that day — say so explicitly if it is set.\n"
+    "- 'SSI' at MindWealth always means the Super Sentiment Index in the "
+    "'Super Sentiment Index' section above (level, 5y percentile, multiplier, "
+    "layer 2). It is never a breadth count or a 'Signal Strength Indicator': "
+    "answer SSI questions from that section, not from breadth / new-signal rows.\n"
     "- If the web (SOURCE B) describes a different regime, MindWealth's regime "
     "here is the answer; surface the disagreement rather than adopting the web's."
 )
@@ -129,7 +133,7 @@ def _current_variable_lines(data: Dict[str, Any]) -> List[str]:
         lines.append(f"- {name} level: {_fmt(row.get('current'))}")
         lines.append(f"- {name} {meaning} regime/tier: {_fmt(row.get('tier'))}")
         if row.get("pctile_3yr") is not None:
-            lines.append(f"- {name} 3y percentile: {_fmt(row.get('pctile_3yr'))}")
+            lines.append(f"- {name} percentile ({_pctile_label(name)}): {_fmt(row.get('pctile_3yr'))}")
         source_date = row.get("source_date")
         if source_date:
             lines.append(f"- {name} source_as_of: {_fmt(source_date)}")
@@ -137,6 +141,47 @@ def _current_variable_lines(data: Dict[str, Any]) -> List[str]:
             lines.append(
                 f"- {name} source_as_of: unavailable; Runic snapshot_as_of: {snapshot_as_of}"
             )
+    return lines
+
+
+def _pctile_label(name: Any) -> str:
+    """Window the stored percentile of this variable really uses (CONFIG), e.g. "3y" or
+    "full history since 1881". The chatbot called every percentile 3y, so CAPE (full history)
+    was reported as "98.57th percentile over 3 years" (Rohit 7 and 13 Nov)."""
+    try:
+        from src.macro_intelligence.config import load_config
+
+        for v in load_config().get("variables", []):
+            if isinstance(v, dict) and v.get("id") == name:
+                if v.get("pctile_window") == "rolling_3y":
+                    return "3y"
+                start = str(v.get("pctile_start") or "")[:4]
+                return f"full history since {start}" if start else "full history"
+    except Exception:
+        pass
+    return "3y"
+
+
+def _tier_flag_lines(data: Dict[str, Any]) -> List[str]:
+    """Every variable at RARE or EXTREME tier: these must be called out in answers."""
+    flagged = [
+        row for row in (data.get("variables_dashboard") or [])
+        if isinstance(row, dict) and str(row.get("tier") or "").upper() in ("RARE", "EXTREME")
+    ]
+    if not flagged:
+        return ["Variables at RARE/EXTREME tier: none"]
+    flagged.sort(key=lambda r: str(r.get("tier")).upper() != "EXTREME")
+    lines = ["Variables at RARE/EXTREME tier (always flag these when discussing macro):"]
+    for row in flagged:
+        bits = [
+            f"- {_fmt(row.get('variable'))}: {_fmt(row.get('current'))}",
+            f"tier {_fmt(row.get('tier'))}",
+        ]
+        if row.get("direction"):
+            bits.append(f"direction {_fmt(row.get('direction'))}")
+        if row.get("pctile_3yr") is not None:
+            bits.append(f"pctile ({_pctile_label(row.get('variable'))}) {_fmt(row.get('pctile_3yr'))}")
+        lines.append(" | ".join(bits))
     return lines
 
 
@@ -166,6 +211,7 @@ class MacroContextBuilder:
             f"vix_bypass: {_fmt(data.get('vix_bypass'))}",
         ]
         lines += _current_variable_lines(data)
+        lines += _tier_flag_lines(data)
         active = data.get("active_combos") or []
         watch = data.get("watch_combos") or []
         if active:

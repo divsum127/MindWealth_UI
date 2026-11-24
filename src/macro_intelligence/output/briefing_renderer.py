@@ -66,6 +66,10 @@ _GREEN_BG   = "#1A5C38"   # ACTIVE combo row
 _GREEN_TEXT = "#FFFFFF"
 _AMBER_BG   = "#7D5200"   # WATCH combo row / EXTREME var row
 _AMBER_TEXT = "#FFFFFF"
+_RARE_BG    = "#E67E22"   # RARE var row: orange, same hue as the site's t-rare chip
+_RARE_TEXT  = "#1A1A1A"   # dark text: white on this orange is under 3:1 contrast
+_EXT_BG     = "#C0392B"   # EXTREME var row: red, same hue as the site's t-ext chip
+_EXT_TEXT   = "#FFFFFF"
 _HIGH_BG    = "#FFF3CD"   # HIGH var row (yellow-ish)
 _HIGH_TEXT  = "#3D2800"
 _INACTIVE_BG= "#F2F2F2"
@@ -90,6 +94,34 @@ def _fmt_pct(val: float | None, *, decimals: int = 1) -> str:
     if abs(val) <= 1.5:
         return f"{val * 100:.{decimals}f}%"
     return f"{val:.{decimals}f}%"
+
+
+def _pctile_window_labels() -> dict[str, str]:
+    """Variable id -> short window label from CONFIG (Rohit 13 Nov, W39: "what is the period used
+    for percentile check for cape?"). CAPE, NFCI, WALCL and CURVE rank against full history, the
+    rest against a rolling 3 years, so one "Percentile (window)" header was wrong for four rows."""
+    try:
+        from src.macro_intelligence.config import load_config
+
+        out = {}
+        for v in load_config().get("variables", []):
+            if not isinstance(v, dict):
+                continue
+            start = str(v.get("pctile_start") or "")[:4]
+            out[v["id"]] = "3y" if v.get("pctile_window") == "rolling_3y" else (f"since {start}" if start else "full")
+        return out
+    except Exception:
+        return {}
+
+
+def _fmt_pctile(val: float | None, window: str | None = None) -> str:
+    """Percentile rank, always 0 to 100 points. _fmt_pct guesses fraction vs percent from the size
+    of the number, so a VXTS rank of 1.2 printed as 120% (Rohit 21 Nov: "how can VXTS percentile
+    be above 100?"). Ranks are never fractions."""
+    if val is None:
+        return "—"
+    text = f"{min(100.0, max(0.0, float(val))):.0f}%"
+    return f"{text} ({window})" if window else text
 
 
 def _fmt_num(val: Any, *, decimals: int = 2) -> str:
@@ -311,6 +343,10 @@ def build_regime_grid(payload: dict[str, Any]) -> list[tuple[str, str]]:
     ssi_txt = f"{ssi:.2f}×" if ssi is not None else "—"
     if layer2:
         ssi_txt += f" ({layer2})"
+    gate = payload.get("ssi_layer2_gate_label")
+    if gate:
+        # Same wording as the SSI card ("L2: 4 long / 1 short of 5 - long confirmed").
+        ssi_txt += f" · {gate}"
     cape = regime.get("val_regime", "—")
     dash = payload.get("variables_dashboard", [])
     cape_row = next((d for d in dash if d.get("variable") == "CAPE"), None)
@@ -342,6 +378,64 @@ def _derive_direction(var_id: str, raw: Any, pctile: float | None) -> str:
     return "UP" if pctile >= 50 else "DOWN"
 
 
+def _latest_cpi_actual_consensus() -> tuple[float | None, float | None]:
+    """Latest released CPI m/m actual and consensus, so the surprise is shown with its inputs."""
+    try:
+        from datetime import date
+
+        from src.macro_intelligence.db.connection import get_connection
+
+        with get_connection() as conn:
+            r = conn.execute(
+                "SELECT actual, consensus FROM pending_releases WHERE release_type='CPI' "
+                "AND actual IS NOT NULL AND consensus IS NOT NULL AND release_date <= ? "
+                "ORDER BY release_date DESC LIMIT 1",
+                (date.today().isoformat(),),
+            ).fetchone()
+        return (float(r["actual"]), float(r["consensus"])) if r else (None, None)
+    except Exception:
+        return None, None
+
+
+def _fmt_current(vid: str, raw: Any, tier: str, row: dict[str, Any]) -> str:
+    """Current column with units, matching the site: HY in % and bps (plus SD once flagged),
+    CFTC as contracts instead of a bare 7-digit decimal (Rohit 5 Nov)."""
+    if raw is None:
+        return "—"
+    try:
+        v = float(raw)
+    except (TypeError, ValueError):
+        return str(raw)
+    if vid == "HY":
+        text = f"{v:.2f}% ({v * 100:.0f}bps)"
+        z = row.get("sd_3y_z")
+        if z is not None and str(tier).upper() in ("RARE", "EXTREME"):
+            text += f" · {float(z):+.2f} SD"
+        return text
+    if vid == "CFTC":
+        return f"{v:,.0f} contracts"
+    # Rohit 21 Nov (W47): every value in the CURRENT column carries its unit, as HY already does.
+    if vid in ("WALCL", "CNH", "WTI", "GSR"):
+        return f"{v:+.2f}% (4-week change)" if vid != "WTI" else f"{v:+.1f}% (4-week change)"
+    if vid == "CURVE":
+        return f"{v:+.0f} bps (10Y minus 2Y)"
+    if vid == "CPI":
+        text = f"{v:+.2f}pp surprise (actual minus consensus)"
+        actual, consensus = _latest_cpi_actual_consensus()
+        if actual is not None and consensus is not None:
+            text = f"{v:+.2f}pp surprise (actual {float(actual):.1f}% vs consensus {float(consensus):.1f}%)"
+        return text
+    if vid == "VXTS":
+        return f"{v:.3f} (VIX3M \u00f7 VIX)"
+    if vid == "VIX":
+        return f"{v:.2f} (index pts)"
+    if vid == "CAPE":
+        return f"{v:.2f}x"
+    if vid == "NFCI":
+        return f"{v:+.3f} (index; negative = easy)"
+    return _fmt_num(raw)
+
+
 def build_variable_rows(payload: dict[str, Any]) -> list[dict[str, Any]]:
     links = _combo_links()
     rows: list[dict[str, Any]] = []
@@ -360,9 +454,9 @@ def build_variable_rows(payload: dict[str, Any]) -> list[dict[str, Any]]:
         entry = {
             "num": row.get("num"),
             "variable": vid,
-            "current": _fmt_num(raw),
+            "current": _fmt_current(vid, raw, tier, row),
             "tier": tier,
-            "pctile_3yr": _fmt_pct(pctile, decimals=0) if pctile is not None else "—",
+            "pctile_3yr": _fmt_pctile(pctile, _pctile_window_labels().get(vid)),
             "direction": direction,
             "combos": ",".join(combos_for_var) if combos_for_var else "—",
         }
@@ -375,6 +469,8 @@ def build_variable_rows(payload: dict[str, Any]) -> list[dict[str, Any]]:
         if row.get("source_date"):
             entry["source_date"] = row["source_date"]
             entry["lag_days"] = row.get("lag_days")
+        if row.get("tier_basis"):
+            entry["tier_basis"] = row["tier_basis"]
         rows.append(entry)
     return rows
 
@@ -425,7 +521,9 @@ def _combo_row_style(status: str) -> str:
 
 def _var_row_style(tier: str) -> str:
     if str(tier).upper() == "EXTREME":
-        return f"background:{_AMBER_BG};color:{_AMBER_TEXT};"
+        return f"background:{_EXT_BG};color:{_EXT_TEXT};"
+    if str(tier).upper() == "RARE":
+        return f"background:{_RARE_BG};color:{_RARE_TEXT};"
     if str(tier).upper() == "HIGH":
         return f"background:{_HIGH_BG};color:{_HIGH_TEXT};"
     return ""
@@ -473,7 +571,24 @@ def render_html(payload: dict[str, Any]) -> str:
             f"</tr>"
         )
 
-    narrative_html = (s["narrative"] or "Narrative pending.").replace("\n\n", "</p><p>").replace("\n", "<br/>")
+    basis_lines = [
+        f"{r['variable']} {r['tier']}: {r['tier_basis']}"
+        for r in s["variable_rows"]
+        if r.get("tier_basis") and str(r["tier"]).upper() in ("RARE", "EXTREME")
+    ]
+    if basis_lines:
+        var_html += (
+            "<tr><td colspan='7' style='font-size:9px;color:#666'><b>Tier basis:</b> "
+            + "<br/>".join(basis_lines)
+            + "</td></tr>"
+        )
+
+    import html as _html
+    import re as _re
+
+    narrative_html = _html.escape(s["narrative"] or "Narrative pending.")
+    narrative_html = _re.sub(r"(?m)^(SECTION \d[^\n]*)$", r"<b>\1</b>", narrative_html)
+    narrative_html = narrative_html.replace("\n\n", "</p><p>").replace("\n", "<br/>")
 
     bypass_html = ""
     if s.get("vix_bypass_banner"):
@@ -556,7 +671,7 @@ td{{border:1px solid {_BORDER};padding:5px 8px;font-size:10px;vertical-align:top
     <div class="section-head">Live Variable Dashboard</div>
     <table>
       <tr>
-        <th>#</th><th>Variable</th><th>Current</th><th>Tier</th><th>3yr Pctile</th><th>Signal</th><th>Combos</th>
+        <th>#</th><th>Variable</th><th>Current</th><th>Tier</th><th>Percentile (window)</th><th>Signal</th><th>Combos</th>
       </tr>
       {var_html}
     </table>
@@ -827,17 +942,26 @@ def render_pdf(payload: dict[str, Any], pdf_path: Path) -> None:
     # ── Narrative ─────────────────────────────────────────────────────────────
     story.append(_section_header("MACRO INTELLIGENCE BRIEFING", W, c_navy_light, style_h2))
     narrative = s["narrative"] or "Narrative pending."
+    from xml.sax.saxutils import escape as _esc
+
     for para in narrative.split("\n\n"):
-        text = para.replace("\n", " ").strip()
-        if text:
-            story.append(Paragraph(text, style_narrative))
+        lines = [ln.strip() for ln in para.split("\n") if ln.strip()]
+        if not lines:
+            continue
+        # macro_tasks 5g.1: five-part brief -- "SECTION n — TITLE" header, then one line per item.
+        if lines[0].upper().startswith("SECTION "):
+            story.append(Paragraph(f"<b>{_esc(lines[0])}</b>", style_narrative))
+            for ln in lines[1:]:
+                story.append(Paragraph(_esc(ln), style_narrative))
+        else:
+            story.append(Paragraph(_esc(" ".join(lines)), style_narrative))
     story.append(Spacer(1, 6))
 
     # ── Page break → Variable Dashboard ──────────────────────────────────────
     story.append(PageBreak())
     story.append(_section_header("LIVE VARIABLE DASHBOARD", W, c_navy_light, style_h2))
 
-    var_header = ["#", "Variable", "Current", "Tier", "3yr Pctile", "Signal", "Combos"]
+    var_header = ["#", "Variable", "Current", "Tier", "Percentile (window)", "Signal", "Combos"]
     var_data = [var_header]
     var_row_colors: list[tuple] = [
         ("BACKGROUND", (0, 0), (-1, 0), c_navy_light),
@@ -856,8 +980,13 @@ def render_pdf(payload: dict[str, Any], pdf_path: Path) -> None:
         ])
         if tier == "EXTREME":
             var_row_colors += [
-                ("BACKGROUND", (0, i), (-1, i), c_amber),
+                ("BACKGROUND", (0, i), (-1, i), _rl_color(_EXT_BG)),
                 ("TEXTCOLOR",  (0, i), (-1, i), c_white),
+            ]
+        elif tier == "RARE":
+            var_row_colors += [
+                ("BACKGROUND", (0, i), (-1, i), _rl_color(_RARE_BG)),
+                ("TEXTCOLOR",  (0, i), (-1, i), _rl_color(_RARE_TEXT)),
             ]
         elif tier == "HIGH":
             var_row_colors += [
@@ -867,7 +996,7 @@ def render_pdf(payload: dict[str, Any], pdf_path: Path) -> None:
 
     var_tbl = Table(
         var_data,
-        colWidths=[0.28*inch, 0.65*inch, 0.72*inch, 0.68*inch, 0.6*inch, 0.65*inch, 0.65*inch],
+        colWidths=[0.3*inch, 0.7*inch, 2.0*inch, 0.8*inch, 0.8*inch, 0.8*inch, 0.8*inch],
         repeatRows=1,
     )
     var_tbl.setStyle(TableStyle(var_row_colors + [
@@ -880,6 +1009,18 @@ def render_pdf(payload: dict[str, Any], pdf_path: Path) -> None:
         ("LEFTPADDING",   (0, 0), (-1, -1), 5),
     ]))
     story.append(var_tbl)
+    basis_lines = [
+        f"<b>{r['variable']} {r['tier']}</b>: {r['tier_basis']}"
+        for r in s["variable_rows"]
+        if r.get("tier_basis") and str(r["tier"]).upper() in ("RARE", "EXTREME")
+    ]
+    if basis_lines:
+        story.append(Spacer(1, 4))
+        story.append(Paragraph(
+            "<b>Tier basis (percentile is context only where an absolute gate applies):</b><br/>"
+            + "<br/>".join(basis_lines),
+            ps("PTierBasis", fontSize=7, leading=9, textColor=_rl_color(_SUBTLE)),
+        ))
     story.append(Spacer(1, 12))
 
     # ── System Recommendation (navy box) ────────────────────────────────────

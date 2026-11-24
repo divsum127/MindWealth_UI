@@ -75,11 +75,14 @@ class TestAnalogPerCombo(unittest.TestCase):
         self.assertTrue(c["insufficient_history"])
         self.assertLess(c["matured_episodes"], c["min_matured_episodes"])
 
-    def test_combo_without_fires_returns_empty_not_fabricated(self) -> None:
+    def test_low_n_combo_lists_only_stored_fires_not_fabricated(self) -> None:
+        # G's three fires were back-filled from the detector on 2026-11-04 (16 Mar 2007, 1 Aug 2014,
+        # 31 Jan 2020). Every analog row must be one of them; nothing may be model-written.
         g = self.details["G"]
-        self.assertEqual(g["analog_details"], [])
-        self.assertEqual(g["matured_episodes"], 0)
         self.assertTrue(g["insufficient_history"])
+        self.assertLess(g["matured_episodes"], g["min_matured_episodes"])
+        dates = {str(r.get("date"))[:10] for r in g["analog_details"]}
+        self.assertTrue(dates <= {"2007-03-16", "2014-08-01", "2020-01-31"}, dates)
 
     def test_matured_rows_carry_drawdown_and_bottom_timing(self) -> None:
         """MAX DD / BOTTOM TIMING are why the tab exists; they read blank throughout."""

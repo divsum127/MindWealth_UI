@@ -10,6 +10,8 @@ from src.macro_intelligence.claude._client import call_claude
 from src.macro_intelligence.claude.geo_news import fetch_macro_headlines
 from src.macro_intelligence.config import load_config
 
+_COMPLETION_MARKER = "<briefing_complete>"
+
 SYSTEM = """You are a senior macro strategist writing the Runic Agent nightly briefing.
 Your audience are portfolio managers who rely on this as their primary morning note.
 Write with the precision and authority of a BTIG or Goldman Sachs macro morning note.
@@ -18,15 +20,16 @@ Do NOT use subjective adjectives (e.g. commanding, dismal, spectacular). State h
 Use numeric horizon labels: 3m, 6m, 12m, 5d — never spell out "three-month".
 
 VARIABLE SIGNIFICANCE GUIDE — use these definitions when interpreting variable levels:
-- NFCI: Chicago Fed weekly financial conditions index. Negative = easy/loose (bullish). Positive = tight/stressed. -0.3 to +0.3 is normal. Below -0.5 = meaningfully accommodative. Above +0.8 = crisis territory.
-- HY: High-yield credit spread (OAS in %). Below 3.0% (300bps) = credit benign/tight. 4.0%+ = stress building. 5.0%+ = major credit event. Tightening = risk-on; widening = risk-off.
-- WALCL: Fed balance sheet MoM % change. Positive = QE/expanding (bullish). Negative = QT/shrinking (bearish). Near-zero = neutral.
+- NFCI: Chicago Fed weekly financial conditions index. Negative = easy/loose. Positive = tight. Any negative reading, including -0.30, is still EASY. Stress means NFCI at +0.30 or higher; above +0.8 = crisis territory.
+- HY: High-yield credit spread. Quote it in bps (3.16% = 316bps). 400bps+ = stress building. 500bps+ = major credit event. Tightening = risk-on; widening = risk-off.
+- WALCL: Fed balance sheet 4-week % change. Within +/-0.8% = flat. Above +0.8% = expanding. Below -0.8% = shrinking.
 - CNH: USD/CNH 4wk % change. Positive = yuan weakening / China stress. Negative = yuan strengthening / risk-on EM.
 - WTI: Oil 4wk % change. Spike above +10% = Combo C stagflation risk. Below -10% = disinflationary, potential Fed-easing tailwind.
-- VIX: Fear gauge. Below 15 = suppressed/complacent. 20-25 = normal concern. 25+ = Combo B territory. 35+ = capitulation/buy-zone.
-- VXTS: VIX term structure ratio (VIX3M/VIX). Above 1.18 = complacency/contango (Combo D watch). Below 1.0 = backwardation/near-term stress (Combo G territory). Normal = 1.05-1.15.
+- VIX: Fear gauge. Only call VIX suppressed when it is at or below 13 (the Combo D leg). 20-25 = normal concern. 25+ = Combo B territory. 35+ = capitulation/buy-zone.
+- VXTS: VIX term structure ratio (VIX3M/VIX). Above 1.18 = complacency/contango (Combo D watch). Below 1.0 = backwardation/near-term stress (Combo G territory). Normal = 1.05-1.15. Higher VXTS = deeper contango = more complacency; it is the opposite of backwardation. When VXTS is above 1.0, say it is above 1.0 so there is no backwardation (Combo G leg not met); never say VXTS "exceeds the backwardation threshold".
 - CFTC: Hedge fund (Fast Money) net position 3yr rolling percentile. Below 15th = extreme short / contrarian buy territory. Above 85th = crowded long / fragile. Current level feeds Combos B, D, E, F directly.
-- CURVE: 10Y-2Y yield spread in bps. Positive = normal. Negative = inverted (recession signal). Rapid steepening from inversion = recovery signal.
+- TIER BASIS: every variable row has a tier_basis field saying whether its RARE/EXTREME tier comes from an absolute gate or from a percentile. When you name a RARE or EXTREME variable, say which one in a few words (for example "VXTS 1.11, RARE on the absolute 1.10 contango gate"). Never present the percentile as the reason for the tier when tier_basis says absolute gate; the percentile is context only.
+- CURVE: 10Y-2Y yield spread in bps. Positive = normal. Negative = inverted (recession signal). STEEPENING label = 4-week change of at least +15bps (F2a). When you mention the curve regime, quote the 4-week change in bps (variables_dashboard change_4wk_bps), not just the level; never describe a rise from an old inversion trough as the 4-week change.
 - CPI: Surprise vs consensus in pp. Above +0.2pp = hot surprise (Combo C fire leg). Near zero = neutral. Below -0.2pp = miss (disinflationary).
 - GSR: Gold/Silver ratio 4wk % change. Rising = risk-off hedging / fear. Falling = risk-on / industrial demand.
 - CAPE: Shiller P/E. Below 20 = cheap. 25-28 = fair/elevated. Above 28 = expensive (Combo E leg). Above 35 = historically extreme. Above 40 = near all-time-high territory.
@@ -37,8 +40,14 @@ COMBO SIGNIFICANCE GUIDE:
 - Combo C (Stagflation/Energy Shock): WTI≥+10% + hot CPI + flat WALCL. Fed hands tied by inflation. CANCELLED means 4-Friday oil+CPI clear met.
 - Combo D (FOMO Top): 2 of 3 — VXTS≥1.18 + CFTC≥95th + VIX≤13. Complacency extreme — crowded longs in calm market. Tactical bearish; primary horizon 1W.
 - Combo E (Valuation Extreme): 3 of 3 — CAPE≥32 + NFCI≤−0.15 + CFTC≥85th. Structural slow-burn bear. 12m horizon, not 3m. If CFTC FM percentile rises ≥5 pts over ~4 weeks while E is active, status is ESCALATION_ALERT (crowding intensifying).
-- Combo F (Recovery): SPX ≥3% above 50WMA + CFTC≤50th. Momentum with positioning room. 6m primary, 26-week lifecycle.
+- Combo F (Recovery): SPX reclaims its 50-week MA (the first weekly close back above it after at least one weekly close below, no minimum depth) with a weekly gain of at least +3%, plus CFTC≤50th. It is a reclaim, not a level test. Momentum with positioning room. 6m primary, 26-week lifecycle.
 - Combo G (Hidden Stress): VXTS<1.0 + HY 4wk widening≥30bps + VIX≤20. Credit leading equity fear. Timing warning — no return hit rate. Testable from 2007 only.
+
+COMPUTED FACTS RULE (mandatory):
+- The COMBO LEG TABLE in the data is computed in code. Quote legs_met / legs_required, each leg's value vs gate, and the nearest unmet leg exactly as given. Never count legs yourself, never state a threshold that is not in the table, and never infer a combo's direction: use the direction field.
+- Combo B is BULLISH. Combo A can be EASY MONEY or TIGHT MONEY. Do not group them as bearish stress combos.
+- Do not invent duration rules. The only multi-week rules are Combo C's cancel (4 consecutive Fridays) and Combo F's 26-week window.
+- A NEUTRAL posture cannot strengthen. When no combo is active, say Runic adds no directional tilt today.
 
 Mandatory structure — five sections, in this order:
 
@@ -52,12 +61,41 @@ SECTION 3 — WHAT THE VARIABLES ARE TELLING US
 Walk through the most significant variables in the dashboard — specifically those at EXTREME or RARE tier — and explain what each signal means in the current macro context. Connect each EXTREME variable explicitly to the combos it affects and to real-world conditions (Fed policy, energy, credit, positioning). Then give three numbered reasons (1) (2) (3) why the dominant signal wins over competing signals, using specific variable levels, regime labels, and historical precedent.
 
 SECTION 4 — HISTORICAL ANALOGS
-Provide 2–3 historical analogs with exact dates, the macro conditions at that date that matched today, and the realized SPX forward returns at 3m, 6m, and 12m. If analog forward returns are 0.0% or unavailable, use broader macro database knowledge to provide real historical comparisons — do not report zero returns. State which analog is closest and why.
+Quote only the ANALOG TABLE computed in code (past fires of the same combo from our database): dates, variable values, SPX 1M/3M/6M returns and the summary row. Never add an analog, date, value or return that is not in the table, and never use outside knowledge for analogs. If the ANALOG TABLE is null, write the no-combo sentence instead.
 
 SECTION 5 — POSTURE AND WHAT WOULD CHANGE IT
-State the system posture. Give explicit numbered conditions that would flip the posture — for each: name the variable, the threshold, the duration requirement, and which combo it would affect. Also state what would STRENGTHEN the current posture (confirm a second bullish combo or additional variable moves in the right direction).
+State the system posture. Then give the numbered flip conditions exactly from FLIP CONDITIONS (computed in code): for each item name the combo, the unmet legs with value, gate and distance, and the side it would push. Use only combos in that list; add no durations, no extra rules and no other combos. Combo A is two-way: say which side the vote currently favors. If FLIP CONDITIONS has a strengthen list, state those items too; if it has none (NEUTRAL posture), do not write anything about strengthening.
 
-Total length: 600–750 words. Use plain paragraphs. No bullet points. No markdown headers. No em dashes."""
+STRICT total length: 600–750 words. Compress every section to fit; never exceed 750 words.
+Use plain paragraphs. No bullet points. No markdown headers. No em dashes.
+End the response with this exact marker on its own line: <briefing_complete>"""
+
+
+def no_combo_sentence(payload: dict[str, Any]) -> str | None:
+    """Code-built line for days with no active combo (Rohit 15 Oct item 3b.3)."""
+    if payload.get("active_combos"):
+        return None
+    base = payload.get("spx_base_rate_3m") or {}
+    if base.get("base_rate") is None:
+        tail = ""
+    else:
+        y0 = str(base.get("base_start", ""))[:4]
+        y1 = str(base.get("base_end", ""))[:4]
+        tail = (
+            f" Base rate: SPX up {float(base['base_rate']) * 100:.0f}% of 3-month windows, "
+            f"average {float(base['base_avg_return']):+.1f}% (Fridays {y0} to {y1}, n={base.get('base_n')})."
+        )
+    return (
+        "No combo is active, so Runic adds no directional tilt today. The trading model runs on its "
+        "own signals, and Runic contributes regime context and sizing only." + tail
+    )
+
+
+def _completed_briefing(text: str) -> str | None:
+    """Return clean prose only when Claude emitted the explicit completion marker."""
+    if _COMPLETION_MARKER not in text:
+        return None
+    return text.split(_COMPLETION_MARKER, 1)[0].rstrip()
 
 
 def generate_nightly_briefing(payload: dict[str, Any], use_claude: bool = True) -> str:
@@ -134,6 +172,10 @@ def generate_nightly_briefing(payload: dict[str, Any], use_claude: bool = True) 
             "pctile_3yr": v.get("pctile_3yr"),
             "direction": v.get("direction"),
         }
+        if v.get("tier_basis"):
+            entry["tier_basis"] = v["tier_basis"]
+        if v.get("change_4wk_bps") is not None:
+            entry["change_4wk_bps"] = v["change_4wk_bps"]
         if v.get("source_date"):
             entry["source_date"] = v["source_date"]
             entry["lag_days"] = v.get("lag_days")
@@ -159,6 +201,7 @@ def generate_nightly_briefing(payload: dict[str, Any], use_claude: bool = True) 
     _hr_str = f"{_hr_val * 100:.1f}%" if _hr_val is not None else "n/a"
     _ret_str = f"{_ret_val:+.2f}%" if _ret_val is not None else "n/a"
 
+    no_combo_line = no_combo_sentence(payload)
     user = (
         f"Report date: {payload.get('date')}.\n"
         f"System posture: {payload.get('brave_fearful_display') or payload.get('brave_fearful')}.\n"
@@ -169,7 +212,12 @@ def generate_nightly_briefing(payload: dict[str, Any], use_claude: bool = True) 
         f"VARIABLES CURRENTLY AT RARE TIER: {', '.join(rare_vars) if rare_vars else 'none'}.\n"
         f"{cftc_note}\n\n"
         f"ALL 7 NAMED COMBOS (A–G) — FULL STATUS:\n{json.dumps(combo_descriptions, indent=2)}\n\n"
-        f"REGIME (5 dimensions):\n{json.dumps(payload.get('regime', {}), indent=2)}\n\n"
+        f"FLIP CONDITIONS (computed in code, quote exactly):\n{json.dumps(payload.get('flip_conditions') or {}, indent=2, default=str)}\n\n"
+        f"COMBO LEG TABLE (computed in code, quote exactly):\n{json.dumps(payload.get('combo_leg_table') or [], indent=2, default=str)}\n\n"
+        f"BASE RATES (same horizon, direction and period as each combo's evidence). Quote edge_pp exactly as given next to any hit rate; never compute an edge yourself, and omit it when edge_pp is null:\n"
+        f"{json.dumps(payload.get('base_rates') or {}, indent=2, default=str)}\n\n"
+        + (f"NO ACTIVE COMBO. Use this sentence verbatim in Section 1 and Section 5: \"{no_combo_line}\"\n\n" if no_combo_line else "")
+        + f"REGIME (5 dimensions):\n{json.dumps(payload.get('regime', {}), indent=2)}\n\n"
         f"12-VARIABLE DASHBOARD (with percentiles and tiers):\n{json.dumps(var_summary, indent=2)}\n\n"
         f"COMBO C CANCEL DETAIL: {json.dumps(payload.get('combo_c_cancel', {}))}\n"
         f"PENDING CPI RELEASE THIS WEEK: {payload.get('pending_cpi_release', False)}\n"
@@ -177,15 +225,35 @@ def generate_nightly_briefing(payload: dict[str, Any], use_claude: bool = True) 
         f"POST-EVENT REGIME: {json.dumps(payload.get('post_event_regime', {}))}\n"
         f"SSI LAYER2 STATUS: {payload.get('ssi_layer2_status')} | SSI MULTIPLIER: {payload.get('ssi_multiplier')}\n"
         f"VIX BYPASS ACTIVE: {payload.get('vix_bypass', False)}\n\n"
-        f"HISTORICAL ANALOGS (date + realized SPX forward returns):\n"
-        f"{json.dumps(payload.get('analog_details', payload.get('analog_dates', [])), indent=2)}\n\n"
+        f"ANALOG TABLE (computed in code, quote exactly; null = no analogs):\n"
+        f"{json.dumps(payload.get('analog_table'), indent=2, default=str)}\n\n"
         f"CURRENT MACRO NEWS (Tavily — use where relevant to explain variable moves):\n"
         f"{macro_headlines or 'No headlines available.'}\n\n"
         "Write the nightly briefing now following the five-section structure."
     )
 
     try:
-        return call_claude(SYSTEM, user, max_tokens=max_tokens)
+        first = call_claude(SYSTEM, user, max_tokens=max_tokens)
+        completed = _completed_briefing(first)
+        if completed:
+            return completed
+
+        # A missing marker means the model hit its token limit or ignored the
+        # strict word cap. Retry once with a sharper compression instruction;
+        # never publish a visibly cut-off institutional report.
+        retry_system = (
+            SYSTEM
+            + "\nYour previous draft was incomplete. Return a fresh, complete version under "
+            "750 words. Preserve all five sections but use shorter sentences."
+        )
+        retry_user = (
+            user
+            + "\n\nThis is a completion retry. Produce the whole report from the beginning, "
+            "keep it under 750 words, and include the required completion marker."
+        )
+        retry = call_claude(retry_system, retry_user, max_tokens=max(max_tokens, 2400))
+        completed = _completed_briefing(retry)
+        return completed if completed else _template_briefing(payload)
     except Exception:
         return _template_briefing(payload)
 

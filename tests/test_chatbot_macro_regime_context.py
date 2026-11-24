@@ -50,11 +50,13 @@ def test_regime_context_exposes_vix_and_cape_as_distinct_internal_dimensions():
     assert block is not None
     assert "VIX level: 15" in block
     assert "VIX volatility regime/tier: NORMAL" in block
-    assert "VIX 3y percentile: 29.23" in block
+    assert "VIX percentile (3y): 29.23" in block
     assert "VIX source_as_of: 2026-09-25" in block
     assert "CAPE level: 40.94" in block
     assert "CAPE valuation regime/tier: EXTREME" in block
     assert "CAPE source_as_of: 2026-09-01" in block
+    # Rohit 13 Nov (W39): CAPE ranks against full history, so the chatbot must not say 3 years.
+    assert "CAPE percentile (full history since 1881)" in block
     assert "VIX is a volatility input; CAPE is a valuation input" in block
 
 

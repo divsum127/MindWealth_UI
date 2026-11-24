@@ -60,6 +60,56 @@ def expected_latest_cftc_tuesday(as_of: str) -> pd.Timestamp:
     return as_of_ts - pd.Timedelta(days=7)
 
 
+def cot_release_schedule(as_of: str, position_date: str | None) -> dict[str, Any]:
+    """
+    COT release-schedule facts for one CFTC print (Rohit 11 Oct item 14, 15 Oct item 1h).
+
+    CFTC positions are dated Tuesday and released the following Friday. "Stale" means a
+    scheduled Friday release was missed, not that the data is N days old, so the note never
+    quotes a day-count lag. Returns position/release/next-release dates, the number of
+    scheduled releases missed, a data status label and the display note.
+    """
+    as_of_ts = pd.Timestamp(as_of).normalize()
+    out: dict[str, Any] = {
+        "position_date": None,
+        "release_date": None,
+        "next_release": None,
+        "missed_releases": None,
+        "data_status": "NO_DATA",
+        "note": "CFTC.gov TFF · Lev Money net · no data",
+    }
+    if not position_date:
+        return out
+    pos_ts = pd.Timestamp(position_date).normalize()
+    release_ts = pos_ts + pd.Timedelta(days=3)
+    next_ts = release_ts + pd.Timedelta(days=7)
+    # The nightly job runs before CFTC's 15:30 ET Friday release, so a Friday release counts
+    # as missed only once that Friday has passed, and "next release" can be today.
+    while next_ts < as_of_ts:
+        next_ts += pd.Timedelta(days=7)
+    expected_pos = as_of_ts
+    while expected_pos.weekday() != 1 or expected_pos + pd.Timedelta(days=3) >= as_of_ts:
+        expected_pos -= pd.Timedelta(days=1)
+    missed = max(0, int((expected_pos - pos_ts).days // 7))
+    fmt = lambda t: f"{t.strftime('%a')} {t.day} {t.strftime('%b')}"  # noqa: E731
+    note = (
+        f"CFTC.gov TFF · Lev Money net · positions as of {fmt(pos_ts)}, "
+        f"released {fmt(release_ts)}, next release {fmt(next_ts)}"
+    )
+    if missed:
+        due = expected_pos + pd.Timedelta(days=3)
+        note += f" · MISSED RELEASE ({missed}, last due {fmt(due)})"
+    out.update(
+        position_date=pos_ts.strftime("%Y-%m-%d"),
+        release_date=release_ts.strftime("%Y-%m-%d"),
+        next_release=next_ts.strftime("%Y-%m-%d"),
+        missed_releases=missed,
+        data_status="MISSED_RELEASE" if missed else "CURRENT",
+        note=note,
+    )
+    return out
+
+
 def _freshness_cfg() -> dict[str, Any]:
     return load_config().get("source_freshness", {})
 

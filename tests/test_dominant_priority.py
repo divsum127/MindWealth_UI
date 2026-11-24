@@ -70,10 +70,14 @@ class TestDominantPriority(unittest.TestCase):
 
     def test_priority_ranking_puts_b_first_and_low_n_last(self) -> None:
         rows = priority_ranking()
-        self.assertEqual(rows[0]["combo"], "B")
-        self.assertEqual(rows[0]["position"], 1)
         demoted = [r["combo"] for r in rows if r["demoted_for_low_n"]]
         self.assertIn("C", demoted)
+        # B above C always (Rohit 6 Aug); B leads outright only once it has 5 matured episodes
+        # (macro_tasks 3a.2: it has 3 genuine 3-of-3 episodes, so the low-n rule demotes it).
+        positions = {r["combo"]: r["position"] for r in rows}
+        self.assertLess(positions["B"], positions["C"])
+        if "B" not in demoted:
+            self.assertEqual(rows[0]["combo"], "B")
         # Every demoted combo sorts after every validated one.
         positions = {r["combo"]: r["position"] for r in rows}
         validated = [r["combo"] for r in rows if not r["demoted_for_low_n"]]
@@ -114,11 +118,15 @@ class TestDominantPriority(unittest.TestCase):
         self.assertEqual(dom, "D")
 
     def test_b_beats_f(self) -> None:
+        from unittest.mock import patch
+
         active = [
             {"combo": "F", "status": "ACTIVE", "duration_weeks": 5},
             {"combo": "B", "status": "ACTIVE"},
         ]
-        dom, _, _ = determine_dominant_combo(active)
+        # Priority order with both validated; the low-n rule is tested separately.
+        with patch("src.macro_intelligence.engine.dominant.is_validated_combo", return_value=True):
+            dom, _, _ = determine_dominant_combo(active)
         self.assertEqual(dom, "B")
 
     def test_runner_up_is_second_priority(self) -> None:

@@ -26,14 +26,18 @@ def read_positioning_data() -> dict[str, Any] | None:
 
 
 def read_ssi_multiplier() -> float:
+    """The SSI size multiplier the SSI card and the Sentiment page show (Layer 2 gate value).
+
+    Until 2026-11-23 this returned ``signals.long.size_mult`` -- the long *leg's* size, which is
+    1.00 whenever no long leg is active -- and the Regime Grid then labelled it with the Layer 2
+    gate status. The phone audit caught the result: "SSI 1.00x (UNCONFIRMED)" on /macro while the
+    SSI card and /sentiment showed 0.80x for the same day. One number, one meaning, every page:
+    the gate multiplier ``ssi_multiplier``. Per-leg sizes stay in ``signals.{long,short}``.
+    """
     data = read_positioning_data()
     if not data:
         return 1.0
     try:
-        signals = data.get("signals", {})
-        long_mult = signals.get("long", {}).get("size_mult")
-        if long_mult is not None:
-            return float(long_mult)
         return float(data.get("ssi_multiplier", data.get("multiplier", 1.0)))
     except Exception:
         return 1.0
@@ -227,6 +231,7 @@ def build_payload(
         "persistence_signals": persistence_signals,
         "ssi_multiplier": read_ssi_multiplier(),
         "ssi_layer2_status": ssi_layer2_status or read_ssi_layer2_status(),
+        "ssi_layer2_gate_label": pos.get("layer2_gate_label") if pos else None,
         "ssi_positioning_date": pos.get("date") if pos else None,
         "vix_bypass": vix_bypass,
         "analog_dates": analog_dates,

@@ -147,5 +147,40 @@ class TestCpiLeg(unittest.TestCase):
         self.assertAlmostEqual(total["cpi_leg_prob"], 0.5, places=9)
 
 
+class TestConditionalCpiLeg(unittest.TestCase):
+    """Rohit 15 Oct 2c.2: no invented history; withhold the combined number when thin."""
+
+    def _mc(self):
+        return ccp.combo_cancel_probability_wti(
+            82.42, vol_annual=SIGMA, weeks_banked=1, weekly_history=FLAT_HISTORY
+        )
+
+    def test_withheld_when_conditional_sample_is_thin(self) -> None:
+        from unittest.mock import patch
+
+        thin = {"rate": None, "n_obs": 4, "n_prints": 8, "min_n": 30, "source": "cpi_given_wti_below_gate"}
+        with patch.object(ccp, "cpi_not_hot_given_wti", return_value=thin):
+            total = ccp.combo_c_total_cancel_prob(self._mc())
+        self.assertIsNone(total["combined_cancel_prob"])
+        self.assertIsNone(total["cpi_leg_prob"])
+        self.assertEqual(total["prob_status"], "WITHHELD_INSUFFICIENT_CPI_HISTORY")
+        self.assertIn("only 4 qualify", total["prob_note"])
+        self.assertGreater(total["wti_leg_prob"], 0.0)
+
+    def test_uses_conditional_rate_when_enough_history(self) -> None:
+        from unittest.mock import patch
+
+        ok = {"rate": 0.7, "n_obs": 40, "n_prints": 90, "min_n": 30, "source": "cpi_given_wti_below_gate"}
+        with patch.object(ccp, "cpi_not_hot_given_wti", return_value=ok):
+            total = ccp.combo_c_total_cancel_prob(self._mc())
+        self.assertAlmostEqual(total["cpi_leg_prob"], 0.7, places=9)
+        self.assertEqual(total["prob_status"], "OK")
+
+    def test_real_history_is_too_thin_today(self) -> None:
+        info = ccp.cpi_not_hot_given_wti()
+        self.assertLess(info["n_obs"], ccp.MIN_PAIRED_CPI_PRINTS)
+        self.assertIsNone(info["rate"])
+
+
 if __name__ == "__main__":
     unittest.main()

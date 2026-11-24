@@ -53,6 +53,8 @@ PanelAlertType = Literal[
     "regime_warning",
     "sentiment_warning",
     "persistence",
+    "tier_flags",
+    "layer_crossings",
     "system",
 ]
 PanelChannel = Literal["signals", "macro", "system"]

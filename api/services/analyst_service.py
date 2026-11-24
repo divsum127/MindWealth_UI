@@ -16,6 +16,7 @@ from api.services import overwatch_schedule as schedule_svc
 from api.services import system_health_service as health_svc
 from api.services.macro_override import compute_macro_override
 from api.services.meta_service import market_close_data_updated_at, resolve_report_date
+from src.macro_intelligence.output.tier_alerts import tier_flags
 
 PanelChannel = Literal["signals", "macro", "system"]
 PanelTabId = Literal["all", "signals", "macro", "system"]
@@ -466,8 +467,58 @@ def _build_coverage_alerts(ssi: dict[str, Any]) -> list[dict[str, Any]]:
     }]
 
 
+def ssi_layer_crossings(ssi: dict[str, Any]) -> list[dict[str, Any]]:
+    """SSI states Rohit wants a pop-up for (16 Oct call T309: "layer 2, 4 out of 6 switched on").
+
+    One entry per layer state that is switched on today: Layer 2 confirming a side, and the SSI
+    long / short entry signals. The browser notifies when an entry appears or its count changes.
+    """
+    out: list[dict[str, Any]] = []
+    direction = str(ssi.get("layer2_gate_direction") or "")
+    if direction in ("LONG_CONFIRMED", "SHORT_CONFIRMED"):
+        side = "long" if direction == "LONG_CONFIRMED" else "short"
+        out.append({
+            "key": "layer2",
+            "layer": "Layer 2",
+            "side": side,
+            "count": ssi.get("layer2_confirmed_count"),
+            "total": ssi.get("layer2_gate_total"),
+            "label": ssi.get("layer2_gate_label") or f"Layer 2 {side} confirmed",
+        })
+    for side in ("long", "short"):
+        if ssi.get(f"{side}_signal_active"):
+            out.append({
+                "key": f"ssi_{side}",
+                "layer": "SSI",
+                "side": side,
+                "count": None,
+                "total": None,
+                "label": f"SSI {side} signal on (level {ssi.get('ssi_level')})",
+            })
+    return out
+
+
+def _build_layer_crossing_alerts(ssi: dict[str, Any]) -> list[dict[str, Any]]:
+    crossings = ssi_layer_crossings(ssi)
+    if not crossings:
+        return []
+    as_of = ssi.get("date") or ""
+    return [{
+        "id": f"ssi-layer-crossings-{as_of or 'latest'}",
+        "type": "layer_crossings",
+        "channel": "macro",
+        "label": f"AI ANALYST · SSI · LAYER SIGNALS ON{' · ' + as_of if as_of else ''}",
+        "html": "<br>".join(f"• {c['label']}" for c in crossings),
+        "created_at": _utc_now_iso(),
+        "border_color": "#C5A059",
+        "layer_crossings": crossings,
+        "summary": ", ".join(c["label"] for c in crossings),
+    }]
+
+
 def _build_sentiment_warning_alerts(ssi: dict[str, Any]) -> list[dict[str, Any]]:
     alerts: list[dict[str, Any]] = _build_coverage_alerts(ssi)
+    alerts.extend(_build_layer_crossing_alerts(ssi))
     cftc = ssi.get("layer3_cftc") or {}
     pattern = cftc.get("positioning_pattern")
     if pattern:
@@ -538,6 +589,41 @@ def _build_sentiment_warning_alerts(ssi: dict[str, Any]) -> list[dict[str, Any]]
         "warning": {"ssi_level": level, "ssi_posture": posture},
     })
     return alerts
+
+
+def macro_tier_flags(runic: dict[str, Any]) -> list[dict[str, Any]]:
+    """Variables at RARE or EXTREME tier in the nightly dashboard, EXTREME first."""
+    return tier_flags(runic)
+
+
+def _build_tier_flag_alerts(runic: dict[str, Any]) -> list[dict[str, Any]]:
+    flags = macro_tier_flags(runic)
+    if not flags:
+        return []
+    lines = []
+    for f in flags:
+        cls = "wa" if f["tier"] == "EXTREME" else "go"
+        direction = f" {f['direction']}" if f.get("direction") else ""
+        pct = f" · {f['pctile_label']}" if f.get("pctile_label") else ""
+        lines.append(
+            f"• <b>{f['variable']}</b> {f['display']} · "
+            f"<span class=\"{cls}\">{f['tier']}{direction}</span>{pct}"
+        )
+    as_of = runic.get("date") or ""
+    names = ", ".join(f"{f['variable']} {f['tier']}" for f in flags)
+    return [{
+        # Date in the id so each nightly snapshot counts as fresh activity in the panel.
+        "id": f"macro-tier-flags-{as_of or 'latest'}",
+        "type": "tier_flags",
+        "channel": "macro",
+        "label": f"AI ANALYST · MACRO · RARE / EXTREME READINGS{' · ' + as_of if as_of else ''}",
+        "html": "<br>".join(lines),
+        "created_at": _utc_now_iso(),
+        "border_color": "#E67E22",
+        "tier_flags": flags,
+        "summary": names,
+    }]
+
 
 
 def _load_runic_safe() -> dict[str, Any]:
@@ -664,6 +750,8 @@ def get_panel_alerts(
                 )
             if include_regime_warnings and runic:
                 panel_alerts.extend(_build_regime_warning_alerts(runic))
+            if runic:
+                panel_alerts.extend(_build_tier_flag_alerts(runic))
             if include_persistence:
                 persistence = runic.get("persistence_signals") or []
                 if not persistence:

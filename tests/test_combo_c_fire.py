@@ -42,6 +42,22 @@ class TestComboCFire(unittest.TestCase):
         c_fires = [f for f in fires if f.runic_combo == "C"]
         self.assertEqual(len(c_fires), 0)
 
+    def _c_fires(self, walcl: float) -> int:
+        with (
+            patch("src.macro_intelligence.engine.combo_detector._combo_c_still_active", return_value=False),
+            patch("src.macro_intelligence.engine.combo_detector._activate_combo_c_episode"),
+            patch("src.macro_intelligence.engine.combo_detector._combo_c_episode_start", return_value=None),
+        ):
+            fires = detect_named_combos("2026-04-01", _readings(wti=12.0, cpi_surprise=0.25, walcl_mom=walcl))
+        return len([f for f in fires if f.runic_combo == "C"])
+
+    def test_shrinking_walcl_passes_leg(self) -> None:
+        # Rohit 17 Sep: WALCL flat OR shrinking (< -0.8% over 4 weeks) satisfies the leg.
+        self.assertEqual(self._c_fires(-1.5), 1)
+
+    def test_growing_walcl_fails_leg(self) -> None:
+        self.assertEqual(self._c_fires(0.9), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

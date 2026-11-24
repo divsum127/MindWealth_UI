@@ -63,9 +63,11 @@ variables:
     combos: [A, B, F, G]
     rare:
       abs_bps: 400
+      sd_3y: 1.0
       high_pctile: 80
     extreme:
       abs_bps: 500
+      sd_3y: 2.0
       high_pctile: 95
   - id: WALCL
     name: "Fed Balance Sheet MoM"
@@ -140,7 +142,7 @@ variables:
     source: "CFTC"
     paradigm: PCTILE
     pctile_window: rolling_3y
-    pctile_start: "2006-01-01"
+    pctile_start: "2006-06-13"   # first TFF report (was 2006-01-01, a date with no data)
     combos: [B, D, E, F]
     rare:
       low_pctile: 15
@@ -237,6 +239,30 @@ named_combos:
     hy_widen_4wk_bps: 30
     vix_max: 20
 
+# macro_tasks 5c.3 (Rohit 29 Oct): A+ Early Warning on his GSR-based rule. Flag only: it shows on
+# the page and in the brief, never in dominant ranking, sizing or hit-rate tables. Evidence from
+# docs/ssi_validation/rohit_29oct_runic/a_plus/README.md (Oct 2000 to Oct 2026, 4-week episodes).
+early_warnings:
+  A_PLUS:
+    gsr_4wk_min: 8.0
+    hy_widen_4wk_bps: 30
+    meaning: >-
+      Stress confirmed in credit and in gold over silver: expect a rougher ride. Not a short
+      signal: after past fires SPX was lower 3 months later less often than on an average Friday.
+    evidence:
+      source: docs/ssi_validation/rohit_29oct_runic/a_plus/README.md
+      sample: "2000-10-06 to 2026-10-30, 1,361 Fridays"
+      episodes: 20
+      matured_3m: 19
+      spx_down_3m: 0.211
+      base_down_3m: 0.314
+      spx_down_6m: 0.211
+      base_down_6m: 0.290
+      median_3m_pct: 5.2
+      avg_max_drawdown_3m_pct: -6.1
+      base_avg_max_drawdown_3m_pct: -5.3
+      verdict: "no bearish edge in any of 48 cells tested; deeper drawdowns only"
+
 persistence_rules:
   - name: 7WK_GRIND
     variable: SPX
@@ -324,7 +350,9 @@ combo_c_cancel:
 
 source_freshness:
   # Re-scrape CAPE when source observation is more than N days before report as_of.
-  cape_max_lag_days: 7
+  # Rohit 7 Nov (W32): CAPE at daily close. multpl.com lists a current-day estimate as the first row
+  # of its by-month table, so re-scrape whenever the cached row is more than 1 day old (was 7).
+  cape_max_lag_days: 1
   # CFTC: stale when latest Tuesday position in series is older than expected_latest_cftc_tuesday(as_of).
 
 cftc:
@@ -360,11 +388,30 @@ cftc:
   rm_classification: "Asset Mgr|Asset Manager"
   pending_status: PENDING_CFTC_CONFIRM
   pctile_window_weeks: 156
+  # Sample dates (macro_tasks 1g.2 / 1g.4, Rohit 15 Oct item 1g; docs/ssi_validation/SAMPLE_START.md).
+  # first_report_date: first TFF report, nothing earlier exists (2003 rebuild withdrawn).
+  # full_history_warmup_weeks: a full-history rank is published only after this many weeks of
+  #   history (52 -> first ranked week 2007-06-12). Used by the COT full-history studies; the live
+  #   Runic CFTC leg is still the rolling 156-week rank, so the warm-up is not live yet.
+  # first_full_window_date: first week with a full 156-week window; analysis start for every COT study.
+  first_report_date: "2006-06-13"
+  full_history_warmup_weeks: 52
+  first_full_window_date: "2009-06-02"
   # Placeholder display cuts per Rohit 13 Aug: "Ship placeholders with FM<10/SQUEEZE/No RM in
   # SQUEEZE, LIQUIDITY EXIT display >=80". Both legs are FM-only on purpose -- the RM leg is
   # dropped until the RM explanatory-power test says it earns its place. Unvalidated: these drive
   # a labelled display flag, nothing in sizing. Previous cuts were squeeze {FM<20, RM>45} and
   # liquidity_exit {RM<30, FM>60}. A missing key means the leg is not part of the rule.
+  # Sign-off gate on the two positioning patterns.
+  #
+  # Rohit sir declined both patterns on 2026-08-04 and re-opened them on 2026-08-24 over the
+  # CFTC data break; sheet row 74 reads "SIGN-OFF HELD on both patterns. Do not wire display
+  # flags for SQUEEZE or LIQUIDITY EXIT yet." The API had been publishing both as computed
+  # booleans at these unapproved cuts ever since. While this is `held`, the payload carries
+  # nulls and an explicit sign-off block instead of a true/false, so nothing downstream can
+  # render or gate on a threshold he rejected. Set to `released` only with his written approval,
+  # and record the approval in the SSI sign-off sheet at the same time.
+  positioning_patterns_signoff: held
   positioning_patterns:
     squeeze: { fm_pctile_max: 10 }
     liquidity_exit: { fm_pctile_min: 80 }
@@ -389,7 +436,8 @@ regime:
 
 combo_hit_rates:
   A:
-    direction: bullish
+    direction: bullish          # unused while two_way is true; kept so older readers do not break
+    two_way: true               # Rohit 15 Oct: A works both ways; BRAVE/FEARFUL scored separately
     primary_horizon: spx_6m
     secondary_horizon: spx_3m
     show_hit_rate: true
@@ -397,13 +445,10 @@ combo_hit_rates:
     direction: bullish
     primary_horizon: spx_3m
     show_hit_rate: true
-    # Signed-off historical panel. Do not replace this with the accumulating
-    # combo_fires table: that table contains repeated weekly rows, not the
-    # de-duplicated validation episodes used for the card claim.
-    validated_display:
-      source: testing/macro_th_exp/testingv1_feedback/feedback_sectionwise_answers.md
-      config_id: B_validated_fed_cycle_panel
-      primary: {n: 274, hit_rate: 0.748, avg_return: 4.63}
+    # macro_tasks 3a.2 (2026-10-25): the old "74.8%, n=274" panel counted weekly combo_fires rows
+    # (WATCH included), not episodes (testing/macro_th_exp/testingv1_feedback/feedback_sectionwise_answers.md
+    # Q9). B is now scored on de-duplicated 3-of-3 fire episodes (episodes.py), so the frozen panel is
+    # retired here and kept in that file as history.
   C:
     direction: bearish
     primary_horizon: spx_6m
@@ -464,7 +509,7 @@ briefing:
     F: "Recovery"
     G: "Hidden Stress"
   combo_direction:
-    A: "BEARISH"
+    A: "TWO-WAY"
     B: "BULLISH"
     C: "BEARISH"
     D: "BEARISH"

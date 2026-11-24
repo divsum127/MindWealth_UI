@@ -15,8 +15,44 @@ def _is_friday(date_str: str) -> bool:
     return pd.Timestamp(date_str).dayofweek == 4
 
 
+def _release_in_window(release_type: str, as_of: str) -> dict[str, Any] | None:
+    """Latest confirmed print of ``release_type`` released inside the week that ends on ``as_of``.
+
+    Window = the six days before ``as_of`` plus ``as_of`` itself (Sat ... Fri for a Friday check).
+    Rohit's Named Combos v2 data-leg steps (p.2):
+      * Step 1/5: a print published Mon-Thu pairs with THAT week's Friday.
+      * Step 6: a print published after Friday (Sat or early next week) pairs with the NEXT Friday,
+        never retroactively with the prior one -- the window starts the day after the prior Friday.
+      * Friday release (his 17 Sep 3d, left to us; macro_tasks 2d): a CPI released on a Friday at
+        8:30 ET governs that same Friday's check, because the check runs at the NYMEX close
+        (~14:30 ET) and the nightly at 18:00 UTC, both after the release.
+    """
+    end = pd.Timestamp(as_of)
+    start = (end - pd.Timedelta(days=6)).strftime("%Y-%m-%d")
+    with get_connection() as conn:
+        row = conn.execute(
+            """
+            SELECT release_date, actual, consensus, surprise_pp
+            FROM pending_releases
+            WHERE release_type=? AND release_date BETWEEN ? AND ?
+              AND actual IS NOT NULL AND consensus IS NOT NULL
+            ORDER BY release_date DESC LIMIT 1
+            """,
+            (release_type, start, end.strftime("%Y-%m-%d")),
+        ).fetchone()
+    if not row:
+        return None
+    return {
+        "release_type": release_type,
+        "release_date": row["release_date"],
+        "actual": float(row["actual"]),
+        "consensus": float(row["consensus"]),
+        "surprise_pp": row["surprise_pp"],
+    }
+
+
 def _governing_cpi_print(as_of: str) -> dict[str, Any] | None:
-    """Most recent confirmed CPI print on or before as_of (regardless of publication week)."""
+    """Most recent confirmed CPI print on or before as_of (display / probability model only)."""
     with get_connection() as conn:
         row = conn.execute(
             """
@@ -38,15 +74,31 @@ def _governing_cpi_print(as_of: str) -> dict[str, Any] | None:
     }
 
 
+def data_leg_for_check(as_of: str) -> tuple[bool, dict[str, Any]]:
+    """Cancel data leg for the check dated ``as_of`` (Named Combos v2 steps 1-6).
+
+    CPI released in the check's week governs (not hot = actual <= consensus); else PPI released that
+    week governs on the same rule; else the data leg passes by default and WTI alone decides.
+    PPI prints are not ingested anywhere today (pending_releases has no PPI rows), so the PPI step
+    can only pass through; ``basis`` says so.
+    """
+    cpi = _release_in_window("CPI", as_of)
+    if cpi:
+        return cpi["actual"] <= cpi["consensus"], {**cpi, "basis": "CPI released this week"}
+    ppi = _release_in_window("PPI", as_of)
+    if ppi:
+        return ppi["actual"] <= ppi["consensus"], {**ppi, "basis": "no CPI this week; PPI released this week"}
+    return True, {
+        "release_type": None,
+        "basis": "no CPI or PPI released this week: data leg passes, WTI leg alone governs "
+                 "(PPI is not ingested yet, so a PPI week cannot block)",
+    }
+
+
 def cpi_leg_passes(as_of: str) -> tuple[bool, dict[str, Any] | None]:
-    """
-    CPI cancel leg: PASSES if governing print shows actual <= consensus.
-    BLOCKED if actual > consensus. No PPI substitute.
-    """
-    gov = _governing_cpi_print(as_of)
-    if not gov:
-        return True, None
-    return gov["actual"] <= gov["consensus"], gov
+    """Data leg for the check on ``as_of``. Kept under its old name for callers."""
+    ok, basis = data_leg_for_check(as_of)
+    return ok, basis
 
 
 def run_combo_c_cancel_check(as_of: str, wti_4wk_pct: float | None, combo_c_active: bool) -> dict[str, Any]:
@@ -90,12 +142,13 @@ def run_combo_c_cancel_check(as_of: str, wti_4wk_pct: float | None, combo_c_acti
     if not combo_c_active:
         if not (row and row["active"] and entry_date):
             with get_connection() as conn:
+                # macro_tasks 2b: no episode, no check. Writing today's date here is what made the
+                # page show a "last check" (often a weekday) for a combo that was never active.
                 conn.execute(
                     """UPDATE combo_c_cancel
                        SET wti_potential_week=0, active=0, entry_date=NULL,
-                           cancel_date=NULL, last_check_date=?, updated_at=datetime('now')
-                       WHERE id=1""",
-                    (as_of,),
+                           cancel_date=NULL, last_check_date=NULL, updated_at=datetime('now')
+                       WHERE id=1"""
                 )
             return {"wti_potential_week": 0, "cancelled": False, "active": False, "cancel_date": None}
         # Fall through — DB says active=1; advance cancel counter on Fridays.

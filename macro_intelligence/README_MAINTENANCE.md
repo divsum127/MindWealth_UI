@@ -92,6 +92,13 @@ Manual run:
 
 Requires `reportlab` (in `requirements.txt`). PDF path is printed under `briefing_paths` and logged to `macro_intelligence/logs/nightly.log` when cron runs.
 
+Passing `--email` embeds the HTML briefing in the message and attaches the
+dated PDF, reusing the Claude Signals sender and recipient files by default.
+Override those paths or values with the `MACRO_EMAIL_*` variables documented
+in `.env.example`. The checked-in cron installers intentionally do not enable
+email until the dev test report and recipient list are approved. Set
+`MINDWEALTH_SKIP_EMAIL=1` for a no-send pipeline check.
+
 ## Scheduled jobs (AWS 51.20.53.218)
 
 ```bash

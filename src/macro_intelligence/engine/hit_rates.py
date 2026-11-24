@@ -83,3 +83,60 @@ def generic_hit_rate(
         return {"hit_rate": None, "n_obs": 0, "avg_return": None}
     hr = sum(1 for x in rets if (x > 0 if bullish else x < 0)) / len(rets)
     return {"hit_rate": hr, "n_obs": len(rets), "avg_return": sum(rets) / len(rets)}
+
+
+# Weekly steps per horizon column (Friday grid). Months use 13/26/39/52 weeks.
+_HORIZON_WEEKS = {
+    "spx_1w": 1, "spx_2w": 2, "spx_1m": 4, "spx_3m": 13,
+    "spx_6m": 26, "spx_9m": 39, "spx_12m": 52,
+}
+
+
+def combo_fire_window(runic_combo: str, horizon: str) -> tuple[str | None, str | None]:
+    """First and last fire dates of a combo that have a matured return at this horizon."""
+    col = horizon
+    with get_connection() as conn:
+        row = conn.execute(
+            f"""SELECT MIN(cf.date) AS d0, MAX(cf.date) AS d1
+                FROM combo_fires cf JOIN forward_returns fr ON cf.combo_id = fr.combo_id
+                WHERE cf.runic_combo = ? AND fr.{col} IS NOT NULL""",
+            (runic_combo,),
+        ).fetchone()
+    return (row["d0"], row["d1"]) if row else (None, None)
+
+
+def spx_base_rate(
+    spx_weekly_close: Any,
+    horizon: str,
+    bullish: bool,
+    start: str | None = None,
+    end: str | None = None,
+) -> dict[str, Any]:
+    """Unconditional base rate for a combo hit rate (MR-033, Rohit 15 Oct item 3b).
+
+    Share of all Fridays in [start, end] on which SPX was higher (bullish) or lower (bearish)
+    after the horizon, plus the average move, so every hit rate can show its edge.
+    """
+    import pandas as pd
+
+    weeks = _HORIZON_WEEKS.get(horizon)
+    s = pd.Series(spx_weekly_close).dropna().sort_index()
+    if weeks is None or s.empty:
+        return {"base_rate": None, "base_avg_return": None, "base_n": 0}
+    fwd = (s.shift(-weeks) / s - 1.0) * 100.0
+    if start:
+        fwd = fwd.loc[pd.Timestamp(start):]
+    if end:
+        fwd = fwd.loc[: pd.Timestamp(end)]
+    fwd = fwd.dropna()
+    if fwd.empty:
+        return {"base_rate": None, "base_avg_return": None, "base_n": 0}
+    hit = (fwd > 0) if bullish else (fwd < 0)
+    return {
+        "base_rate": round(float(hit.mean()), 4),
+        "base_avg_return": round(float(fwd.mean()), 2),
+        "base_n": int(len(fwd)),
+        "base_start": fwd.index.min().strftime("%Y-%m-%d"),
+        "base_end": fwd.index.max().strftime("%Y-%m-%d"),
+        "base_direction": "up" if bullish else "down",
+    }

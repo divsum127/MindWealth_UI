@@ -36,18 +36,22 @@ class TestComboMetadata(unittest.TestCase):
         self.assertTrue(combo_bullish("B"))
         self.assertEqual(combo_primary_horizon("B"), "spx_3m")
 
-    def test_combo_b_uses_validated_panel_not_raw_weekly_rows(self) -> None:
+    def test_combo_b_uses_episodes_not_raw_weekly_rows(self) -> None:
+        """macro_tasks 3a.2: the 274 was weekly rows (WATCH included). B is now de-duplicated 3-of-3
+        fire episodes; with 3 genuine episodes it shows no hit rate (5-episode display floor)."""
         from unittest.mock import patch
 
         with patch(
             "src.macro_intelligence.engine.combo_metadata.raw_hit_rate",
-            side_effect=AssertionError("validated card data must not query raw weekly rows"),
+            side_effect=AssertionError("card data must not query raw weekly rows"),
         ):
             stats = combo_hit_rate_stats("B")
-        self.assertEqual(stats["publication_status"], "VALIDATED")
-        self.assertEqual(stats["n_obs_primary"], 274)
-        self.assertAlmostEqual(stats["hit_rate_primary"], 0.748)
-        self.assertAlmostEqual(stats["avg_return_primary"], 4.63)
+        self.assertNotEqual(stats.get("n_obs_primary"), 274)
+        self.assertEqual(stats["n_episodes"], len(stats["episodes"]))
+        self.assertTrue(all(e["start"] for e in stats["episodes"]))
+        if stats["n_obs_primary"] < 5:
+            self.assertTrue(stats["insufficient_episodes"])
+            self.assertIsNone(stats["hit_rate_primary"])
 
     def test_combo_d_1w_horizon(self) -> None:
         self.assertEqual(combo_primary_horizon("D"), "spx_1w")
@@ -58,7 +62,9 @@ class TestComboMetadata(unittest.TestCase):
         self.assertEqual(stats["n_obs_primary"], 46)
         self.assertAlmostEqual(stats["hit_rate_primary"], 0.5652)
         self.assertAlmostEqual(stats["avg_return_primary"], -0.3499)
-        self.assertEqual(format_hit_rate_display(stats), ("56.5% (1W)", "-0.3% (1W)"))
+        # macro_tasks 3a.1: a frozen panel that has not passed rules b-e is PROVISIONAL.
+        self.assertEqual(stats["publication_status"], "PROVISIONAL")
+        self.assertEqual(format_hit_rate_display(stats), ("56.5% (1W) provisional n=46", "-0.3% (1W)"))
 
     def test_combo_e_suppresses_metric_until_mr004_is_resolved(self) -> None:
         stats = combo_hit_rate_stats("E")
@@ -85,8 +91,9 @@ class TestComboMetadata(unittest.TestCase):
         from unittest.mock import patch
 
         with patch(
-            "src.macro_intelligence.engine.combo_metadata.raw_hit_rate",
-            return_value={"hit_rate": 0.0, "n_obs": 4, "avg_return": 17.8},
+            "src.macro_intelligence.engine.episodes.episode_hit_rate",
+            return_value={"hit_rate": 0.0, "n_obs": 4, "n_episodes": 4, "fire_rows": 7,
+                          "avg_return": 17.8, "median_return": 17.8, "period": None},
         ):
             stats = combo_hit_rate_stats("C")
         self.assertTrue(stats.get("insufficient_episodes"))

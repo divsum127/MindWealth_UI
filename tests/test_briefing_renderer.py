@@ -155,3 +155,30 @@ class TestBriefingRenderer(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TierBasisTests(unittest.TestCase):
+    """Rohit 15 Oct 5c.2: tier basis is stated beside RARE/EXTREME variables in the brief."""
+
+    def _payload(self):
+        p = _sample_payload()
+        p["variables_dashboard"] = [
+            {"num": 7, "variable": "VXTS", "current": 1.1146, "tier": "RARE", "pctile_3yr": 38.0,
+             "tier_basis": "absolute gate (ratio): RARE ≥1.1; percentile is context only"},
+            {"num": 5, "variable": "WTI", "current": -6.24, "tier": "NORMAL", "pctile_3yr": 22.0,
+             "tier_basis": "absolute gate (4-week change)"},
+        ]
+        return p
+
+    def test_html_lists_basis_for_rare_only(self):
+        html = render_html(self._payload())
+        self.assertIn("VXTS RARE: absolute gate (ratio)", html)
+        self.assertNotIn("WTI NORMAL: absolute gate", html)
+
+    def test_pdf_renders_with_basis(self):
+        import tempfile
+        from src.macro_intelligence.output.briefing_renderer import render_pdf
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "b.pdf"
+            render_pdf(self._payload(), out)
+            self.assertGreater(out.stat().st_size, 1000)

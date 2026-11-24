@@ -67,7 +67,9 @@ def evaluate_combo_b_legs(
     hy_bps = _hy_oas_bps(hy_r.get("raw_value"))
     hy_pct = combo_pctile_from_reading(hy_r) or 0
     hy_ok = hy_bps >= b_cfg.get("hy_bps_min", 400) and hy_pct >= 80
-    cftc_ok = (combo_pctile_from_reading(cftc_r) or 100) <= b_cfg.get("cftc_max_pctile", 15)
+    # Explicit None check: `or 100` turned a genuine 0.0 percentile (most short) into a fail.
+    b_cftc_pct = combo_pctile_from_reading(cftc_r)
+    cftc_ok = b_cftc_pct is not None and b_cftc_pct <= b_cfg.get("cftc_max_pctile", 15)
     flags = {"VIX": vix_ok, "HY": hy_ok, "CFTC": cftc_ok}
     passed = [v for v in order if flags[v]]
     pending = [v for v in order if not flags[v]]
@@ -207,7 +209,16 @@ def detect_named_combos(
     as_of: str,
     readings: dict[str, dict[str, Any]] | None = None,
     macro_regime: dict[str, Any] | None = None,
+    persist_state: bool = True,
 ) -> list[ComboFire]:
+    """Named combos A-G on ``as_of``.
+
+    ``persist_state`` controls the one side effect: Combo C's live episode state
+    (``combo_c_cancel``, a single row). Only the nightly for today may write or read it. A replay
+    over past dates must pass False: on 4 Nov a replay activated C on 2024-03-01 and, since a
+    replay never runs the 4-Friday cancel check, the live row stayed active and the 5 Nov nightly
+    showed C ACTIVE for 140 weeks with no leg met. With False, C fires only on its entry weeks.
+    """
     readings = readings or get_readings_as_of(as_of)
     cfg = load_config()
     named = cfg.get("named_combos", {})
@@ -260,12 +271,22 @@ def detect_named_combos(
         as_of_ts = pd.Timestamp(as_of)
         row = spx_w.loc[:as_of_ts].iloc[-1]
         above = bool(row["above_50wma"])
-        # Spec: "SPX weekly close was ≥3% higher than the 50-week moving average"
-        # — this is a LEVEL test (close vs WMA), not a weekly return test.
-        pct_above_wma = (float(row["close"]) / float(row["wma50"]) - 1.0) * 100.0
-        cftc_pct = combo_pctile_from_reading(cftc_r) or 50
+        # Rohit 15 Oct 5e (Named Combos v2 F row): F is a RECLAIM, not a level test. The week SPX
+        # closes back above the 50WMA after at least one weekly close below it (no minimum depth),
+        # with a weekly gain of at least +3%, while CFTC is at or below the 50th percentile.
+        # Mid-episode weeks do not re-test the gate; the 26-week window below carries them.
+        prior = spx_w.loc[:as_of_ts].iloc[-2] if len(spx_w.loc[:as_of_ts]) >= 2 else None
+        was_below_prior_week = prior is not None and not bool(prior["above_50wma"])
+        hist_close = spx_w.loc[:as_of_ts, "close"]
+        weekly_gain_pct = (
+            float(hist_close.iloc[-1] / hist_close.iloc[-2] - 1.0) * 100.0 if len(hist_close) >= 2 else 0.0
+        )
+        cftc_pct = combo_pctile_from_reading(cftc_r)
+        cftc_pct = 50 if cftc_pct is None else cftc_pct  # missing reading stays neutral; 0.0 is real
         entry_gate_passes = (
-            pct_above_wma >= f_cfg.get("spx_50wma_reclaim_weekly_pct", 3.0)
+            above
+            and was_below_prior_week
+            and weekly_gain_pct >= f_cfg.get("spx_50wma_reclaim_weekly_pct", 3.0)
             and cftc_pct <= f_cfg.get("cftc_max_pctile", 50)
         )
         f_weeks = _combo_f_weeks(as_of)  # None if no prior fire in current above-MA cycle
@@ -303,12 +324,15 @@ def detect_named_combos(
         and cpi_r
         and cpi_surprise >= c_cfg.get("cpi_surprise_min", 0.2)
         and walcl_r
-        and abs(walcl_r.get("raw_value") or 0) < 0.8
+        and walcl_r.get("raw_value") is not None
+        # Rohit 17 Sep item 1c: WALCL flat (4-week change within +/-0.8%) OR shrinking
+        # (below -0.8%). Only balance-sheet growth of +0.8% or more fails the leg.
+        and walcl_r["raw_value"] < c_cfg.get("walcl_4wk_max", 0.8)
     )
-    if c_new_entry:
+    if c_new_entry and persist_state:
         _activate_combo_c_episode(as_of)
     # Persist: WTI has dropped below entry threshold but cancel rule hasn't triggered yet
-    c_persist = not c_new_entry and _combo_c_still_active()
+    c_persist = persist_state and not c_new_entry and _combo_c_still_active()
     if c_new_entry or c_persist:
         weeks = _combo_c_weeks(as_of)
         bucket = _duration_bucket(weeks)
@@ -459,35 +483,34 @@ def detect_named_combos(
 
 
 def _hy_4wk_change_bps(as_of: str) -> float | None:
-    """HY OAS 4-week change in basis points (calendar ~28d via last-two-months proxy).
+    """HY OAS change over the last 28 calendar days, in bps (Combo G leg).
 
-    Audited 2026-07-29 (macro regime spec-fix plan): this calls FRED live for BAMLH0A0HYM2
-    directly, bypassing daily_readings/signal_tier entirely -- so it does NOT use the
-    BAA10Y-calibrated PROXY value at all. Since April 2026 FRED's own API is capped to a
-    rolling 3-year window (confirmed live: cosd is ignored, first row returned is always
-    ~3 years back regardless of the requested start date), for any as_of date older than that
-    window this silently falls through the `except Exception: return None` below (empty slice
-    IndexError) -- meaning Combo G's HY leg cannot fire on any date the live FRED window has
-    already rolled past. Not a new bug introduced by the June proxy backfill; a consequence of
-    the 2026-04 FRED licensing change. Not fixed here: would require rerouting this function to
-    read the recalibrated daily_readings.HY series instead of hitting FRED live.
-
-    Still NOT closed by the 2026-08-02 wayback backfill (unlike Combo A's _is_rare_or_extreme
-    blind spot above): this function's gap comes from calling FRED live directly, not from
-    daily_readings.HY being PROXY-tagged, so backfilling daily_readings has no effect on it.
-    Combo G's HY leg is still capped to the live FRED rolling-3yr window. Fixing it would mean
-    rerouting this function to read daily_readings.HY (now real back to 1996-12-31) instead of
-    calling FRED live -- tracked as a follow-up, not done in this pass to avoid silently changing
-    Combo G's historical fire behavior without an explicit decision to do so.
+    macro_tasks 5f (25 Oct): reads the stored ``daily_readings.HY`` series (real ICE OAS back to 1996
+    after the 2 Aug wayback backfill) instead of calling FRED live. The live FRED call only returns
+    a rolling 3-year window, so on any older date the leg silently returned None and G could never
+    fire historically. Falls back to FRED only if the store has nothing for the date.
     """
     try:
-        hy = fetch_fred_series("BAMLH0A0HYM2", "2010-01-01")
-        if hy is None or len(hy) < 30:
-            return None
         as_of_ts = pd.Timestamp(as_of)
+        with get_connection() as conn:
+            rows = conn.execute(
+                "SELECT date, raw_value FROM daily_readings WHERE var_id='HY' AND date <= ? "
+                "AND date >= ? AND raw_value IS NOT NULL ORDER BY date",
+                (as_of_ts.strftime("%Y-%m-%d"), (as_of_ts - pd.Timedelta(days=60)).strftime("%Y-%m-%d")),
+            ).fetchall()
+        hy = pd.Series({pd.Timestamp(r["date"]): float(r["raw_value"]) for r in rows}).sort_index()
+        if hy.empty:
+            hy = fetch_fred_series("BAMLH0A0HYM2", "2010-01-01")
+        if hy is None or len(hy) < 2:
+            return None
         cur = float(hy.loc[:as_of_ts].iloc[-1])
-        prior = float(hy.loc[: as_of_ts - pd.Timedelta(days=28)].iloc[-1])
-        return (cur - prior) * 100  # index is already in % — convert to bps-like spread delta
+        prior_slice = hy.loc[: as_of_ts - pd.Timedelta(days=28)]
+        if prior_slice.empty:
+            return None
+        prior = float(prior_slice.iloc[-1])
+        # Stored HY is in percent (3.16 = 316bps); a few legacy rows are already bps.
+        to_bps = lambda v: v * 100.0 if v < 50 else v  # noqa: E731
+        return to_bps(cur) - to_bps(prior)
     except Exception:
         return None
 
@@ -637,14 +660,19 @@ def detect_all_combos(
     as_of: str | None = None,
     persist: bool = True,
     macro_regime: dict[str, Any] | None = None,
+    persist_state: bool | None = None,
 ) -> list[ComboFire]:
+    """``persist`` writes the fires; ``persist_state`` (default = ``persist``) lets Combo C touch its
+    live episode row -- historical backfills must pass False (see ``detect_named_combos``)."""
     as_of = as_of or datetime.now().strftime("%Y-%m-%d")
     readings = get_readings_as_of(as_of)
     if macro_regime is None:
         from src.macro_intelligence.engine.regime_rules import build_python_regime
 
         macro_regime = build_python_regime(as_of, readings)
-    named = detect_named_combos(as_of, readings, macro_regime)
+    named = detect_named_combos(
+        as_of, readings, macro_regime, persist_state=persist if persist_state is None else persist_state
+    )
     generic = detect_generic_combos(as_of, readings)
 
     # Dedupe: skip generic that match named var sets
@@ -711,5 +739,7 @@ def evaluate_combo_f_at_date(
     above_50wma: bool,
     was_below_prior_week: bool = False,
 ) -> bool:
-    reclaim = above_50wma and (was_below_prior_week or weekly_gain_pct >= 3.0)
+    # Rohit 15 Oct 5e: reclaim AND a +3% weekly gain (the old OR let any >=3% week or any
+    # reclaim week qualify on its own).
+    reclaim = above_50wma and was_below_prior_week and weekly_gain_pct >= 3.0
     return reclaim and cftc_pctile <= 50

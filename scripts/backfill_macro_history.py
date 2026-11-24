@@ -74,7 +74,7 @@ def main() -> int:
         upsert_macro_regime_log(ds, regime, model="python_backfill")
 
         if not args.skip_combos and pd_timestamp(ds) >= combo_start:
-            detect_all_combos(ds, persist=True, macro_regime=regime)
+            detect_all_combos(ds, persist=True, macro_regime=regime, persist_state=False)
             if args.with_persistence and not args.skip_persistence:
                 run_persistence_scan(ds)
 

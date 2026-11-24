@@ -23,9 +23,11 @@ from typing import Any
 
 import numpy as np
 
+from src.macro_intelligence.data.fred_pull import fetch_wti_spot
+
 DEFAULT_VOL_ANNUAL = 0.35
 OVX_TICKER = "^OVX"
-WTI_TICKER = "CL=F"
+WTI_TICKER = "CL=F"  # legacy name; WTI now reads FRED spot via fetch_wti_spot (Rohit 29 Oct)
 REALISED_WINDOW_DAYS = 60
 MAX_SIGMA_STALE_DAYS = 7
 
@@ -97,7 +99,7 @@ def wti_sigma(as_of: str | None = None) -> dict[str, Any]:
 
     # 2. Trailing realised
     try:
-        wti = fetch_yahoo_close(WTI_TICKER, start="2000-01-01").dropna()
+        wti = fetch_wti_spot("2000-01-01")[0].dropna()
         if cutoff is not None:
             wti = wti[wti.index.date < cutoff]
         if len(wti) > REALISED_WINDOW_DAYS:
@@ -147,12 +149,56 @@ def cpi_not_hot_rate() -> dict[str, Any]:
         return {"rate": 0.5, "n_obs": 0, "source": "unavailable_50pct_prior"}
 
 
+MIN_PAIRED_CPI_PRINTS = 30  # below this a conditional rate is noise; the number is withheld
+
+
+def cpi_not_hot_given_wti(wti_gate_pct: float = 5.0, min_n: int = MIN_PAIRED_CPI_PRINTS) -> dict[str, Any]:
+    """P(CPI not hot | WTI 28-day change < gate), from real CPI prints paired with WTI.
+
+    Rohit 15 Oct 2c.2 asked for a conditional probability, not WTI-leg x CPI-leg as if they were
+    independent. Only prints with both an actual and a consensus enter (the pending_releases rows
+    the BLS pull used to fabricate daily were removed on dev). ``rate`` is None, and the nightly
+    withholds the headline cancel probability, until at least ``min_n`` conditioned prints exist.
+    No history is invented to reach the threshold.
+    """
+    base = {"rate": None, "n_obs": 0, "n_prints": 0, "min_n": min_n, "source": "cpi_given_wti_below_gate",
+            "wti_gate_pct": wti_gate_pct}
+    try:
+        from src.macro_intelligence.data.yahoo_pull import fetch_yahoo_close
+        from src.macro_intelligence.db.connection import get_connection
+
+        with get_connection() as conn:
+            rows = conn.execute(
+                """SELECT release_date, actual, consensus FROM pending_releases
+                   WHERE release_type='CPI' AND actual IS NOT NULL AND consensus IS NOT NULL
+                   ORDER BY release_date"""
+            ).fetchall()
+        wti = fetch_wti_spot("2000-01-01")[0].dropna()
+        wti.index = wti.index.tz_localize(None) if getattr(wti.index, "tz", None) else wti.index
+    except Exception:
+        return {**base, "source": "unavailable"}
+    import pandas as pd
+
+    paired = []
+    for r in rows:
+        d = pd.Timestamp(r["release_date"])
+        cur = wti.loc[:d]
+        prior = wti.loc[: d - pd.Timedelta(days=28)]
+        if cur.empty or prior.empty or d - cur.index[-1] > pd.Timedelta(days=5):
+            continue
+        chg = (float(cur.iloc[-1]) / float(prior.iloc[-1]) - 1.0) * 100.0
+        paired.append((chg, float(r["actual"]) <= float(r["consensus"])))
+    cond = [nh for chg, nh in paired if chg < wti_gate_pct]
+    out = {**base, "n_prints": len(paired), "n_obs": len(cond)}
+    if len(cond) >= min_n:
+        out["rate"] = round(sum(cond) / len(cond), 4)
+    return out
+
+
 def wti_weekly_history(weeks: int = 5, as_of: str | None = None) -> list[float]:
     """Most recent weekly WTI closes, oldest first — the trailing leg of the 4wk window."""
     try:
-        from src.macro_intelligence.data.yahoo_pull import fetch_yahoo_close
-
-        series = fetch_yahoo_close(WTI_TICKER, start="2015-01-01").dropna()
+        series = fetch_wti_spot("2015-01-01", as_of)[0].dropna()
         if as_of:
             try:
                 cutoff = datetime.strptime(str(as_of)[:10], "%Y-%m-%d").date()
@@ -295,27 +341,40 @@ def combo_c_total_cancel_prob(
     """
     cpi_info = {"rate": cpi_not_hot_rate, "n_obs": None, "source": "explicit_argument"}
     if cpi_not_hot_rate is None:
-        cpi_info = cpi_not_hot_rate_lookup()
-    rate = float(cpi_info["rate"])
+        cpi_info = cpi_not_hot_given_wti()
+    rate = cpi_info["rate"]
 
     weeks_remaining = int(wti_mc.get("weeks_remaining") or 0)
     if consecutive_cpi is None:
         consecutive_cpi = cpi_prints_in_window(weeks_remaining)
-    cpi_prob = combo_cancel_probability_cpi(rate, consecutive=consecutive_cpi)
-    # A governing print that already passes covers every Friday until the next release.
-    if cpi_leg_currently_ok and consecutive_cpi == 0:
-        cpi_prob = 1.0
+    cpi_prob: float | None
+    if consecutive_cpi == 0:
+        # No CPI print left in the window: the leg is decided by the governing print already in.
+        cpi_prob = 1.0 if cpi_leg_currently_ok in (None, True) else 0.0
+    elif rate is None:
+        cpi_prob = None  # insufficient clean history: withheld, never filled with a prior
+    else:
+        cpi_prob = combo_cancel_probability_cpi(float(rate), consecutive=consecutive_cpi)
     wti_prob = float(wti_mc.get("monte_carlo_prob_all_4") or 0.0)
     return {
         # `wti_leg` and `combined_cancel_prob` keep the original contract — nightly_run,
         # the briefing renderer and the experiments runner all read those keys.
         "wti_leg": wti_mc,
-        "combined_cancel_prob": wti_prob * cpi_prob,
+        "combined_cancel_prob": None if cpi_prob is None else wti_prob * cpi_prob,
         "wti_leg_prob": wti_prob,
         "cpi_leg_prob": cpi_prob,
-        "total_prob": wti_prob * cpi_prob,
+        "total_prob": None if cpi_prob is None else wti_prob * cpi_prob,
+        "prob_status": "WITHHELD_INSUFFICIENT_CPI_HISTORY" if cpi_prob is None else "OK",
+        "prob_note": (
+            None if cpi_prob is not None else
+            f"P(CPI not hot | WTI < +5%) needs at least {cpi_info.get('min_n', MIN_PAIRED_CPI_PRINTS)} real CPI prints "
+            f"paired with WTI; only {cpi_info.get('n_obs', 0)} qualify "
+            f"({cpi_info.get('n_prints', 0)} prints with actual and consensus). Combined probability withheld; "
+            "the WTI leg alone is shown."
+        ),
         "cpi_not_hot_rate": rate,
         "cpi_n_obs": cpi_info.get("n_obs"),
+        "cpi_n_prints": cpi_info.get("n_prints"),
         "cpi_rate_source": cpi_info.get("source"),
         "cpi_prints_in_window": consecutive_cpi,
         "cpi_leg_currently_ok": cpi_leg_currently_ok,

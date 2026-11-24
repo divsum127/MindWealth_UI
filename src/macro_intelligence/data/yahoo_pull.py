@@ -2,8 +2,28 @@
 
 from __future__ import annotations
 
+from datetime import datetime, time
+from zoneinfo import ZoneInfo
+
 import pandas as pd
 import yfinance as yf
+
+_ET = ZoneInfo("America/New_York")
+_CLOSE_SETTLED = time(16, 20)  # US cash close 16:00 ET plus time for the final print to settle
+
+
+def drop_unfinished_bar(close: pd.Series, now: datetime | None = None) -> pd.Series:
+    """Drop today's Yahoo bar while the US session is still open (Rohit 7 Nov: "default
+    everything at daily close"). yfinance returns a live partial bar for the current day, so a
+    nightly run before 16:20 ET stored the intraday VIX / VXTS / GSR level as if it were the close.
+    """
+    if close.empty:
+        return close
+    now_et = (now or datetime.now(_ET)).astimezone(_ET)
+    if now_et.weekday() < 5 and now_et.time() < _CLOSE_SETTLED:
+        today = pd.Timestamp(now_et.date())
+        close = close[close.index.normalize() < today]
+    return close
 
 
 def fetch_yahoo_close(ticker: str, start: str = "1990-01-01") -> pd.Series:
@@ -15,7 +35,7 @@ def fetch_yahoo_close(ticker: str, start: str = "1990-01-01") -> pd.Series:
     else:
         close = data["Close"] if "Close" in data.columns else data.iloc[:, 0]
     close.index = pd.to_datetime(close.index).tz_localize(None)
-    return close.dropna().astype(float)
+    return drop_unfinished_bar(close.dropna().astype(float))
 
 
 def rolling_pct_change(series: pd.Series, periods: int = 20) -> pd.Series:

@@ -11,10 +11,10 @@ import pandas as pd
 from src.macro_intelligence.config import load_config
 from src.macro_intelligence.data.bls_pull import load_cpi_surprise_series, try_bls_cpi_pull, try_fred_cpi_fallback_if_stale
 from src.macro_intelligence.data.cape_scrape import load_cape_series
-from src.macro_intelligence.data.cftc_pull import fetch_cftc_fast_money_net, persist_cftc_snapshot
+from src.macro_intelligence.data.cftc_pull import fetch_cftc_fast_money_net, fetch_cftc_net_oi, persist_cftc_snapshot
 from src.macro_intelligence.data.source_freshness import ensure_cape_cftc_fresh, get_last_freshness_audit, latest_observation_as_of
 from src.macro_intelligence.data.cpi_pull import load_cpi_surprises
-from src.macro_intelligence.data.fred_pull import curve_features, fetch_fred_series, walcl_mom_pct
+from src.macro_intelligence.data.fred_pull import curve_features, fetch_fred_series, fetch_wti_spot, walcl_mom_pct
 from src.macro_intelligence.data.yahoo_pull import (
     fetch_yahoo_close,
     gsr_ratio,
@@ -27,6 +27,7 @@ from src.macro_intelligence.db.connection import get_connection
 from src.macro_intelligence.engine.percentiles import (
     compute_pctile_for_series,
     compute_regime_pctile,
+    compute_sd_stats,
     compute_unconditional_pctile,
     evaluate_variable_tier,
 )
@@ -47,10 +48,7 @@ def load_all_series(force: bool = False, as_of: str | None = None) -> dict[str, 
     curve = fetch_fred_series("T10Y2Y", "1976-01-01")
     vix = fetch_yahoo_close("^VIX", "1990-01-01")
     vxts = vix_term_structure("2007-01-01")
-    wti = fetch_yahoo_close("CL=F", "1985-01-01")
-    if len(wti) < 100:
-        # CL=F (WTI futures) rarely fails but FRED DCOILWTICO is the spec fallback (back to 1986).
-        wti = fetch_fred_series("DCOILWTICO", "1985-01-01")
+    wti, wti_source = fetch_wti_spot("1985-01-01", as_of)
     cnh = fetch_yahoo_close("USDCNH=X", "2010-01-01")
     if len(cnh) < 100:
         # Yahoo often returns a single stale USDCNH=X bar; FRED DEXCHUS is the production fallback.
@@ -58,6 +56,7 @@ def load_all_series(force: bool = False, as_of: str | None = None) -> dict[str, 
     gsr = gsr_ratio("1990-01-01")
     cape = load_cape_series()
     cftc = fetch_cftc_fast_money_net(2006)
+    cftc_net_oi = fetch_cftc_net_oi(2006)
     try_bls_cpi_pull()
     try_fred_cpi_fallback_if_stale()
     try:
@@ -92,6 +91,8 @@ def load_all_series(force: bool = False, as_of: str | None = None) -> dict[str, 
             "CFTC": cftc,
             "CPI": cpi,
             "SPX_W": spx_w,
+            "_WTI_SOURCE": wti_source,
+            "_CFTC_NET_OI": cftc_net_oi,
         }
     )
     return _CACHE
@@ -172,10 +173,59 @@ def _reading_for_var(
     uncond = compute_unconditional_pctile(s, var_cfg, as_of_ts)
     regime_p, _ = compute_regime_pctile(s, var_cfg, as_of_ts, fed_cycle)
     tier_meta = _single_day_change_meta(vid, hist, raw)
+    if vid == "HY":
+        stats = compute_sd_stats(s, as_of_ts)
+        if stats:
+            tier_meta.update(
+                {"sd_3y_z": stats["z"], "sd_3y_mean": stats["mean"], "sd_3y": stats["sd"]}
+            )
+    if vid == "CFTC":
+        ratio_meta, ratio_pct, ratio_regime = _cftc_net_oi_meta(series.get("_CFTC_NET_OI"), var_cfg, as_of_ts, fed_cycle, raw_pct=uncond)
+        if ratio_pct is not None:
+            uncond, regime_p = ratio_pct, ratio_regime
+        tier_meta.update(ratio_meta)
     tier, direction = evaluate_variable_tier(vid, var_cfg, raw, uncond, meta=tier_meta)
     meta = _variable_source_meta(vid, s, as_of)
     meta.update(tier_meta)
+    if vid == "WTI":
+        meta["source"] = series.get("_WTI_SOURCE")
+    if vid in ("WTI", "HY", "NFCI", "WALCL"):
+        # FRED publishes a day (HY, WTI spot) or a week (NFCI, WALCL) behind; the stored row is
+        # the latest print available on the report date, so say which date that print is for.
+        meta["source_date"] = hist.index[-1].strftime("%Y-%m-%d")
     return _pack(vid, as_of, raw, uncond, regime_p, tier, direction, meta=meta)
+
+
+def _cftc_net_oi_meta(
+    ratio: pd.Series | None,
+    var_cfg: dict[str, Any],
+    as_of_ts: pd.Timestamp,
+    fed_cycle: str | None,
+    *,
+    raw_pct: float | None,
+) -> tuple[dict[str, Any], float | None, float | None]:
+    """Net/OI ratio ranks for the CFTC leg (Rohit 29 Oct, macro_tasks 1d).
+
+    The rolling 3y rank of net / open interest decides tiers and combo legs; the full-history
+    rank of the same ratio is context only. The old raw-net 3y rank is kept for comparison.
+    Returns (meta, deciding pctile, regime pctile); pctiles are None when no ratio exists.
+    """
+    if ratio is None or ratio.empty or ratio.loc[:as_of_ts].dropna().empty:
+        return {"pctile_series": "leveraged_money_net", "raw_net_pctile_3y": raw_pct}, None, None
+    hist = ratio.loc[:as_of_ts].dropna()
+    full_cfg = {**var_cfg, "pctile_window": "full"}
+    warmup = int(load_config().get("cftc", {}).get("full_history_warmup_weeks", 52))
+    full_pct = compute_unconditional_pctile(ratio, full_cfg, as_of_ts) if len(hist) >= warmup else None
+    pct_3y = compute_unconditional_pctile(ratio, var_cfg, as_of_ts)
+    regime_p, _ = compute_regime_pctile(ratio, var_cfg, as_of_ts, fed_cycle)
+    meta = {
+        "pctile_series": "leveraged_money_net_over_open_interest",
+        "net_oi": float(hist.iloc[-1]),
+        "net_oi_pctile_3y": pct_3y,
+        "net_oi_pctile_full": full_pct,
+        "raw_net_pctile_3y": raw_pct,
+    }
+    return meta, pct_3y, regime_p
 
 
 def _single_day_change_meta(vid: str, hist: pd.Series, raw: float) -> dict[str, Any]:

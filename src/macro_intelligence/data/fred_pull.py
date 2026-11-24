@@ -45,6 +45,34 @@ def fetch_dff(start: str = "1990-01-01") -> pd.Series:
     return fetch_fred_series("DFF", start=start)
 
 
+WTI_SPOT_SERIES = "DCOILWTICO"
+WTI_SPOT_SOURCE = "FRED: DCOILWTICO (WTI spot, Cushing)"
+WTI_FUTURES_SOURCE = "Yahoo Finance: CL=F (front-month futures, fallback)"
+WTI_SPOT_MAX_STALE_DAYS = 7
+
+
+def fetch_wti_spot(start: str = "1985-01-01", as_of: str | None = None) -> tuple[pd.Series, str]:
+    """WTI price series for the Runic 4-week change, and the source label it came from.
+
+    Rohit 29 Oct (macro_tasks 4.6): "SHIFT TO FRED SPOT ASSUMING IT IS RELIABLE AND STABLE".
+    CL=F rolls front month, so a 28-day change across a roll compares two contracts (6 Oct:
+    -3.9% on CL=F vs +2.2% spot). Spot has no roll and publishes with a one-day lag.
+    Non-positive prints (20 Apr 2020, -36.98) are dropped: a percent change off a negative
+    base is meaningless. Falls back to CL=F only when FRED is unreachable or stale.
+    """
+    ref = pd.Timestamp(as_of) if as_of else pd.Timestamp.now().normalize()
+    try:
+        spot = fetch_fred_series(WTI_SPOT_SERIES, start)
+        spot = spot[spot > 0]
+        if len(spot) >= 100 and (ref - spot.index.max()).days <= WTI_SPOT_MAX_STALE_DAYS:
+            return spot, WTI_SPOT_SOURCE
+    except Exception:
+        pass
+    from src.macro_intelligence.data.yahoo_pull import fetch_yahoo_close
+
+    return fetch_yahoo_close("CL=F", start), WTI_FUTURES_SOURCE
+
+
 def walcl_mom_pct(walcl: pd.Series) -> pd.Series:
     walcl = walcl.sort_index().dropna()
     weekly = walcl.resample("W-FRI").last().dropna()
@@ -119,11 +147,14 @@ def curve_features(t10y2y: pd.Series) -> pd.DataFrame:
     spread_bps = t10y2y * 100  # FRED T10Y2Y is in percent
     steepen_simple = spread_bps.diff(20)  # ~4 weeks daily (legacy)
     steepen_post_trough = steepen_bps_post_inversion_trough(spread_bps)
-    steepen_4wk = steepen_post_trough.combine_first(steepen_simple)
+    # Rohit 15 Oct 4.10: STEEPENING follows F2a = plain 4-week change >= +15bps. The
+    # from-inversion-trough rise belongs to F4 (parked) and must not drive the label or tier,
+    # so it is kept in its own column and nothing in the label/tier path reads it.
     return pd.DataFrame(
         {
             "spread_bps": spread_bps,
-            "steepen_4wk_bps": steepen_4wk,
+            "steepen_4wk_bps": steepen_simple,
             "steepen_4wk_simple_bps": steepen_simple,
+            "steepen_from_trough_bps": steepen_post_trough.combine_first(steepen_simple),
         }
     )

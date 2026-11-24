@@ -132,7 +132,41 @@ def fetch_bls_latest_mom_pct(series_id: str, years: int = 3) -> float | None:
     prior = float(points[1]["value"])
     if prior == 0:
         return None
+    _LAST_BLS_PERIOD[series_id] = (int(points[0]["year"]), int(str(points[0]["period"]).lstrip("M")))
     return (latest / prior - 1.0) * 100.0
+
+
+# (year, month) of the observation behind the last fetch_bls_latest_mom_pct value per series.
+_LAST_BLS_PERIOD: dict[str, tuple[int, int]] = {}
+
+
+def _attach_cpi_actual(obs_year: int, obs_month: int, mom: float, source: str) -> str | None:
+    """Write a CPI m/m actual onto the scheduled release row for that observation month.
+
+    Rohit 15 Oct item 2d: the old code inserted a new CPI "release" stamped with today's date
+    on every nightly run, pairing the latest BLS print with whatever consensus was newest
+    (often next month's), and FRED's fallback did the same with surprise forced to zero.
+    Those rows polluted the CPI leg, the cancel probability and the page. Now the actual is
+    attached only to the real scheduled release (month after the observation month) once it
+    has happened, rounded to BLS's published 0.1pp, and nothing is written otherwise.
+    """
+    rel_year, rel_month = (obs_year + 1, 1) if obs_month == 12 else (obs_year, obs_month + 1)
+    today = datetime.now().strftime("%Y-%m-%d")
+    with get_connection() as conn:
+        row = conn.execute(
+            """
+            SELECT release_date FROM pending_releases
+            WHERE release_type='CPI' AND substr(release_date, 1, 7) = ? AND release_date <= ?
+            ORDER BY release_date LIMIT 1
+            """,
+            (f"{rel_year:04d}-{rel_month:02d}", today),
+        ).fetchone()
+    if not row:
+        return None
+    from src.macro_intelligence.data.macro_calendar import ingest_macro_release_date
+
+    ingest_macro_release_date("CPI", row["release_date"], source=source, actual=round(float(mom), 1))
+    return str(row["release_date"])
 
 
 def fetch_cpi_from_fred() -> tuple[str, float] | None:
@@ -150,6 +184,7 @@ def load_cpi_surprise_series() -> pd.Series:
         rows = conn.execute(
             "SELECT release_date, surprise_pp FROM pending_releases WHERE release_type='CPI' ORDER BY release_date"
         ).fetchall()
+    rows = [r for r in rows if r["surprise_pp"] is not None]
     if rows:
         idx = [pd.Timestamp(r["release_date"]) for r in rows]
         vals = [float(r["surprise_pp"]) for r in rows]
@@ -232,11 +267,10 @@ def try_bls_cpi_pull() -> dict[str, Any] | None:
         mom = fetch_bls_latest_mom_pct(series)
         if mom is None:
             raise RuntimeError("BLS CPI unavailable")
-        consensus = try_fetch_cpi_consensus()
         as_of = datetime.now().strftime("%Y-%m-%d")
-        if consensus is not None:
-            ingest_cpi_release(as_of, mom, consensus, source="BLS+investing_consensus")
-        return {"mom_pct": mom, "consensus": consensus, "source": "BLS", "as_of": as_of}
+        period = _LAST_BLS_PERIOD.get(series)
+        release_date = _attach_cpi_actual(period[0], period[1], mom, "BLS") if period else None
+        return {"mom_pct": mom, "source": "BLS", "as_of": as_of, "release_date": release_date}
 
     return pull_with_cache("cpi_bls", _fetch)
 
@@ -262,5 +296,5 @@ def try_fred_cpi_fallback_if_stale(days: int = 2) -> bool:
     if not fred:
         return False
     date, mom = fred
-    ingest_cpi_release(date, mom, mom, source="FRED_PROXY")
-    return True
+    obs = datetime.strptime(date, "%Y-%m-%d")
+    return _attach_cpi_actual(obs.year, obs.month, mom, "FRED_CPIAUCSL") is not None

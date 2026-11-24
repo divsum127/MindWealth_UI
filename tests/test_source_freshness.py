@@ -41,11 +41,19 @@ class TestCapeFreshness(unittest.TestCase):
         self.assertEqual(row.source_date, "2026-06-04")
 
     def test_fresh_when_within_threshold(self) -> None:
-        idx = pd.to_datetime(["2026-06-12"])
+        # Rohit 7 Nov (W32): CAPE at daily close, so only a same-day or previous-day row is fresh
+        # (cape_max_lag_days is 1; it was 7 when CAPE was treated as a monthly series).
+        idx = pd.to_datetime(["2026-06-15"])
         cape = pd.Series([42.7], index=idx)
         row = check_cape_freshness("2026-06-16", cape)
         self.assertFalse(row.stale)
-        self.assertEqual(row.lag_days, 4)
+        self.assertEqual(row.lag_days, 1)
+
+    def test_four_day_old_row_is_now_stale(self) -> None:
+        idx = pd.to_datetime(["2026-06-12"])
+        cape = pd.Series([42.7], index=idx)
+        row = check_cape_freshness("2026-06-16", cape)
+        self.assertTrue(row.stale)
 
 
 class TestCftcFreshness(unittest.TestCase):

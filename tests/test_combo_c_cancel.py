@@ -53,5 +53,47 @@ class TestComboCCancel(unittest.TestCase):
         self.assertEqual(r["wti_potential_week"], 0)
 
 
+    # macro_tasks 2d: data-leg pairing (Named Combos v2 steps 1-6 + same-Friday rule).
+    def _cpi(self, date: str, actual: float, consensus: float, rtype: str = "CPI") -> None:
+        with get_connection() as conn:
+            conn.execute(
+                "INSERT INTO pending_releases (release_type, release_date, actual, consensus, surprise_pp) "
+                "VALUES (?, ?, ?, ?, ?)",
+                (rtype, date, actual, consensus, round(actual - consensus, 4)),
+            )
+
+    def test_friday_release_governs_same_friday(self) -> None:
+        from src.macro_intelligence.engine.combo_c_cancel import data_leg_for_check
+
+        self._cpi("2026-09-11", 0.4, 0.3)  # Friday, hot
+        ok, basis = data_leg_for_check("2026-09-11")
+        self.assertFalse(ok)
+        self.assertEqual(basis["release_date"], "2026-09-11")
+
+    def test_midweek_release_pairs_with_that_friday_only(self) -> None:
+        from src.macro_intelligence.engine.combo_c_cancel import data_leg_for_check
+
+        self._cpi("2026-10-14", 0.7, 0.6)  # Wednesday, hot
+        self.assertFalse(data_leg_for_check("2026-10-16")[0])
+        ok, basis = data_leg_for_check("2026-10-23")  # next Friday: no CPI that week
+        self.assertTrue(ok)
+        self.assertIsNone(basis["release_type"])
+
+    def test_saturday_release_pairs_with_next_friday(self) -> None:
+        from src.macro_intelligence.engine.combo_c_cancel import data_leg_for_check
+
+        self._cpi("2026-10-17", 0.7, 0.6)  # Saturday after Fri 16 Oct
+        self.assertTrue(data_leg_for_check("2026-10-16")[0])
+        self.assertFalse(data_leg_for_check("2026-10-23")[0])
+
+    def test_ppi_used_only_without_cpi(self) -> None:
+        from src.macro_intelligence.engine.combo_c_cancel import data_leg_for_check
+
+        self._cpi("2026-10-21", 0.5, 0.2, rtype="PPI")
+        self.assertFalse(data_leg_for_check("2026-10-23")[0])
+        self._cpi("2026-10-22", 0.1, 0.2)  # CPI same week, not hot -> CPI wins
+        self.assertTrue(data_leg_for_check("2026-10-23")[0])
+
+
 if __name__ == "__main__":
     unittest.main()

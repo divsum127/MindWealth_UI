@@ -28,6 +28,12 @@ CFTC_LOCAL_CACHE_DIR = Path(__file__).resolve().parents[3] / "macro_intelligence
 # Keyed by start_year: a single global meant the first caller's window was served to
 # every later caller for the life of the process (the API server is long-lived).
 _TFF_RAW_CACHE: dict[int, pd.DataFrame] = {}
+# The 2006-2016 bulk TFF file dates its rows "M/D/YYYY 12:00:00 AM" while the yearly files are ISO.
+_LEGACY_BULK_DATE_FORMAT = "%m/%d/%Y %I:%M:%S %p"
+# Derived FM/RM series, keyed by start_year. `_TFF_RAW_CACHE` already freezes the raw frames for
+# the life of the process, so caching what is derived from them adds no staleness -- and
+# `cftc_layer3_snapshot` calls these seven times for a single date.
+_TFF_SERIES_CACHE: dict[tuple[str, int], pd.Series] = {}
 
 # How old a cached ZIP can be before we force a re-download regardless of the day.
 # CFTC publishes every Friday — so anything older than 8 days means we missed a release.
@@ -101,6 +107,7 @@ def refresh_cftc_zip_if_stale(year: int | None = None) -> bool:
         CFTC_LOCAL_CACHE_DIR.mkdir(parents=True, exist_ok=True)
         local_path.write_bytes(resp.content)
         _TFF_RAW_CACHE.clear()  # force re-parse on next fetch
+        _TFF_SERIES_CACHE.clear()
         return True
     except Exception:
         return False
@@ -119,6 +126,7 @@ def force_refresh_cftc_zip(year: int | None = None) -> bool:
         CFTC_LOCAL_CACHE_DIR.mkdir(parents=True, exist_ok=True)
         local_path.write_bytes(resp.content)
         _TFF_RAW_CACHE.clear()
+        _TFF_SERIES_CACHE.clear()
         return True
     except Exception:
         return False
@@ -336,9 +344,21 @@ def _parse_report_dates(values: pd.Series) -> pd.Series:
     # answering Rohit's CFTC points). Parse the leftovers instead of testing whether *all* failed.
     missing = parsed.isna() & values.notna()
     if missing.any():
+        # Try the one other layout we actually ship before reaching for `format="mixed"`.
+        # "mixed" is per-element dateutil in Python, and profiling the SSI history rebuild on
+        # 2026-09-03 found this single line was ~5.2s of every 5.3s `_positioning_series` call:
+        # 132,377 rows of the 2006-2016 bulk file going through `dateutil.parser` one at a time.
+        # An explicit format is the C path. Anything that still fails falls through to "mixed",
+        # so an unexpected layout is still parsed rather than dropped -- which is the failure
+        # this function's docstring exists to prevent.
         parsed.loc[missing] = pd.to_datetime(
-            values.loc[missing], errors="coerce", format="mixed"
+            values.loc[missing], errors="coerce", format=_LEGACY_BULK_DATE_FORMAT
         )
+        still_missing = parsed.isna() & values.notna()
+        if still_missing.any():
+            parsed.loc[still_missing] = pd.to_datetime(
+                values.loc[still_missing], errors="coerce", format="mixed"
+            )
     return parsed
 
 
@@ -742,18 +762,46 @@ def _positioning_series(df: pd.DataFrame, *, asset_manager: bool = False) -> pd.
 
 def fetch_cftc_open_interest(start_year: int = 2006) -> pd.Series:
     """S&P 500 open interest on the same unit basis as the FM/RM series."""
+    cached = _TFF_SERIES_CACHE.get(("oi", start_year))
+    if cached is not None:
+        return cached
     df = _download_frames(start_year)
     if df.empty:
         return pd.Series(dtype=float)
-    return _emini_equivalent_series(df, open_interest=True)
+    s = _emini_equivalent_series(df, open_interest=True)
+    _TFF_SERIES_CACHE[("oi", start_year)] = s
+    return s
+
+
+def fetch_cftc_net_oi(start_year: int = 2006, *, asset_manager: bool = False) -> pd.Series:
+    """Net position divided by open interest, weekly (FM by default, RM with asset_manager).
+
+    Rohit 29 Oct (macro_tasks 1d): "3Y RATIO PERCENTILE DECIDES THINGS, FULL HISTORY RATIO
+    PERCENTILE SHOWN FOR CONTEXT". The ratio is what gets ranked; raw contracts stay on the
+    page as the level. Empty when either side is missing, never a raw-net stand-in.
+    """
+    try:
+        net = fetch_cftc_asset_manager_net(start_year) if asset_manager else fetch_cftc_fast_money_net(start_year)
+        oi = fetch_cftc_open_interest(start_year)
+    except Exception:
+        return pd.Series(dtype=float)
+    if net.empty or oi.empty:
+        return pd.Series(dtype=float)
+    joined = pd.concat([net.rename("net"), oi.rename("oi")], axis=1, join="inner").dropna()
+    joined = joined[joined["oi"] > 0]
+    return (joined["net"] / joined["oi"]).astype(float)
 
 
 def fetch_cftc_fast_money_net(start_year: int = 2006) -> pd.Series:
     try:
+        cached = _TFF_SERIES_CACHE.get(("fm", start_year))
+        if cached is not None:
+            return cached
         df = _download_frames(start_year)
         if df.empty:
             return pd.Series(dtype=float)
         s = _positioning_series(df, asset_manager=False)
+        _TFF_SERIES_CACHE[("fm", start_year)] = s
         from src.macro_intelligence.data.retry_cache import log_pull
 
         log_pull("cftc_fm", "OK", {"rows": len(s)})
@@ -767,10 +815,14 @@ def fetch_cftc_fast_money_net(start_year: int = 2006) -> pd.Series:
 
 def fetch_cftc_asset_manager_net(start_year: int = 2006) -> pd.Series:
     try:
+        cached = _TFF_SERIES_CACHE.get(("rm", start_year))
+        if cached is not None:
+            return cached
         df = _download_frames(start_year)
         if df.empty:
             return pd.Series(dtype=float)
         s = _positioning_series(df, asset_manager=True)
+        _TFF_SERIES_CACHE[("rm", start_year)] = s
         from src.macro_intelligence.data.retry_cache import log_pull
 
         log_pull("cftc_rm", "OK", {"rows": len(s)})
@@ -795,8 +847,13 @@ def persist_cftc_snapshot(as_of: str) -> CftcSnapshot | None:
     rm_hist = rm.loc[:ts].dropna() if not rm.empty else pd.Series(dtype=float)
     rm_net = float(rm_hist.iloc[-1]) if not rm_hist.empty else None
     weeks = load_config().get("cftc", {}).get("pctile_window_weeks", 156)
-    fm_pct = _rolling_pctile(fm, ts, weeks)
-    rm_pct = _rolling_pctile(rm, ts, weeks) if rm_net is not None else None
+    # Ranked on net / open interest (Rohit 29 Oct); raw net only if the OI series is missing.
+    fm_ratio = fetch_cftc_net_oi()
+    rm_ratio = fetch_cftc_net_oi(asset_manager=True)
+    fm_pct = _rolling_pctile(fm_ratio if not fm_ratio.empty else fm, ts, weeks)
+    rm_pct = (
+        _rolling_pctile(rm_ratio if not rm_ratio.empty else rm, ts, weeks) if rm_net is not None else None
+    )
     from src.macro_intelligence.data.source_freshness import check_cftc_freshness
 
     freshness = check_cftc_freshness(as_of, fm)

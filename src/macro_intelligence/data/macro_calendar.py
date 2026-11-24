@@ -293,7 +293,13 @@ def ingest_macro_release_date(
                 WHEN ? = 0 THEN NULL
                 ELSE COALESCE(excluded.surprise_pp, pending_releases.surprise_pp)
               END,
-              source=excluded.source
+              -- source names where the CONSENSUS came from (Rohit 29 Oct: "mention the source and
+              -- note where/when it is changing"); an actual-only write (BLS) must not relabel it.
+              source=CASE
+                WHEN excluded.consensus IS NULL AND pending_releases.consensus IS NOT NULL
+                THEN pending_releases.source
+                ELSE excluded.source
+              END
             """,
             (
                 release_type,

@@ -219,7 +219,7 @@ def test_partial_ssi_is_explained_as_contested_not_incomplete() -> None:
 
     detail = macro_service.build_ssi_layer2_display(positioning)
 
-    assert detail["display_status"] == "CONTESTED"
+    assert detail["display_status"] == "2 LONG / 3 SHORT"
     assert detail["confirmed_votes"] == 5
     assert detail["long_votes"] == 2
     assert detail["short_votes"] == 3
@@ -250,7 +250,7 @@ def test_overview_exposes_the_contested_ssi_vote_breakdown() -> None:
     ):
         body = macro_service.get_overview_kpis()
 
-    assert body["ssi_layer2"]["display_status"] == "CONTESTED"
+    assert body["ssi_layer2"]["display_status"] == "2 LONG / 3 SHORT"
     assert body["ssi_layer2"]["long_votes"] == 2
     assert body["ssi_layer2"]["short_votes"] == 3
     assert body["ssi_layer2"]["neutral_votes"] == 1
@@ -357,11 +357,11 @@ def test_combo_f_tracker_explains_expiry_without_creating_an_exit_signal() -> No
 
     assert body["lifecycle_status"] == "EXPIRED"
     assert body["active"] is False
-    assert body["weeks_elapsed"] == 28
-    assert body["window_message"] == (
-        "Combo F window completed. It is no longer a fresh tactical tailwind; "
-        "this is not an automatic portfolio exit."
-    )
+    assert body["weeks_elapsed"] == 26  # capped at the window (Rohit 15 Oct 2c)
+    assert body["weeks_since_fire"] == 28
+    assert body["progress_pct"] == 100.0
+    assert body["window_message"].startswith("Combo F window completed on ")
+    assert "this is not an automatic portfolio exit." in body["window_message"]
 
 
 def test_combo_status_table_marks_completed_f_window_expired() -> None:
@@ -410,9 +410,11 @@ def test_combo_cards_use_correct_copy_evidence_and_pending_semantics() -> None:
     cards = {card["combo"]: card for card in body["combos"]}
     assert cards["A"]["direction"] == "EASY MONEY OR TIGHT MONEY"
     assert "CPI surprise >=+0.2pp" in cards["C"]["description"]
-    assert "never fires Combo C" in cards["C"]["description"]
-    assert cards["B"]["hit_rate_primary"] == 0.748
-    assert cards["B"]["evidence"]["n"] == 274
+    assert "Cancels after 4 consecutive Fridays on which BOTH WTI 28-day change < +5%" in cards["C"]["description"]
+    assert "never to fire C" in cards["C"]["description"]
+    # macro_tasks 3a.2: B is scored on de-duplicated 3-of-3 episodes, not the 274 weekly rows.
+    assert cards["B"]["evidence"]["n"] != 274
+    assert cards["B"]["evidence"]["episodes"]
     assert cards["D"]["hit_rate_primary"] == 0.5652
     assert cards["D"]["evidence"]["n"] == 46
     assert cards["D"]["evidence"]["primary_horizon"] == "1W"
