@@ -1,0 +1,184 @@
+{
+  "written_before_scoring": true,
+  "sample_D": "2009-06-05 on (first stored CFTC 3y percentile); baseline and events recomputed on that sample",
+  "data_freeze": "inputs frozen to inputs_snapshot.csv on first read (DB read-only, 2026-11-04 ~19:25 UTC)",
+  "sample": "trading days 2007-01-03 (first VXTS) to latest; signals evaluated every trading day at the close",
+  "episodes": "fire days within 4 weeks (+10d slack) of the previous fire day join one episode, dated at first fire (same rule as engine/episodes.py)",
+  "returns": "SPX close-to-close from episode first fire; 1W=5, 2W=10, 1M=21, 3M=63, 6M=126 trading days; maxDD3M = worst close in next 63 days vs fire close",
+  "baseline": "all trading days in the same sample with the horizon matured (down-rate, mean, median, P(maxDD3M<=-5%))",
+  "bearish_hit": "forward return < 0; excess-hit = forward return below the all-day mean (par)",
+  "catch_window": "a named stress event is caught if any fire day lies from 42 calendar days before the SPX peak to 14 days after it",
+  "chance_control": "300 circular shifts of the daily fire series (offset >= 1 year); catches above the shifted mean, and one-sided p",
+  "rohit_9oct_rules": {
+    "a": ">= 8 episodes",
+    "b": "excess-hit >= 70% at graded horizon, mean and median not worse than par, mean excess still right-signed without the best episode",
+    "c": "mean excess right-signed in 2007-2016 and 2017-2026 (each half needs >= 2 episodes, else n/a)",
+    "d": "every one-step neighbour with >= 4 episodes within 20pp hit rate at the graded horizon",
+    "e": "right-signed mean excess at 1M and at the graded horizon"
+  },
+  "D": {
+    "graded_horizon": "1M (1W and 2W also shown; prod config grades 1W)",
+    "grid": {
+      "vxts_min": [
+        1.05,
+        1.08,
+        1.1,
+        1.12,
+        1.15,
+        1.18,
+        1.2
+      ],
+      "cftc_measure": [
+        "stored_pctile",
+        "netoi_3y_pctile"
+      ],
+      "cftc_min": [
+        80,
+        85,
+        90,
+        95
+      ],
+      "vix_max": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "k_of_3": [
+        2,
+        3
+      ],
+      "spx_near_high": [
+        false,
+        true
+      ]
+    },
+    "spx_near_high": "optional 'otherwise' filter: SPX close within 2% of its 252-day high (a FOMO top happens at highs)",
+    "sensitivity_band": "0.3 to 2.5 episodes per year",
+    "selection": "among cells inside the band passing rules a, c, d, e: most named events caught (above chance), tie-break 1M down-rate excess vs base"
+  },
+  "G": {
+    "graded_horizon": "1M, plus P(maxDD3M <= -5%) vs base",
+    "grid": {
+      "vxts_max": [
+        0.95,
+        0.97,
+        1.0,
+        1.02,
+        1.05,
+        1.1
+      ],
+      "hy_measure": [
+        "hy_4w_bps",
+        "hy_13w_bps"
+      ],
+      "hy_min": {
+        "hy_4w_bps": [
+          20,
+          25,
+          30,
+          40,
+          50
+        ],
+        "hy_13w_bps": [
+          40,
+          50,
+          75,
+          100
+        ]
+      },
+      "vix_max": [
+        18,
+        20,
+        22,
+        25
+      ],
+      "k_of_3": [
+        3
+      ]
+    },
+    "jump_family": "VXTS leg replaced by VIX 1-day jump: max 1-day VIX % change over last 5 sessions >= j (j in 15,20,25,30), with HY 4w >= h and VIX <= v",
+    "sensitivity_band": "0.1 to 1.5 episodes per year",
+    "selection": "among cells inside the band with >= 5 episodes (flag-only below 8): most named events caught (above chance), tie-break P(maxDD3M<=-5%) excess vs base"
+  },
+  "named_events_peak_hint": [
+    [
+      "2007-02-20",
+      "Feb 2007 Shanghai / subprime crack"
+    ],
+    [
+      "2007-07-19",
+      "Jul-Aug 2007 quant + credit crunch"
+    ],
+    [
+      "2007-10-09",
+      "Oct 2007 GFC top"
+    ],
+    [
+      "2008-05-19",
+      "May 2008 post-Bear rally top"
+    ],
+    [
+      "2010-04-23",
+      "Apr-May 2010 flash crash / euro"
+    ],
+    [
+      "2011-07-07",
+      "Jul-Aug 2011 US downgrade"
+    ],
+    [
+      "2012-04-02",
+      "Apr-Jun 2012 euro crisis"
+    ],
+    [
+      "2014-09-18",
+      "Sep-Oct 2014 growth scare"
+    ],
+    [
+      "2015-07-20",
+      "Aug 2015 China devaluation"
+    ],
+    [
+      "2015-11-03",
+      "Dec 2015-Feb 2016 oil / China"
+    ],
+    [
+      "2018-01-26",
+      "Feb 2018 Volmageddon"
+    ],
+    [
+      "2018-09-20",
+      "Q4 2018 Fed / trade"
+    ],
+    [
+      "2019-07-26",
+      "Aug 2019 trade war"
+    ],
+    [
+      "2020-02-19",
+      "Feb-Mar 2020 COVID"
+    ],
+    [
+      "2020-09-02",
+      "Sep 2020 tech unwind"
+    ],
+    [
+      "2022-01-03",
+      "Jan 2022 bear market start"
+    ],
+    [
+      "2023-07-31",
+      "Aug-Oct 2023 rates"
+    ],
+    [
+      "2024-07-16",
+      "Jul-Aug 2024 yen carry"
+    ],
+    [
+      "2025-02-19",
+      "Feb-Apr 2025 tariffs"
+    ]
+  ]
+}

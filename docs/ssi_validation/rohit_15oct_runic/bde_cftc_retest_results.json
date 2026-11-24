@@ -1,0 +1,534 @@
+{
+  "FULL history (all weeks 2006-2026)": [
+    {
+      "key": "B_FM_lt15",
+      "label": "B: FM < 15th pct (long, graded 13w)",
+      "n_weeks": 150,
+      "a": {
+        "n_episodes": 26,
+        "n_with_return": 24,
+        "pass": true,
+        "low_n": false,
+        "min_episodes": 3,
+        "low_n_below": 8
+      },
+      "b": {
+        "horizon": "13w",
+        "excess_hit": 54.17,
+        "par_excess_hit": 55.96,
+        "mean": 2.0235,
+        "par_mean": 3.2966,
+        "median": 4.1565,
+        "par_median": 3.9745,
+        "pass": false,
+        "hit_ok": false,
+        "mean_ok": false,
+        "median_ok": true,
+        "top3_dates": [
+          "2026-03-24",
+          "2023-12-26",
+          "2023-03-21"
+        ],
+        "big_eps_ok": false
+      },
+      "c": {
+        "splits": [
+          {
+            "period": "pre 2023-05-02",
+            "n": 12,
+            "mean_excess": -1.5768,
+            "ok": false
+          },
+          {
+            "period": "post 2023-05-02",
+            "n": 12,
+            "mean_excess": -0.9694,
+            "ok": false
+          },
+          {
+            "period": "2009-2017",
+            "n": 8,
+            "mean_excess": -2.2887,
+            "ok": false
+          },
+          {
+            "period": "2018-2026",
+            "n": 16,
+            "mean_excess": -0.7653,
+            "ok": false
+          }
+        ],
+        "pass": false
+      },
+      "d": {
+        "neighbours": [
+          {
+            "cut": 10,
+            "n_episodes": 18,
+            "mean_excess": -1.3044,
+            "excess_hit": 55.56,
+            "graded": true,
+            "ok": true
+          },
+          {
+            "cut": 20,
+            "n_episodes": 32,
+            "mean_excess": -0.1139,
+            "excess_hit": 56.25,
+            "graded": true,
+            "ok": true
+          }
+        ],
+        "pass": true
+      },
+      "e": {
+        "mean_excess_4w": 0.8502,
+        "mean_excess_13w": -1.2731,
+        "pass": false
+      },
+      "overall": false
+    },
+    {
+      "key": "D_FM_ge95",
+      "label": "D: FM >= 95th pct (short, graded 1w)",
+      "n_weeks": 33,
+      "a": {
+        "n_episodes": 12,
+        "n_with_return": 12,
+        "pass": true,
+        "low_n": false,
+        "min_episodes": 3,
+        "low_n_below": 8
+      },
+      "b": {
+        "horizon": "1w",
+        "excess_hit": 58.33,
+        "par_excess_hit": 45.92,
+        "mean": -0.963,
+        "par_mean": 0.2867,
+        "median": -1.2286,
+        "par_median": 0.4555,
+        "pass": false,
+        "hit_ok": false,
+        "mean_ok": true,
+        "median_ok": true,
+        "top3_dates": [
+          "2022-01-18",
+          "2018-01-30",
+          "2021-11-23"
+        ],
+        "big_eps_ok": false
+      },
+      "c": {
+        "splits": [
+          {
+            "period": "pre 2023-05-02",
+            "n": 12,
+            "mean_excess": -1.2497,
+            "ok": true
+          },
+          {
+            "period": "post 2023-05-02",
+            "n": 0,
+            "mean_excess": null,
+            "ok": false
+          },
+          {
+            "period": "2009-2017",
+            "n": 0,
+            "mean_excess": null,
+            "ok": false
+          },
+          {
+            "period": "2018-2026",
+            "n": 12,
+            "mean_excess": -1.2497,
+            "ok": true
+          }
+        ],
+        "pass": false
+      },
+      "d": {
+        "neighbours": [
+          {
+            "cut": 92.5,
+            "n_episodes": 15,
+            "mean_excess": -0.869,
+            "excess_hit": 60.0,
+            "graded": true,
+            "ok": true
+          },
+          {
+            "cut": 97.5,
+            "n_episodes": 7,
+            "mean_excess": 0.0721,
+            "excess_hit": 28.57,
+            "graded": true,
+            "ok": false
+          }
+        ],
+        "pass": false
+      },
+      "e": {
+        "mean_excess_4w": -0.5851,
+        "mean_excess_1w": -1.2497,
+        "pass": true
+      },
+      "overall": false
+    },
+    {
+      "key": "E_FM_ge85",
+      "label": "E: FM >= 85th pct (short, graded 52w)",
+      "n_weeks": 117,
+      "a": {
+        "n_episodes": 27,
+        "n_with_return": 27,
+        "pass": true,
+        "low_n": false,
+        "min_episodes": 3,
+        "low_n_below": 8
+      },
+      "b": {
+        "horizon": "52w",
+        "excess_hit": 70.37,
+        "par_excess_hit": 46.15,
+        "mean": 6.7317,
+        "par_mean": 12.9879,
+        "median": 5.2997,
+        "par_median": 13.9482,
+        "pass": false,
+        "hit_ok": true,
+        "mean_ok": true,
+        "median_ok": true,
+        "top3_dates": [
+          "2021-09-28",
+          "2021-09-14",
+          "2018-01-23"
+        ],
+        "big_eps_ok": false
+      },
+      "c": {
+        "splits": [
+          {
+            "period": "pre 2023-05-02",
+            "n": 27,
+            "mean_excess": -6.2562,
+            "ok": true
+          },
+          {
+            "period": "post 2023-05-02",
+            "n": 0,
+            "mean_excess": null,
+            "ok": false
+          },
+          {
+            "period": "2009-2017",
+            "n": 13,
+            "mean_excess": -3.1844,
+            "ok": true
+          },
+          {
+            "period": "2018-2026",
+            "n": 14,
+            "mean_excess": -9.1087,
+            "ok": true
+          }
+        ],
+        "pass": false
+      },
+      "d": {
+        "neighbours": [
+          {
+            "cut": 80,
+            "n_episodes": 31,
+            "mean_excess": -3.6041,
+            "excess_hit": 54.84,
+            "graded": true,
+            "ok": true
+          },
+          {
+            "cut": 90,
+            "n_episodes": 19,
+            "mean_excess": -8.3981,
+            "excess_hit": 78.95,
+            "graded": true,
+            "ok": true
+          }
+        ],
+        "pass": true
+      },
+      "e": {
+        "mean_excess_4w": -1.1959,
+        "mean_excess_52w": -6.2562,
+        "pass": true
+      },
+      "overall": false
+    }
+  ],
+  "ROLLING 3y (156 weeks, full window only)": [
+    {
+      "key": "B_FM_lt15",
+      "label": "B: FM < 15th pct (long, graded 13w)",
+      "n_weeks": 171,
+      "a": {
+        "n_episodes": 45,
+        "n_with_return": 44,
+        "pass": true,
+        "low_n": false,
+        "min_episodes": 3,
+        "low_n_below": 8
+      },
+      "b": {
+        "horizon": "13w",
+        "excess_hit": 59.09,
+        "par_excess_hit": 55.96,
+        "mean": 2.589,
+        "par_mean": 3.2966,
+        "median": 4.6089,
+        "par_median": 3.9745,
+        "pass": false,
+        "hit_ok": false,
+        "mean_ok": false,
+        "median_ok": true,
+        "top3_dates": [
+          "2020-05-19",
+          "2010-08-24",
+          "2010-07-06"
+        ],
+        "big_eps_ok": false
+      },
+      "c": {
+        "splits": [
+          {
+            "period": "pre 2023-05-02",
+            "n": 36,
+            "mean_excess": -0.933,
+            "ok": false
+          },
+          {
+            "period": "post 2023-05-02",
+            "n": 8,
+            "mean_excess": 0.3066,
+            "ok": true
+          },
+          {
+            "period": "2009-2017",
+            "n": 21,
+            "mean_excess": -0.1458,
+            "ok": false
+          },
+          {
+            "period": "2018-2026",
+            "n": 23,
+            "mean_excess": -1.2206,
+            "ok": false
+          }
+        ],
+        "pass": false
+      },
+      "d": {
+        "neighbours": [
+          {
+            "cut": 10,
+            "n_episodes": 37,
+            "mean_excess": -1.833,
+            "excess_hit": 48.65,
+            "graded": true,
+            "ok": true
+          },
+          {
+            "cut": 20,
+            "n_episodes": 51,
+            "mean_excess": -1.0223,
+            "excess_hit": 56.86,
+            "graded": true,
+            "ok": true
+          }
+        ],
+        "pass": true
+      },
+      "e": {
+        "mean_excess_4w": 0.379,
+        "mean_excess_13w": -0.7076,
+        "pass": false
+      },
+      "overall": false
+    },
+    {
+      "key": "D_FM_ge95",
+      "label": "D: FM >= 95th pct (short, graded 1w)",
+      "n_weeks": 58,
+      "a": {
+        "n_episodes": 23,
+        "n_with_return": 23,
+        "pass": true,
+        "low_n": false,
+        "min_episodes": 3,
+        "low_n_below": 8
+      },
+      "b": {
+        "horizon": "1w",
+        "excess_hit": 47.83,
+        "par_excess_hit": 45.92,
+        "mean": -0.3333,
+        "par_mean": 0.2867,
+        "median": 0.4161,
+        "par_median": 0.4555,
+        "pass": false,
+        "hit_ok": false,
+        "mean_ok": true,
+        "median_ok": true,
+        "top3_dates": [
+          "2022-01-18",
+          "2018-01-30",
+          "2014-12-09"
+        ],
+        "big_eps_ok": true
+      },
+      "c": {
+        "splits": [
+          {
+            "period": "pre 2023-05-02",
+            "n": 22,
+            "mean_excess": -0.7663,
+            "ok": true
+          },
+          {
+            "period": "post 2023-05-02",
+            "n": 1,
+            "mean_excess": 2.5984,
+            "ok": false
+          },
+          {
+            "period": "2009-2017",
+            "n": 12,
+            "mean_excess": -0.0771,
+            "ok": true
+          },
+          {
+            "period": "2018-2026",
+            "n": 11,
+            "mean_excess": -1.2122,
+            "ok": true
+          }
+        ],
+        "pass": false
+      },
+      "d": {
+        "neighbours": [
+          {
+            "cut": 92.5,
+            "n_episodes": 28,
+            "mean_excess": -0.1451,
+            "excess_hit": 46.43,
+            "graded": true,
+            "ok": true
+          },
+          {
+            "cut": 97.5,
+            "n_episodes": 19,
+            "mean_excess": -0.1882,
+            "excess_hit": 42.11,
+            "graded": true,
+            "ok": true
+          }
+        ],
+        "pass": true
+      },
+      "e": {
+        "mean_excess_4w": -0.1809,
+        "mean_excess_1w": -0.62,
+        "pass": true
+      },
+      "overall": false
+    },
+    {
+      "key": "E_FM_ge85",
+      "label": "E: FM >= 85th pct (short, graded 52w)",
+      "n_weeks": 145,
+      "a": {
+        "n_episodes": 34,
+        "n_with_return": 33,
+        "pass": true,
+        "low_n": false,
+        "min_episodes": 3,
+        "low_n_below": 8
+      },
+      "b": {
+        "horizon": "52w",
+        "excess_hit": 51.52,
+        "par_excess_hit": 46.15,
+        "mean": 11.6985,
+        "par_mean": 12.9879,
+        "median": 12.8932,
+        "par_median": 13.9482,
+        "pass": false,
+        "hit_ok": false,
+        "mean_ok": true,
+        "median_ok": true,
+        "top3_dates": [
+          "2021-10-26",
+          "2022-01-11",
+          "2021-09-28"
+        ],
+        "big_eps_ok": false
+      },
+      "c": {
+        "splits": [
+          {
+            "period": "pre 2023-05-02",
+            "n": 31,
+            "mean_excess": -2.2056,
+            "ok": true
+          },
+          {
+            "period": "post 2023-05-02",
+            "n": 2,
+            "mean_excess": 12.9109,
+            "ok": false
+          },
+          {
+            "period": "2009-2017",
+            "n": 20,
+            "mean_excess": 2.5235,
+            "ok": false
+          },
+          {
+            "period": "2018-2026",
+            "n": 13,
+            "mean_excess": -7.1554,
+            "ok": true
+          }
+        ],
+        "pass": false
+      },
+      "d": {
+        "neighbours": [
+          {
+            "cut": 80,
+            "n_episodes": 45,
+            "mean_excess": -0.1495,
+            "excess_hit": 44.44,
+            "graded": true,
+            "ok": true
+          },
+          {
+            "cut": 90,
+            "n_episodes": 27,
+            "mean_excess": -2.3416,
+            "excess_hit": 51.85,
+            "graded": true,
+            "ok": true
+          }
+        ],
+        "pass": true
+      },
+      "e": {
+        "mean_excess_4w": -0.0006,
+        "mean_excess_52w": -1.2894,
+        "pass": true
+      },
+      "overall": false
+    }
+  ]
+}

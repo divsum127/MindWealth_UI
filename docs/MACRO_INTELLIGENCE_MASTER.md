@@ -571,7 +571,7 @@ Variables stored in `macro_intelligence/data/runic.db` → `daily_readings`. Use
 
 | Variable | Spec Requires | Currently Have | Gap | Fixable? |
 |----------|--------------|----------------|-----|----------|
-| **CFTC Fast Money (FM/RM)** | 2006–2026 | 2010-06-18 → 2026-present · ~840 rows | 2006–2010 missing (~4 years) | No — CFTC TFF format (FM/RM split) was introduced Sep 2009; earlier data physically does not exist |
+| **CFTC Fast Money (FM/RM)** | 2006–2026 | 2010-06-18 → 2026-present · ~840 rows | `runic.db` stored history still starts 2010 (backfill to 2006 pending) | **Yes.** CFTC publishes TFF back to 13 Jun 2006 (historical files released Dec 2010). The earlier "introduced Sep 2009; earlier data physically does not exist" line was wrong: it came from the Historical Compressed annual files, not the full history. The source CSV `cftc_tff_sp500_fm_rm_2006_2026.csv` now starts 2006-06-13 (1,061 rows, E-mini-equivalent units). See `docs/ssi_validation/data_gap_report_2026-06-06.md` addendum 2026-08-25 |
 | **HY Credit Spreads OAS** | 2006–2026 real OAS | **1996-12-31 → today, real** (Wayback Machine FRED snapshot backfill, 2026-08-02 — see `docs/ssi_validation/hy_oas_wayback_backfill_2026-08-02.md`) | FRED's *live* free API/CSV was relicensed to a rolling 3yr window starting **April 2026** (confirmed live), but a pre-cutoff Wayback Machine snapshot of FRED's own CSV recovered the full real series for free. Only 7 dates (bond-market-only holidays, ~0.1% of prior `PROXY` rows) remain on the superseded Model v2 BAA10Y+VIX estimate. | **Fixed free** (2026-08-02). Superseded the 2026-07-29 Model v2 calibration improvement. |
 | **CPI Surprise** | Enough history for 3yr percentile | 2024-01-12 → 2026-present · 27 rows | Only 27 months — 3yr percentile unreliable until mid-2027 | Partial — FRED CPI actuals back to 1947; consensus estimates (needed for "surprise") from Cleveland Fed (free) |
 
@@ -581,7 +581,7 @@ Variables stored in `macro_intelligence/data/runic.db` → `daily_readings`. Use
 |--------|-------|-----------|
 | No gap | 10\* | NFCI, HY (real, 2026-08-02 wayback backfill), WTI, VIX, VXTS, GSR, CNH, WALCL, SPX, CAPE, Fed Cycle |
 | Gap — fixable (partial) | 1 | CPI Surprise (extend consensus back to 2010 via Cleveland Fed) |
-| Gap — structural/impossible | 1 | CFTC FM/RM pre-2010 (data does not exist) |
+| Gap — fixable (pending) | 1 | CFTC FM/RM 2006–2010 in `runic.db` (source data exists from 2006-06-13; DB backfill pending) |
 
 \* HY OAS moved from "Gap — paid data only" to "No gap" on 2026-08-02 (free wayback backfill) but
 keeps a disclosed 7-date residual (0.1% of prior `PROXY` rows, bond-market holidays with no
@@ -669,20 +669,24 @@ A **combo** fires when *multiple* variables signal stress simultaneously. A sing
 
 ### Combo E — Structural Bear Regime
 
-**Rule:** At least **2 of these 3** must be true:
-1. CAPE ≥ 28 (valuations expensive)
-2. NFCI ≤ −0.3 (BUT financial conditions still easy, meaning the Fed is still accommodating despite expensive markets)
-3. CFTC FM positioning ≥ 80th percentile (hedge funds crowded long)
+**Current production rule:** **All 3** must be true:
+1. CAPE ≥ 32 (valuations extremely expensive)
+2. NFCI ≤ −0.15 (financial conditions remain easy)
+3. CFTC FM positioning ≥ 85th percentile (hedge funds crowded long)
 
-**Status strings:** CONFIRMED (2 of 3), CONFIRMED_3_OF_3 (all three hit simultaneously).
+**Status strings:** WATCH 1/3 or WATCH 2/3 while only part of the rule passes;
+CONFIRMED_3_OF_3 when all three pass. `macro_intelligence/CONFIG.yaml` is authoritative.
 
 **Plain meaning:** "The market is expensive, positioning is stretched, and money is still easy — this is a structurally fragile bull market." Combo E fires in environments like 2021-early 2022 or today's CAPE-elevated market. It's not a crash signal — it's a "reduce leverage, be cautious" signal.
 
 **Hit rate horizon:** **12m** primary (bearish — % of fires with negative SPX_12m). Do not use 3m for E — misleading for slow structural signals.
 
-**Confirmed legs:** Briefing exposes `confirmed_legs` (e.g. `CAPE, NFCI`) so readers see which of the 2-of-3 legs fired — E can confirm without CFTC when FM is at 5th percentile.
+**Confirmed legs:** Briefing exposes `confirmed_legs` so readers can see which prerequisites
+are already present. Two passing legs are a WATCH, not an active Combo E signal.
 
-**Current state:** As of June 2026, CAPE is at ~42, CFTC FM is at the 5th percentile (extremely short), and NFCI is easy. Combo E confirms on CAPE + NFCI (2/3); CFTC leg is **not** active.
+**Current state (2026-09-14 snapshot):** CAPE 41.09 and NFCI −0.564 pass. CFTC FM
+is at the 37.82nd percentile, below the required 85th percentile. Combo E is therefore
+**WATCH 2/3**, not active and not fully inactive.
 
 ---
 
@@ -1107,7 +1111,7 @@ The combo entry conditions were all taken directly from the spec documents. The 
 | C entry | WTI 4wk ≥ +10%, CPI surprise ≥ 0.2 pp, WALCL MoM between −0.8% and +0.8% | v3 note (clarified "flat" = ±0.8% MoM) | ✅ Exact match after v3 clarification |
 | C cancel | WTI 4wk < +5% for 4 consecutive Fridays; CPI ≤ consensus | v3 note (explicit) | ✅ Exact match |
 | D | VXTS ≥ 1.10, CFTC FM ≥ 85th pctile, VIX **strictly** < 18 | v3 note (v3 clarified strict < 18; 18.00 does not qualify) | ✅ Exact match after v3 clarification |
-| E | CAPE ≥ 28, NFCI ≤ −0.3 (easy), CFTC FM ≥ 80th pctile; 2 of 3 → CONFIRMED | Methodology doc + v3 | ✅ Exact match |
+| E | CAPE ≥ 32, NFCI ≤ −0.15 (easy), CFTC FM ≥ 85th pctile; all 3 required | Validated production score, see CONFIG | ✅ Current production rule |
 | F | SPX 50WMA weekly reclaim ≥ +3%, CFTC ≤ 50th pctile, active ≤ 26 weeks | Methodology doc + v3 | ✅ Exact match |
 | G | VXTS < 1.00, HY 4wk widen ≥ +30 bps, VIX ≤ 20 | v3 note | ✅ Exact match |
 
@@ -1143,11 +1147,14 @@ All three legs point to the same thing: complacency. VXTS ≥ 1.10 = term struct
 
 ---
 
-#### Combo E: CAPE ≥ 28, NFCI ≤ −0.3 (easy), CFTC FM ≥ 80th pctile
+#### Combo E: CAPE ≥ 32, NFCI ≤ −0.15 (easy), CFTC FM ≥ 85th pctile
 
-**Spec said / Implemented:** All three thresholds and the "2 of 3 → CONFIRMED" rule are verbatim from the methodology document and confirmed in v3 (where v3 also clarified the status string should be `CONFIRMED`, not `PARTIAL`). No threshold modification.
+**Implemented:** The validated production score uses the stricter thresholds above and requires
+3 of 3. Older 2-of-3 wording is superseded. Partial matches remain visible as WATCH states.
 
-Structural fragility combo — these three together say the market is expensive (CAPE ≥ 28), monetary conditions are still supporting that stretch (NFCI easy = FCI below −0.3), and positioning is extended (CFTC ≥ 80th). This combination doesn't predict timing of a reversal — it signals conditions are ripe. NFCI −0.52 (as of June 2026) well exceeds the −0.3 easy threshold (confirmed in v3: −0.52 fires the easy leg).
+Structural fragility combo — these three together say the market is extremely expensive
+(CAPE ≥ 32), monetary conditions still support that stretch (NFCI ≤ −0.15), and positioning
+is extended (CFTC ≥ 85th). CAPE or CAPE plus easy NFCI alone does not activate Combo E.
 
 ---
 
@@ -1592,6 +1599,15 @@ This change was applied to all three variables that use 4-week ROC: `WTI`, `CNH`
 
 #### SSI data sources — spec vs implementation audit
 
+> **Current SSI correction, 2026-09-28:** The historical four-input description below is retained
+> as implementation history only and is no longer the live scoring contract. The current engine is
+> three layers. Layer 2 uses VIX term structure 20%, % above 200DMA 20%, McClellan 20%, NH share
+> 15%, HYG/LQD 15%, and SKEW 10%. Layer 3 uses CFTC fast money 35%, CFTC real money 30%,
+> RM percentile minus FM percentile 20%, and normalized CTA RBSA 15%. Every trigger follows
+> negative = oversold/long and positive = overbought/short. The CTA input is a rolling 21-day
+> Lasso of DBMF returns on standardized SPY, gold, oil and TLT returns, with the SPY coefficient
+> divided by its trailing three-year maximum absolute value. It is not the legacy two-leg beta.
+
 `DATA_SOURCES.yaml` defines 12 SSI variables (IDs 13–24, system = `ssi_layer1 / ssi_layer2 / ssi_layer3`), plus variable 7 (VXTS, `system: "macro+ssi"`) shared with Runic. The table below compares each spec entry against what is actually implemented.
 
 **Key distinction — composite inputs vs. loaded-but-not-weighted:**
@@ -1610,8 +1626,8 @@ This change was applied to all three variables that use 4-week ROC: `WTI`, `CNH`
 | 20 | SKEW | Yahoo `^SKEW`, lookback 1990-01-01 | ssi_layer2 | `skew_pull.fetch_skew()` | Yahoo `^SKEW` | 1990-01-01 → 1990-01-01 | No | ✅ Exact match |
 | 21 | CFTC_FM | CFTC TFF, shared with var 8 | ssi_layer3 | `cftc_ssi.cftc_layer3_snapshot()` | Shared CFTC pull (FM columns) | rolling 3y | No (Layer 3 / dashboard) | ✅ Match |
 | 22 | CFTC_RM | CFTC TFF, shared with var 8, dashboard only | ssi_layer3 | `cftc_ssi.cftc_layer3_snapshot()` | Shared CFTC pull (RM columns) | rolling 3y | No (dashboard only) | ✅ Match |
-| 23 | GROSS_NET_DIV | derived from FM/RM | ssi_layer3 | `cftc_ssi.cftc_layer3_snapshot()` | FM_net − RM_net derived in-process | derived | No | ✅ Match |
-| 24 | DBMF beta | Yahoo `DBMF + SPY`, 21d rolling beta, lookback 2015-01-01 | ssi_layer3 | `yahoo_inputs.dbmf_beta_vs_spy()` | Yahoo `DBMF + SPY`, 21-day rolling cov/var | 2015-01-01 → 2015-01-01 | ✅ Yes (25%) | ✅ Exact match |
+| 23 | RM_FM_DIV | derived from FM/RM | ssi_layer3 | `cftc_ssi.rm_fm_divergence_series()` | trailing 3-year RM percentile minus FM percentile | derived | ✅ Yes (20%) | ✅ Match after 2026-09-28 correction |
+| 24 | CTA equity exposure, normalized RBSA | Yahoo `DBMF + SPY + GC=F + CL=F + TLT`, 21d rolling RBSA | ssi_layer3 | `yahoo_inputs.rbsa_cta_equity_exposure()` | standardized four-factor rolling Lasso, SPY coefficient normalized to trailing 3y max absolute value | 2015-01-01 → 2015-01-01 | ✅ Yes (15%) | ✅ Match after 2026-09-28 correction |
 
 **Summary of discrepancies:**
 
@@ -1751,7 +1767,18 @@ The result is a single `pd.DataFrame` with all breadth columns, cached as a modu
 
 ---
 
-#### Hard part 6: DBMF beta — a rolling OLS regression, not a price
+#### Hard part 6: CTA equity exposure from normalized RBSA
+
+**Current development method (corrected from the 2026-09-28 findings; production promotion is
+pending):** DBMF daily returns are regressed in a
+rolling 21-observation Lasso on standardized SPY, gold (`GC=F`), oil (`CL=F`) and Treasury
+(`TLT`) returns. The retained SPY coefficient is divided by its trailing three-year maximum
+absolute value. Negative estimated equity exposure remains negative because the SSI trigger
+convention is negative = oversold/long. The UI labels this value as normalized CTA RBSA and shows
+its 15% nominal weight separately from any renormalized effective weight.
+
+The two-leg beta discussion below describes the retired Test 7 research series only. It is not a
+production SSI Layer 3 input.
 
 DBMF (iM DBi Managed Futures Strategy ETF) is used as a proxy for CTA/systematic trend-following positioning. The SSI does not use DBMF's price directly — it uses its **21-day rolling beta versus SPY** (daily returns regression).
 
