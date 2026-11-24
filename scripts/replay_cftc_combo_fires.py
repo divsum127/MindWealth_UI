@@ -62,7 +62,7 @@ def detect_cftc_fires(as_of: str) -> list:
     """Named + generic fires for one date, filtered to those with CFTC as a leg."""
     readings = get_readings_as_of(as_of)
     regime = build_python_regime(as_of, readings)
-    named = detect_named_combos(as_of, readings, regime)
+    named = detect_named_combos(as_of, readings, regime, persist_state=False)
     named_keys = {tuple(sorted(f.var_ids)) for f in named if f.runic_combo}
     generic = [
         g for g in detect_generic_combos(as_of, readings)

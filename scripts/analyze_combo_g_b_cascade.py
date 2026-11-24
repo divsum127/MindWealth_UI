@@ -147,7 +147,7 @@ def scan_fires(start: str, end: str, limit: int = 0) -> tuple[list[str], list[st
         readings = get_readings_as_of(ds)
         if not readings:
             continue
-        fires = detect_named_combos(ds, readings=readings)
+        fires = detect_named_combos(ds, readings=readings, persist_state=False)
         for f in fires:
             if f.runic_combo == "B":
                 if f.status == "ACTIVE":

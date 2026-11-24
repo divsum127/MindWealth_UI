@@ -91,7 +91,7 @@ def main() -> int:
     load_all_series(force=True)
     for i, ds in enumerate(dates, 1):
         pull_all_series(ds)
-        detect_all_combos(ds, persist=True)
+        detect_all_combos(ds, persist=True, persist_state=False)
         if i % 25 == 0 or i == len(dates):
             print(f"  ... {i}/{len(dates)} ({ds})", flush=True)
 

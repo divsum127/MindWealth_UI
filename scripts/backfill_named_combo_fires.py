@@ -109,7 +109,13 @@ def main() -> int:
     parser.add_argument("--end", default=None, help="YYYY-MM-DD (default: today)")
     parser.add_argument("--limit", type=int, default=0, help="Max Fridays to process")
     parser.add_argument("--skip-forward-returns", action="store_true")
+    parser.add_argument(
+        "--only",
+        default="",
+        help="Comma-separated combo letters to persist (e.g. G); other combos' rows are left untouched",
+    )
     args = parser.parse_args()
+    only = {c.strip().upper() for c in args.only.split(",") if c.strip()}
 
     init_db()
     migrate_db()
@@ -126,14 +132,16 @@ def main() -> int:
         try:
             readings = get_readings_as_of(ds)
             regime = build_python_regime(ds, readings)
-            fires = detect_named_combos(ds, readings, macro_regime=regime)
+            fires = detect_named_combos(ds, readings, macro_regime=regime, persist_state=False)
+            if only:
+                fires = [f for f in fires if f.runic_combo in only]
             total_added += _persist_if_new(fires)
         except Exception as exc:
             print(f"  WARN skip {ds}: {exc}", flush=True)
         if i % 100 == 0:
             print(f"  ... {i}/{len(dates)} Fridays ({ds}), new fires: {total_added}", flush=True)
 
-    seeded_c = _seed_combo_c_fires()
+    seeded_c = _seed_combo_c_fires() if not only or "C" in only else 0
     if seeded_c:
         print(f"Seeded {seeded_c} documented Combo C analog fires", flush=True)
         total_added += seeded_c
