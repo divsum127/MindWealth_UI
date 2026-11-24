@@ -329,6 +329,23 @@ def get_analog_table(combo_id: str) -> dict[str, Any]:
     return _runic_or_404(msvc.get_analog_table, combo_id)
 
 
+@router.get("/findings", operation_id="get_macro_proactive_findings",
+            summary="Runic proactive scan: rare conditions found without a pre-defined combo, with analogs")
+def get_proactive_findings(
+    history: int = Query(10, ge=0, le=50, description="How many past published findings to list"),
+) -> dict[str, Any]:
+    """
+    W40 (Rohit 15 Nov 2026). The nightly scans every series and pair ratio in the universe, flags
+    extremes (top/bottom 1% or most extreme in 5+ years), studies past episodes and returns up to 5
+    finding cards:
+    - headline, value, rarity ("most extreme since"), threshold, episode count, LOW-N / single-era flags
+    - per-horizon stats (1M / 3M / 6M avg, median, base, t, hit) and the episode table
+    - average path indexed to 100 at the event (-63..+84 trading days) and the current path to today
+    - caveats, theme members, and whether the cadence rule published it in that run
+    """
+    return _runic_or_404(msvc.get_proactive_findings, history)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # NEW — Narrative / Brief
 # ─────────────────────────────────────────────────────────────────────────────

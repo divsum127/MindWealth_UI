@@ -1216,6 +1216,20 @@ def get_analog_table(combo_id: str) -> dict[str, Any]:
     }
 
 
+def get_proactive_findings(history: int = 10) -> dict[str, Any]:
+    """W40 (Rohit 15 Nov): finding cards from the proactive scan (runic.db scan_findings).
+
+    Cards are code-built: headline, episode table, average path vs current path, caveats. ``published``
+    marks the themes the cadence rule surfaced in that run (once per 28 days per theme, at most 2 a week).
+    """
+    from src.macro_intelligence.engine.proactive_scan import latest_findings
+
+    out = latest_findings(limit_history=history)
+    if not out.get("available"):
+        out["note"] = "No proactive scan stored yet; the next nightly writes one."
+    return out
+
+
 def get_narrative() -> dict[str, Any]:
     """Latest nightly narrative, system recommendation, geo classification."""
     data = _load_runic()

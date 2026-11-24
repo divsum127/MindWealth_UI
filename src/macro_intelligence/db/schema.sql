@@ -162,3 +162,20 @@ CREATE INDEX IF NOT EXISTS idx_daily_readings_var ON daily_readings(var_id, date
 CREATE INDEX IF NOT EXISTS idx_combo_fires_date ON combo_fires(date);
 CREATE INDEX IF NOT EXISTS idx_combo_fires_runic ON combo_fires(runic_combo);
 CREATE INDEX IF NOT EXISTS idx_forward_returns_combo ON forward_returns(combo_id);
+
+-- W40 proactive scan (Rohit 15 Nov 2026): one row per finding card per run; published=1 under the cadence rule
+CREATE TABLE IF NOT EXISTS scan_findings (
+    run_date TEXT NOT NULL,
+    data_date TEXT,
+    rank INTEGER NOT NULL,
+    theme_key TEXT NOT NULL,
+    series TEXT NOT NULL,
+    feature TEXT NOT NULL,
+    members TEXT,
+    score REAL,
+    published INTEGER DEFAULT 0,
+    card_json TEXT NOT NULL,
+    created_at TEXT DEFAULT (datetime('now')),
+    PRIMARY KEY (run_date, theme_key)
+);
+CREATE INDEX IF NOT EXISTS idx_scan_findings_pub ON scan_findings(published, run_date);

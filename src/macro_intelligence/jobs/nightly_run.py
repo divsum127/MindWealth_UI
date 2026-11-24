@@ -285,6 +285,17 @@ def run_nightly(
     # Build combo_status_rows BEFORE narrative so the briefing has all 7 combo rows
     payload["combo_status_rows"] = build_combo_status_rows(payload)
     payload["narrative"] = generate_nightly_briefing(payload, use_claude=use_claude)
+    # W40 (Rohit 15 Nov): proactive scan of singles + pair ratios; cards stored in scan_findings
+    # only when persist=True, so a past-date replay never marks anything published.
+    try:
+        from src.macro_intelligence.engine.proactive_scan import run_proactive_scan
+
+        payload["proactive_findings"] = run_proactive_scan(as_of, write=persist)
+    except Exception as exc:  # advisory; never block the nightly
+        import logging
+
+        logging.getLogger(__name__).warning("proactive scan failed: %s", exc)
+        payload["proactive_findings"] = None
     payload["regime_grid"] = build_regime_grid(payload)
     payload["system_recommendation"] = build_system_recommendation(payload)
     if persist:
