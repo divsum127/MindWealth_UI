@@ -4156,3 +4156,12 @@ Copy for each new dev feature:
 - [ ] Confirm the per-record optional/conditional-factor note is visible and the browser console is clean.
 
 ### Status: [PENDING] production promotion. Dev verified 2026-09-26; production untouched; remote push blocked by invalid PAT.
+
+## 2026-11-27 — Chatbot macro variable history + intraday beside close ([W63]) `[PENDING]`
+
+- Git files (chatbot-dev → chatbot-prod): new `chatbot/macro_history.py`, new `tests/regression/fast/test_macro_history.py`; modified `chatbot/macro_context.py`, `chatbot/chatbot_engine.py` (MACRO HISTORY short circuit), `chatbot/agents/llm_router.py` (aliases + `apply_macro_history_web_off`), `tests/regression/live/cases.py`, `tests/regression/live/test_chatbot_battery.py`, `.claude/skills/test-chatbot/SKILL.md`.
+- Depends on: the Runic macro backlog block (2026-11-24) and the chatbot fixes block (2026-11-24) above; prod needs `macro_intelligence/data/runic.db` populated by its own nightly.
+- Dev-only config: none. Runtime files / env keys / systemd: none (optional `MACRO_INTEL_DB` already read by `src/macro_intelligence/config.py`). Needs outbound Yahoo access (already used by `live_price_check`).
+- Host steps: merge, then on prod `bash scripts/prod-pull-and-restart.sh`.
+- Smoke after deploy: `pytest tests/regression/fast/test_macro_history.py`; in the prod chatbot ask "what was the lowest VXTS this week?" (session-dated close + intraday low, no "no signal data for VXTS"), "what was CAPE on 24 Nov?" (38.21, source 23 Nov, no web figure), "VXTS now vs the last close?" (intraday labelled when the session is open, else "closed").
+- Status: [PENDING] — on dev API :8507 since 2026-11-27, uncommitted.

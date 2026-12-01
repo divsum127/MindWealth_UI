@@ -158,6 +158,17 @@ _Completed tasks. Each entry includes status, date, outcome summary, and files c
 
 ---
 
+### 2026-11-27
+
+3. **Chatbot macro variable history: value on a date, low/high/average over a window, tier per day, intraday beside close ([W63], Rohit 27 Nov: lowest VXTS this week, CAPE history)** — SUCCESSFUL on dev (committed to chatbot-dev 2026-12-01)
+   - New `chatbot/macro_history.py`: parses the variable (all 12 Runic vars, aliases like "vix term structure", "shiller", "credit spreads") and the window ("this week", "last week", "past N days/weeks/months", "this month", month names, "24 Nov", "since", "between", "all time"); reads `runic.db daily_readings` read-only; for VIX/VXTS also Yahoo session-dated closes, intraday low/high (VIX daily OHLC, VXTS from 5-minute VIX3M/VIX bars, last ~58 days) and a live intraday value labelled "NOT a close" when the US session is open. Engine tier is tagged on each session row whose close the engine stored.
+   - Wiring: `chatbot/macro_context.py` puts the history section first in SOURCE D with a focus header (macro variables are not tickers); `chatbot/chatbot_engine.py` new MACRO HISTORY short circuit (no ticker, no signal wording) skips the all-asset signal fetch and answers from SOURCE D only (~6-7k tokens); `chatbot/agents/llm_router.py` history asks switch web off unless the user asks for news/why, and the macro regex knows the new aliases.
+   - Found: `daily_readings.date` is the nightly RUN date and the value is the latest close that run had (Yahoo vars lag a session; CAPE/HY/NFCI carry source_date). The 27 Nov engine row holds the 25 Nov VXTS 0.9293 while the 27 Nov close was 1.0004 (run at 13:01 ET on the half day, unfinished-bar cutoff is 16:20). The block states both conventions; not fixed in the engine (follow-up).
+   - Tests: new `tests/regression/fast/test_macro_history.py` (28); regression fast 163 passed; golden 14 passed, 2 failed (pre-existing data state: outstanding report dated 26 Nov Thanksgiving, Runic run 13:01 ET); live cases `macro_vxts_week_low`, `macro_cape_on_date`, `macro_vxts_now_vs_close` added to `tests/regression/live/cases.py` with independent checks (Yahoo / runic.db), 3/3 passed on dev :8507 (first two runs failed and drove the engine short circuit). Dev API restarted.
+   - Files: `chatbot/macro_history.py` (new), `chatbot/macro_context.py`, `chatbot/chatbot_engine.py`, `chatbot/agents/llm_router.py`, `tests/regression/fast/test_macro_history.py` (new), `tests/regression/live/cases.py`, `tests/regression/live/test_chatbot_battery.py`, `.claude/skills/test-chatbot/SKILL.md`.
+
+---
+
 ### 2026-09-25
 
 1. **Audit the complete 8514 website as a new expert-investor user and create the shared issue tracker** — SUCCESSFUL

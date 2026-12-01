@@ -42,6 +42,8 @@ _MACRO_RELEVANT_RE = re.compile(
     r"|\b(fear\s*(and|&|/)?\s*greed|naaim|aaii|put[- ]?call)\b"
     r"|\b(market\s+breadth|breadth)\b"
     r"|\b(vix|vxts|cape|nfci|walcl|liquidity\s+(regime|conditions))\b"
+    r"|\b(vix\s*term\s*structure|shiller|credit\s+spreads?|high[- ]yield\s+spreads?|hy\s+spreads?|"
+    r"gold\s*(/|to)?\s*silver(\s+ratio)?|financial\s+conditions|fed\s+balance\s+sheet)\b"
     r"|\b(fed\s+cycle|yield\s+curve|steepening|inversion)\b"
     r"|\b(position\s+sizing|sizing\s+multiplier|portfolio\s+(nav|risk|exposure|allocation)|"
     r"cluster\s+weight|drawdown)\b"
@@ -267,10 +269,19 @@ class MacroContextBuilder:
         """Return the SOURCE D block, or ``None`` when disabled/irrelevant/empty."""
         if not ENABLE_MACRO_CONTEXT:
             return None
-        if not is_macro_relevant(user_message):
+        history_block = None
+        try:
+            from .macro_history import build_history_block
+
+            history_block = build_history_block(user_message)
+        except Exception as exc:  # history is enrichment too
+            logger.warning(f"Macro history section failed: {exc}")
+        if not is_macro_relevant(user_message) and not history_block:
             return None
 
         sections: List[str] = []
+        if history_block:
+            sections.append(history_block)
         for name, builder in (
             ("regime", self._regime),
             ("ssi", self._ssi),
@@ -289,8 +300,14 @@ class MacroContextBuilder:
             return None
 
         logger.info(f"Macro context: built {len(sections)} section(s)")
+        focus = ""
+        if history_block:
+            from .macro_history import HISTORY_FOCUS
+
+            focus = HISTORY_FOCUS + "\n\n"
         return (
-            "=== SOURCE D — MINDWEALTH MACRO REGIME & SENTIMENT (INTERNAL) ===\n"
+            focus
+            + "=== SOURCE D — MINDWEALTH MACRO REGIME & SENTIMENT (INTERNAL) ===\n"
             + "\n\n".join(sections)
             + "\n\n"
             + _MACRO_LEGEND

@@ -112,6 +112,8 @@ _MACRO_QUERY_RE = re.compile(
     r"|\b(fear\s*(and|&|/)?\s*greed|naaim|aaii|put[- ]?call)\b"
     r"|\b(market\s+breadth|breadth)\b"
     r"|\b(vix|vxts|cape|nfci|walcl|liquidity\s+(regime|conditions))\b"
+    r"|\b(vix\s*term\s*structure|shiller|credit\s+spreads?|high[- ]yield\s+spreads?|hy\s+spreads?|"
+    r"gold\s*(/|to)?\s*silver(\s+ratio)?|financial\s+conditions|fed\s+balance\s+sheet)\b"
     r"|\b(fed\s+cycle|yield\s+curve|steepening|inversion)\b"
     r"|\b(position\s+sizing|sizing\s+multiplier|portfolio\s+(nav|risk|exposure|allocation)|"
     r"cluster\s+weight|drawdown)\b"
@@ -168,6 +170,39 @@ def apply_macro_internal_override(
         "— internal MindWealth macro data forced (web kept as supplementary)."
     ).strip()
     return True, web, queries, new_reasoning
+
+
+_WEB_ASK_RE = re.compile(r"\b(news|web|internet|online|why|what\s+happened|reason|driv(er|ing|en)|explain)\b", re.I)
+
+
+def apply_macro_history_web_off(
+    user_message: str,
+    internal: bool,
+    web: bool,
+    queries,
+    reasoning: str,
+):
+    """
+    Macro variable history / value asks ("lowest VXTS this week", "CAPE on 24 Nov")
+    are answered from runic.db and exchange closes only. Web search on these
+    returned other sites' CAPE/VXTS figures (thetrading.tools CAPE 39.37 next to
+    our 38.21, dev live run 27 Nov 2026), so web is switched off unless the user
+    asks for news or a reason.
+    """
+    if not web or _WEB_ASK_RE.search(user_message or ""):
+        return internal, web, queries, reasoning
+    try:
+        from chatbot.macro_history import parse_history_request
+
+        if parse_history_request(user_message) is None:
+            return internal, web, queries, reasoning
+    except Exception:
+        return internal, web, queries, reasoning
+    new_reasoning = (
+        f"{reasoning.strip()} + override: macro variable history/value question — "
+        "answered from runic.db and exchange closes only, web search off."
+    ).strip()
+    return True, False, None, new_reasoning
 
 
 def apply_recommendation_internal_override(
@@ -363,6 +398,9 @@ class LLMRouter:
                 um, internal, web, queries, reasoning
             )
             internal, web, queries, reasoning = apply_macro_internal_override(
+                um, internal, web, queries, reasoning
+            )
+            internal, web, queries, reasoning = apply_macro_history_web_off(
                 um, internal, web, queries, reasoning
             )
 

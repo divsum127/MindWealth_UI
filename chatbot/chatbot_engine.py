@@ -2734,6 +2734,43 @@ class ChatbotEngine:
                 f"{decision.route} (intent={decision.intent_result.primary_intent}, conf={decision.intent_result.confidence:.2f})",
             )
 
+            # ── MACRO HISTORY ONLY: answer from runic.db, no signal dump ──────
+            # "lowest VXTS this week" / "CAPE on 24 Nov" routed INTERNAL loaded
+            # every asset's signal rows (27k chars) and the model answered "no
+            # signal data for VXTS" with the macro history block sitting below
+            # the rows (dev live run, 27 Nov 2026). A pure macro-variable
+            # question with no ticker and no signal wording skips the signal
+            # fetch and answers from SOURCE D alone.
+            if decision.route in (ROUTE_INTERNAL, ROUTE_HYBRID) and not assets:
+                try:
+                    from .macro_history import is_macro_history_only
+                    macro_only = is_macro_history_only(user_message)
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning(f"Macro history check skipped: {exc}")
+                    macro_only = False
+                macro_block = self._build_macro_block(user_message) if macro_only else None
+                if macro_block:
+                    logger.info(
+                        f"[ENGINE] MACRO HISTORY route — signal fetch skipped  |  block_chars={len(macro_block)}"
+                    )
+                    add_flow_step(
+                        "Macro History",
+                        "Answered from Runic daily readings and exchange closes (no signal fetch)",
+                    )
+                    meta = {
+                        **route_meta_base,
+                        "route": ROUTE_INTERNAL,
+                        "input_type": "macro_history",
+                        "macro_history_only": True,
+                        "web_search_used": False,
+                    }
+                    response, meta = self._answer_from_history(
+                        user_message, meta, additional_context=macro_block
+                    )
+                    meta["input_type"] = "macro_history"
+                    self._persist_flow_trace(meta, flow_trace)
+                    return response, meta
+
             # ── CONVERSATIONAL: history-only, no data ─────────────────────────
             if decision.route == ROUTE_CONVERSATIONAL:
                 logger.info("[ENGINE] CONVERSATIONAL route — skipping data fetch")
