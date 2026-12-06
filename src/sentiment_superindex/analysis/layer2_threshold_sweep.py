@@ -10,7 +10,7 @@ from src.sentiment_superindex.analysis.forward_metrics import load_spx, returns_
 from src.sentiment_superindex.analysis.report_utils import metrics_table, save_artifact, write_md_snippet
 from src.sentiment_superindex.analysis.ssi_history import build_ssi_history_frame
 from src.sentiment_superindex.data.pull_all import load_all_series, values_as_of
-from src.sentiment_superindex.engine.layer2 import _pctile_in_history
+from src.sentiment_superindex.engine.layer2 import _pctile_in_history, vxts_vote
 
 
 def _count_votes(as_of: pd.Timestamp, series: dict, votes_cfg: dict) -> int:
@@ -31,7 +31,7 @@ def _count_votes(as_of: pd.Timestamp, series: dict, votes_cfg: dict) -> int:
             n += 1
     vr = vals.get("vix_ratio")
     if vr is not None:
-        if vr >= votes_cfg.get("vix_ratio", {}).get("stress_min", 1.05) or vr <= votes_cfg.get("vix_ratio", {}).get("complacency_max", 0.95):
+        if any(vxts_vote(vr, votes_cfg)):
             n += 1
     return n
 

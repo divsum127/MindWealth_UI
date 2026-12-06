@@ -97,6 +97,39 @@ def build_market_benchmark(
     return bench
 
 
+def max_drawdown_pct(
+    spx: pd.Series,
+    fire_date: pd.Timestamp,
+    trading_days: int,
+    *,
+    sessions: pd.DatetimeIndex | None = None,
+) -> float | None:
+    """Worst close-to-entry fall over the next ``trading_days`` sessions, in % (always <= 0).
+
+    The old LIQUIDITY EXIT "Median DD" column took the minimum of the point-to-point returns at
+    4w / 8w / 12w / 6m / 12m, which is positive whenever every horizon ended up, so the column
+    showed positive "drawdowns" (Rohit, 9 Oct 2026). This walks the daily path instead and is
+    measured from the same entry close ``forward_return_pct`` uses.
+    """
+    sessions = _nyse_sessions() if sessions is None else sessions
+    fire_date = pd.Timestamp(fire_date).tz_localize(None)
+    s = spx.sort_index()
+    start_slice = s.loc[:fire_date]
+    if start_slice.empty:
+        return None
+    idx = sessions.searchsorted(fire_date, side="left")
+    if idx + trading_days >= len(sessions):
+        return None
+    end_date = sessions[idx + trading_days]
+    if end_date > s.index[-1]:
+        return None
+    entry = float(start_slice.iloc[-1])
+    path = s.loc[(s.index > start_slice.index[-1]) & (s.index <= end_date)].astype(float)
+    if path.empty:
+        return None
+    return round(min(0.0, float((path / entry - 1.0).min() * 100.0)), 4)
+
+
 def _split_pos_neg(vals: list[float]) -> dict[str, float | None]:
     if not vals:
         return {"avg_positive": None, "median_positive": None, "avg_negative": None, "median_negative": None}

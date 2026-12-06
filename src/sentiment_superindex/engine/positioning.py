@@ -9,17 +9,26 @@ from typing import Any
 
 import pandas as pd
 
-from src.sentiment_superindex.config import coverage_policy, load_config, staleness_policy
+from src.sentiment_superindex.config import (
+    coverage_policy,
+    load_config,
+    redistribution_policy,
+    staleness_policy,
+)
 from src.sentiment_superindex.data.alignment import max_stale_days_for_cadence
 from src.sentiment_superindex.engine.layer2 import (
     derive_layer2_sizing,
     evaluate_layer2_gates,
     hyg_vix_legacy_votes,
 )
-from src.sentiment_superindex.data.cftc_patterns import pattern_rules
+from src.sentiment_superindex.data.cftc_patterns import (
+    pattern_rules,
+    pattern_signoff_block,
+    patterns_signed_off,
+)
 from src.sentiment_superindex.data.pull_all import layer3_for_date, load_all_series, values_as_of
 from src.sentiment_superindex.engine.regime_block import build_regime_block
-from src.sentiment_superindex.engine.superindex import build_superindex
+from src.sentiment_superindex.engine.superindex import SCORE_DEFINITIONS, build_superindex
 from src.sentiment_superindex.engine.ssi_score import compute_ssi_at_date
 
 logger = logging.getLogger("ssi.positioning")
@@ -130,14 +139,28 @@ def _layer3_cftc_meta(
         return {}
     position_date = cftc.get("position_date")
     stale_days: int | None = None
+    position_age_days: int | None = None
     release_date: str | None = None
     if position_date:
         pos_ts = pd.Timestamp(position_date)
-        stale_days = int((as_of.normalize() - pos_ts.normalize()).days)
-        release_date = (pos_ts + pd.Timedelta(days=3)).strftime("%Y-%m-%d")
+        # Holiday-aware (Thanksgiving week releases on Monday): position + 3 days put the
+        # 24 Nov 2026 report at Fri 27 Nov when it came out Mon 30 Nov.
+        from src.macro_intelligence.data.cot_release import release_date as _cot_release_date
+
+        release_ts = _cot_release_date(pos_ts)
+        release_date = release_ts.strftime("%Y-%m-%d")
+        position_age_days = int((as_of.normalize() - pos_ts.normalize()).days)
+        # Age from the RELEASE date, matching what the scoring path now measures. Reporting the
+        # position-date age here while the score used the release-date age put the tile at
+        # "9 days, cap 8" on a day the layer was correctly scored -- the same display-versus-
+        # scoring contradiction this block already exists to prevent. Both are published: the
+        # release age is the one the cap is applied to, the position age is how old the
+        # underlying snapshot is.
+        stale_days = int((as_of.normalize() - release_ts.normalize()).days)
+    signed_off = patterns_signed_off()
     components = layer3_components or {}
     cot_components = [
-        components.get(key, {}) for key in ("cftc_fm_net", "cftc_rm_net", "gross_net")
+        components.get(key, {}) for key in ("cftc_fm_net", "cftc_rm_net", "rm_fm_div")
     ]
     scored_in_ssi = any(comp.get("raw") is not None for comp in cot_components)
     excluded_reason = next(
@@ -153,6 +176,8 @@ def _layer3_cftc_meta(
         "expected_release": cftc.get("expected_release"),
         "next_release": cftc.get("next_release"),
         "stale_days": stale_days,
+        "stale_days_basis": "release_date",
+        "position_age_days": position_age_days,
         "max_stale_days": max_stale_days_for_cadence("weekly"),
         "stale": bool(cftc.get("stale")),
         "data_freshness": cftc.get("data_freshness"),
@@ -165,11 +190,17 @@ def _layer3_cftc_meta(
         # carrying its own copy (the flag rows read "FM <20th - RM >45th pct" long after the
         # thresholds moved).
         "pattern_rules": pattern_rules(),
-        "positioning_pattern": cftc.get("positioning_pattern"),
-        "squeeze_setup": cftc.get("squeeze_setup"),
-        "liquidity_exit": cftc.get("liquidity_exit"),
+        # Sign-off gate (2026-09-03). While `cftc.positioning_patterns_signoff` is `held`, the
+        # SQUEEZE / LIQUIDITY EXIT flags are published as null with the reason attached rather
+        # than as booleans computed at thresholds Rohit sir explicitly rejected. The keys stay
+        # in the payload so no consumer breaks; they just stop asserting a pattern.
+        # `gross_net_divergence_active` is NOT part of that hold -- it is a separate signal.
+        "pattern_signoff": pattern_signoff_block(),
+        "positioning_pattern": cftc.get("positioning_pattern") if signed_off else None,
+        "squeeze_setup": cftc.get("squeeze_setup") if signed_off else None,
+        "liquidity_exit": cftc.get("liquidity_exit") if signed_off else None,
         "gross_net_divergence_active": cftc.get("gross_net_divergence_active"),
-        "pattern_label": cftc.get("pattern_label"),
+        "pattern_label": cftc.get("pattern_label") if signed_off else "Not published - sign-off held",
     }
 
 
@@ -178,6 +209,7 @@ def _staleness_policy_block() -> dict[str, Any]:
     """The resolved staleness policy, emitted so the UI reads it instead of duplicating it."""
     max_stale_days, default_penalty, penalty_by_signal = staleness_policy()
     min_counts, min_weight_retained = coverage_policy()
+    cap_multiple, never_receive = redistribution_policy()
     return {
         "max_stale_days": max_stale_days,
         "weight_penalty": default_penalty,
@@ -186,18 +218,122 @@ def _staleness_policy_block() -> dict[str, Any]:
             "min_available_count": min_counts,
             "min_nominal_weight_retained": min_weight_retained,
         },
+        "missed_release_rule": (
+            "stale = a scheduled release was missed (COT Friday, AAII Thursday). One miss: last "
+            "value carried, flagged, weights unchanged. Two or more: input dropped, its weight "
+            "redistributed under the cap below; whatever cannot be placed shrinks the layer."
+        ),
+        "redistribution": {
+            "cap_multiple": cap_multiple,
+            "never_receive": sorted(never_receive),
+            "never_receive_layer1": sorted(redistribution_policy("layer1")[1] - never_receive),
+        },
         "source": "SSI_CONFIG.yaml",
     }
 
 
+def _regime_block_for(as_of: str, ssi_multiplier: float) -> dict[str, Any] | None:
+    """Layer 4 regime block, but only for today.
+
+    ``build_regime_block`` takes no ``as_of``: it reads the *current* Runic variable map and the
+    *latest* cached ^GSPC close (`regime_block.py:82,54`). Attaching it to a backdated payload
+    stamps today's VIX / trend / credit labels onto a historical row. Before this guard, every
+    row `scripts/rebuild_ssi_history.py` wrote back to 2015 carried
+    ``NORMAL / ABOVE_MA200 / BENIGN`` -- 2026's regime, on a 2015 date. Anyone joining the stored
+    history to returns would have been reading look-ahead.
+
+    Returning ``None`` with a reason is the honest answer until Layer 4 can be evaluated
+    point-in-time. Layer 4 is not a scored SSI layer, so nothing in ``ssi_level``,
+    ``ssi_percentile_5y`` or ``ssi_multiplier`` depends on this.
+    """
+    # "Today" for Layer 4 is the latest completed session: the regime block reads the latest
+    # cached ^GSPC close and the current Runic variables, which describe that close.
+    today = latest_completed_session()
+    if as_of == today:
+        block = build_regime_block(ssi_multiplier)
+        if isinstance(block, dict):
+            # Stamp the live evaluation so a stored row can prove its labels are point-in-time:
+            # the nightly writes this on the row's own date, a rebuild never can (2026-11-23).
+            block["evaluated_live"] = True
+            block["evaluated_on"] = today
+        return block
+    return {
+        "available": False,
+        "reason": (
+            "Layer 4 regime is evaluated live only -- build_regime_block() reads the current "
+            "Runic variables and the latest SPX close, so it cannot be stamped on a backdated row"
+        ),
+        "size_mult": round(float(ssi_multiplier), 2),
+    }
+
+
+# What the per-leg size multiplier is, published so the page labels it from the source.
+SIZE_MULT_BASIS = (
+    "Layer 2 confirmation of this leg's direction: 1.20x when Layer 2 confirms the same side, "
+    "1.00x when contested, 0.80x when it confirms the other side or nothing; 1.00x when the leg "
+    "is not active or coverage is incomplete. It scales the SSI leg's position size; it is not "
+    "VIX x trend (Layer 4 VIX / trend / credit labels are display context only). The portfolio "
+    "NAV engine caps it at 1.00x, so there it can only reduce exposure."
+)
+
+
+def _leg_size_mult(
+    leg: str,
+    active: bool,
+    direction: str,
+    mult_map: dict[str, Any],
+    *,
+    coverage_ok: bool,
+) -> float:
+    """Size multiplier for one SSI leg, judged on whether Layer 2 confirms THAT leg's side.
+
+    Before 2026-10-13 both legs took the header multiplier, which only says Layer 2 confirmed
+    *some* direction: a SHORT_CONFIRMED Layer 2 gave an active long leg 1.20x, and the short leg
+    read 0.80x whenever Layer 2 was unconfirmed even with no short signal (Rohit 12 Oct, item 16).
+    """
+    if not active or not coverage_ok:
+        return 1.0
+    if direction == f"{leg}_CONFIRMED":
+        return float(mult_map.get("CONFIRMED", 1.2))
+    if direction == "CONTESTED":
+        return float(mult_map.get("PARTIAL", 1.0))
+    return float(mult_map.get("UNCONFIRMED", 0.8))
+
+
+# The cash close plus settle time for Yahoo's daily bar. Before this, the 04:00 ET nightly could
+# not have the session's close yet.
+_CLOSE_SETTLED_MINUTES_ET = 16 * 60 + 30
+
+
+def latest_completed_session(now: datetime | None = None) -> str:
+    """The last NYSE session whose close is in: the date a nightly row actually describes.
+
+    The nightly runs at 08:00 UTC (03:00/04:00 ET). It used to stamp that calendar day on the row
+    while every daily input could only hold the PREVIOUS close, so the "2 Dec" row was the 1 Dec
+    close, CNN F&G was read from its pre-open "current" score, and a weekly release due later that
+    day (NAAIM Wed, COT Fri) counted as already missed (Rohit 2 Dec review, bugs 4 and 13).
+    """
+    from zoneinfo import ZoneInfo
+
+    from src.macro_intelligence.data.cot_release import last_session_on_or_before
+
+    now_et = (now or datetime.now(ZoneInfo("UTC"))).astimezone(ZoneInfo("America/New_York"))
+    day = pd.Timestamp(now_et.date())
+    if now_et.hour * 60 + now_et.minute < _CLOSE_SETTLED_MINUTES_ET:
+        day -= pd.Timedelta(days=1)
+    return last_session_on_or_before(day).strftime("%Y-%m-%d")
+
+
 def build_positioning_payload(as_of: str | None = None) -> dict[str, Any]:
-    as_of = as_of or datetime.now().strftime("%Y-%m-%d")
+    as_of = as_of or latest_completed_session()
     cfg = load_config()
     th = cfg.get("thresholds", {})
 
     superindex = build_superindex(as_of)
     level = float(superindex["ssi_level"])
-    _, pctile, _ = compute_ssi_at_date(as_of)
+    # Hand the composite we just built to the percentile lookup rather than letting it build an
+    # identical one -- this function is the inner loop of scripts/rebuild_ssi_history.py.
+    _, pctile, _ = compute_ssi_at_date(as_of, superindex=superindex)
     as_of_ts = pd.Timestamp(as_of)
     all_series = load_all_series()
     raw_inputs = values_as_of(all_series, as_of_ts)
@@ -238,8 +374,13 @@ def build_positioning_payload(as_of: str | None = None) -> dict[str, Any]:
     long_active = (pctile is not None and pctile <= long_pct_th) or level <= long_th
     short_active = (pctile is not None and pctile >= short_pct_th) or level >= short_th
 
-    long_mult = ssi_mult if long_active else 1.0
-    short_mult = ssi_mult if short_active else (0.8 if layer2_status == "UNCONFIRMED" else 1.0)
+    mult_map = cfg.get("layer2", {}).get("multipliers", {})
+    long_mult = _leg_size_mult(
+        "LONG", long_active, gate_summary.direction, mult_map, coverage_ok=coverage_ok
+    )
+    short_mult = _leg_size_mult(
+        "SHORT", short_active, gate_summary.direction, mult_map, coverage_ok=coverage_ok
+    )
 
     layers_out: dict[str, Any] = {}
     for layer_key, layer in superindex.get("layers", {}).items():
@@ -253,6 +394,7 @@ def build_positioning_payload(as_of: str | None = None) -> dict[str, Any]:
                 else None
             ),
             "weight": layer.get("weight"),
+            "effective_weight": layer.get("effective_weight"),
             "components": layer.get("components", {}),
         }
         if layer.get("signal_coverage"):
@@ -263,6 +405,15 @@ def build_positioning_payload(as_of: str | None = None) -> dict[str, Any]:
         "date": as_of,
         "ssi_level": round(level, 4),
         "ssi_percentile_5y": round(pctile, 2) if pctile is not None else None,
+        # Separate variables (Rohit 5 Nov): daily = Layer 2, weekly = Layers 1+3, total = the
+        # composite above. Signals and sizing below still read only the total.
+        **{
+            # `+ 0.0` collapses a rounded -0.0, which the stored-history contract forbids.
+            f"ssi_{name}_score": (round(value, 4) + 0.0 if value is not None else None)
+            for name in ("daily", "weekly", "total")
+            for value in [(superindex.get("scores") or {}).get(name)]
+        },
+        "score_definitions": SCORE_DEFINITIONS,
         "layer2_status": layer2_status,
         "layer2_confirmed_count": layer2_count,
         "ssi_multiplier": ssi_mult,
@@ -270,9 +421,10 @@ def build_positioning_payload(as_of: str | None = None) -> dict[str, Any]:
         "coverage_unreliable_layers": unreliable_layers,
         "layer2_gate_direction": gate_summary.direction,
         "layer2_gate_label": gate_summary.label,
-        "regime": build_regime_block(ssi_mult),
+        "regime": _regime_block_for(as_of, ssi_mult),
         "layers": layers_out,
         "signals": {
+            "size_mult_basis": SIZE_MULT_BASIS,
             "long": {
                 "size_mult": long_mult,
                 "entry_threshold": long_th,
@@ -316,11 +468,11 @@ def build_positioning_payload(as_of: str | None = None) -> dict[str, Any]:
                 "pct_above_200dma": _round_display(raw_inputs.get("pct_above_200dma"), key="pct_above_200dma"),
             },
             "layer3": {
-                "dbmf_beta": _round_display(layer3.get("dbmf_beta", {}).get("raw"), key="dbmf_beta"),
+                "rbsa_cta": _round_display(layer3.get("rbsa_cta", {}).get("raw"), key="rbsa_cta"),
                 "cftc_fm_net": _layer3_display_value(layer3, layer3_cftc, "cftc_fm_net", "fm_net"),
                 "cftc_rm_net": _layer3_display_value(layer3, layer3_cftc, "cftc_rm_net", "rm_net"),
-                "gross_net": _layer3_display_value(
-                    layer3, layer3_cftc, "gross_net", "gross_net_divergence"
+                "rm_fm_div": _layer3_display_value(
+                    layer3, layer3_cftc, "rm_fm_div", "rm_fm_divergence"
                 ),
             },
             "layer1_components": layer1,

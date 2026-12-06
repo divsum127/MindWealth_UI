@@ -10,6 +10,9 @@ CREATE TABLE IF NOT EXISTS ssi_daily (
     layer2_confirmed_count INTEGER,
     ssi_multiplier REAL,
     payload_json TEXT,
+    ssi_daily_score REAL,
+    ssi_weekly_score REAL,
+    ssi_total_score REAL,
     created_at TEXT DEFAULT (datetime('now'))
 );
 

@@ -109,7 +109,13 @@ def fetch_cnn_history() -> pd.Series:
     if score is not None and ts:
         try:
             dt = pd.to_datetime(ts)
-            hist = merge_series(hist, pd.Series({dt.normalize(): score}, name="score"))
+            # Only a settled score is a close. The 04:00 ET nightly saw CNN's pre-open "current"
+            # score (34.86 against a 30.8 close on 2 Dec 2026) and stored it under that day.
+            # An intraday score is left out; the historical points carry each day's close.
+            dt_et = (dt if dt.tzinfo else dt.tz_localize("UTC")).tz_convert("America/New_York")
+            if dt_et.hour * 60 + dt_et.minute >= 16 * 60:
+                naive = pd.Timestamp(dt_et.date())
+                hist = merge_series(hist, pd.Series({naive: score}, name="score"))
         except Exception:
             pass
 

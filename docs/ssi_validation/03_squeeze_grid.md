@@ -1,5 +1,7 @@
 <!-- generated from 03_04_cftc_grid_20260807.md -->
 
+> **Superseded (2026-10-13).** Built on the pre-restatement CFTC series (5x unit break on 2023-05-02) and/or an analysis start other than the canonical one. Canonical sample: raw TFF data from **2006-06-13**; every COT analysis starts **2009-06-02** (first full 156-week window). See [SAMPLE_START.md](SAMPLE_START.md). Kept unchanged below as the historical record.
+
 # Tests 3–4: CFTC grids
 
 Episode-collapsed distribution per conditioned cell. **Rank on mean−median gap** (tail marker).

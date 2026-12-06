@@ -110,3 +110,19 @@ class TestCftcEpisodeMetrics(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_max_drawdown_pct_is_path_based_and_never_positive():
+    """Rohit 9 Oct 2026: the old Median DD went positive (min of horizon returns, not a path)."""
+    import numpy as np
+    import pandas as pd
+
+    from src.sentiment_superindex.analysis.cftc_episode_metrics import max_drawdown_pct
+
+    sessions = pd.bdate_range("2024-01-01", periods=60)
+    up = pd.Series(np.linspace(100, 120, 60), index=sessions)
+    assert max_drawdown_pct(up, sessions[0], 20, sessions=sessions) == 0.0
+    dip = up.copy()
+    dip.iloc[5] = 90.0  # -10% intra-window, ends up anyway
+    assert max_drawdown_pct(dip, sessions[0], 20, sessions=sessions) == -10.0
+    assert max_drawdown_pct(dip, sessions[50], 20, sessions=sessions) is None

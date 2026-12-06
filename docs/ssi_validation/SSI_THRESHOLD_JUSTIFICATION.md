@@ -4,7 +4,7 @@
 
 **Config file (source of truth):** [`macro_intelligence/SSI_CONFIG.yaml`](../../macro_intelligence/SSI_CONFIG.yaml)  
 **Code:** [`src/sentiment_superindex/engine/ssi_score.py`](../../src/sentiment_superindex/engine/ssi_score.py), [`layer2.py`](../../src/sentiment_superindex/engine/layer2.py), [`positioning.py`](../../src/sentiment_superindex/engine/positioning.py)  
-**Evidence run:** 2026-06-04 — [`macro_intelligence/analysis/ssi_validation/`](../../macro_intelligence/analysis/ssi_validation/)  
+**Evidence run:** 2026-09-03 (Phase 2 re-run — 15 of 22 tests re-run on the rebuilt `ssi.db`, backfilled breadth and restated CFTC series; see `docs/memory/asset_map/ssi.md` §3 for the full before/after per test) — [`macro_intelligence/analysis/ssi_validation/`](../../macro_intelligence/analysis/ssi_validation/)  
 **Open Questions spec:** `macro_intelligence_docs/SSI_OpenQuestions_DivyanshuTestList (1).docx`
 
 **Status labels used below:**
@@ -139,9 +139,9 @@ These decide when `positioning.json` marks **long** or **short** as **active** (
 |--|--|
 | **Plain English** | **Short** bias allowed when SSI is in the **top 15%** (≥ 85th percentile) of the 5-year range — **unusually bullish** composite. |
 | **Why** | Open Questions: **tops are slow**; symmetric +0.6 shorts fire too early. **85** demands more extreme greed than “above average” (50) or even 70. |
-| **Evidence (2015–2026)** | **n = 7** at ≥85; 1w SPX down **57%** of the time; 3m avg SPX still **+2.7%** (shorts lose on 3m hold — structural bull bias in sample). Stricter **90**: n=5, better 1w fade, fewer events. |
-| **Alternatives** | ≥90: fewer, slightly better short-term; sweep JSON suggested 90 for “best” 3m avg. **85** = compromise between **frequency** and **extremity**. |
-| **Status** | **APPROVED** — primary short gate; Rohit may prefer **90** for stricter shorts |
+| **Evidence, re-run 2026-09-03 on the rebuilt history (2,935 rows) and repaired CNN series** | **Every short percentile from 55 to 95 is now positive at 3m** — ≥85: n=572, +3.50%; ≥90: n=397, +3.44%; ≥95: n=212, **+3.29%**. The earlier reading of a negative 3m avg at ≥95 (n=326, −0.78%) was itself an artifact of 974 fabricated `crypto_proxy` rows in the CNN series (removed 2026-08-20) — that number has never been reproduced clean. |
+| **Conclusion** | The short side is **more** asymmetric than the original evidence suggested, not less: at no percentile does high SSI predict a 3-month decline. **85 stays — as caution/stress context only, never a short trigger at any level.** This was already CONFIG's framing; the re-run removes the one number that could have argued otherwise. |
+| **Status** | **APPROVED — value unchanged, evidence corrected.** No CONFIG edit; `short_entry_pctile: 85` in `macro_intelligence/SSI_CONFIG.yaml:147` already matches |
 
 ## B4. `short_entry: 0.85` — **SECONDARY short gate**
 
@@ -172,9 +172,9 @@ Layer 2 does **not** flip long/short. It sets **`ssi_multiplier`**: 1.2 (confirm
 |--|--|
 | **Plain English** | Need **at least 2 of 6** Layer 2 gates to agree on the **same direction** (long vs short) for `LONG_CONFIRMED` / `SHORT_CONFIRMED`. Short tally must stay below N (else `CONTESTED`). |
 | **Why** | Reduces false positives from one noisy indicator; briefing: “prevents false positives from sentiment alone.” **Not empirically derived** before Aug 2026 — design intent. |
-| **Evidence** | **Test 10** (legacy 4-input): min_votes 0–3 identical on long-gate days — not comparable to 6-gate. **Test 22** (6-gate joint grid, 2010–2026): at `gate_z_min=0.5`, min=2 → n=**180** long+gate, **45%** 3m hit; min=3 → n=**141**, **46%** hit; min=4 → n=**25** (too thin). Raising count alone does not monotonically improve quality. |
-| **Alternatives** | min=3 at z=0.5 (fewer fires, similar hit). z≥1.25 + min=2 (n=94, **52%** hit). min=4 eliminates most signal. |
-| **Status** | **PENDING Rohit** — design default defensible; Test 22 shows trade-offs, not a single optimum. |
+| **Evidence, re-run 2026-09-03** on the rebuilt history + backfilled breadth (`22_layer2_gate_grid_20260903.json`, window 2015→2026, 2,934 trading days) | Production cell (z≥0.5, min=2): n=**102** long+gate, **42.16%** 3m hit, **−0.61%** mean — still worse than doing nothing. **min=3 now beats min=2 at every z level tested**: z≥0.5/min=3 gives n=**60**, **53.33%** hit, **+1.81%** mean; z≥0.0/min=3 gives n=127, 50.4% hit, +1.06%; z≥0.25/min=3 gives n=101, 53.5% hit, +1.31%. |
+| **Test 10 re-run, same day** — the old evidence for tightening (3m win 78%→90%→94%→96% as votes rose 0→4) does **not** survive: it was scored on the same 974 fabricated `crypto_proxy` rows removed 2026-08-20. Clean re-run: 65%→65%→64%→64%→90%, non-monotonic until min=4. Two independent tests now point the same direction (tighten) for a different, sounder reason than either gave alone. |
+| **Status** | **PENDING Rohit — this is A2 in `docs/ssi_validation/ROHIT_SSI_OPEN_QUESTIONS_20260903.md`.** The evidence for tightening to min=3 is now real, not a vote-count artifact; the choice between "tighten and keep as a gate" vs "demote to a sizing overlay" is architectural and stays his call. Do not treat the fresh min=3 numbers as authorization to change `min_confirmed` in `SSI_CONFIG.yaml:123` — send the mail first. |
 
 ## C2. Multipliers: CONFIRMED **1.20**, PARTIAL **1.00**, UNCONFIRMED **0.80**
 
@@ -315,12 +315,11 @@ Documented here so one file covers **all** numbers the Open Questions doc raised
 | | |
 |--|--|
 | **Spec intent** | Long-entry **condition 3**: Fast Money net positioning below Xth percentile of 3yr rolling window → contrarian long confirmation. PDF default **&lt;30** was never validated. |
-| **What we tested** | Weekly CFTC FM net percentile sweep **15, 20, 25, 30, 35, 40, 45**; SPX forward returns 1w–12m on all weeks where FM &lt; X (2010–2026). Artifact: `18_cot_fm_long_gate_20260807.json`. |
-| **Key results (3m horizon)** | FM&lt;**15**: n=154, +2.83%, 72.7% win. FM&lt;**20**: n=198, **+3.13%**, **73.7%** win. FM&lt;**30** (PDF): n=268, +2.78%, 72.8% win. FM&lt;**45**: n=378, +2.97%, 74.9% win. |
-| **6m horizon** | FM&lt;20 peaks at **+8.35%** (87.7% win, n=195); FM&lt;30 +7.48%; FM&lt;45 +6.95%. Tighter cutoff = higher per-event return, fewer fires. |
-| **In SSI production?** | **No** — macro/Runic long-confirmation context (`LONG_RULES['cot_fast_money_max_pct']` in spec; not wired to SSI CONFIG or sizing). |
-| **Recommendation** | **FM&lt;20–25** for long confirmation; keep **30** only if Rohit prefers frequency over hit rate. |
-| **Status** | **APPROVED** as research; **PENDING** Rohit sign-off before CONFIG change |
+| **What we tested** | Weekly CFTC FM net percentile sweep **15, 20, 25, 30, 35, 40, 45**; SPX forward returns 1w–12m on all weeks where FM &lt; X. Latest artifact: `18_cot_fm_long_gate_20260903.json`, re-run on the **restated CFTC series** (2023-05-02 unit seam fixed) after the 08-07 run predated it. |
+| **Key results (3m horizon), 2026-09-03** | FM≤**15**: n=119, +2.52%, 71.8% win. FM≤**20**: n=160, **+2.69%**, **72.2%** win. FM≤**30** (PDF): n=239, +2.40%, 71.7% win. FM≤**45**: n=393, +2.60%, 72.1% win. Ranking (20 beats 30) confirmed on data neither the 08-07 run nor the PDF spec ever saw — magnitudes down roughly 15% from the pre-restatement numbers, direction unchanged. |
+| **Found while re-verifying, 2026-09-03: `cot_fast_money_max_pct` is not implemented anywhere in either repo.** `grep -rn "cot_fast_money_max_pct"` across `MindWealth_UI` and `/home/ubuntu/MindWealth` returns **zero matches** — no YAML key, no Python constant, no test. `LONG_RULES` does not exist either. This is a **spec-only concept** from the Open Questions PDF; the long-entry condition it describes has never been coded. |
+| **Recommendation** | **FM≤20** if and when this condition is implemented — no config to edit today, this is a value for whoever builds it. |
+| **Status** | **APPROVED** as research value; **UNIMPLEMENTED**, not merely unwired — do not describe this as "pending a config change" |
 
 ---
 
@@ -328,12 +327,12 @@ Documented here so one file covers **all** numbers the Open Questions doc raised
 
 | Parameter | Value | Primary justification | Status |
 |-----------|-------|----------------------|--------|
-| `long_entry_pctile` | **20** | Bottom 20% of 5y SSI; n=16, ~81% SPX up @ 3m | **APPROVED** |
+| `long_entry_pctile` | **20** | Re-run 09-03: n=467, 3m +4.01%, 64.7% win — still the empirical optimum across 10–40 | **APPROVED** |
 | `long_entry` | **−0.6** | Spec legacy; 0 fires on sweep | Secondary only |
-| `short_entry_pctile` | **85** | Top 15% of 5y; avoids early +0.6 shorts | **APPROVED** |
+| `short_entry_pctile` | **85** | Re-run 09-03: every percentile 55–95 now positive at 3m; ≥95 is +3.29% (was a stale −0.78%) | **APPROVED — value unchanged, evidence corrected** |
 | `short_entry` | **0.85** | Asymmetric with long; rejects +0.6 | **APPROVED** |
 | `short_entry` | **+0.6** | — | **REJECTED** |
-| `min_confirmed` | **2** | 2 of 4 votes | **APPROVED (design)** |
+| `min_confirmed` | **2** | Re-run 09-03: prod cell −0.61% mean, worse than nothing; **min=3 beats min=2 at every z level** (best +1.81%) | **PENDING Rohit — A2 in the 09-03 mail, architecture call** |
 | `CONFIRMED` / `PARTIAL` / `UNCONFIRMED` | **1.2 / 1.0 / 0.8** | Size bands | **APPROVED (design)** |
 | `hyg_lqd` vote | **70 / 30** | Credit extreme percentiles | **APPROVED (design)** |
 | `dbmf_beta` vote | **0.5 / 1.2** | Beta bands | **APPROVED (design)** |
@@ -347,10 +346,20 @@ Documented here so one file covers **all** numbers the Open Questions doc raised
 
 # Part F — What Rohit should confirm
 
-1. **Short percentile 85 vs 90** — More fires (85) vs stricter greed (90).  
-2. **Long percentile 20 vs 10** — Sweep favors 10 on avg 3m return but only 5 events.  
-3. **DBMF vote bands (0.5 / 1.2) vs research −0.10** — Align Layer 2 with Test 7 or keep design bands.  
-4. **Sign [SIGNOFF.md](SIGNOFF.md)** after reviewing this doc and [01_long_threshold_sweep.md](01_long_threshold_sweep.md).
+Full context and recommendations for all of these are in
+[`ROHIT_SSI_OPEN_QUESTIONS_20260903.md`](ROHIT_SSI_OPEN_QUESTIONS_20260903.md).
+
+1. **Layer 2 `min_confirmed`** — tighten 2→3 (evidence now real, not a vote-count
+   artifact) or demote Layer 2 to a sizing overlay. This is the one with the
+   biggest downstream effect.
+2. **DBMF vote bands (0.5 / 1.2) vs research −0.10** — Align Layer 2 with Test 7 or keep design bands.
+3. **LIQUIDITY EXIT** — the RM leg has fired zero times since 2023-03-28; needs a
+   respec (absolute cut, longer window, or retire), not a threshold pick.
+4. **Sign [SIGNOFF.md](SIGNOFF.md)** after reviewing this doc.
+
+Short percentile (85) and long percentile (20) are **no longer open** — the
+09-03 re-run confirms both against fresh data and neither needs his input
+(§B1, §B3 above).
 
 ---
 

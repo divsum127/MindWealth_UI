@@ -9,12 +9,11 @@ import pandas as pd
 from src.macro_intelligence.data.yahoo_pull import fetch_yahoo_close
 from src.sentiment_superindex.analysis.forward_metrics import load_spx, returns_at_horizons, summarize_returns
 from src.sentiment_superindex.analysis.report_utils import metrics_table, save_artifact, write_md_snippet
-from src.sentiment_superindex.data.yahoo_inputs import hyg_lqd_ratio
+from src.sentiment_superindex.data.yahoo_inputs import hyg_lqd_4w_change_pct
 
 
 def run_and_report(start: str = "2010-01-01") -> dict[str, Any]:
-    ratio = hyg_lqd_ratio(start)
-    chg4w = ratio.pct_change(28) * 100
+    chg4w = hyg_lqd_4w_change_pct(start)
     spx = load_spx(start)
     vix = fetch_yahoo_close("^VIX", start)
     thresholds = [-1.0, -1.5, -2.0, -3.0]

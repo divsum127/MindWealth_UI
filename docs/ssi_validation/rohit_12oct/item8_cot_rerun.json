@@ -1,0 +1,2130 @@
+{
+  "rules": {
+    "a": "n_episodes >= 3 passes; 3-7 passes with a LOW-N flag and the episode list shown; < 3 fails (Rohit WhatsApp 7 Nov 2026, replacing the 9 Oct '>= ~8').",
+    "b_squeeze": "At 8w (the squeeze horizon): excess-hit >= 70% (share of episodes beating the unconditional mean 8w return), mean excess > 0, median excess >= -0.5 pt. Separate-events check: the three largest excess episodes start >= 13 weeks apart.",
+    "b_liquidity": "Mirror for a risk flag at 4w: >= 70% of episodes UNDER-perform the unconditional mean 4w return, mean excess < 0, median excess <= +0.5 pt; three largest losses >= 13 weeks apart.",
+    "c": "Mean excess has the right sign (squeeze > 0 at 8w, liquidity < 0 at 4w) separately before and after 2023-05-02 AND in 2009-2017 and 2018-2026. A sub-period with no episode fails (cannot show it works).",
+    "d": "Every immediate neighbour (squeeze: FM 2.5/7.5/12.5/15 around 5 and 10; liquidity: one step of 5 percentile points on each leg) has an excess-hit within 15 points and a mean excess of the same sign. Neighbours with < 4 episodes count as not similar.",
+    "e_squeeze": "Mean excess > 0 at BOTH 4w and 8w (pays within 4-8 weeks, not only later).",
+    "e_liquidity": "Down episodes (4w return < 0) average at least 1.0 pt worse than the typical down 4-week window in the sample, AND the share of down episodes exceeds the unconditional down share."
+  },
+  "par": {
+    "4w": {
+      "n_weeks": 906,
+      "mean": 1.053,
+      "median": 1.551,
+      "up_share": 67.3,
+      "par_excess_hit": 56.7,
+      "down_share": 32.7,
+      "down_mean": -3.45,
+      "down_median": -2.23,
+      "up_mean": 3.24,
+      "up_median": 2.82,
+      "median_dd": -1.59
+    },
+    "8w": {
+      "n_weeks": 902,
+      "mean": 2.173,
+      "median": 2.694,
+      "up_share": 72.9,
+      "par_excess_hit": 55.5,
+      "down_share": 27.1,
+      "down_mean": -4.53,
+      "down_median": -3.19,
+      "up_mean": 4.66,
+      "up_median": 4.12,
+      "median_dd": -2.26
+    },
+    "12w": {
+      "n_weeks": 897,
+      "mean": 3.174,
+      "median": 3.868,
+      "up_share": 75.6,
+      "par_excess_hit": 55.6,
+      "down_share": 24.4,
+      "down_mean": -5.32,
+      "down_median": -3.88,
+      "up_mean": 5.92,
+      "up_median": 5.27,
+      "median_dd": -2.79
+    }
+  },
+  "results": {
+    "SQ_FM<=5": {
+      "n_episodes": 25,
+      "n_weeks": 114,
+      "4w": {
+        "n": 25,
+        "mean": 1.67,
+        "median": 2.07,
+        "mean_excess": 0.62,
+        "median_excess": 1.02,
+        "excess_hit": 64.0,
+        "down_n": 7,
+        "down_mean": -3.39,
+        "down_median": -1.93,
+        "up_n": 18,
+        "up_mean": 3.64,
+        "up_median": 2.95,
+        "median_dd": -1.08
+      },
+      "8w": {
+        "n": 24,
+        "mean": 1.78,
+        "median": 2.56,
+        "mean_excess": -0.39,
+        "median_excess": 0.39,
+        "excess_hit": 50.0,
+        "down_n": 7,
+        "down_mean": -4.89,
+        "down_median": -5.34,
+        "up_n": 17,
+        "up_mean": 4.53,
+        "up_median": 5.33,
+        "median_dd": -1.63
+      },
+      "12w": {
+        "n": 24,
+        "mean": 1.88,
+        "median": 3.99,
+        "mean_excess": -1.3,
+        "median_excess": 0.82,
+        "excess_hit": 54.2,
+        "down_n": 9,
+        "down_mean": -5.84,
+        "down_median": -6.14,
+        "up_n": 15,
+        "up_mean": 6.51,
+        "up_median": 6.26,
+        "median_dd": -2.28
+      },
+      "episode_dates": [
+        "2010-04-27",
+        "2010-07-13",
+        "2012-06-19",
+        "2012-07-10",
+        "2012-08-14",
+        "2014-06-24",
+        "2015-06-23",
+        "2015-10-06",
+        "2022-07-12",
+        "2022-10-11",
+        "2023-01-17",
+        "2023-03-21",
+        "2023-07-25",
+        "2024-01-02",
+        "2024-01-23",
+        "2024-02-20",
+        "2024-03-12",
+        "2025-01-21",
+        "2025-07-08",
+        "2025-08-12",
+        "2025-12-02",
+        "2025-12-23",
+        "2026-04-14",
+        "2026-05-26",
+        "2026-10-06"
+      ],
+      "low_n": false,
+      "subperiods": {
+        "pre_May2023": {
+          "n": 12,
+          "mean_excess": 0.07
+        },
+        "post_May2023": {
+          "n": 12,
+          "mean_excess": -0.85
+        },
+        "2009_2017": {
+          "n": 8,
+          "mean_excess": -1.66
+        },
+        "2018_2026": {
+          "n": 16,
+          "mean_excess": 0.25
+        }
+      },
+      "neighbours": [
+        {
+          "spec": {
+            "fm_max": 2.5
+          },
+          "n_episodes": 17,
+          "excess_hit": 47.1,
+          "mean_excess": -0.05,
+          "similar": true
+        },
+        {
+          "spec": {
+            "fm_max": 7.5
+          },
+          "n_episodes": 31,
+          "excess_hit": 56.7,
+          "mean_excess": -0.39,
+          "similar": true
+        }
+      ],
+      "rules": {
+        "a": true,
+        "b": false,
+        "c": false,
+        "d": true,
+        "e": false
+      },
+      "pass": false,
+      "separate_events_top3": false
+    },
+    "SQ_FM<=10": {
+      "n_episodes": 33,
+      "n_weeks": 168,
+      "4w": {
+        "n": 33,
+        "mean": 2.09,
+        "median": 2.94,
+        "mean_excess": 1.03,
+        "median_excess": 1.89,
+        "excess_hit": 69.7,
+        "down_n": 8,
+        "down_mean": -2.69,
+        "down_median": -2.08,
+        "up_n": 25,
+        "up_mean": 3.61,
+        "up_median": 3.46,
+        "median_dd": -1.39
+      },
+      "8w": {
+        "n": 32,
+        "mean": 2.38,
+        "median": 3.49,
+        "mean_excess": 0.2,
+        "median_excess": 1.32,
+        "excess_hit": 56.2,
+        "down_n": 10,
+        "down_mean": -4.46,
+        "down_median": -2.92,
+        "up_n": 22,
+        "up_mean": 5.48,
+        "up_median": 5.47,
+        "median_dd": -1.82
+      },
+      "12w": {
+        "n": 31,
+        "mean": 2.88,
+        "median": 4.11,
+        "mean_excess": -0.29,
+        "median_excess": 0.94,
+        "excess_hit": 58.1,
+        "down_n": 9,
+        "down_mean": -5.71,
+        "down_median": -4.88,
+        "up_n": 22,
+        "up_mean": 6.4,
+        "up_median": 6.07,
+        "median_dd": -2.62
+      },
+      "episode_dates": [
+        "2010-03-23",
+        "2010-07-13",
+        "2010-08-31",
+        "2011-09-20",
+        "2012-06-19",
+        "2012-07-10",
+        "2012-08-14",
+        "2014-06-24",
+        "2014-10-21",
+        "2015-06-23",
+        "2015-10-06",
+        "2022-07-05",
+        "2022-10-04",
+        "2023-01-10",
+        "2023-03-21",
+        "2023-07-18",
+        "2023-08-29",
+        "2023-09-19",
+        "2023-12-05",
+        "2023-12-26",
+        "2024-01-23",
+        "2024-06-04",
+        "2024-07-09",
+        "2024-08-20",
+        "2024-09-24",
+        "2024-12-24",
+        "2025-01-21",
+        "2025-07-01",
+        "2025-12-23",
+        "2026-03-24",
+        "2026-04-14",
+        "2026-09-08",
+        "2026-09-22"
+      ],
+      "low_n": false,
+      "subperiods": {
+        "pre_May2023": {
+          "n": 15,
+          "mean_excess": 0.47
+        },
+        "post_May2023": {
+          "n": 17,
+          "mean_excess": -0.03
+        },
+        "2009_2017": {
+          "n": 11,
+          "mean_excess": 0.15
+        },
+        "2018_2026": {
+          "n": 21,
+          "mean_excess": 0.23
+        }
+      },
+      "neighbours": [
+        {
+          "spec": {
+            "fm_max": 7.5
+          },
+          "n_episodes": 31,
+          "excess_hit": 56.7,
+          "mean_excess": -0.39,
+          "similar": false
+        },
+        {
+          "spec": {
+            "fm_max": 12.5
+          },
+          "n_episodes": 40,
+          "excess_hit": 64.1,
+          "mean_excess": 0.8,
+          "similar": true
+        },
+        {
+          "spec": {
+            "fm_max": 15
+          },
+          "n_episodes": 44,
+          "excess_hit": 60.5,
+          "mean_excess": 0.67,
+          "similar": true
+        }
+      ],
+      "rules": {
+        "a": true,
+        "b": false,
+        "c": false,
+        "d": false,
+        "e": true
+      },
+      "pass": false,
+      "separate_events_top3": true
+    },
+    "SQ_FM<=5_&_RM>median (check)": {
+      "n_episodes": 16,
+      "n_weeks": 59,
+      "4w": {
+        "n": 16,
+        "mean": 0.74,
+        "median": 1.0,
+        "mean_excess": -0.32,
+        "median_excess": -0.05,
+        "excess_hit": 50.0,
+        "down_n": 6,
+        "down_mean": -2.67,
+        "down_median": -2.03,
+        "up_n": 10,
+        "up_mean": 2.78,
+        "up_median": 2.71,
+        "median_dd": -1.16
+      },
+      "8w": {
+        "n": 15,
+        "mean": 1.24,
+        "median": 1.18,
+        "mean_excess": -0.93,
+        "median_excess": -0.99,
+        "excess_hit": 33.3,
+        "down_n": 5,
+        "down_mean": -2.93,
+        "down_median": -2.0,
+        "up_n": 10,
+        "up_mean": 3.33,
+        "up_median": 2.61,
+        "median_dd": -2.17
+      },
+      "12w": {
+        "n": 15,
+        "mean": 1.42,
+        "median": 2.2,
+        "mean_excess": -1.76,
+        "median_excess": -0.97,
+        "excess_hit": 46.7,
+        "down_n": 5,
+        "down_mean": -5.43,
+        "down_median": -4.88,
+        "up_n": 10,
+        "up_mean": 4.84,
+        "up_median": 4.68,
+        "median_dd": -2.39
+      },
+      "episode_dates": [
+        "2014-06-24",
+        "2023-01-31",
+        "2023-06-20",
+        "2023-07-25",
+        "2024-01-02",
+        "2024-01-23",
+        "2024-02-20",
+        "2024-03-12",
+        "2025-01-21",
+        "2025-07-08",
+        "2025-08-12",
+        "2025-12-02",
+        "2025-12-23",
+        "2026-04-14",
+        "2026-05-26",
+        "2026-10-06"
+      ],
+      "low_n": false,
+      "subperiods": {
+        "pre_May2023": {
+          "n": 2,
+          "mean_excess": -1.38
+        },
+        "post_May2023": {
+          "n": 13,
+          "mean_excess": -0.86
+        },
+        "2009_2017": {
+          "n": 1,
+          "mean_excess": -0.29
+        },
+        "2018_2026": {
+          "n": 14,
+          "mean_excess": -0.98
+        }
+      },
+      "neighbours": [
+        {
+          "spec": {
+            "fm_max": 2.5,
+            "rm_min": 50
+          },
+          "n_episodes": 10,
+          "excess_hit": 30.0,
+          "mean_excess": -1.2,
+          "similar": true
+        },
+        {
+          "spec": {
+            "fm_max": 7.5,
+            "rm_min": 50
+          },
+          "n_episodes": 16,
+          "excess_hit": 46.7,
+          "mean_excess": -0.39,
+          "similar": true
+        }
+      ],
+      "rules": {
+        "a": true,
+        "b": false,
+        "c": false,
+        "d": true,
+        "e": false
+      },
+      "pass": false,
+      "separate_events_top3": false
+    },
+    "SQ_FM<=10_&_RM>median (check)": {
+      "n_episodes": 21,
+      "n_weeks": 96,
+      "4w": {
+        "n": 21,
+        "mean": 1.02,
+        "median": 1.15,
+        "mean_excess": -0.04,
+        "median_excess": 0.09,
+        "excess_hit": 52.4,
+        "down_n": 8,
+        "down_mean": -2.75,
+        "down_median": -2.17,
+        "up_n": 13,
+        "up_mean": 3.33,
+        "up_median": 3.25,
+        "median_dd": -1.55
+      },
+      "8w": {
+        "n": 20,
+        "mean": 1.96,
+        "median": 1.53,
+        "mean_excess": -0.22,
+        "median_excess": -0.64,
+        "excess_hit": 45.0,
+        "down_n": 8,
+        "down_mean": -3.12,
+        "down_median": -2.29,
+        "up_n": 12,
+        "up_mean": 5.34,
+        "up_median": 4.26,
+        "median_dd": -2.51
+      },
+      "12w": {
+        "n": 19,
+        "mean": 2.84,
+        "median": 3.24,
+        "mean_excess": -0.33,
+        "median_excess": 0.06,
+        "excess_hit": 52.6,
+        "down_n": 5,
+        "down_mean": -5.37,
+        "down_median": -4.65,
+        "up_n": 14,
+        "up_mean": 5.78,
+        "up_median": 4.35,
+        "median_dd": -3.0
+      },
+      "episode_dates": [
+        "2014-06-24",
+        "2023-01-31",
+        "2023-06-20",
+        "2023-07-18",
+        "2023-08-29",
+        "2023-09-19",
+        "2023-12-05",
+        "2023-12-26",
+        "2024-01-23",
+        "2024-06-04",
+        "2024-07-09",
+        "2024-08-20",
+        "2024-09-24",
+        "2024-12-24",
+        "2025-01-21",
+        "2025-07-01",
+        "2025-12-23",
+        "2026-03-24",
+        "2026-04-14",
+        "2026-09-08",
+        "2026-09-22"
+      ],
+      "low_n": false,
+      "subperiods": {
+        "pre_May2023": {
+          "n": 2,
+          "mean_excess": -1.38
+        },
+        "post_May2023": {
+          "n": 18,
+          "mean_excess": -0.09
+        },
+        "2009_2017": {
+          "n": 1,
+          "mean_excess": -0.29
+        },
+        "2018_2026": {
+          "n": 19,
+          "mean_excess": -0.21
+        }
+      },
+      "neighbours": [
+        {
+          "spec": {
+            "fm_max": 7.5,
+            "rm_min": 50
+          },
+          "n_episodes": 16,
+          "excess_hit": 46.7,
+          "mean_excess": -0.39,
+          "similar": true
+        },
+        {
+          "spec": {
+            "fm_max": 12.5,
+            "rm_min": 50
+          },
+          "n_episodes": 23,
+          "excess_hit": 54.5,
+          "mean_excess": 0.3,
+          "similar": false
+        }
+      ],
+      "rules": {
+        "a": true,
+        "b": false,
+        "c": false,
+        "d": false,
+        "e": false
+      },
+      "pass": false,
+      "separate_events_top3": false
+    },
+    "LE_RM<=10_&_FM>=90": {
+      "n_episodes": 10,
+      "n_weeks": 20,
+      "4w": {
+        "n": 10,
+        "mean": 0.09,
+        "median": 0.48,
+        "mean_excess": -0.96,
+        "median_excess": -0.58,
+        "excess_hit": 70.0,
+        "down_n": 4,
+        "down_mean": -6.66,
+        "down_median": -7.05,
+        "up_n": 6,
+        "up_mean": 4.6,
+        "up_median": 1.07,
+        "median_dd": -3.35
+      },
+      "8w": {
+        "n": 10,
+        "mean": 2.63,
+        "median": 1.24,
+        "mean_excess": 0.45,
+        "median_excess": -0.94,
+        "excess_hit": 60.0,
+        "down_n": 3,
+        "down_mean": -5.69,
+        "down_median": -5.52,
+        "up_n": 7,
+        "up_mean": 6.19,
+        "up_median": 2.42,
+        "median_dd": -6.5
+      },
+      "12w": {
+        "n": 10,
+        "mean": 6.86,
+        "median": 4.14,
+        "mean_excess": 3.68,
+        "median_excess": 0.97,
+        "excess_hit": 40.0,
+        "down_n": 0,
+        "down_mean": null,
+        "down_median": null,
+        "up_n": 10,
+        "up_mean": 6.86,
+        "up_median": 4.14,
+        "median_dd": -6.5
+      },
+      "episode_dates": [
+        "2013-12-17",
+        "2014-12-16",
+        "2015-12-15",
+        "2017-01-03",
+        "2018-05-08",
+        "2018-10-23",
+        "2018-11-20",
+        "2018-12-11",
+        "2020-03-17",
+        "2022-05-10"
+      ],
+      "low_n": false,
+      "subperiods": {
+        "pre_May2023": {
+          "n": 10,
+          "mean_excess": -0.96
+        },
+        "post_May2023": {
+          "n": 0,
+          "mean_excess": null
+        },
+        "2009_2017": {
+          "n": 4,
+          "mean_excess": -2.8
+        },
+        "2018_2026": {
+          "n": 6,
+          "mean_excess": 0.27
+        }
+      },
+      "neighbours": [
+        {
+          "spec": {
+            "rm_max": 5,
+            "fm_min": 90
+          },
+          "n_episodes": 5,
+          "excess_hit": 60.0,
+          "mean_excess": 2.44,
+          "similar": false
+        },
+        {
+          "spec": {
+            "rm_max": 15,
+            "fm_min": 90
+          },
+          "n_episodes": 13,
+          "excess_hit": 46.2,
+          "mean_excess": -0.11,
+          "similar": false
+        },
+        {
+          "spec": {
+            "rm_max": 10,
+            "fm_min": 85
+          },
+          "n_episodes": 11,
+          "excess_hit": 54.5,
+          "mean_excess": 0.85,
+          "similar": false
+        },
+        {
+          "spec": {
+            "rm_max": 10,
+            "fm_min": 95
+          },
+          "n_episodes": 7,
+          "excess_hit": 57.1,
+          "mean_excess": 1.32,
+          "similar": false
+        }
+      ],
+      "rules": {
+        "a": true,
+        "b": true,
+        "c": false,
+        "d": false,
+        "e": true
+      },
+      "pass": false,
+      "separate_events_top3": true
+    },
+    "LE_RM<=10_&_FM>=80": {
+      "n_episodes": 15,
+      "n_weeks": 31,
+      "4w": {
+        "n": 15,
+        "mean": 1.52,
+        "median": 1.46,
+        "mean_excess": 0.47,
+        "median_excess": 0.41,
+        "excess_hit": 46.7,
+        "down_n": 4,
+        "down_mean": -5.34,
+        "down_median": -6.1,
+        "up_n": 11,
+        "up_mean": 4.01,
+        "up_median": 1.79,
+        "median_dd": -1.39
+      },
+      "8w": {
+        "n": 15,
+        "mean": 3.95,
+        "median": 2.42,
+        "mean_excess": 1.77,
+        "median_excess": 0.25,
+        "excess_hit": 46.7,
+        "down_n": 4,
+        "down_mean": -5.05,
+        "down_median": -4.95,
+        "up_n": 11,
+        "up_mean": 7.22,
+        "up_median": 5.12,
+        "median_dd": -3.14
+      },
+      "12w": {
+        "n": 15,
+        "mean": 6.62,
+        "median": 4.79,
+        "mean_excess": 3.45,
+        "median_excess": 1.62,
+        "excess_hit": 33.3,
+        "down_n": 0,
+        "down_mean": null,
+        "down_median": null,
+        "up_n": 15,
+        "up_mean": 6.62,
+        "up_median": 4.79,
+        "median_dd": -3.14
+      },
+      "episode_dates": [
+        "2010-12-14",
+        "2013-12-17",
+        "2014-12-16",
+        "2015-08-25",
+        "2015-12-15",
+        "2016-04-26",
+        "2016-11-08",
+        "2016-12-06",
+        "2016-12-27",
+        "2018-05-08",
+        "2018-10-23",
+        "2018-12-11",
+        "2020-03-17",
+        "2020-04-07",
+        "2022-05-10"
+      ],
+      "low_n": false,
+      "subperiods": {
+        "pre_May2023": {
+          "n": 15,
+          "mean_excess": 0.47
+        },
+        "post_May2023": {
+          "n": 0,
+          "mean_excess": null
+        },
+        "2009_2017": {
+          "n": 9,
+          "mean_excess": -1.15
+        },
+        "2018_2026": {
+          "n": 6,
+          "mean_excess": 2.89
+        }
+      },
+      "neighbours": [
+        {
+          "spec": {
+            "rm_max": 5,
+            "fm_min": 80
+          },
+          "n_episodes": 9,
+          "excess_hit": 55.6,
+          "mean_excess": 0.99,
+          "similar": true
+        },
+        {
+          "spec": {
+            "rm_max": 15,
+            "fm_min": 80
+          },
+          "n_episodes": 19,
+          "excess_hit": 31.6,
+          "mean_excess": -0.23,
+          "similar": false
+        },
+        {
+          "spec": {
+            "rm_max": 10,
+            "fm_min": 75
+          },
+          "n_episodes": 19,
+          "excess_hit": 42.1,
+          "mean_excess": 0.9,
+          "similar": true
+        },
+        {
+          "spec": {
+            "rm_max": 10,
+            "fm_min": 85
+          },
+          "n_episodes": 11,
+          "excess_hit": 54.5,
+          "mean_excess": 0.85,
+          "similar": true
+        }
+      ],
+      "rules": {
+        "a": true,
+        "b": false,
+        "c": false,
+        "d": false,
+        "e": false
+      },
+      "pass": false,
+      "separate_events_top3": true
+    },
+    "LE_RM<=20_&_FM>=90": {
+      "n_episodes": 15,
+      "n_weeks": 42,
+      "4w": {
+        "n": 15,
+        "mean": 0.48,
+        "median": 0.64,
+        "mean_excess": -0.57,
+        "median_excess": -0.42,
+        "excess_hit": 60.0,
+        "down_n": 7,
+        "down_mean": -4.46,
+        "down_median": -2.7,
+        "up_n": 8,
+        "up_mean": 4.8,
+        "up_median": 1.81,
+        "median_dd": -2.93
+      },
+      "8w": {
+        "n": 15,
+        "mean": 1.33,
+        "median": 1.13,
+        "mean_excess": -0.85,
+        "median_excess": -1.04,
+        "excess_hit": 66.7,
+        "down_n": 6,
+        "down_mean": -5.21,
+        "down_median": -5.29,
+        "up_n": 9,
+        "up_mean": 5.69,
+        "up_median": 2.97,
+        "median_dd": -4.2
+      },
+      "12w": {
+        "n": 15,
+        "mean": 3.37,
+        "median": 2.39,
+        "mean_excess": 0.2,
+        "median_excess": -0.78,
+        "excess_hit": 66.7,
+        "down_n": 4,
+        "down_mean": -3.86,
+        "down_median": -3.69,
+        "up_n": 11,
+        "up_mean": 6.0,
+        "up_median": 2.95,
+        "median_dd": -6.18
+      },
+      "episode_dates": [
+        "2013-12-17",
+        "2014-12-16",
+        "2015-12-15",
+        "2017-01-03",
+        "2017-03-07",
+        "2017-11-21",
+        "2018-03-13",
+        "2018-03-27",
+        "2018-07-31",
+        "2018-10-16",
+        "2018-11-20",
+        "2020-03-17",
+        "2022-03-08",
+        "2022-04-26",
+        "2022-05-10"
+      ],
+      "low_n": false,
+      "subperiods": {
+        "pre_May2023": {
+          "n": 15,
+          "mean_excess": -0.57
+        },
+        "post_May2023": {
+          "n": 0,
+          "mean_excess": null
+        },
+        "2009_2017": {
+          "n": 6,
+          "mean_excess": -1.82
+        },
+        "2018_2026": {
+          "n": 9,
+          "mean_excess": 0.26
+        }
+      },
+      "neighbours": [
+        {
+          "spec": {
+            "rm_max": 15,
+            "fm_min": 90
+          },
+          "n_episodes": 13,
+          "excess_hit": 46.2,
+          "mean_excess": -0.11,
+          "similar": true
+        },
+        {
+          "spec": {
+            "rm_max": 25,
+            "fm_min": 90
+          },
+          "n_episodes": 20,
+          "excess_hit": 55.0,
+          "mean_excess": -1.48,
+          "similar": true
+        },
+        {
+          "spec": {
+            "rm_max": 20,
+            "fm_min": 85
+          },
+          "n_episodes": 16,
+          "excess_hit": 50.0,
+          "mean_excess": -0.77,
+          "similar": true
+        },
+        {
+          "spec": {
+            "rm_max": 20,
+            "fm_min": 95
+          },
+          "n_episodes": 9,
+          "excess_hit": 55.6,
+          "mean_excess": 1.32,
+          "similar": false
+        }
+      ],
+      "rules": {
+        "a": true,
+        "b": false,
+        "c": false,
+        "d": false,
+        "e": true
+      },
+      "pass": false,
+      "separate_events_top3": true
+    },
+    "LE_RM<=20_&_FM>=80": {
+      "n_episodes": 21,
+      "n_weeks": 76,
+      "4w": {
+        "n": 21,
+        "mean": 0.83,
+        "median": 1.61,
+        "mean_excess": -0.22,
+        "median_excess": 0.56,
+        "excess_hit": 42.9,
+        "down_n": 7,
+        "down_mean": -2.86,
+        "down_median": -1.86,
+        "up_n": 14,
+        "up_mean": 2.68,
+        "up_median": 1.84,
+        "median_dd": -1.22
+      },
+      "8w": {
+        "n": 21,
+        "mean": 1.65,
+        "median": 1.45,
+        "mean_excess": -0.52,
+        "median_excess": -0.72,
+        "excess_hit": 57.1,
+        "down_n": 7,
+        "down_mean": -4.55,
+        "down_median": -4.37,
+        "up_n": 14,
+        "up_mean": 4.75,
+        "up_median": 4.63,
+        "median_dd": -2.23
+      },
+      "12w": {
+        "n": 21,
+        "mean": 3.93,
+        "median": 3.51,
+        "mean_excess": 0.76,
+        "median_excess": 0.34,
+        "excess_hit": 47.6,
+        "down_n": 3,
+        "down_mean": -2.81,
+        "down_median": -2.62,
+        "up_n": 18,
+        "up_mean": 5.05,
+        "up_median": 3.94,
+        "median_dd": -2.23
+      },
+      "episode_dates": [
+        "2010-12-14",
+        "2012-12-11",
+        "2013-12-03",
+        "2014-12-16",
+        "2015-08-25",
+        "2015-12-15",
+        "2016-04-26",
+        "2016-11-08",
+        "2016-12-06",
+        "2016-12-27",
+        "2017-02-21",
+        "2017-05-09",
+        "2017-05-30",
+        "2017-11-21",
+        "2018-03-13",
+        "2018-03-27",
+        "2018-10-16",
+        "2020-03-10",
+        "2020-04-21",
+        "2022-03-08",
+        "2022-04-26"
+      ],
+      "low_n": false,
+      "subperiods": {
+        "pre_May2023": {
+          "n": 21,
+          "mean_excess": -0.22
+        },
+        "post_May2023": {
+          "n": 0,
+          "mean_excess": null
+        },
+        "2009_2017": {
+          "n": 14,
+          "mean_excess": -0.57
+        },
+        "2018_2026": {
+          "n": 7,
+          "mean_excess": 0.48
+        }
+      },
+      "neighbours": [
+        {
+          "spec": {
+            "rm_max": 15,
+            "fm_min": 80
+          },
+          "n_episodes": 19,
+          "excess_hit": 31.6,
+          "mean_excess": -0.23,
+          "similar": true
+        },
+        {
+          "spec": {
+            "rm_max": 25,
+            "fm_min": 80
+          },
+          "n_episodes": 28,
+          "excess_hit": 39.3,
+          "mean_excess": -0.81,
+          "similar": true
+        },
+        {
+          "spec": {
+            "rm_max": 20,
+            "fm_min": 75
+          },
+          "n_episodes": 27,
+          "excess_hit": 37.0,
+          "mean_excess": 0.35,
+          "similar": false
+        },
+        {
+          "spec": {
+            "rm_max": 20,
+            "fm_min": 85
+          },
+          "n_episodes": 16,
+          "excess_hit": 50.0,
+          "mean_excess": -0.77,
+          "similar": true
+        }
+      ],
+      "rules": {
+        "a": true,
+        "b": false,
+        "c": false,
+        "d": false,
+        "e": false
+      },
+      "pass": false,
+      "separate_events_top3": true
+    }
+  },
+  "sensitivity_whole_sample_rank": {
+    "SQ_FM<=5": {
+      "n_episodes": 12,
+      "n_weeks": 53,
+      "4w": {
+        "n": 12,
+        "mean": -0.23,
+        "median": -0.25,
+        "mean_excess": -1.28,
+        "median_excess": -1.3,
+        "excess_hit": 41.7,
+        "down_n": 7,
+        "down_mean": -2.47,
+        "down_median": -1.84,
+        "up_n": 5,
+        "up_mean": 2.91,
+        "up_median": 3.11,
+        "median_dd": -1.96
+      },
+      "8w": {
+        "n": 11,
+        "mean": 0.31,
+        "median": 0.18,
+        "mean_excess": -1.87,
+        "median_excess": -1.99,
+        "excess_hit": 36.4,
+        "down_n": 5,
+        "down_mean": -3.69,
+        "down_median": -2.0,
+        "up_n": 6,
+        "up_mean": 3.63,
+        "up_median": 3.89,
+        "median_dd": -2.17
+      },
+      "12w": {
+        "n": 11,
+        "mean": 2.32,
+        "median": 3.53,
+        "mean_excess": -0.86,
+        "median_excess": 0.36,
+        "excess_hit": 54.5,
+        "down_n": 3,
+        "down_mean": -3.76,
+        "down_median": -2.63,
+        "up_n": 8,
+        "up_mean": 4.6,
+        "up_median": 3.89,
+        "median_dd": -2.17
+      },
+      "episode_dates": [
+        "2022-07-26",
+        "2022-11-15",
+        "2023-03-21",
+        "2024-03-19",
+        "2025-08-26",
+        "2025-09-09",
+        "2025-09-23",
+        "2025-12-02",
+        "2026-01-06",
+        "2026-04-14",
+        "2026-05-26",
+        "2026-10-06"
+      ],
+      "low_n": false,
+      "subperiods": {
+        "pre_May2023": {
+          "n": 3,
+          "mean_excess": -4.71
+        },
+        "post_May2023": {
+          "n": 8,
+          "mean_excess": -0.8
+        },
+        "2009_2017": {
+          "n": 0,
+          "mean_excess": null
+        },
+        "2018_2026": {
+          "n": 11,
+          "mean_excess": -1.87
+        }
+      },
+      "neighbours": [
+        {
+          "spec": {
+            "fm_max": 2.5
+          },
+          "n_episodes": 8,
+          "excess_hit": 50.0,
+          "mean_excess": -1.46,
+          "similar": true
+        },
+        {
+          "spec": {
+            "fm_max": 7.5
+          },
+          "n_episodes": 15,
+          "excess_hit": 35.7,
+          "mean_excess": -0.83,
+          "similar": true
+        }
+      ],
+      "rules": {
+        "a": true,
+        "b": false,
+        "c": false,
+        "d": true,
+        "e": false
+      },
+      "pass": false,
+      "separate_events_top3": true
+    },
+    "SQ_FM<=10": {
+      "n_episodes": 20,
+      "n_weeks": 104,
+      "4w": {
+        "n": 20,
+        "mean": 1.69,
+        "median": 2.05,
+        "mean_excess": 0.64,
+        "median_excess": 0.99,
+        "excess_hit": 60.0,
+        "down_n": 7,
+        "down_mean": -2.83,
+        "down_median": -1.93,
+        "up_n": 13,
+        "up_mean": 4.13,
+        "up_median": 3.48,
+        "median_dd": -0.95
+      },
+      "8w": {
+        "n": 19,
+        "mean": 1.2,
+        "median": 0.23,
+        "mean_excess": -0.97,
+        "median_excess": -1.94,
+        "excess_hit": 36.8,
+        "down_n": 9,
+        "down_mean": -3.5,
+        "down_median": -1.68,
+        "up_n": 10,
+        "up_mean": 5.44,
+        "up_median": 4.44,
+        "median_dd": -2.23
+      },
+      "12w": {
+        "n": 18,
+        "mean": 1.86,
+        "median": 4.1,
+        "mean_excess": -1.32,
+        "median_excess": 0.93,
+        "excess_hit": 55.6,
+        "down_n": 6,
+        "down_mean": -7.35,
+        "down_median": -7.09,
+        "up_n": 12,
+        "up_mean": 6.46,
+        "up_median": 4.82,
+        "median_dd": -2.94
+      },
+      "episode_dates": [
+        "2015-10-13",
+        "2022-07-19",
+        "2022-10-18",
+        "2022-11-15",
+        "2023-01-17",
+        "2023-03-21",
+        "2023-07-25",
+        "2024-01-02",
+        "2024-01-30",
+        "2024-02-20",
+        "2024-03-12",
+        "2024-08-20",
+        "2025-01-21",
+        "2025-02-11",
+        "2025-07-08",
+        "2025-12-23",
+        "2026-03-24",
+        "2026-04-14",
+        "2026-09-08",
+        "2026-09-22"
+      ],
+      "low_n": false,
+      "subperiods": {
+        "pre_May2023": {
+          "n": 6,
+          "mean_excess": -1.67
+        },
+        "post_May2023": {
+          "n": 13,
+          "mean_excess": -0.64
+        },
+        "2009_2017": {
+          "n": 1,
+          "mean_excess": -2.72
+        },
+        "2018_2026": {
+          "n": 18,
+          "mean_excess": -0.87
+        }
+      },
+      "neighbours": [
+        {
+          "spec": {
+            "fm_max": 7.5
+          },
+          "n_episodes": 15,
+          "excess_hit": 35.7,
+          "mean_excess": -0.83,
+          "similar": true
+        },
+        {
+          "spec": {
+            "fm_max": 12.5
+          },
+          "n_episodes": 25,
+          "excess_hit": 45.8,
+          "mean_excess": -0.85,
+          "similar": true
+        },
+        {
+          "spec": {
+            "fm_max": 15
+          },
+          "n_episodes": 26,
+          "excess_hit": 52.0,
+          "mean_excess": 0.03,
+          "similar": false
+        }
+      ],
+      "rules": {
+        "a": true,
+        "b": false,
+        "c": false,
+        "d": false,
+        "e": false
+      },
+      "pass": false,
+      "separate_events_top3": false
+    },
+    "SQ_FM<=5_&_RM>median (check)": {
+      "n_episodes": 9,
+      "n_weeks": 32,
+      "4w": {
+        "n": 9,
+        "mean": -0.16,
+        "median": -0.02,
+        "mean_excess": -1.21,
+        "median_excess": -1.07,
+        "excess_hit": 44.4,
+        "down_n": 5,
+        "down_mean": -2.36,
+        "down_median": -1.84,
+        "up_n": 4,
+        "up_mean": 2.6,
+        "up_median": 2.67,
+        "median_dd": -2.17
+      },
+      "8w": {
+        "n": 8,
+        "mean": 1.37,
+        "median": 0.8,
+        "mean_excess": -0.8,
+        "median_excess": -1.38,
+        "excess_hit": 37.5,
+        "down_n": 3,
+        "down_mean": -1.75,
+        "down_median": -2.0,
+        "up_n": 5,
+        "up_mean": 3.24,
+        "up_median": 2.19,
+        "median_dd": -1.87
+      },
+      "12w": {
+        "n": 8,
+        "mean": 2.56,
+        "median": 3.66,
+        "mean_excess": -0.61,
+        "median_excess": 0.49,
+        "excess_hit": 62.5,
+        "down_n": 2,
+        "down_mean": -1.61,
+        "down_median": -1.61,
+        "up_n": 6,
+        "up_mean": 3.95,
+        "up_median": 3.89,
+        "median_dd": -1.87
+      },
+      "episode_dates": [
+        "2024-03-19",
+        "2025-08-26",
+        "2025-09-09",
+        "2025-09-23",
+        "2025-12-02",
+        "2026-01-06",
+        "2026-04-14",
+        "2026-05-26",
+        "2026-10-06"
+      ],
+      "low_n": false,
+      "subperiods": {
+        "pre_May2023": {
+          "n": 0,
+          "mean_excess": null
+        },
+        "post_May2023": {
+          "n": 8,
+          "mean_excess": -0.8
+        },
+        "2009_2017": {
+          "n": 0,
+          "mean_excess": null
+        },
+        "2018_2026": {
+          "n": 8,
+          "mean_excess": -0.8
+        }
+      },
+      "neighbours": [
+        {
+          "spec": {
+            "fm_max": 2.5,
+            "rm_min": 50
+          },
+          "n_episodes": 3,
+          "excess_hit": 0.0,
+          "mean_excess": -4.12,
+          "similar": false
+        },
+        {
+          "spec": {
+            "fm_max": 7.5,
+            "rm_min": 50
+          },
+          "n_episodes": 9,
+          "excess_hit": 37.5,
+          "mean_excess": -0.4,
+          "similar": true
+        }
+      ],
+      "rules": {
+        "a": true,
+        "b": false,
+        "c": false,
+        "d": false,
+        "e": false
+      },
+      "pass": false,
+      "separate_events_top3": false
+    },
+    "SQ_FM<=10_&_RM>median (check)": {
+      "n_episodes": 14,
+      "n_weeks": 68,
+      "4w": {
+        "n": 14,
+        "mean": 1.35,
+        "median": 1.75,
+        "mean_excess": 0.29,
+        "median_excess": 0.7,
+        "excess_hit": 57.1,
+        "down_n": 5,
+        "down_mean": -3.12,
+        "down_median": -1.93,
+        "up_n": 9,
+        "up_mean": 3.83,
+        "up_median": 2.86,
+        "median_dd": -1.23
+      },
+      "8w": {
+        "n": 13,
+        "mean": 1.53,
+        "median": 2.04,
+        "mean_excess": -0.64,
+        "median_excess": -0.13,
+        "excess_hit": 46.2,
+        "down_n": 5,
+        "down_mean": -5.44,
+        "down_median": -5.34,
+        "up_n": 8,
+        "up_mean": 5.89,
+        "up_median": 4.44,
+        "median_dd": -2.39
+      },
+      "12w": {
+        "n": 12,
+        "mean": 2.17,
+        "median": 4.45,
+        "mean_excess": -1.01,
+        "median_excess": 1.28,
+        "excess_hit": 58.3,
+        "down_n": 4,
+        "down_mean": -7.48,
+        "down_median": -6.42,
+        "up_n": 8,
+        "up_mean": 6.99,
+        "up_median": 5.65,
+        "median_dd": -2.66
+      },
+      "episode_dates": [
+        "2023-07-25",
+        "2024-01-02",
+        "2024-01-30",
+        "2024-02-20",
+        "2024-03-12",
+        "2024-08-20",
+        "2025-01-21",
+        "2025-02-11",
+        "2025-07-08",
+        "2025-12-23",
+        "2026-03-24",
+        "2026-04-14",
+        "2026-09-08",
+        "2026-09-22"
+      ],
+      "low_n": false,
+      "subperiods": {
+        "pre_May2023": {
+          "n": 0,
+          "mean_excess": null
+        },
+        "post_May2023": {
+          "n": 13,
+          "mean_excess": -0.64
+        },
+        "2009_2017": {
+          "n": 0,
+          "mean_excess": null
+        },
+        "2018_2026": {
+          "n": 13,
+          "mean_excess": -0.64
+        }
+      },
+      "neighbours": [
+        {
+          "spec": {
+            "fm_max": 7.5,
+            "rm_min": 50
+          },
+          "n_episodes": 9,
+          "excess_hit": 37.5,
+          "mean_excess": -0.4,
+          "similar": true
+        },
+        {
+          "spec": {
+            "fm_max": 12.5,
+            "rm_min": 50
+          },
+          "n_episodes": 19,
+          "excess_hit": 44.4,
+          "mean_excess": -1.05,
+          "similar": true
+        }
+      ],
+      "rules": {
+        "a": true,
+        "b": false,
+        "c": false,
+        "d": true,
+        "e": false
+      },
+      "pass": false,
+      "separate_events_top3": false
+    },
+    "LE_RM<=10_&_FM>=90": {
+      "n_episodes": 6,
+      "n_weeks": 18,
+      "4w": {
+        "n": 6,
+        "mean": 1.61,
+        "median": 1.27,
+        "mean_excess": 0.56,
+        "median_excess": 0.22,
+        "excess_hit": 50.0,
+        "down_n": 2,
+        "down_mean": -8.75,
+        "down_median": -8.75,
+        "up_n": 4,
+        "up_mean": 6.8,
+        "up_median": 2.07,
+        "median_dd": -2.16
+      },
+      "8w": {
+        "n": 6,
+        "mean": 3.54,
+        "median": 1.4,
+        "mean_excess": 1.36,
+        "median_excess": -0.78,
+        "excess_hit": 50.0,
+        "down_n": 2,
+        "down_mean": -6.35,
+        "down_median": -6.35,
+        "up_n": 4,
+        "up_mean": 8.48,
+        "up_median": 2.69,
+        "median_dd": -5.9
+      },
+      "12w": {
+        "n": 6,
+        "mean": 7.38,
+        "median": 4.71,
+        "mean_excess": 4.21,
+        "median_excess": 1.54,
+        "excess_hit": 33.3,
+        "down_n": 1,
+        "down_mean": -7.01,
+        "down_median": -7.01,
+        "up_n": 5,
+        "up_mean": 10.26,
+        "up_median": 4.79,
+        "median_dd": -7.94
+      },
+      "episode_dates": [
+        "2018-05-08",
+        "2018-07-31",
+        "2018-10-23",
+        "2018-11-20",
+        "2020-03-17",
+        "2022-05-10"
+      ],
+      "low_n": true,
+      "subperiods": {
+        "pre_May2023": {
+          "n": 6,
+          "mean_excess": 0.56
+        },
+        "post_May2023": {
+          "n": 0,
+          "mean_excess": null
+        },
+        "2009_2017": {
+          "n": 0,
+          "mean_excess": null
+        },
+        "2018_2026": {
+          "n": 6,
+          "mean_excess": 0.56
+        }
+      },
+      "neighbours": [
+        {
+          "spec": {
+            "rm_max": 5,
+            "fm_min": 90
+          },
+          "n_episodes": 4,
+          "excess_hit": 50.0,
+          "mean_excess": 5.25,
+          "similar": true
+        },
+        {
+          "spec": {
+            "rm_max": 15,
+            "fm_min": 90
+          },
+          "n_episodes": 9,
+          "excess_hit": 44.4,
+          "mean_excess": -1.66,
+          "similar": false
+        },
+        {
+          "spec": {
+            "rm_max": 10,
+            "fm_min": 85
+          },
+          "n_episodes": 8,
+          "excess_hit": 50.0,
+          "mean_excess": 0.84,
+          "similar": true
+        },
+        {
+          "spec": {
+            "rm_max": 10,
+            "fm_min": 95
+          },
+          "n_episodes": 5,
+          "excess_hit": 40.0,
+          "mean_excess": 2.6,
+          "similar": true
+        }
+      ],
+      "rules": {
+        "a": true,
+        "b": false,
+        "c": false,
+        "d": false,
+        "e": true
+      },
+      "pass": false,
+      "separate_events_top3": false
+    },
+    "LE_RM<=10_&_FM>=80": {
+      "n_episodes": 9,
+      "n_weeks": 26,
+      "4w": {
+        "n": 9,
+        "mean": 2.15,
+        "median": 1.36,
+        "mean_excess": 1.1,
+        "median_excess": 0.3,
+        "excess_hit": 44.4,
+        "down_n": 2,
+        "down_mean": -7.05,
+        "down_median": -7.05,
+        "up_n": 7,
+        "up_mean": 4.79,
+        "up_median": 1.99,
+        "median_dd": -0.98
+      },
+      "8w": {
+        "n": 9,
+        "mean": 2.46,
+        "median": 2.42,
+        "mean_excess": 0.28,
+        "median_excess": 0.25,
+        "excess_hit": 44.4,
+        "down_n": 4,
+        "down_mean": -5.14,
+        "down_median": -4.95,
+        "up_n": 5,
+        "up_mean": 8.54,
+        "up_median": 4.01,
+        "median_dd": -2.93
+      },
+      "12w": {
+        "n": 9,
+        "mean": 5.1,
+        "median": 3.65,
+        "mean_excess": 1.92,
+        "median_excess": 0.48,
+        "excess_hit": 44.4,
+        "down_n": 2,
+        "down_mean": -5.68,
+        "down_median": -5.68,
+        "up_n": 7,
+        "up_mean": 8.18,
+        "up_median": 4.63,
+        "median_dd": -7.01
+      },
+      "episode_dates": [
+        "2015-12-15",
+        "2016-11-08",
+        "2017-01-03",
+        "2018-05-08",
+        "2018-07-31",
+        "2018-08-14",
+        "2018-10-23",
+        "2020-03-17",
+        "2022-05-10"
+      ],
+      "low_n": false,
+      "subperiods": {
+        "pre_May2023": {
+          "n": 9,
+          "mean_excess": 1.1
+        },
+        "post_May2023": {
+          "n": 0,
+          "mean_excess": null
+        },
+        "2009_2017": {
+          "n": 3,
+          "mean_excess": -1.83
+        },
+        "2018_2026": {
+          "n": 6,
+          "mean_excess": 2.57
+        }
+      },
+      "neighbours": [
+        {
+          "spec": {
+            "rm_max": 5,
+            "fm_min": 80
+          },
+          "n_episodes": 6,
+          "excess_hit": 50.0,
+          "mean_excess": 2.64,
+          "similar": true
+        },
+        {
+          "spec": {
+            "rm_max": 15,
+            "fm_min": 80
+          },
+          "n_episodes": 13,
+          "excess_hit": 38.5,
+          "mean_excess": -0.23,
+          "similar": false
+        },
+        {
+          "spec": {
+            "rm_max": 10,
+            "fm_min": 75
+          },
+          "n_episodes": 11,
+          "excess_hit": 45.5,
+          "mean_excess": 1.42,
+          "similar": true
+        },
+        {
+          "spec": {
+            "rm_max": 10,
+            "fm_min": 85
+          },
+          "n_episodes": 8,
+          "excess_hit": 50.0,
+          "mean_excess": 0.84,
+          "similar": true
+        }
+      ],
+      "rules": {
+        "a": true,
+        "b": false,
+        "c": false,
+        "d": false,
+        "e": false
+      },
+      "pass": false,
+      "separate_events_top3": true
+    },
+    "LE_RM<=20_&_FM>=90": {
+      "n_episodes": 9,
+      "n_weeks": 36,
+      "4w": {
+        "n": 9,
+        "mean": -2.47,
+        "median": 0.64,
+        "mean_excess": -3.53,
+        "median_excess": -0.42,
+        "excess_hit": 55.6,
+        "down_n": 4,
+        "down_mean": -8.73,
+        "down_median": -8.75,
+        "up_n": 5,
+        "up_mean": 2.53,
+        "up_median": 2.15,
+        "median_dd": -4.57
+      },
+      "8w": {
+        "n": 9,
+        "mean": -2.43,
+        "median": -4.01,
+        "mean_excess": -4.6,
+        "median_excess": -6.18,
+        "excess_hit": 77.8,
+        "down_n": 5,
+        "down_mean": -5.88,
+        "down_median": -5.52,
+        "up_n": 4,
+        "up_mean": 1.88,
+        "up_median": 2.05,
+        "median_dd": -8.02
+      },
+      "12w": {
+        "n": 9,
+        "mean": 0.18,
+        "median": 2.89,
+        "mean_excess": -3.0,
+        "median_excess": -0.29,
+        "excess_hit": 55.6,
+        "down_n": 4,
+        "down_mean": -4.73,
+        "down_median": -4.65,
+        "up_n": 5,
+        "up_mean": 4.11,
+        "up_median": 3.65,
+        "median_dd": -9.89
+      },
+      "episode_dates": [
+        "2017-12-05",
+        "2018-03-27",
+        "2018-07-31",
+        "2018-10-16",
+        "2018-11-20",
+        "2020-03-03",
+        "2022-03-01",
+        "2022-04-26",
+        "2022-05-10"
+      ],
+      "low_n": false,
+      "subperiods": {
+        "pre_May2023": {
+          "n": 9,
+          "mean_excess": -3.53
+        },
+        "post_May2023": {
+          "n": 0,
+          "mean_excess": null
+        },
+        "2009_2017": {
+          "n": 1,
+          "mean_excess": 2.71
+        },
+        "2018_2026": {
+          "n": 8,
+          "mean_excess": -4.31
+        }
+      },
+      "neighbours": [
+        {
+          "spec": {
+            "rm_max": 15,
+            "fm_min": 90
+          },
+          "n_episodes": 9,
+          "excess_hit": 44.4,
+          "mean_excess": -1.66,
+          "similar": true
+        },
+        {
+          "spec": {
+            "rm_max": 25,
+            "fm_min": 90
+          },
+          "n_episodes": 14,
+          "excess_hit": 64.3,
+          "mean_excess": -3.09,
+          "similar": true
+        },
+        {
+          "spec": {
+            "rm_max": 20,
+            "fm_min": 85
+          },
+          "n_episodes": 10,
+          "excess_hit": 60.0,
+          "mean_excess": -2.33,
+          "similar": true
+        },
+        {
+          "spec": {
+            "rm_max": 20,
+            "fm_min": 95
+          },
+          "n_episodes": 8,
+          "excess_hit": 50.0,
+          "mean_excess": 1.9,
+          "similar": false
+        }
+      ],
+      "rules": {
+        "a": true,
+        "b": false,
+        "c": false,
+        "d": false,
+        "e": true
+      },
+      "pass": false,
+      "separate_events_top3": true
+    },
+    "LE_RM<=20_&_FM>=80": {
+      "n_episodes": 14,
+      "n_weeks": 61,
+      "4w": {
+        "n": 14,
+        "mean": 0.14,
+        "median": 1.08,
+        "mean_excess": -0.92,
+        "median_excess": 0.03,
+        "excess_hit": 42.9,
+        "down_n": 4,
+        "down_mean": -6.36,
+        "down_median": -4.21,
+        "up_n": 10,
+        "up_mean": 2.73,
+        "up_median": 2.59,
+        "median_dd": -1.24
+      },
+      "8w": {
+        "n": 14,
+        "mean": 1.08,
+        "median": 2.2,
+        "mean_excess": -1.09,
+        "median_excess": 0.02,
+        "excess_hit": 50.0,
+        "down_n": 5,
+        "down_mean": -5.65,
+        "down_median": -4.37,
+        "up_n": 9,
+        "up_mean": 4.82,
+        "up_median": 4.68,
+        "median_dd": -1.51
+      },
+      "12w": {
+        "n": 14,
+        "mean": 3.08,
+        "median": 2.74,
+        "mean_excess": -0.1,
+        "median_excess": -0.43,
+        "excess_hit": 57.1,
+        "down_n": 3,
+        "down_mean": -3.98,
+        "down_median": -4.54,
+        "up_n": 11,
+        "up_mean": 5.0,
+        "up_median": 3.65,
+        "median_dd": -1.51
+      },
+      "episode_dates": [
+        "2012-01-03",
+        "2015-12-15",
+        "2016-11-08",
+        "2017-01-03",
+        "2017-03-07",
+        "2017-06-13",
+        "2017-11-21",
+        "2018-03-27",
+        "2018-10-16",
+        "2019-02-12",
+        "2020-03-03",
+        "2020-04-21",
+        "2022-03-01",
+        "2022-04-26"
+      ],
+      "low_n": false,
+      "subperiods": {
+        "pre_May2023": {
+          "n": 14,
+          "mean_excess": -0.92
+        },
+        "post_May2023": {
+          "n": 0,
+          "mean_excess": null
+        },
+        "2009_2017": {
+          "n": 7,
+          "mean_excess": -0.15
+        },
+        "2018_2026": {
+          "n": 7,
+          "mean_excess": -1.68
+        }
+      },
+      "neighbours": [
+        {
+          "spec": {
+            "rm_max": 15,
+            "fm_min": 80
+          },
+          "n_episodes": 13,
+          "excess_hit": 38.5,
+          "mean_excess": -0.23,
+          "similar": true
+        },
+        {
+          "spec": {
+            "rm_max": 25,
+            "fm_min": 80
+          },
+          "n_episodes": 22,
+          "excess_hit": 45.5,
+          "mean_excess": -0.72,
+          "similar": true
+        },
+        {
+          "spec": {
+            "rm_max": 20,
+            "fm_min": 75
+          },
+          "n_episodes": 17,
+          "excess_hit": 52.9,
+          "mean_excess": -1.02,
+          "similar": true
+        },
+        {
+          "spec": {
+            "rm_max": 20,
+            "fm_min": 85
+          },
+          "n_episodes": 10,
+          "excess_hit": 60.0,
+          "mean_excess": -2.33,
+          "similar": false
+        }
+      ],
+      "rules": {
+        "a": true,
+        "b": false,
+        "c": false,
+        "d": false,
+        "e": false
+      },
+      "pass": false,
+      "separate_events_top3": true
+    }
+  },
+  "occupancy": {
+    "2009-2017": {
+      "fm_pct_mean": 50.1,
+      "rm_pct_mean": 21.0,
+      "weeks_fm<=10": 33,
+      "weeks_fm>=80": 70,
+      "weeks_rm<=20": 219,
+      "weeks": 448
+    },
+    "2018-2023-04": {
+      "fm_pct_mean": 62.3,
+      "rm_pct_mean": 38.2,
+      "weeks_fm<=10": 36,
+      "weeks_fm>=80": 107,
+      "weeks_rm<=20": 86,
+      "weeks": 278
+    },
+    "2023-05-2026": {
+      "fm_pct_mean": 13.1,
+      "rm_pct_mean": 89.2,
+      "weeks_fm<=10": 99,
+      "weeks_fm>=80": 0,
+      "weeks_rm<=20": 0,
+      "weeks": 180
+    }
+  },
+  "current": {
+    "position_date": "2026-10-06",
+    "fm_oi": -0.2133,
+    "rm_oi": 0.4664,
+    "fm_pct_full": 2.5,
+    "rm_pct_full": 94.6
+  },
+  "sample": {
+    "analysis_start": "2009-06-02",
+    "last_position": "2026-10-06",
+    "weeks": 906,
+    "raw_start": "2006-06-13"
+  }
+}

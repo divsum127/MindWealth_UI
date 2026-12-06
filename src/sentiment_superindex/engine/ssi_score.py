@@ -46,12 +46,24 @@ def build_ssi_history(start: str = "2015-01-01", *, force: bool = False) -> pd.S
     return out
 
 
-def compute_ssi_at_date(as_of: str | pd.Timestamp) -> tuple[float, float | None, dict[str, Any]]:
+def compute_ssi_at_date(
+    as_of: str | pd.Timestamp,
+    *,
+    superindex: dict[str, Any] | None = None,
+) -> tuple[float, float | None, dict[str, Any]]:
+    """Level, 5y percentile and components for one date.
+
+    ``superindex`` lets a caller that has already built the composite for this date hand it in
+    instead of paying for a second identical ``build_superindex`` call. ``build_positioning_payload``
+    does exactly that, and it is the inner loop of ``scripts/rebuild_ssi_history.py`` -- 3,196
+    dates were each building the composite twice. Passing it in changes no arithmetic; the
+    equivalence is pinned by ``tests/test_ssi_superindex.py``.
+    """
     as_of_ts = pd.Timestamp(as_of)
     cfg = load_config()
     years = cfg.get("ssi_score", {}).get("history_years", 5)
 
-    result = build_superindex(as_of_ts)
+    result = superindex if superindex is not None else build_superindex(as_of_ts)
     level = float(result["ssi_level"])
     components: dict[str, Any] = {"layers": result.get("layers", {})}
     for layer in result.get("layers", {}).values():

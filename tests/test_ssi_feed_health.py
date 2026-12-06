@@ -42,7 +42,7 @@ LAYER2_KEYS = [
     "vix_ratio",
     "pct_above_200dma",
 ]
-LAYER3_KEYS = ["dbmf_beta", "cftc_fm_net", "cftc_rm_net", "gross_net"]
+LAYER3_KEYS = ["rbsa_cta", "cftc_fm_net", "cftc_rm_net", "rm_fm_div"]
 
 
 class TestCoverageGate(unittest.TestCase):
@@ -64,7 +64,7 @@ class TestCoverageGate(unittest.TestCase):
         DBMF at 100% weight and kept its full 0.25 layer weight."""
         weights = {k: 0.25 for k in LAYER3_KEYS}
         components = {k: _component(None) for k in LAYER3_KEYS}
-        components["dbmf_beta"] = _component(1.0)
+        components["rbsa_cta"] = _component(1.0)
         cov = _layer_signal_coverage(LAYER3_KEYS, components, weights, layer_key="layer3")
         self.assertFalse(cov["reliable"])
 

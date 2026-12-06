@@ -1,0 +1,87 @@
+{
+  "prev_week": "2023-04-25",
+  "break_week": "2023-05-02",
+  "restated_FM_Net": {
+    "prev": -468470.6,
+    "break": -457123.2,
+    "ratio": 0.9757777755957365
+  },
+  "restated_RM_Net": {
+    "prev": 586281.3,
+    "break": 594745.9,
+    "ratio": 1.014437779270804
+  },
+  "restated_Open_Interest": {
+    "prev": 2291445.1,
+    "break": 2304633.0,
+    "ratio": 1.0057552764410547
+  },
+  "restated_FM_over_OI": {
+    "prev": -0.20444330086721255,
+    "break": -0.19834967216038302,
+    "ratio": 0.9701940406901012
+  },
+  "restated_RM_over_OI": {
+    "prev": 0.25585657714426585,
+    "break": 0.2580653405553075,
+    "ratio": 1.0086328185723998
+  },
+  "restated_FM_Net_wow_ratio_median_ex_break": 0.9882364352037832,
+  "restated_FM_Net_wow_ratio_p05_p95_ex_break": [
+    0.7493266622945853,
+    1.2523538196378594
+  ],
+  "restated_RM_Net_wow_ratio_median_ex_break": 1.0052699524051967,
+  "restated_RM_Net_wow_ratio_p05_p95_ex_break": [
+    0.909466057595463,
+    1.1430284193059848
+  ],
+  "restated_Open_Interest_wow_ratio_median_ex_break": 1.0061822631066701,
+  "restated_Open_Interest_wow_ratio_p05_p95_ex_break": [
+    0.8334652102562458,
+    1.0995173194084282
+  ],
+  "legacy_FM_Net": {
+    "prev": -95014.0,
+    "break": -457123.0,
+    "ratio": 4.811112046645757
+  },
+  "legacy_RM_Net": {
+    "prev": 116895.0,
+    "break": 594746.0,
+    "ratio": 5.087865178151333
+  },
+  "legacy_Open_Interest": {
+    "prev": 453159.0,
+    "break": 2304633.0,
+    "ratio": 5.085705017444209
+  },
+  "legacy_FM_over_OI": {
+    "prev": -0.2096703364602711,
+    "break": -0.19834958537866984,
+    "ratio": 0.9460069017261945
+  },
+  "legacy_RM_over_OI": {
+    "prev": 0.2579558168325025,
+    "break": 0.2580653839461641,
+    "ratio": 1.0004247514749114
+  },
+  "legacy_FM_Net_wow_ratio_median_ex_break": 0.9904266336608654,
+  "legacy_FM_Net_wow_ratio_p05_p95_ex_break": [
+    0.749325886117854,
+    1.255578081727978
+  ],
+  "legacy_RM_Net_wow_ratio_median_ex_break": 1.0051804135321412,
+  "legacy_RM_Net_wow_ratio_p05_p95_ex_break": [
+    0.9093241719051854,
+    1.1441903237931212
+  ],
+  "legacy_Open_Interest_wow_ratio_median_ex_break": 1.006182435381574,
+  "legacy_Open_Interest_wow_ratio_p05_p95_ex_break": [
+    0.8347871337693602,
+    1.098984809804814
+  ],
+  "restated_csv_last_date": "2026-08-18",
+  "legacy_csv_last_date": "2026-08-18",
+  "local_zip_cache_last_report": "2026-10-06"
+}

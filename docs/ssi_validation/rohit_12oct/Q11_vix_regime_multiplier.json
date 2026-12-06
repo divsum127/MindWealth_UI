@@ -1,0 +1,664 @@
+{
+  "sample": {
+    "start": "2006-06-16",
+    "end": "2026-10-15",
+    "days": 5115
+  },
+  "days_vix>25_pct": 17.2,
+  "days_vix>30_pct": 8.8,
+  "days_vix>35_pct": 4.9,
+  "days_combo_b": 145,
+  "combo_b_spells": [
+    [
+      "2010-07-19",
+      "2010-07-21"
+    ],
+    [
+      "2010-07-22",
+      "2010-07-23"
+    ],
+    [
+      "2011-08-29",
+      "2011-10-03"
+    ],
+    [
+      "2012-06-04",
+      "2012-06-06"
+    ],
+    [
+      "2020-05-04",
+      "2020-06-08"
+    ],
+    [
+      "2020-06-09",
+      "2020-07-21"
+    ],
+    [
+      "2020-07-24",
+      "2020-07-28"
+    ],
+    [
+      "2020-07-29",
+      "2020-07-30"
+    ],
+    [
+      "2020-09-01",
+      "2020-09-14"
+    ],
+    [
+      "2022-07-05",
+      "2022-07-11"
+    ],
+    [
+      "2022-07-12",
+      "2022-07-18"
+    ],
+    [
+      "2022-07-19",
+      "2022-07-20"
+    ],
+    [
+      "2022-08-29",
+      "2022-09-08"
+    ],
+    [
+      "2022-09-14",
+      "2022-10-03"
+    ],
+    [
+      "2022-10-10",
+      "2022-11-07"
+    ],
+    [
+      "2022-11-09",
+      "2022-11-11"
+    ],
+    [
+      "2022-12-13",
+      "2022-12-14"
+    ]
+  ],
+  "variants": {
+    "no multiplier": {
+      "full": {
+        "cagr_pct": 9.36,
+        "total_pct": 514.94,
+        "vol_pct": 19.43,
+        "sharpe": 0.558,
+        "max_dd_pct": -56.78
+      },
+      "non_crisis": {
+        "cagr_pct": 18.61,
+        "total_pct": 1293.35,
+        "vol_pct": 12.88,
+        "sharpe": 1.39,
+        "max_dd_pct": -15.99
+      },
+      "crisis": {
+        "cagr_pct": -15.48,
+        "total_pct": -55.87,
+        "vol_pct": 32.34,
+        "sharpe": -0.358,
+        "max_dd_pct": -66.65
+      },
+      "avg_exposure": 1.0,
+      "days_reduced": 0,
+      "by_crisis": {
+        "GFC 2007-10 -> 2009-06": {
+          "cagr_pct": -26.18,
+          "total_pct": -40.79,
+          "vol_pct": 37.11,
+          "sharpe": -0.632,
+          "max_dd_pct": -56.78
+        },
+        "2011 debt ceiling": {
+          "cagr_pct": -6.41,
+          "total_pct": -6.41,
+          "vol_pct": 31.64,
+          "sharpe": -0.31,
+          "max_dd_pct": -18.27
+        },
+        "2015-16 China/oil": {
+          "cagr_pct": -2.43,
+          "total_pct": -1.52,
+          "vol_pct": 19.4,
+          "sharpe": -0.03,
+          "max_dd_pct": -13.31
+        },
+        "Q4 2018": {
+          "cagr_pct": -7.2,
+          "total_pct": -7.2,
+          "vol_pct": 22.83,
+          "sharpe": -0.869,
+          "max_dd_pct": -19.63
+        },
+        "COVID 2020": {
+          "cagr_pct": 7.27,
+          "total_pct": 3.86,
+          "vol_pct": 44.32,
+          "sharpe": 0.38,
+          "max_dd_pct": -33.92
+        },
+        "2022 bear": {
+          "cagr_pct": -19.51,
+          "total_pct": -19.44,
+          "vol_pct": 24.17,
+          "sharpe": -0.777,
+          "max_dd_pct": -25.43
+        },
+        "Apr 2025 tariffs": {
+          "cagr_pct": 4.17,
+          "total_pct": 4.17,
+          "vol_pct": 34.04,
+          "sharpe": 0.769,
+          "max_dd_pct": -13.74
+        }
+      },
+      "oct_2022": {
+        "cagr_pct": -5.6,
+        "total_pct": -5.6,
+        "vol_pct": 25.39,
+        "sharpe": -0.609,
+        "max_dd_pct": -12.98
+      }
+    },
+    "LIVE 0.95/0.90 (VIX>25/>30)": {
+      "full": {
+        "cagr_pct": 9.16,
+        "total_pct": 492.4,
+        "vol_pct": 18.38,
+        "sharpe": 0.569,
+        "max_dd_pct": -54.37
+      },
+      "non_crisis": {
+        "cagr_pct": 18.32,
+        "total_pct": 1240.73,
+        "vol_pct": 12.73,
+        "sharpe": 1.385,
+        "max_dd_pct": -15.7
+      },
+      "crisis": {
+        "cagr_pct": -15.46,
+        "total_pct": -55.81,
+        "vol_pct": 29.89,
+        "sharpe": -0.412,
+        "max_dd_pct": -65.26
+      },
+      "avg_exposure": 0.987,
+      "days_reduced": 880,
+      "by_crisis": {
+        "GFC 2007-10 -> 2009-06": {
+          "cagr_pct": -25.2,
+          "total_pct": -39.42,
+          "vol_pct": 33.98,
+          "sharpe": -0.684,
+          "max_dd_pct": -54.37
+        },
+        "2011 debt ceiling": {
+          "cagr_pct": -7.09,
+          "total_pct": -7.09,
+          "vol_pct": 29.07,
+          "sharpe": -0.419,
+          "max_dd_pct": -17.45
+        },
+        "2015-16 China/oil": {
+          "cagr_pct": -3.52,
+          "total_pct": -2.21,
+          "vol_pct": 18.96,
+          "sharpe": -0.095,
+          "max_dd_pct": -13.46
+        },
+        "Q4 2018": {
+          "cagr_pct": -7.5,
+          "total_pct": -7.5,
+          "vol_pct": 22.24,
+          "sharpe": -0.94,
+          "max_dd_pct": -19.27
+        },
+        "COVID 2020": {
+          "cagr_pct": 7.28,
+          "total_pct": 3.87,
+          "vol_pct": 40.21,
+          "sharpe": 0.376,
+          "max_dd_pct": -31.54
+        },
+        "2022 bear": {
+          "cagr_pct": -19.73,
+          "total_pct": -19.66,
+          "vol_pct": 23.1,
+          "sharpe": -0.836,
+          "max_dd_pct": -25.23
+        },
+        "Apr 2025 tariffs": {
+          "cagr_pct": 3.98,
+          "total_pct": 3.98,
+          "vol_pct": 31.6,
+          "sharpe": 0.776,
+          "max_dd_pct": -13.04
+        }
+      },
+      "oct_2022": {
+        "cagr_pct": -5.59,
+        "total_pct": -5.59,
+        "vol_pct": 24.19,
+        "sharpe": -0.649,
+        "max_dd_pct": -12.51
+      }
+    },
+    "LIVE + Combo B bypass": {
+      "full": {
+        "cagr_pct": 9.2,
+        "total_pct": 496.65,
+        "vol_pct": 18.45,
+        "sharpe": 0.569,
+        "max_dd_pct": -54.37
+      },
+      "non_crisis": {
+        "cagr_pct": 18.31,
+        "total_pct": 1239.4,
+        "vol_pct": 12.74,
+        "sharpe": 1.384,
+        "max_dd_pct": -15.7
+      },
+      "crisis": {
+        "cagr_pct": -15.31,
+        "total_pct": -55.45,
+        "vol_pct": 30.05,
+        "sharpe": -0.403,
+        "max_dd_pct": -65.41
+      },
+      "avg_exposure": 0.9891,
+      "days_reduced": 736,
+      "by_crisis": {
+        "GFC 2007-10 -> 2009-06": {
+          "cagr_pct": -25.2,
+          "total_pct": -39.42,
+          "vol_pct": 33.98,
+          "sharpe": -0.684,
+          "max_dd_pct": -54.37
+        },
+        "2011 debt ceiling": {
+          "cagr_pct": -7.48,
+          "total_pct": -7.48,
+          "vol_pct": 29.63,
+          "sharpe": -0.438,
+          "max_dd_pct": -17.8
+        },
+        "2015-16 China/oil": {
+          "cagr_pct": -3.52,
+          "total_pct": -2.21,
+          "vol_pct": 18.96,
+          "sharpe": -0.095,
+          "max_dd_pct": -13.46
+        },
+        "Q4 2018": {
+          "cagr_pct": -7.5,
+          "total_pct": -7.5,
+          "vol_pct": 22.24,
+          "sharpe": -0.94,
+          "max_dd_pct": -19.27
+        },
+        "COVID 2020": {
+          "cagr_pct": 9.92,
+          "total_pct": 5.24,
+          "vol_pct": 40.57,
+          "sharpe": 0.436,
+          "max_dd_pct": -31.54
+        },
+        "2022 bear": {
+          "cagr_pct": -19.78,
+          "total_pct": -19.71,
+          "vol_pct": 23.43,
+          "sharpe": -0.823,
+          "max_dd_pct": -25.68
+        },
+        "Apr 2025 tariffs": {
+          "cagr_pct": 3.98,
+          "total_pct": 3.98,
+          "vol_pct": 31.6,
+          "sharpe": 0.776,
+          "max_dd_pct": -13.04
+        }
+      },
+      "oct_2022": {
+        "cagr_pct": -5.79,
+        "total_pct": -5.79,
+        "vol_pct": 25.09,
+        "sharpe": -0.645,
+        "max_dd_pct": -13.15
+      }
+    },
+    "LIVE + Combo B bypass (4w)": {
+      "full": {
+        "cagr_pct": 9.29,
+        "total_pct": 506.5,
+        "vol_pct": 18.47,
+        "sharpe": 0.573,
+        "max_dd_pct": -54.37
+      },
+      "non_crisis": {
+        "cagr_pct": 18.32,
+        "total_pct": 1241.58,
+        "vol_pct": 12.75,
+        "sharpe": 1.384,
+        "max_dd_pct": -15.7
+      },
+      "crisis": {
+        "cagr_pct": -15.06,
+        "total_pct": -54.79,
+        "vol_pct": 30.1,
+        "sharpe": -0.391,
+        "max_dd_pct": -64.96
+      },
+      "avg_exposure": 0.9897,
+      "days_reduced": 689,
+      "by_crisis": {
+        "GFC 2007-10 -> 2009-06": {
+          "cagr_pct": -25.2,
+          "total_pct": -39.42,
+          "vol_pct": 33.98,
+          "sharpe": -0.684,
+          "max_dd_pct": -54.37
+        },
+        "2011 debt ceiling": {
+          "cagr_pct": -6.3,
+          "total_pct": -6.3,
+          "vol_pct": 30.06,
+          "sharpe": -0.333,
+          "max_dd_pct": -18.04
+        },
+        "2015-16 China/oil": {
+          "cagr_pct": -3.52,
+          "total_pct": -2.21,
+          "vol_pct": 18.96,
+          "sharpe": -0.095,
+          "max_dd_pct": -13.46
+        },
+        "Q4 2018": {
+          "cagr_pct": -7.5,
+          "total_pct": -7.5,
+          "vol_pct": 22.24,
+          "sharpe": -0.94,
+          "max_dd_pct": -19.27
+        },
+        "COVID 2020": {
+          "cagr_pct": 9.92,
+          "total_pct": 5.24,
+          "vol_pct": 40.57,
+          "sharpe": 0.436,
+          "max_dd_pct": -31.54
+        },
+        "2022 bear": {
+          "cagr_pct": -19.62,
+          "total_pct": -19.55,
+          "vol_pct": 23.53,
+          "sharpe": -0.81,
+          "max_dd_pct": -25.53
+        },
+        "Apr 2025 tariffs": {
+          "cagr_pct": 3.98,
+          "total_pct": 3.98,
+          "vol_pct": 31.6,
+          "sharpe": 0.776,
+          "max_dd_pct": -13.04
+        }
+      },
+      "oct_2022": {
+        "cagr_pct": -5.6,
+        "total_pct": -5.6,
+        "vol_pct": 25.39,
+        "sharpe": -0.609,
+        "max_dd_pct": -12.98
+      }
+    },
+    "SPEC 0.50 (VIX>35)": {
+      "full": {
+        "cagr_pct": 8.09,
+        "total_pct": 385.0,
+        "vol_pct": 16.4,
+        "sharpe": 0.557,
+        "max_dd_pct": -45.36
+      },
+      "non_crisis": {
+        "cagr_pct": 18.05,
+        "total_pct": 1194.29,
+        "vol_pct": 12.74,
+        "sharpe": 1.366,
+        "max_dd_pct": -18.45
+      },
+      "crisis": {
+        "cagr_pct": -18.27,
+        "total_pct": -62.53,
+        "vol_pct": 24.59,
+        "sharpe": -0.697,
+        "max_dd_pct": -67.57
+      },
+      "avg_exposure": 0.9753,
+      "days_reduced": 253,
+      "by_crisis": {
+        "GFC 2007-10 -> 2009-06": {
+          "cagr_pct": -23.2,
+          "total_pct": -36.59,
+          "vol_pct": 25.34,
+          "sharpe": -0.914,
+          "max_dd_pct": -45.36
+        },
+        "2011 debt ceiling": {
+          "cagr_pct": -16.09,
+          "total_pct": -16.09,
+          "vol_pct": 26.66,
+          "sharpe": -1.333,
+          "max_dd_pct": -23.29
+        },
+        "2015-16 China/oil": {
+          "cagr_pct": -4.31,
+          "total_pct": -2.71,
+          "vol_pct": 18.86,
+          "sharpe": -0.14,
+          "max_dd_pct": -14.05
+        },
+        "Q4 2018": {
+          "cagr_pct": -9.39,
+          "total_pct": -9.39,
+          "vol_pct": 21.54,
+          "sharpe": -1.267,
+          "max_dd_pct": -19.63
+        },
+        "COVID 2020": {
+          "cagr_pct": 1.5,
+          "total_pct": 0.81,
+          "vol_pct": 27.78,
+          "sharpe": 0.193,
+          "max_dd_pct": -25.58
+        },
+        "2022 bear": {
+          "cagr_pct": -20.23,
+          "total_pct": -20.16,
+          "vol_pct": 24.06,
+          "sharpe": -0.819,
+          "max_dd_pct": -26.09
+        },
+        "Apr 2025 tariffs": {
+          "cagr_pct": -0.73,
+          "total_pct": -0.73,
+          "vol_pct": 28.07,
+          "sharpe": 0.007,
+          "max_dd_pct": -14.91
+        }
+      },
+      "oct_2022": {
+        "cagr_pct": -5.6,
+        "total_pct": -5.6,
+        "vol_pct": 25.39,
+        "sharpe": -0.609,
+        "max_dd_pct": -12.98
+      }
+    },
+    "SPEC + Combo B bypass": {
+      "full": {
+        "cagr_pct": 8.37,
+        "total_pct": 411.37,
+        "vol_pct": 16.46,
+        "sharpe": 0.571,
+        "max_dd_pct": -45.36
+      },
+      "non_crisis": {
+        "cagr_pct": 18.05,
+        "total_pct": 1194.29,
+        "vol_pct": 12.74,
+        "sharpe": 1.366,
+        "max_dd_pct": -18.45
+      },
+      "crisis": {
+        "cagr_pct": -17.38,
+        "total_pct": -60.49,
+        "vol_pct": 24.75,
+        "sharpe": -0.647,
+        "max_dd_pct": -65.8
+      },
+      "avg_exposure": 0.977,
+      "days_reduced": 235,
+      "by_crisis": {
+        "GFC 2007-10 -> 2009-06": {
+          "cagr_pct": -23.2,
+          "total_pct": -36.59,
+          "vol_pct": 25.34,
+          "sharpe": -0.914,
+          "max_dd_pct": -45.36
+        },
+        "2011 debt ceiling": {
+          "cagr_pct": -13.81,
+          "total_pct": -13.81,
+          "vol_pct": 28.15,
+          "sharpe": -1.036,
+          "max_dd_pct": -21.21
+        },
+        "2015-16 China/oil": {
+          "cagr_pct": -4.31,
+          "total_pct": -2.71,
+          "vol_pct": 18.86,
+          "sharpe": -0.14,
+          "max_dd_pct": -14.05
+        },
+        "Q4 2018": {
+          "cagr_pct": -9.39,
+          "total_pct": -9.39,
+          "vol_pct": 21.54,
+          "sharpe": -1.267,
+          "max_dd_pct": -19.63
+        },
+        "COVID 2020": {
+          "cagr_pct": 6.54,
+          "total_pct": 3.48,
+          "vol_pct": 27.9,
+          "sharpe": 0.367,
+          "max_dd_pct": -25.58
+        },
+        "2022 bear": {
+          "cagr_pct": -20.23,
+          "total_pct": -20.16,
+          "vol_pct": 24.06,
+          "sharpe": -0.819,
+          "max_dd_pct": -26.09
+        },
+        "Apr 2025 tariffs": {
+          "cagr_pct": -0.73,
+          "total_pct": -0.73,
+          "vol_pct": 28.07,
+          "sharpe": 0.007,
+          "max_dd_pct": -14.91
+        }
+      },
+      "oct_2022": {
+        "cagr_pct": -5.6,
+        "total_pct": -5.6,
+        "vol_pct": 25.39,
+        "sharpe": -0.609,
+        "max_dd_pct": -12.98
+      }
+    },
+    "SPEC + Combo B bypass (4w)": {
+      "full": {
+        "cagr_pct": 8.52,
+        "total_pct": 425.31,
+        "vol_pct": 16.5,
+        "sharpe": 0.578,
+        "max_dd_pct": -45.36
+      },
+      "non_crisis": {
+        "cagr_pct": 18.05,
+        "total_pct": 1194.29,
+        "vol_pct": 12.74,
+        "sharpe": 1.366,
+        "max_dd_pct": -18.45
+      },
+      "crisis": {
+        "cagr_pct": -16.92,
+        "total_pct": -59.41,
+        "vol_pct": 24.85,
+        "sharpe": -0.621,
+        "max_dd_pct": -64.87
+      },
+      "avg_exposure": 0.9776,
+      "days_reduced": 229,
+      "by_crisis": {
+        "GFC 2007-10 -> 2009-06": {
+          "cagr_pct": -23.2,
+          "total_pct": -36.59,
+          "vol_pct": 25.34,
+          "sharpe": -0.914,
+          "max_dd_pct": -45.36
+        },
+        "2011 debt ceiling": {
+          "cagr_pct": -11.46,
+          "total_pct": -11.46,
+          "vol_pct": 29.12,
+          "sharpe": -0.786,
+          "max_dd_pct": -22.35
+        },
+        "2015-16 China/oil": {
+          "cagr_pct": -4.31,
+          "total_pct": -2.71,
+          "vol_pct": 18.86,
+          "sharpe": -0.14,
+          "max_dd_pct": -14.05
+        },
+        "Q4 2018": {
+          "cagr_pct": -9.39,
+          "total_pct": -9.39,
+          "vol_pct": 21.54,
+          "sharpe": -1.267,
+          "max_dd_pct": -19.63
+        },
+        "COVID 2020": {
+          "cagr_pct": 6.54,
+          "total_pct": 3.48,
+          "vol_pct": 27.9,
+          "sharpe": 0.367,
+          "max_dd_pct": -25.58
+        },
+        "2022 bear": {
+          "cagr_pct": -20.23,
+          "total_pct": -20.16,
+          "vol_pct": 24.06,
+          "sharpe": -0.819,
+          "max_dd_pct": -26.09
+        },
+        "Apr 2025 tariffs": {
+          "cagr_pct": -0.73,
+          "total_pct": -0.73,
+          "vol_pct": 28.07,
+          "sharpe": 0.007,
+          "max_dd_pct": -14.91
+        }
+      },
+      "oct_2022": {
+        "cagr_pct": -5.6,
+        "total_pct": -5.6,
+        "vol_pct": 25.39,
+        "sharpe": -0.609,
+        "max_dd_pct": -12.98
+      }
+    }
+  }
+}

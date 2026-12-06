@@ -16,7 +16,7 @@ from src.sentiment_superindex.analysis.report_utils import metrics_table, save_a
 from src.sentiment_superindex.analysis.ssi_history import build_ssi_history_frame
 from src.sentiment_superindex.config import load_config
 from src.sentiment_superindex.data.pull_all import load_all_series, values_as_of
-from src.sentiment_superindex.engine.layer2 import _pctile_in_history
+from src.sentiment_superindex.engine.layer2 import _pctile_in_history, vxts_vote
 from src.sentiment_superindex.engine.superindex import DEFAULT_LAYER_INPUTS, build_layer2
 
 Z_THRESHOLDS = [0.0, 0.25, 0.5, 0.75, 1.0]
@@ -37,7 +37,6 @@ def _precompute_day_features(
     norms: dict[str, list[float]] = {key: [] for key in Z_GATE_KEYS}
     hyg_series = series.get("hyg_lqd")
     hyg_cfg = votes_cfg.get("hyg_lqd", {})
-    vix_cfg = votes_cfg.get("vix_ratio", {})
 
     for i, dt in enumerate(idx):
         vals = values_as_of(series, dt)
@@ -50,9 +49,10 @@ def _precompute_day_features(
                 legacy_short[i] = 1
         vr = vals.get("vix_ratio")
         if vr is not None:
-            if vr >= vix_cfg.get("stress_min", 1.05):
+            stress, complacency = vxts_vote(vr, votes_cfg)
+            if stress:
                 legacy_short[i] = 1
-            elif vr <= vix_cfg.get("complacency_max", 0.95):
+            elif complacency:
                 legacy_long[i] = 1
 
         components = build_layer2(dt, series=series).get("components", {})

@@ -79,13 +79,15 @@ class TestCftcPatterns(unittest.TestCase):
         out = evaluate_cftc_positioning(40.0, 40.0, "2026-08-04")
         self.assertEqual(out["data_freshness"], "waiting_for_friday_release")
         self.assertEqual(out["status"], "PENDING_CFTC_CONFIRM")
-        self.assertEqual(out["release_date"], "2026-07-25")
+        # Holiday-aware release rule (cot_release.release_date): the Friday of the position week.
+        # Position + 3 days put this Wednesday-dated fixture on Saturday 2026-07-25.
+        self.assertEqual(out["release_date"], "2026-07-24")
         # next_release must be in the FUTURE relative to as_of. It used to be computed as
         # expected_release + 3 days, which returns the Friday that has already passed
         # (2026-08-01 here, four days before the 2026-08-04 as-of) -- the tile then advertised
         # a "next release" date in the past. The overdue release is `expected_release`;
         # `next_release` is the next scheduled one.
-        self.assertEqual(out["next_release"], "2026-08-08")
+        self.assertEqual(out["next_release"], "2026-08-07")
         self.assertGreater(
             pd.Timestamp(out["next_release"]), pd.Timestamp("2026-08-04")
         )
@@ -125,3 +127,27 @@ class TestPatternRuleLegs(unittest.TestCase):
         rules = pattern_rules()
         self.assertEqual(rules["squeeze"], {"fm_pctile_max": 10.0})
         self.assertEqual(rules["liquidity_exit"], {"fm_pctile_min": 80.0})
+
+
+def test_cot_availability_follows_the_release_calendar():
+    """24 Nov 2026 report (Thanksgiving week) is public Mon 30 Nov, not Fri 27 Nov."""
+    import pandas as pd
+
+    from src.sentiment_superindex.data.staleness import observation_as_of
+
+    s = pd.Series(
+        [1.0, 2.0, 3.0],
+        index=pd.to_datetime(["2026-11-17", "2026-11-24", "2026-12-01"]),
+    )
+    raw, stale, _ = observation_as_of(s, pd.Timestamp("2026-11-27"), series_key="cftc_fm_net")
+    assert raw == 1.0  # 17 Nov report (released Fri 20 Nov), 24 Nov not public yet
+    assert stale == 7
+    # ...but no release has been missed: the 24 Nov report is due Mon 30 Nov.
+    from src.sentiment_superindex.data.staleness import missed_releases
+
+    assert missed_releases("cftc_fm_net", stale, series=s, as_of="2026-11-27") == 0
+    assert missed_releases("cftc_fm_net", 10, series=s.iloc[:1], as_of="2026-11-30") == 1
+    raw, stale, _ = observation_as_of(s, pd.Timestamp("2026-11-30"), series_key="cftc_fm_net")
+    assert raw == 2.0 and stale == 0
+    raw, stale, _ = observation_as_of(s, pd.Timestamp("2026-12-03"), series_key="cftc_fm_net")
+    assert raw == 2.0 and stale == 3  # 1 Dec report not out until Fri 4 Dec

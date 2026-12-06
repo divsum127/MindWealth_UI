@@ -1,3 +1,5 @@
+> **Superseded (2026-10-13).** Built on the pre-restatement CFTC series (5x unit break on 2023-05-02) and/or an analysis start other than the canonical one. Canonical sample: raw TFF data from **2006-06-13**; every COT analysis starts **2009-06-02** (first full 156-week window). See [SAMPLE_START.md](../SAMPLE_START.md). Kept unchanged below as the historical record.
+
 # CFTC Positioning Pattern Thresholds — Experiment Results for Sign-Off
 
 ---

@@ -5,17 +5,9 @@ Rohit 6 Aug, on the U-shaped ladder proposal: "VXTS (USE PRIOR DAY ACCURATE CLOS
 FOR VIX AND VIX3M TO CALCULATE THIS - TEST TO SEE THE FEED IS RIGHT - WHEN I MET A HEDGE
 FUND, OUR FEED WAS WRONG)."
 
-There are TWO reciprocal conventions in this codebase, both deliberate inside their own
-module, both called some form of "VXTS":
-
-  * macro  `yahoo_pull.vix_term_structure()`  = VIX3M / VIX  (>1 contango)   -> daily_readings.VXTS
-  * SSI    `yahoo_inputs.vix_ratio_series()`  = VIX  / VIX3M  (>1 backwardation)
-
-Rohit's ladder proposal says "VXTS below 1.0 (backwardation)", which is the SSI convention,
-while Combo D's VXTS>=1.18 gate reads the macro series. Same name, reciprocal scales, opposite
-meaning at the 1.0 crossing — so this script recomputes BOTH from Yahoo closes, reports which
-convention the stored series actually matches, and only calls a deviation a fault once the
-convention is pinned.
+Both modules use VXTS = VIX3M / VIX (below 1 = backwardation) since 2026-12-02 (Rohit: "lets only
+use vix 3 m / vix"); the SSI's old reciprocal VIX / VIX3M is gone. The script still recomputes both
+orientations from Yahoo closes, to prove the stored series never follows the reciprocal.
 
 Read-only. Prints a report and writes JSON under macro_intelligence/analysis/.
 
@@ -72,7 +64,7 @@ def main() -> None:
         if v is None or v3 is None or v3 == 0 or v == 0:
             continue
         macro_convention = v3 / v   # VIX3M / VIX  — what daily_readings.VXTS should hold
-        ssi_convention = v / v3     # VIX  / VIX3M — Rohit's ladder / SSI convention
+        ssi_convention = v / v3     # VIX  / VIX3M — the reciprocal the SSI used until 2026-12-02
         dev_macro = abs(stored_value - macro_convention)
         dev_ssi = abs(stored_value - ssi_convention)
         matches = "macro_vix3m_over_vix" if dev_macro <= dev_ssi else "ssi_vix_over_vix3m"
@@ -106,7 +98,7 @@ def main() -> None:
 
     print(f"Dates compared                     : {len(compared)}")
     print(f"Stored matches macro (VIX3M/VIX)   : {len(macro_matched)}")
-    print(f"Stored matches SSI  (VIX/VIX3M)    : {len(ssi_matched)}")
+    print(f"Stored matches reciprocal (VIX/VIX3M)    : {len(ssi_matched)}")
     print(f"Max deviation vs its own convention: {worst[0]['abs_deviation']:.6f}"
           f"  on {worst[0]['date']}")
     print(f"Deviations above {TOLERANCE}             : {len(over_tol)}")
@@ -128,19 +120,13 @@ def main() -> None:
         print("consistent with Combo D's VXTS>=1.18 complacency gate and Combo G's <=0.95.")
     elif len(ssi_matched) == len(compared):
         verdict = "FAIL"
-        print("Stored VXTS follows the SSI convention (VIX / VIX3M) on every compared date,")
+        print("Stored VXTS follows the reciprocal (VIX / VIX3M) on every compared date,")
         print("which is the RECIPROCAL of what Combo D's gate expects.")
     else:
         verdict = "FAIL"
         print("Stored VXTS switches convention mid-series — the worst possible outcome, because")
         print("every gate reading spans two incompatible scales.")
 
-    print()
-    print("CONVENTION COLLISION (report this regardless of verdict):")
-    print("  Rohit's U-shaped ladder spec says 'VXTS below 1.0 (backwardation)', which is the")
-    print("  SSI convention (VIX/VIX3M). Combo D's VXTS>=1.18 gate reads the macro series")
-    print("  (VIX3M/VIX). The same name means reciprocal things in the two paths, so a ladder")
-    print("  built on the wrong one inverts the trigger. Pin one convention before building.")
     print()
     print(f"VERDICT: {verdict}")
 
@@ -156,12 +142,7 @@ def main() -> None:
         "n_cross_threshold_disagreements": len(flips),
         "worst_10": worst[:10],
         "verdict": verdict,
-        "convention_collision": {
-            "macro_series": "daily_readings.VXTS = VIX3M / VIX (>1 contango); Combo D >=1.18, Combo G <=0.95",
-            "ssi_series": "yahoo_inputs.vix_ratio_series = VIX / VIX3M (>1 backwardation)",
-            "rohit_ladder_spec": "'VXTS below 1.0 (backwardation)' — the SSI convention",
-            "risk": "a ladder built on the macro series inverts the intended trigger",
-        },
+        "convention": "VXTS = VIX3M / VIX on Macro and SSI (below 1 = backwardation), since 2026-12-02",
     }
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(payload, indent=2))

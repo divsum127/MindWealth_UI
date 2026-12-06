@@ -12,7 +12,10 @@ from src.macro_intelligence.data.cftc_pull import (
     refresh_cftc_zip_if_stale,
 )
 from src.sentiment_superindex.data.aaii_pull import fetch_aaii_spread
-from src.sentiment_superindex.data.cftc_ssi import cftc_layer3_snapshot
+from src.sentiment_superindex.data.cftc_ssi import (
+    cftc_layer3_snapshot,
+    rm_fm_divergence_series,
+)
 from src.sentiment_superindex.data.cnn_fear_greed import load_cnn_series
 from src.sentiment_superindex.data.margin_debt_pull import fetch_margin_debt
 from src.sentiment_superindex.data.mcclellan_pull import fetch_mcclellan_oscillator
@@ -22,19 +25,13 @@ from src.sentiment_superindex.data.pct_200dma_pull import fetch_pct_above_200dma
 from src.sentiment_superindex.data.put_call_pull import fetch_put_call_ema
 from src.sentiment_superindex.data.skew_pull import fetch_skew
 from src.sentiment_superindex.data.staleness import observation_as_of
-from src.sentiment_superindex.data.yahoo_inputs import dbmf_beta_vs_spy, hyg_lqd_ratio, vix_ratio_series
+from src.sentiment_superindex.data.yahoo_inputs import (
+    hyg_lqd_4w_change_pct,
+    rbsa_cta_equity_exposure,
+    vix_ratio_series,
+)
 
 _CACHE: dict[str, pd.Series] = {}
-
-
-def _gross_net_series() -> pd.Series:
-    fm = fetch_cftc_fast_money_net()
-    rm = fetch_cftc_asset_manager_net()
-    if fm.empty or rm.empty:
-        return pd.Series(dtype=float, name="gross_net")
-    combined = fm.add(rm, fill_value=0).sort_index()
-    combined.name = "gross_net"
-    return combined.astype(float)
 
 
 def load_all_series(force: bool = False) -> dict[str, pd.Series]:
@@ -51,8 +48,14 @@ def load_all_series(force: bool = False) -> dict[str, pd.Series]:
     _CACHE.clear()
     _CACHE.update(
         {
-            "hyg_lqd": hyg_lqd_ratio("2010-01-01"),
-            "dbmf_beta": dbmf_beta_vs_spy(21, "2015-01-01"),
+            # Layer 2 scores and votes HYG/LQD on its 4-week % change, not the price-ratio level
+            # (2026-11-24, user-approved Q1; Rohit's 12 Oct Q15 list). The level tracks bond
+            # duration (daily changes corr -0.85 with TLT, 20 Aug-20 Nov) and sat at the 92nd pct
+            # "risk on" during the Nov selloff. The 4-week change is stationary. Same key, so
+            # weights, votes and ssi.db columns are unchanged; the raw value is now a % change.
+            # Sign: a falling ratio (credit deteriorating) gives a negative z = fear = long.
+            "hyg_lqd": hyg_lqd_4w_change_pct("2010-01-01").dropna().rename("hyg_lqd"),
+            "rbsa_cta": rbsa_cta_equity_exposure(21, "2015-01-01"),
             "cnn_fg": load_cnn_series(),
             "vix_ratio": vix_ratio_series("2007-01-01"),
             "aaii_spread": fetch_aaii_spread(),
@@ -64,7 +67,7 @@ def load_all_series(force: bool = False) -> dict[str, pd.Series]:
             "nh_nl_ratio": fetch_nh_nl_ratio("2010-01-01"),
             "cftc_fm_net": fetch_cftc_fast_money_net(),
             "cftc_rm_net": fetch_cftc_asset_manager_net(),
-            "gross_net": _gross_net_series(),
+            "rm_fm_div": rm_fm_divergence_series(),
             "margin_debt": fetch_margin_debt(),
         }
     )

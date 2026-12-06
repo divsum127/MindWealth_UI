@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 from typing import Any
@@ -134,7 +135,13 @@ def save_cached_series(
     out.columns = ["date", value_col]
     if extra_col and extra_series is not None:
         out[extra_col] = out["date"].map(extra_series.to_dict())
-    out.to_csv(cache_path, index=False)
+    # Write to a per-process temp file and rename into place. Writing the cache in place let two
+    # concurrent runs (the nightly job plus a backfill) interleave: on 2026-10-13 hyg.csv ended in
+    # a torn "6-10-05,..." row, the date index came back as strings, and every SSI build died
+    # with "'<' not supported between 'Timestamp' and 'str'". os.replace is atomic on POSIX.
+    tmp = cache_path.with_name(f".{cache_path.name}.{os.getpid()}.tmp")
+    out.to_csv(tmp, index=False)
+    os.replace(tmp, cache_path)
 
 
 def merge_series(existing: pd.Series, new: pd.Series) -> pd.Series:

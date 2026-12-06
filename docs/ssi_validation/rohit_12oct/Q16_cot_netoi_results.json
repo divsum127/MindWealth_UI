@@ -1,0 +1,1392 @@
+{
+  "spec": "Rohit 9 Oct 2026 item 8 / item 4; thread 19fcc2348df1e5ca; rule (a) per Rohit WhatsApp 7 Nov 2026",
+  "rule_a": {
+    "min_episodes": 3,
+    "low_n_below": 8
+  },
+  "series": "macro_intelligence/output/cftc_tff_sp500_fm_rm_2006_2026.csv",
+  "analysis_start": "2009-06-02",
+  "analysis_end": "2026-10-06",
+  "analysis_weeks": 906,
+  "benchmark": {
+    "4w": 1.0895000349075399,
+    "8w": 2.1011919128525505,
+    "12w": 3.10247743694195
+  },
+  "par": {
+    "4w": {
+      "n": 906,
+      "mean": 1.0895,
+      "median": 1.5556,
+      "mean_median_gap": -0.4661,
+      "hit_pct": 68.76,
+      "best": 14.3822,
+      "worst": -24.9563,
+      "sharpe": 0.9726,
+      "mean_excess": 0.0,
+      "median_excess": 0.4661,
+      "hit_excess_pct": 56.73,
+      "avg_positive": 3.0938,
+      "median_positive": 2.6603,
+      "avg_negative": -3.3229,
+      "median_negative": -2.5108
+    },
+    "8w": {
+      "n": 902,
+      "mean": 2.1012,
+      "median": 2.5583,
+      "mean_median_gap": -0.4571,
+      "hit_pct": 72.84,
+      "best": 21.4225,
+      "worst": -27.7853,
+      "sharpe": 0.9721,
+      "mean_excess": 0.0,
+      "median_excess": 0.4571,
+      "hit_excess_pct": 53.66,
+      "avg_positive": 4.5355,
+      "median_positive": 4.0395,
+      "avg_negative": -4.4268,
+      "median_negative": -2.7336
+    },
+    "12w": {
+      "n": 898,
+      "mean": 3.1025,
+      "median": 3.7223,
+      "mean_median_gap": -0.6198,
+      "hit_pct": 75.84,
+      "best": 27.2955,
+      "worst": -30.5884,
+      "sharpe": 0.9912,
+      "mean_excess": -0.0,
+      "median_excess": 0.6198,
+      "hit_excess_pct": 56.57,
+      "avg_positive": 5.8535,
+      "median_positive": 5.1992,
+      "avg_negative": -5.531,
+      "median_negative": -4.3607
+    }
+  },
+  "typical_down_4w": {
+    "n": 283,
+    "mean": -3.3229,
+    "median": -2.5108
+  },
+  "levels": [
+    {
+      "key": "SQ_FM5",
+      "label": "FM < 5th pct",
+      "pattern": "SQUEEZE",
+      "n_weeks": 53,
+      "a": {
+        "n_episodes": 12,
+        "n_with_return": 11,
+        "pass": true,
+        "low_n": false,
+        "min_episodes": 3,
+        "low_n_below": 8
+      },
+      "b": {
+        "horizon": "8w",
+        "excess_hit": 45.45,
+        "par_excess_hit": 53.66,
+        "mean": 1.1836,
+        "par_mean": 2.1012,
+        "median": 1.6057,
+        "par_median": 2.5583,
+        "hit_ok": false,
+        "mean_ok": false,
+        "median_ok": false,
+        "top3_dates": [
+          "2026-04-14",
+          "2025-09-09",
+          "2023-03-21"
+        ],
+        "top3_distinct": true,
+        "mean_excess_ex_best": -1.2293,
+        "ex_best_ok": false,
+        "big_eps_ok": false,
+        "pass": false
+      },
+      "c": {
+        "horizon": "8w",
+        "splits": [
+          {
+            "period": "pre 2023-05-02",
+            "n": 3,
+            "mean_excess": -1.8562,
+            "excess_hit": 33.3,
+            "ok": false
+          },
+          {
+            "period": "post 2023-05-02",
+            "n": 8,
+            "mean_excess": -0.5657,
+            "excess_hit": 50.0,
+            "ok": false
+          },
+          {
+            "period": "2009-2017",
+            "n": 0,
+            "mean_excess": null,
+            "excess_hit": null,
+            "ok": false
+          },
+          {
+            "period": "2018-2026",
+            "n": 11,
+            "mean_excess": -0.9176,
+            "excess_hit": 45.5,
+            "ok": false
+          }
+        ],
+        "pass": false
+      },
+      "d": {
+        "horizon": "8w",
+        "neighbours": [
+          {
+            "level": "FM < 2.5",
+            "n_episodes": 8,
+            "mean_excess": -1.6802,
+            "excess_hit": 50.0,
+            "graded": true,
+            "ok": true
+          },
+          {
+            "level": "FM < 7.5",
+            "n_episodes": 14,
+            "mean_excess": -0.7337,
+            "excess_hit": 42.86,
+            "graded": true,
+            "ok": true
+          }
+        ],
+        "pass": true
+      },
+      "e": {
+        "mean_excess_4w": 0.0209,
+        "mean_excess_8w": -0.9176,
+        "excess_hit_4w": 50.0,
+        "excess_hit_8w": 45.45,
+        "pass": false
+      },
+      "overall": false,
+      "metrics": {
+        "4w": {
+          "n": 12,
+          "mean": 1.1104,
+          "median": 0.7072,
+          "mean_median_gap": 0.4032,
+          "hit_pct": 66.67,
+          "best": 6.223,
+          "worst": -3.1975,
+          "sharpe": 1.3066,
+          "mean_excess": 0.0209,
+          "median_excess": -0.3823,
+          "hit_excess_pct": 50.0,
+          "avg_positive": 2.8218,
+          "median_positive": 2.881,
+          "avg_negative": -2.3125,
+          "median_negative": -2.5791
+        },
+        "8w": {
+          "n": 11,
+          "mean": 1.1836,
+          "median": 1.6057,
+          "mean_median_gap": -0.4221,
+          "hit_pct": 63.64,
+          "best": 4.3002,
+          "worst": -3.344,
+          "sharpe": 1.1581,
+          "mean_excess": -0.9176,
+          "median_excess": -0.4955,
+          "hit_excess_pct": 45.45,
+          "avg_positive": 2.8679,
+          "median_positive": 3.6106,
+          "avg_negative": -1.7639,
+          "median_negative": -1.5585
+        },
+        "12w": {
+          "n": 11,
+          "mean": 2.5593,
+          "median": 2.7254,
+          "mean_median_gap": -0.1661,
+          "hit_pct": 81.82,
+          "best": 10.5667,
+          "worst": -5.761,
+          "sharpe": 1.0956,
+          "mean_excess": -0.5432,
+          "median_excess": -0.3771,
+          "hit_excess_pct": 45.45,
+          "avg_positive": 4.3475,
+          "median_positive": 3.6465,
+          "avg_negative": -5.4877,
+          "median_negative": -5.4877
+        }
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "key": "SQ_FM10",
+      "label": "FM < 10th pct",
+      "pattern": "SQUEEZE",
+      "n_weeks": 104,
+      "a": {
+        "n_episodes": 20,
+        "n_with_return": 19,
+        "pass": true,
+        "low_n": false,
+        "min_episodes": 3,
+        "low_n_below": 8
+      },
+      "b": {
+        "horizon": "8w",
+        "excess_hit": 47.37,
+        "par_excess_hit": 53.66,
+        "mean": 1.5777,
+        "par_mean": 2.1012,
+        "median": 0.9386,
+        "par_median": 2.5583,
+        "hit_ok": false,
+        "mean_ok": false,
+        "median_ok": false,
+        "top3_dates": [
+          "2026-03-24",
+          "2024-01-02",
+          "2022-10-18"
+        ],
+        "top3_distinct": true,
+        "mean_excess_ex_best": -1.1787,
+        "ex_best_ok": false,
+        "big_eps_ok": false,
+        "pass": false
+      },
+      "c": {
+        "horizon": "8w",
+        "splits": [
+          {
+            "period": "pre 2023-05-02",
+            "n": 6,
+            "mean_excess": -0.1964,
+            "excess_hit": 50.0,
+            "ok": false
+          },
+          {
+            "period": "post 2023-05-02",
+            "n": 13,
+            "mean_excess": -0.6745,
+            "excess_hit": 46.2,
+            "ok": false
+          },
+          {
+            "period": "2009-2017",
+            "n": 1,
+            "mean_excess": 0.0913,
+            "excess_hit": 100.0,
+            "ok": true
+          },
+          {
+            "period": "2018-2026",
+            "n": 18,
+            "mean_excess": -0.5577,
+            "excess_hit": 44.4,
+            "ok": false
+          }
+        ],
+        "pass": false
+      },
+      "d": {
+        "horizon": "8w",
+        "neighbours": [
+          {
+            "level": "FM < 7.5",
+            "n_episodes": 14,
+            "mean_excess": -0.7337,
+            "excess_hit": 42.86,
+            "graded": true,
+            "ok": true
+          },
+          {
+            "level": "FM < 12.5",
+            "n_episodes": 24,
+            "mean_excess": -0.8303,
+            "excess_hit": 41.67,
+            "graded": true,
+            "ok": true
+          }
+        ],
+        "pass": true
+      },
+      "e": {
+        "mean_excess_4w": 1.1526,
+        "mean_excess_8w": -0.5235,
+        "excess_hit_4w": 65.0,
+        "excess_hit_8w": 47.37,
+        "pass": false
+      },
+      "overall": false,
+      "metrics": {
+        "4w": {
+          "n": 20,
+          "mean": 2.2421,
+          "median": 2.0314,
+          "mean_median_gap": 0.2106,
+          "hit_pct": 80.0,
+          "best": 9.3609,
+          "worst": -7.7317,
+          "sharpe": 2.0085,
+          "mean_excess": 1.1526,
+          "median_excess": 0.9419,
+          "hit_excess_pct": 65.0,
+          "avg_positive": 3.5916,
+          "median_positive": 3.2885,
+          "avg_negative": -3.156,
+          "median_negative": -2.3048
+        },
+        "8w": {
+          "n": 19,
+          "mean": 1.5777,
+          "median": 0.9386,
+          "mean_median_gap": 0.6391,
+          "hit_pct": 68.42,
+          "best": 13.3702,
+          "worst": -10.0783,
+          "sharpe": 0.7581,
+          "mean_excess": -0.5235,
+          "median_excess": -1.1626,
+          "hit_excess_pct": 47.37,
+          "avg_positive": 4.2108,
+          "median_positive": 3.8947,
+          "avg_negative": -4.1276,
+          "median_negative": -3.0499
+        },
+        "12w": {
+          "n": 18,
+          "mean": 2.4402,
+          "median": 3.7683,
+          "mean_median_gap": -1.3281,
+          "hit_pct": 66.67,
+          "best": 14.4014,
+          "worst": -12.7874,
+          "sharpe": 0.6636,
+          "mean_excess": -0.6623,
+          "median_excess": 0.6658,
+          "hit_excess_pct": 61.11,
+          "avg_positive": 7.2402,
+          "median_positive": 7.2199,
+          "avg_negative": -7.16,
+          "median_negative": -6.1014
+        }
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "key": "SQ_FM5_RM50",
+      "label": "FM < 5th pct AND RM > 50th (check)",
+      "pattern": "SQUEEZE",
+      "n_weeks": 32,
+      "a": {
+        "n_episodes": 9,
+        "n_with_return": 8,
+        "pass": true,
+        "low_n": false,
+        "min_episodes": 3,
+        "low_n_below": 8
+      },
+      "b": {
+        "horizon": "8w",
+        "excess_hit": 50.0,
+        "par_excess_hit": 53.66,
+        "mean": 1.5355,
+        "par_mean": 2.1012,
+        "median": 2.0545,
+        "par_median": 2.5583,
+        "hit_ok": false,
+        "mean_ok": false,
+        "median_ok": false,
+        "top3_dates": [
+          "2026-04-14",
+          "2025-09-09",
+          "2025-08-26"
+        ],
+        "top3_distinct": false,
+        "mean_excess_ex_best": -0.9606,
+        "ex_best_ok": false,
+        "big_eps_ok": false,
+        "pass": false
+      },
+      "c": {
+        "horizon": "8w",
+        "splits": [
+          {
+            "period": "pre 2023-05-02",
+            "n": 0,
+            "mean_excess": null,
+            "excess_hit": null,
+            "ok": false
+          },
+          {
+            "period": "post 2023-05-02",
+            "n": 8,
+            "mean_excess": -0.5657,
+            "excess_hit": 50.0,
+            "ok": false
+          },
+          {
+            "period": "2009-2017",
+            "n": 0,
+            "mean_excess": null,
+            "excess_hit": null,
+            "ok": false
+          },
+          {
+            "period": "2018-2026",
+            "n": 8,
+            "mean_excess": -0.5657,
+            "excess_hit": 50.0,
+            "ok": false
+          }
+        ],
+        "pass": false
+      },
+      "d": {
+        "horizon": "8w",
+        "neighbours": [
+          {
+            "level": "FM < 2.5 AND RM > 50",
+            "n_episodes": 3,
+            "mean_excess": -4.1843,
+            "excess_hit": 0.0,
+            "graded": true,
+            "ok": false
+          },
+          {
+            "level": "FM < 7.5 AND RM > 50",
+            "n_episodes": 8,
+            "mean_excess": -0.6192,
+            "excess_hit": 50.0,
+            "graded": true,
+            "ok": true
+          }
+        ],
+        "pass": false
+      },
+      "e": {
+        "mean_excess_4w": -0.6284,
+        "mean_excess_8w": -0.5657,
+        "excess_hit_4w": 44.44,
+        "excess_hit_8w": 50.0,
+        "pass": false
+      },
+      "overall": false,
+      "metrics": {
+        "4w": {
+          "n": 9,
+          "mean": 0.4611,
+          "median": 0.2362,
+          "mean_median_gap": 0.2249,
+          "hit_pct": 55.56,
+          "best": 6.223,
+          "worst": -3.1975,
+          "sharpe": 0.5501,
+          "mean_excess": -0.6284,
+          "median_excess": -0.8533,
+          "hit_excess_pct": 44.44,
+          "avg_positive": 2.6799,
+          "median_positive": 2.6606,
+          "avg_negative": -2.3125,
+          "median_negative": -2.5791
+        },
+        "8w": {
+          "n": 8,
+          "mean": 1.5355,
+          "median": 2.0545,
+          "mean_median_gap": -0.519,
+          "hit_pct": 62.5,
+          "best": 4.3002,
+          "worst": -1.6431,
+          "sharpe": 1.6713,
+          "mean_excess": -0.5657,
+          "median_excess": -0.0466,
+          "hit_excess_pct": 50.0,
+          "avg_positive": 3.1992,
+          "median_positive": 3.6106,
+          "avg_negative": -1.2373,
+          "median_negative": -1.4738
+        },
+        "12w": {
+          "n": 8,
+          "mean": 2.4625,
+          "median": 2.1742,
+          "mean_median_gap": 0.2882,
+          "hit_pct": 87.5,
+          "best": 8.7265,
+          "worst": -5.2144,
+          "sharpe": 1.3168,
+          "mean_excess": -0.64,
+          "median_excess": -0.9282,
+          "hit_excess_pct": 37.5,
+          "avg_positive": 3.5592,
+          "median_positive": 2.7254,
+          "avg_negative": -5.2144,
+          "median_negative": -5.2144
+        }
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "key": "SQ_FM10_RM50",
+      "label": "FM < 10th pct AND RM > 50th (check)",
+      "pattern": "SQUEEZE",
+      "n_weeks": 68,
+      "a": {
+        "n_episodes": 14,
+        "n_with_return": 13,
+        "pass": true,
+        "low_n": false,
+        "min_episodes": 3,
+        "low_n_below": 8
+      },
+      "b": {
+        "horizon": "8w",
+        "excess_hit": 46.15,
+        "par_excess_hit": 53.66,
+        "mean": 1.4267,
+        "par_mean": 2.1012,
+        "median": 0.9386,
+        "par_median": 2.5583,
+        "hit_ok": false,
+        "mean_ok": false,
+        "median_ok": false,
+        "top3_dates": [
+          "2026-03-24",
+          "2024-01-02",
+          "2024-01-30"
+        ],
+        "top3_distinct": false,
+        "mean_excess_ex_best": -1.6698,
+        "ex_best_ok": false,
+        "big_eps_ok": false,
+        "pass": false
+      },
+      "c": {
+        "horizon": "8w",
+        "splits": [
+          {
+            "period": "pre 2023-05-02",
+            "n": 0,
+            "mean_excess": null,
+            "excess_hit": null,
+            "ok": false
+          },
+          {
+            "period": "post 2023-05-02",
+            "n": 13,
+            "mean_excess": -0.6745,
+            "excess_hit": 46.2,
+            "ok": false
+          },
+          {
+            "period": "2009-2017",
+            "n": 0,
+            "mean_excess": null,
+            "excess_hit": null,
+            "ok": false
+          },
+          {
+            "period": "2018-2026",
+            "n": 13,
+            "mean_excess": -0.6745,
+            "excess_hit": 46.2,
+            "ok": false
+          }
+        ],
+        "pass": false
+      },
+      "d": {
+        "horizon": "8w",
+        "neighbours": [
+          {
+            "level": "FM < 7.5 AND RM > 50",
+            "n_episodes": 8,
+            "mean_excess": -0.6192,
+            "excess_hit": 50.0,
+            "graded": true,
+            "ok": true
+          },
+          {
+            "level": "FM < 12.5 AND RM > 50",
+            "n_episodes": 18,
+            "mean_excess": -1.7683,
+            "excess_hit": 33.33,
+            "graded": true,
+            "ok": true
+          }
+        ],
+        "pass": true
+      },
+      "e": {
+        "mean_excess_4w": 0.1081,
+        "mean_excess_8w": -0.6745,
+        "excess_hit_4w": 57.14,
+        "excess_hit_8w": 46.15,
+        "pass": false
+      },
+      "overall": false,
+      "metrics": {
+        "4w": {
+          "n": 14,
+          "mean": 1.1976,
+          "median": 1.3762,
+          "mean_median_gap": -0.1786,
+          "hit_pct": 71.43,
+          "best": 8.8697,
+          "worst": -7.7317,
+          "sharpe": 1.0957,
+          "mean_excess": 0.1081,
+          "median_excess": 0.2867,
+          "hit_excess_pct": 57.14,
+          "avg_positive": 2.939,
+          "median_positive": 2.0314,
+          "avg_negative": -3.156,
+          "median_negative": -2.3048
+        },
+        "8w": {
+          "n": 13,
+          "mean": 1.4267,
+          "median": 0.9386,
+          "mean_median_gap": 0.4881,
+          "hit_pct": 61.54,
+          "best": 13.3702,
+          "worst": -10.0783,
+          "sharpe": 0.6031,
+          "mean_excess": -0.6745,
+          "median_excess": -1.1626,
+          "hit_excess_pct": 46.15,
+          "avg_positive": 5.1039,
+          "median_positive": 4.3418,
+          "avg_negative": -4.4568,
+          "median_negative": -3.6182
+        },
+        "12w": {
+          "n": 12,
+          "mean": 2.6274,
+          "median": 5.0595,
+          "mean_median_gap": -2.4321,
+          "hit_pct": 66.67,
+          "best": 14.4014,
+          "worst": -12.7874,
+          "sharpe": 0.6811,
+          "mean_excess": -0.4751,
+          "median_excess": 1.957,
+          "hit_excess_pct": 58.33,
+          "avg_positive": 7.6596,
+          "median_positive": 7.3691,
+          "avg_negative": -7.4371,
+          "median_negative": -6.1014
+        }
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "key": "LX_RM10_FM10",
+      "label": "RM < 10th pct AND FM > 90th pct (RM bottom 10%, FM top 10%)",
+      "pattern": "LIQUIDITY_EXIT",
+      "n_weeks": 18,
+      "a": {
+        "n_episodes": 6,
+        "n_with_return": 6,
+        "pass": true,
+        "low_n": true,
+        "min_episodes": 3,
+        "low_n_below": 8
+      },
+      "b": {
+        "horizon": "4w",
+        "excess_hit": 33.33,
+        "par_excess_hit": 43.27,
+        "mean": 1.5585,
+        "par_mean": 1.0895,
+        "median": 2.8758,
+        "par_median": 1.5556,
+        "hit_ok": false,
+        "mean_ok": false,
+        "median_ok": false,
+        "top3_dates": [
+          "2018-11-20",
+          "2018-10-23",
+          "2022-05-10"
+        ],
+        "top3_distinct": false,
+        "mean_excess_ex_best": 2.1015,
+        "ex_best_ok": false,
+        "big_eps_ok": false,
+        "pass": false
+      },
+      "c": {
+        "horizon": "4w",
+        "splits": [
+          {
+            "period": "pre 2023-05-02",
+            "n": 6,
+            "mean_excess": 0.469,
+            "excess_hit": 33.3,
+            "ok": false
+          },
+          {
+            "period": "post 2023-05-02",
+            "n": 0,
+            "mean_excess": null,
+            "excess_hit": null,
+            "ok": false
+          },
+          {
+            "period": "2009-2017",
+            "n": 0,
+            "mean_excess": null,
+            "excess_hit": null,
+            "ok": false
+          },
+          {
+            "period": "2018-2026",
+            "n": 6,
+            "mean_excess": 0.469,
+            "excess_hit": 33.3,
+            "ok": false
+          }
+        ],
+        "pass": false
+      },
+      "d": {
+        "horizon": "4w",
+        "neighbours": [
+          {
+            "level": "RM < 5 AND FM > 90",
+            "n_episodes": 4,
+            "mean_excess": 2.0057,
+            "excess_hit": 25.0,
+            "graded": true,
+            "ok": true
+          },
+          {
+            "level": "RM < 15 AND FM > 90",
+            "n_episodes": 9,
+            "mean_excess": -2.0491,
+            "excess_hit": 44.44,
+            "graded": true,
+            "ok": false
+          },
+          {
+            "level": "RM < 10 AND FM > 85",
+            "n_episodes": 8,
+            "mean_excess": 0.4969,
+            "excess_hit": 37.5,
+            "graded": true,
+            "ok": true
+          },
+          {
+            "level": "RM < 10 AND FM > 95",
+            "n_episodes": 5,
+            "mean_excess": 0.382,
+            "excess_hit": 40.0,
+            "graded": true,
+            "ok": true
+          }
+        ],
+        "pass": false
+      },
+      "e": {
+        "n_down": 2,
+        "n_up": 4,
+        "down_mean": -5.1044,
+        "down_median": -5.1044,
+        "up_mean": 4.8899,
+        "up_median": 3.3215,
+        "typical_down_mean": -3.3229,
+        "typical_down_median": -2.5108,
+        "typical_down_n": 283,
+        "pass": true
+      },
+      "overall": false,
+      "metrics": {
+        "4w": {
+          "n": 6,
+          "mean": 1.5585,
+          "median": 2.8758,
+          "mean_median_gap": -1.3173,
+          "hit_pct": 33.33,
+          "best": -6.604,
+          "worst": 10.0495,
+          "sharpe": 1.0282,
+          "mean_excess": 0.469,
+          "median_excess": 1.7862,
+          "hit_excess_pct": 33.33,
+          "avg_positive": 4.8899,
+          "median_positive": 3.3215,
+          "avg_negative": -5.1044,
+          "median_negative": -5.1044
+        },
+        "8w": {
+          "n": 6,
+          "mean": 0.7086,
+          "median": 1.0404,
+          "mean_median_gap": -0.3318,
+          "hit_pct": 50.0,
+          "best": -9.9708,
+          "worst": 11.4982,
+          "sharpe": 0.2749,
+          "mean_excess": -1.3926,
+          "median_excess": -1.0608,
+          "hit_excess_pct": 50.0,
+          "avg_positive": 5.7012,
+          "median_positive": 3.1843,
+          "avg_negative": -4.2841,
+          "median_negative": -2.5411
+        },
+        "12w": {
+          "n": 6,
+          "mean": 3.9829,
+          "median": 4.5041,
+          "mean_median_gap": -0.5212,
+          "hit_pct": 33.33,
+          "best": -5.688,
+          "worst": 18.6981,
+          "sharpe": 1.0281,
+          "mean_excess": 0.8805,
+          "median_excess": 1.4016,
+          "hit_excess_pct": 33.33,
+          "avg_positive": 8.3796,
+          "median_positive": 5.609,
+          "avg_negative": -4.8105,
+          "median_negative": -4.8105
+        }
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "key": "LX_RM10_FM20",
+      "label": "RM < 10th pct AND FM > 80th pct (RM bottom 10%, FM top 20%)",
+      "pattern": "LIQUIDITY_EXIT",
+      "n_weeks": 26,
+      "a": {
+        "n_episodes": 9,
+        "n_with_return": 9,
+        "pass": true,
+        "low_n": false,
+        "min_episodes": 3,
+        "low_n_below": 8
+      },
+      "b": {
+        "horizon": "4w",
+        "excess_hit": 33.33,
+        "par_excess_hit": 43.27,
+        "mean": 1.9388,
+        "par_mean": 1.0895,
+        "median": 2.8672,
+        "par_median": 1.5556,
+        "hit_ok": false,
+        "mean_ok": false,
+        "median_ok": false,
+        "top3_dates": [
+          "2015-12-15",
+          "2018-10-23",
+          "2017-01-03"
+        ],
+        "top3_distinct": true,
+        "mean_excess_ex_best": 1.8353,
+        "ex_best_ok": false,
+        "big_eps_ok": false,
+        "pass": false
+      },
+      "c": {
+        "horizon": "4w",
+        "splits": [
+          {
+            "period": "pre 2023-05-02",
+            "n": 9,
+            "mean_excess": 0.8493,
+            "excess_hit": 33.3,
+            "ok": false
+          },
+          {
+            "period": "post 2023-05-02",
+            "n": 0,
+            "mean_excess": null,
+            "excess_hit": null,
+            "ok": false
+          },
+          {
+            "period": "2009-2017",
+            "n": 3,
+            "mean_excess": -1.1661,
+            "excess_hit": 66.7,
+            "ok": true
+          },
+          {
+            "period": "2018-2026",
+            "n": 6,
+            "mean_excess": 1.857,
+            "excess_hit": 16.7,
+            "ok": false
+          }
+        ],
+        "pass": false
+      },
+      "d": {
+        "horizon": "4w",
+        "neighbours": [
+          {
+            "level": "RM < 5 AND FM > 80",
+            "n_episodes": 6,
+            "mean_excess": 0.7753,
+            "excess_hit": 33.33,
+            "graded": true,
+            "ok": true
+          },
+          {
+            "level": "RM < 15 AND FM > 80",
+            "n_episodes": 13,
+            "mean_excess": -0.6536,
+            "excess_hit": 46.15,
+            "graded": true,
+            "ok": false
+          },
+          {
+            "level": "RM < 10 AND FM > 75",
+            "n_episodes": 11,
+            "mean_excess": 1.0091,
+            "excess_hit": 36.36,
+            "graded": true,
+            "ok": true
+          },
+          {
+            "level": "RM < 10 AND FM > 85",
+            "n_episodes": 8,
+            "mean_excess": 0.4969,
+            "excess_hit": 37.5,
+            "graded": true,
+            "ok": true
+          }
+        ],
+        "pass": false
+      },
+      "e": {
+        "n_down": 2,
+        "n_up": 7,
+        "down_mean": -4.7771,
+        "down_median": -4.7771,
+        "up_mean": 3.8576,
+        "up_median": 2.8843,
+        "typical_down_mean": -3.3229,
+        "typical_down_median": -2.5108,
+        "typical_down_n": 283,
+        "pass": true
+      },
+      "overall": false,
+      "metrics": {
+        "4w": {
+          "n": 9,
+          "mean": 1.9388,
+          "median": 2.8672,
+          "mean_median_gap": -0.9284,
+          "hit_pct": 22.22,
+          "best": -5.9494,
+          "worst": 10.0495,
+          "sharpe": 1.5708,
+          "mean_excess": 0.8493,
+          "median_excess": 1.7777,
+          "hit_excess_pct": 33.33,
+          "avg_positive": 3.8576,
+          "median_positive": 2.8843,
+          "avg_negative": -4.7771,
+          "median_negative": -4.7771
+        },
+        "8w": {
+          "n": 9,
+          "mean": 0.6508,
+          "median": 2.4211,
+          "mean_median_gap": -1.7703,
+          "hit_pct": 44.44,
+          "best": -9.9708,
+          "worst": 11.4982,
+          "sharpe": 0.2445,
+          "mean_excess": -1.4504,
+          "median_excess": 0.3199,
+          "hit_excess_pct": 44.44,
+          "avg_positive": 5.8045,
+          "median_positive": 5.496,
+          "avg_negative": -5.7912,
+          "median_negative": -5.6414
+        },
+        "12w": {
+          "n": 9,
+          "mean": 3.1604,
+          "median": 3.6026,
+          "mean_median_gap": -0.4422,
+          "hit_pct": 44.44,
+          "best": -5.688,
+          "worst": 18.6981,
+          "sharpe": 0.9354,
+          "mean_excess": 0.0579,
+          "median_excess": 0.5001,
+          "hit_excess_pct": 44.44,
+          "avg_positive": 8.0292,
+          "median_positive": 5.8123,
+          "avg_negative": -2.9256,
+          "median_negative": -2.5481
+        }
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "key": "LX_RM20_FM10",
+      "label": "RM < 20th pct AND FM > 90th pct (RM bottom 20%, FM top 10%)",
+      "pattern": "LIQUIDITY_EXIT",
+      "n_weeks": 36,
+      "a": {
+        "n_episodes": 9,
+        "n_with_return": 9,
+        "pass": true,
+        "low_n": false,
+        "min_episodes": 3,
+        "low_n_below": 8
+      },
+      "b": {
+        "horizon": "4w",
+        "excess_hit": 55.56,
+        "par_excess_hit": 43.27,
+        "mean": -1.2606,
+        "par_mean": 1.0895,
+        "median": 1.025,
+        "par_median": 1.5556,
+        "hit_ok": false,
+        "mean_ok": true,
+        "median_ok": true,
+        "top3_dates": [
+          "2020-03-03",
+          "2018-11-20",
+          "2022-04-26"
+        ],
+        "top3_distinct": true,
+        "mean_excess_ex_best": -0.7648,
+        "ex_best_ok": true,
+        "big_eps_ok": true,
+        "pass": false
+      },
+      "c": {
+        "horizon": "4w",
+        "splits": [
+          {
+            "period": "pre 2023-05-02",
+            "n": 9,
+            "mean_excess": -2.3501,
+            "excess_hit": 55.6,
+            "ok": true
+          },
+          {
+            "period": "post 2023-05-02",
+            "n": 0,
+            "mean_excess": null,
+            "excess_hit": null,
+            "ok": false
+          },
+          {
+            "period": "2009-2017",
+            "n": 1,
+            "mean_excess": 2.5012,
+            "excess_hit": 0.0,
+            "ok": false
+          },
+          {
+            "period": "2018-2026",
+            "n": 8,
+            "mean_excess": -2.9566,
+            "excess_hit": 62.5,
+            "ok": true
+          }
+        ],
+        "pass": false
+      },
+      "d": {
+        "horizon": "4w",
+        "neighbours": [
+          {
+            "level": "RM < 15 AND FM > 90",
+            "n_episodes": 9,
+            "mean_excess": -2.0491,
+            "excess_hit": 44.44,
+            "graded": true,
+            "ok": true
+          },
+          {
+            "level": "RM < 25 AND FM > 90",
+            "n_episodes": 14,
+            "mean_excess": -1.4565,
+            "excess_hit": 50.0,
+            "graded": true,
+            "ok": true
+          },
+          {
+            "level": "RM < 20 AND FM > 85",
+            "n_episodes": 10,
+            "mean_excess": -2.4816,
+            "excess_hit": 70.0,
+            "graded": true,
+            "ok": true
+          },
+          {
+            "level": "RM < 20 AND FM > 95",
+            "n_episodes": 8,
+            "mean_excess": -0.5393,
+            "excess_hit": 62.5,
+            "graded": true,
+            "ok": true
+          }
+        ],
+        "pass": true
+      },
+      "e": {
+        "n_down": 4,
+        "n_up": 5,
+        "down_mean": -7.317,
+        "down_median": -6.1009,
+        "up_mean": 3.5845,
+        "up_median": 2.8843,
+        "typical_down_mean": -3.3229,
+        "typical_down_median": -2.5108,
+        "typical_down_n": 283,
+        "pass": true
+      },
+      "overall": false,
+      "metrics": {
+        "4w": {
+          "n": 9,
+          "mean": -1.2606,
+          "median": 1.025,
+          "mean_median_gap": -2.2856,
+          "hit_pct": 44.44,
+          "best": -13.9437,
+          "worst": 7.5551,
+          "sharpe": -0.7151,
+          "mean_excess": -2.3501,
+          "median_excess": -0.0645,
+          "hit_excess_pct": 55.56,
+          "avg_positive": 3.5845,
+          "median_positive": 2.8843,
+          "avg_negative": -7.317,
+          "median_negative": -6.1009
+        },
+        "8w": {
+          "n": 9,
+          "mean": -1.0849,
+          "median": -2.1263,
+          "mean_median_gap": 1.0414,
+          "hit_pct": 66.67,
+          "best": -9.0887,
+          "worst": 5.0411,
+          "sharpe": -0.6085,
+          "mean_excess": -3.1861,
+          "median_excess": -4.2275,
+          "hit_excess_pct": 66.67,
+          "avg_positive": 4.2814,
+          "median_positive": 4.6187,
+          "avg_negative": -3.7681,
+          "median_negative": -2.6905
+        },
+        "12w": {
+          "n": 9,
+          "mean": -0.8765,
+          "median": 0.8777,
+          "mean_median_gap": -1.7542,
+          "hit_pct": 44.44,
+          "best": -8.0895,
+          "worst": 5.4056,
+          "sharpe": -0.3358,
+          "mean_excess": -3.979,
+          "median_excess": -2.2248,
+          "hit_excess_pct": 55.56,
+          "avg_positive": 3.7219,
+          "median_positive": 3.6026,
+          "avg_negative": -6.6247,
+          "median_negative": -6.647
+        }
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "key": "LX_RM20_FM20",
+      "label": "RM < 20th pct AND FM > 80th pct (RM bottom 20%, FM top 20%)",
+      "pattern": "LIQUIDITY_EXIT",
+      "n_weeks": 61,
+      "a": {
+        "n_episodes": 14,
+        "n_with_return": 14,
+        "pass": true,
+        "low_n": false,
+        "min_episodes": 3,
+        "low_n_below": 8
+      },
+      "b": {
+        "horizon": "4w",
+        "excess_hit": 57.14,
+        "par_excess_hit": 43.27,
+        "mean": 0.1035,
+        "par_mean": 1.0895,
+        "median": 0.9935,
+        "par_median": 1.5556,
+        "hit_ok": false,
+        "mean_ok": true,
+        "median_ok": true,
+        "top3_dates": [
+          "2020-03-03",
+          "2015-12-15",
+          "2022-04-26"
+        ],
+        "top3_distinct": true,
+        "mean_excess_ex_best": 0.0945,
+        "ex_best_ok": false,
+        "big_eps_ok": false,
+        "pass": false
+      },
+      "c": {
+        "horizon": "4w",
+        "splits": [
+          {
+            "period": "pre 2023-05-02",
+            "n": 14,
+            "mean_excess": -0.986,
+            "excess_hit": 57.1,
+            "ok": true
+          },
+          {
+            "period": "post 2023-05-02",
+            "n": 0,
+            "mean_excess": null,
+            "excess_hit": null,
+            "ok": false
+          },
+          {
+            "period": "2009-2017",
+            "n": 7,
+            "mean_excess": -0.188,
+            "excess_hit": 57.1,
+            "ok": true
+          },
+          {
+            "period": "2018-2026",
+            "n": 7,
+            "mean_excess": -1.784,
+            "excess_hit": 57.1,
+            "ok": true
+          }
+        ],
+        "pass": false
+      },
+      "d": {
+        "horizon": "4w",
+        "neighbours": [
+          {
+            "level": "RM < 15 AND FM > 80",
+            "n_episodes": 13,
+            "mean_excess": -0.6536,
+            "excess_hit": 46.15,
+            "graded": true,
+            "ok": true
+          },
+          {
+            "level": "RM < 25 AND FM > 80",
+            "n_episodes": 22,
+            "mean_excess": -0.3885,
+            "excess_hit": 45.45,
+            "graded": true,
+            "ok": true
+          },
+          {
+            "level": "RM < 20 AND FM > 75",
+            "n_episodes": 17,
+            "mean_excess": -1.0238,
+            "excess_hit": 58.82,
+            "graded": true,
+            "ok": true
+          },
+          {
+            "level": "RM < 20 AND FM > 85",
+            "n_episodes": 10,
+            "mean_excess": -2.4816,
+            "excess_hit": 70.0,
+            "graded": true,
+            "ok": true
+          }
+        ],
+        "pass": true
+      },
+      "e": {
+        "n_down": 5,
+        "n_up": 9,
+        "down_mean": -5.7922,
+        "down_median": -5.5978,
+        "up_mean": 3.3789,
+        "up_median": 3.0865,
+        "typical_down_mean": -3.3229,
+        "typical_down_median": -2.5108,
+        "typical_down_n": 283,
+        "pass": true
+      },
+      "overall": false,
+      "metrics": {
+        "4w": {
+          "n": 14,
+          "mean": 0.1035,
+          "median": 0.9935,
+          "mean_median_gap": -0.89,
+          "hit_pct": 35.71,
+          "best": -13.9437,
+          "worst": 7.5551,
+          "sharpe": 0.0665,
+          "mean_excess": -0.986,
+          "median_excess": -0.096,
+          "hit_excess_pct": 57.14,
+          "avg_positive": 3.3789,
+          "median_positive": 3.0865,
+          "avg_negative": -5.7922,
+          "median_negative": -5.5978
+        },
+        "8w": {
+          "n": 14,
+          "mean": 1.8487,
+          "median": 2.9992,
+          "mean_median_gap": -1.1505,
+          "hit_pct": 35.71,
+          "best": -9.0887,
+          "worst": 13.7739,
+          "sharpe": 0.7046,
+          "mean_excess": -0.2525,
+          "median_excess": 0.898,
+          "hit_excess_pct": 50.0,
+          "avg_positive": 6.039,
+          "median_positive": 5.496,
+          "avg_negative": -5.6938,
+          "median_negative": -5.672
+        },
+        "12w": {
+          "n": 14,
+          "mean": 2.5923,
+          "median": 3.5572,
+          "mean_median_gap": -0.9649,
+          "hit_pct": 28.57,
+          "best": -8.0895,
+          "worst": 17.5041,
+          "sharpe": 0.8027,
+          "mean_excess": -0.5101,
+          "median_excess": 0.4547,
+          "hit_excess_pct": 50.0,
+          "avg_positive": 5.8266,
+          "median_positive": 4.7362,
+          "avg_negative": -5.4935,
+          "median_negative": -6.3605
+        }
+      },
+      "verdict": "FAIL"
+    }
+  ]
+}

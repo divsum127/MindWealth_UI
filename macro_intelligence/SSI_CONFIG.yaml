@@ -12,29 +12,77 @@ tickers:
   lqd: "LQD"
   dbmf: "DBMF"
   spy: "SPY"
+  gold: "GC=F"
+  oil: "CL=F"
+  bonds: "TLT"
   vix: "^VIX"
   vix3m: "^VIX3M"
 
 staleness:
   # Calendar days a carried-forward print remains eligible; beyond max → dropped.
   max_stale_days:
-    # Weekly surveys (AAII Thu, NAAIM Wed, CFTC Fri): 8d gives margin past normal gap.
-    weekly: 8
+    # Weekly surveys (AAII Thu, NAAIM Wed, CFTC Fri). Rohit 12 Oct 2026, item 14: stale means a
+    # scheduled release was MISSED, not data age. One miss (7-13 days since the release) carries
+    # the last value with a flag and changes no weights; two or more consecutive misses (14+ days)
+    # drop the input, and its weight goes through `redistribution:` below. Was 8 days, which
+    # dropped an input one day after its first missed release.
+    weekly: 13
     # Daily inputs (CNN, put/call): weekend + holiday carry without same-day-only drop.
     daily: 3
     # Monthly (margin debt): ~30d between prints with buffer for late release.
     monthly: 30
-  # Default multiplier when stale_days > 0 (signals not listed below use this).
-  weight_penalty: 0.8
-  # Test 21 calibrated per-signal penalties (2026-08-07). 1.0 = no decay penalty.
-  weight_penalty_by_signal:
-    aaii_spread: 1.0
-    naaim_exposure: 1.0
-    cnn_fg: 1.0
-    put_call_ema: 1.0
-    cftc_fm_net: 0.18
-    cftc_rm_net: 0.29
-    gross_net: 0.18
+  # Days between consecutive scheduled releases, used to count missed releases for the flag.
+  release_period_days:
+    weekly: 7
+    monthly: 31
+  # Multiplier on a carried (one-missed-release) print. Rohit 12 Oct 2026, item 14: "One miss:
+  # carry the last value forward, show the flag, change no weights." So every penalty is 1.0.
+  # The Test 21 per-signal decay penalties (0.18 / 0.29 / 0.18 on the COT legs, 2026-08-07) are
+  # retired: they cut a carried COT print to ~18% of its weight one day after release and
+  # renormalised the rest onto RBSA, which is how RBSA read 39-55% effective against 15% nominal.
+  weight_penalty: 1.0
+  # Days between an observation's own date and the date it was actually published.
+  #
+  # The CFTC Traders in Financial Futures report is dated to the **Tuesday** position snapshot
+  # but is not released until the **Friday**. Two defects came out of ignoring that (2026-09-03):
+  #
+  #  1. Look-ahead. `observation_as_of` selected rows with `series.loc[:as_of]`, so a Tuesday
+  #     value was used from Tuesday onward -- three days before anyone could have seen it. Every
+  #     historical Layer 3 value on a Wed/Thu was built on data the market did not yet have.
+  #  2. The staleness cap measured from the Tuesday, so an 8-day weekly cap expired on the
+  #     Wednesday/Thursday *before* Friday's print could arrive. Layer 3 dropped out of the
+  #     composite every Wednesday and Thursday by construction, and `coverage_ok` went false.
+  #
+  # Measuring both availability and age from the release date fixes both at once. Signals not
+  # listed here publish on their own date (AAII prints its Thursday survey on the Thursday).
+  publication_lag_days:
+    cftc_fm_net: 3
+    cftc_rm_net: 3
+    rm_fm_div: 3
+  # Per-signal overrides of weight_penalty. Empty since 2026-10-13 (see weight_penalty).
+  weight_penalty_by_signal: {}
+
+# --------------------------------------------------------------------------------------------
+# Weight redistribution when an input drops out (Rohit 12 Oct 2026, items 12 and 14).
+#
+# A dropped input's nominal weight is offered to the layer's surviving, eligible inputs pro rata
+# to their nominal weights, but no input may exceed `cap_multiple` x its nominal weight. Weight
+# that cannot be placed is NOT forced anywhere: the layer's share of the composite shrinks by
+# that amount (build_superindex), instead of the old renormalise-to-1.0, which let RBSA reach
+# 39-55% of Layer 3.
+#
+# never_receive: inputs that may never absorb another input's weight. RBSA is capped at its 15%
+#   nominal (decision 8 Oct; Rohit item 11 "keep the 15% cap in place regardless"); CNN F&G
+#   overlaps our breadth, put/call, VIX and credit inputs (item 14).
+# never_receive_by_layer.layer1: AAII may not absorb NAAIM's 35% (item 12, interim until the
+#   NAAIM decision). With NAAIM missing, put/call is the only eligible receiver: it rises to its
+#   1.5x ceiling (20% -> 30%) and the remaining 25% shrinks Layer 1.
+# cap_multiple: 1.5 per item 14; the 1.0-2.0 sweep is scripts/ssi_redistribution_cap_sweep.py.
+redistribution:
+  cap_multiple: 1.5
+  never_receive: [rbsa_cta, cnn_fg]
+  never_receive_by_layer:
+    layer1: [aaii_spread]
 
 # --------------------------------------------------------------------------------------------
 # Layer coverage gate (added 2026-08-18 after the sheet-reply audit).
@@ -76,6 +124,24 @@ ssi_score:
     naaim_exposure: 0.35
     put_call_ema: 0.20
     cnn_fg: 0.15
+  # May 2026 source specification 20/20/20/15/15 (+ SKEW 10), never equal weights. CBOE SKEW left
+  # the score and the tally on Rohit's 19 Oct item 22 and the other five were renormalised by /0.90
+  # (20% -> 2/9, 15% -> 1/6). SKEW is still computed and shown -- see info_only_inputs.
+  # SKEW scored bearish for a few hours on 2026-11-24, then back to information only the same day:
+  # Rohit 24 Nov WhatsApp "cboe skew (per my email) has to be reinterpreted" points at his
+  # 19 Oct item 22 ("Stop scoring it ... information only"). To score it bearish again, add
+  # skew: 0.10 here (others x0.9), add it to layers.layer2 and move it to score_only_inputs.
+  layer2_input_weights:
+    vix_ratio: 0.2222222222
+    pct_above_200dma: 0.2222222222
+    mcclellan: 0.2222222222
+    nh_nl_ratio: 0.1666666667
+    hyg_lqd: 0.1666666667
+  layer3_input_weights:
+    cftc_fm_net: 0.35
+    cftc_rm_net: 0.30
+    rm_fm_div: 0.20
+    rbsa_cta: 0.15
   layers:
     layer1:
       - aaii_spread
@@ -86,14 +152,25 @@ ssi_score:
       - mcclellan
       - nh_nl_ratio
       - hyg_lqd
-      - skew
       - vix_ratio
       - pct_above_200dma
     layer3:
-      - dbmf_beta
+      - rbsa_cta
       - cftc_fm_net
       - cftc_rm_net
-      - gross_net
+      - rm_fm_div
+  # Inputs computed and published on the layer's rows but never scored, voted or weighted.
+  # skew: Rohit 19 Oct 2026 item 22 -- high SKEW coincides with calm markets as often as with fear
+  # and has little published predictive power, so it is "information only", read as
+  # tail-hedging demand high/low rather than oversold/overbought.
+  # Reading (6 Nov WhatsApp): a high SKEW is a complacency reading, risk-off prone, not oversold.
+  # Back-test of scoring it bearish at 10%: long 12w +5.17% -> +5.05%, short 12w right
+  # 34.9% -> 32.2%, 20 Nov 8.0 -> 9.6th pct -- no measured edge, which matches item 22.
+  info_only_inputs:
+    layer2: [skew]
+  # Scored at their weight, never cast a Layer 2 tally vote. Empty; see the note above.
+  score_only_inputs:
+    layer2: []
   # Legacy 4-input weights (Layer 2 confirmation votes only — not composite)
   legacy_composite_weights:
     hyg_lqd: 0.30
@@ -103,7 +180,7 @@ ssi_score:
 
 layer2:
   min_confirmed: 2
-  gate_z_min: 0.5  # |z| on layer2 component norm → gate confirms (mcclellan, nh_nl, skew, %200dma)
+  gate_z_min: 0.5  # |z| on layer2 component norm → gate confirms (mcclellan, nh_nl, %200dma); SKEW is info-only
   multipliers:
     CONFIRMED: 1.20
     PARTIAL: 1.00
@@ -118,9 +195,11 @@ layer2:
     cnn_fg:
       fear_max: 25
       greed_min: 75
+    # VXTS = VIX3M / VIX since 2026-12-02 (below 1 = backwardation). These are the old VIX/VIX3M
+    # cuts (1.05 / 0.95) inverted exactly, so the vote itself did not change with the ratio.
     vix_ratio:
-      stress_min: 1.05
-      complacency_max: 0.95
+      stress_max: 0.952381
+      complacency_min: 1.052632
 
 thresholds:
   long_entry: -0.6

@@ -12,6 +12,17 @@ from src.sentiment_superindex.config import db_path
 
 _SCHEMA_PATH = Path(__file__).parent / "schema.sql"
 
+# Columns added after the table first shipped. CREATE TABLE IF NOT EXISTS leaves an existing
+# ssi.db alone, so they are added in place; existing rows read NULL until the history is rebuilt.
+SCORE_COLUMNS = ("ssi_daily_score", "ssi_weekly_score", "ssi_total_score")
+
+
+def _ensure_score_columns(conn: sqlite3.Connection) -> None:
+    have = {row[1] for row in conn.execute("PRAGMA table_info(ssi_daily)").fetchall()}
+    for column in SCORE_COLUMNS:
+        if column not in have:
+            conn.execute(f"ALTER TABLE ssi_daily ADD COLUMN {column} REAL")
+
 
 def init_db(path: Path | None = None) -> Path:
     SSI_DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -20,6 +31,7 @@ def init_db(path: Path | None = None) -> Path:
     conn = sqlite3.connect(db)
     try:
         conn.executescript(_SCHEMA_PATH.read_text(encoding="utf-8"))
+        _ensure_score_columns(conn)
         conn.commit()
     finally:
         conn.close()
@@ -52,7 +64,9 @@ def _legacy_input_raw(payload: dict[str, Any], key: str) -> float | None:
     layer1 = inputs.get("layer1") or {}
     components = {
         "hyg_lqd": inputs.get("layer2_components", {}).get("hyg_lqd", {}),
-        "dbmf_beta": inputs.get("layer3_components", {}).get("dbmf_beta", {}),
+        # The SQLite column keeps its legacy name for schema compatibility. Since 2026-09-28
+        # it stores the normalized RBSA CTA equity-exposure input, not the retired two-leg beta.
+        "dbmf_beta": inputs.get("layer3_components", {}).get("rbsa_cta", {}),
         "cnn_fg": inputs.get("layer1_components", {}).get("cnn_fg", {}),
         "vix_ratio": inputs.get("layer2_components", {}).get("vix_ratio", {}),
     }
@@ -64,7 +78,7 @@ def _legacy_input_raw(payload: dict[str, Any], key: str) -> float | None:
         return comp.get("raw")
     flat_map = {
         "hyg_lqd": layer2.get("hyg_lqd"),
-        "dbmf_beta": layer3.get("dbmf_beta"),
+        "dbmf_beta": layer3.get("rbsa_cta", layer3.get("dbmf_beta")),
         "cnn_fg": layer1.get("cnn_fg_raw"),
         "vix_ratio": layer2.get("vix_ratio"),
     }
@@ -76,12 +90,14 @@ def persist_daily(payload: dict[str, Any]) -> None:
     import json
 
     with get_connection() as conn:
+        _ensure_score_columns(conn)
         conn.execute(
             """
             INSERT INTO ssi_daily (
                 date, ssi_level, ssi_percentile_5y, hyg_lqd, dbmf_beta, cnn_fg, vix_ratio,
-                layer2_status, layer2_confirmed_count, ssi_multiplier, payload_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                layer2_status, layer2_confirmed_count, ssi_multiplier, payload_json,
+                ssi_daily_score, ssi_weekly_score, ssi_total_score
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(date) DO UPDATE SET
                 ssi_level=excluded.ssi_level,
                 ssi_percentile_5y=excluded.ssi_percentile_5y,
@@ -92,7 +108,10 @@ def persist_daily(payload: dict[str, Any]) -> None:
                 layer2_status=excluded.layer2_status,
                 layer2_confirmed_count=excluded.layer2_confirmed_count,
                 ssi_multiplier=excluded.ssi_multiplier,
-                payload_json=excluded.payload_json
+                payload_json=excluded.payload_json,
+                ssi_daily_score=excluded.ssi_daily_score,
+                ssi_weekly_score=excluded.ssi_weekly_score,
+                ssi_total_score=excluded.ssi_total_score
             """,
             (
                 payload["date"],
@@ -106,6 +125,9 @@ def persist_daily(payload: dict[str, Any]) -> None:
                 payload.get("layer2_confirmed_count"),
                 payload.get("ssi_multiplier"),
                 json.dumps(payload),
+                payload.get("ssi_daily_score"),
+                payload.get("ssi_weekly_score"),
+                payload.get("ssi_total_score"),
             ),
         )
 

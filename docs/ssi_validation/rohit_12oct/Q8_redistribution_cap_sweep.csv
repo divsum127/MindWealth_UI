@@ -1,0 +1,16 @@
+cap_multiple,layer,dates_scored,dates_partial,dates_shrank,pct_dates_shrank,avg_shrink_when_shrank,max_input_effective_weight,max_input,max_input_multiple_of_nominal,composite_mean_abs_diff_vs_1.5,composite_max_abs_diff_vs_1.5
+1.0,layer1,611,45,45,7.36,0.23,0.35,naaim_exposure,1.0,0.0164,0.21
+1.0,layer2,615,0,0,0.0,0.0,0.2,mcclellan,1.0,0.0164,0.21
+1.0,layer3,615,238,238,38.7,0.15,0.35,cftc_fm_net,1.0,0.0164,0.21
+1.25,layer1,611,45,45,7.36,0.15,0.4375,naaim_exposure,1.25,0.0021,0.105
+1.25,layer2,615,0,0,0.0,0.0,0.2,mcclellan,1.0,0.0021,0.105
+1.25,layer3,615,238,0,0.0,0.0,0.4118,cftc_fm_net,1.177,0.0021,0.105
+1.5,layer1,611,45,45,7.36,0.07,0.525,naaim_exposure,1.5,0.0,0.0
+1.5,layer2,615,0,0,0.0,0.0,0.2,mcclellan,1.0,0.0,0.0
+1.5,layer3,615,238,0,0.0,0.0,0.4118,cftc_fm_net,1.177,0.0,0.0
+1.75,layer1,611,45,9,1.47,0.2,0.55,naaim_exposure,1.571,0.0007,0.03
+1.75,layer2,615,0,0,0.0,0.0,0.2,mcclellan,1.0,0.0007,0.03
+1.75,layer3,615,238,0,0.0,0.0,0.4118,cftc_fm_net,1.177,0.0007,0.03
+2.0,layer1,611,45,9,1.47,0.15,0.55,naaim_exposure,1.571,0.0008,0.03
+2.0,layer2,615,0,0,0.0,0.0,0.2,mcclellan,1.0,0.0008,0.03
+2.0,layer3,615,238,0,0.0,0.0,0.4118,cftc_fm_net,1.177,0.0008,0.03

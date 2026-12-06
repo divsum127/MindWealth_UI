@@ -12,7 +12,7 @@ _ROOT = Path(__file__).resolve().parent.parent
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
-from src.sentiment_superindex.data.mcclellan_pull import _classic_mcclellan
+from src.sentiment_superindex.data.mcclellan_pull import _EMA_WARMUP_ROWS, _classic_mcclellan
 
 
 class TestClassicMcClellan(unittest.TestCase):
@@ -45,16 +45,20 @@ class TestClassicMcClellan(unittest.TestCase):
 
         expected_ema19 = net_advances.ewm(span=19, adjust=False).mean()
         expected_ema39 = net_advances.ewm(span=39, adjust=False).mean()
-        expected = (expected_ema19 - expected_ema39).dropna()
+        expected = (expected_ema19 - expected_ema39).dropna().iloc[_EMA_WARMUP_ROWS:]
 
         pd.testing.assert_series_equal(osc, expected.astype(float), check_names=False)
 
-    def test_handles_nan_as_zero(self):
-        idx = pd.bdate_range("2020-01-01", periods=50)
-        values = [5.0] * 25 + [float("nan")] * 25
+    def test_drops_missing_days_instead_of_treating_them_as_neutral_market_days(self):
+        idx = pd.bdate_range("2020-01-01", periods=100)
+        values = [5.0] * 100
+        values[50] = float("nan")
         net_advances = pd.Series(values, index=idx)
         osc = _classic_mcclellan(net_advances)
+
         self.assertFalse(osc.isna().any())
+        self.assertNotIn(idx[50], osc.index)
+        self.assertEqual(len(osc), len(net_advances.dropna()) - _EMA_WARMUP_ROWS)
 
 
 class TestMcClellanDisplayRounding(unittest.TestCase):

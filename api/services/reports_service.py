@@ -635,9 +635,11 @@ def performance_summary() -> dict[str, Any]:
 
 
 def load_runic_nightly() -> dict[str, Any]:
-    if not MACRO_INTEL_JSON_PATH.exists():
-        raise FileNotFoundError(f"Runic output not found: {MACRO_INTEL_JSON_PATH}")
-    return json.loads(MACRO_INTEL_JSON_PATH.read_text(encoding="utf-8"))
+    # Same loader as the macro service, so /runic/nightly carries the corrected CFTC note
+    # and the 12 Variables display fields (Rohit 15 Oct items 1h, 4.x).
+    from api.services.macro_service import _load_runic
+
+    return _load_runic()
 
 
 def load_positioning() -> dict[str, Any]:
@@ -670,17 +672,39 @@ def _ensure_layer2_gate_votes(inputs: dict[str, Any]) -> dict[str, Any]:
 
 
 def _layer3_flags(cftc: dict[str, Any]) -> dict[str, Any]:
-    """Top-level Layer 3 macro flags for UI banner + Overwatch (display only)."""
+    """Top-level Layer 3 macro flags for UI banner + Overwatch (display only).
+
+    Second publication path for the SQUEEZE / LIQUIDITY EXIT patterns, independent of
+    ``positioning.json`` — gating one and not the other would have left the banner asserting a
+    pattern the payload had stopped asserting. While sign-off is held both come back ``None``
+    with the reason attached, not ``False``: ``bool(None)`` reads as "no squeeze today", which is
+    a claim we are not entitled to make at thresholds Rohit sir rejected.
+
+    ``gross_net_divergence_active`` is deliberately outside the hold — it is a separate signal
+    and was never part of the 2026-08-04 decision.
+    """
     if not cftc:
         return {}
-    pattern = cftc.get("positioning_pattern")
+    from src.sentiment_superindex.data.cftc_patterns import (
+        pattern_signoff_block,
+        patterns_signed_off,
+    )
+
+    signed_off = patterns_signed_off()
     return {
-        "squeeze_setup": bool(cftc.get("squeeze_setup")),
-        "liquidity_exit": bool(cftc.get("liquidity_exit")),
+        "squeeze_setup": bool(cftc.get("squeeze_setup")) if signed_off else None,
+        "liquidity_exit": bool(cftc.get("liquidity_exit")) if signed_off else None,
         "gross_net_divergence_active": bool(cftc.get("gross_net_divergence_active")),
-        "positioning_pattern": pattern,
-        "pattern_label": cftc.get("pattern_label"),
-        "plain_english": cftc.get("plain_english") or cftc.get("gross_net_divergence_label"),
+        "positioning_pattern": cftc.get("positioning_pattern") if signed_off else None,
+        "pattern_label": (
+            cftc.get("pattern_label") if signed_off else "Not published - sign-off held"
+        ),
+        "plain_english": (
+            (cftc.get("plain_english") or cftc.get("gross_net_divergence_label"))
+            if signed_off
+            else cftc.get("gross_net_divergence_label")
+        ),
+        "pattern_signoff": pattern_signoff_block(),
         "fm_pctile": cftc.get("fm_pctile"),
         "rm_pctile": cftc.get("rm_pctile"),
     }

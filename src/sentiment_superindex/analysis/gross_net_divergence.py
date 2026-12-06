@@ -11,15 +11,14 @@ from src.macro_intelligence.data.cftc_pull import fetch_cftc_asset_manager_net, 
 from src.macro_intelligence.engine.percentiles import percentile_rank
 from src.sentiment_superindex.analysis.forward_metrics import load_spx, returns_at_horizons, summarize_returns
 from src.sentiment_superindex.analysis.report_utils import metrics_table, save_artifact, write_md_snippet
-from src.sentiment_superindex.data.yahoo_inputs import hyg_lqd_ratio
+from src.sentiment_superindex.data.yahoo_inputs import hyg_lqd_4w_change_pct
 
 
 def run_and_report(start: str = "2010-01-01") -> dict[str, Any]:
     fm = fetch_cftc_fast_money_net()
     rm = fetch_cftc_asset_manager_net()
     gross = fm + rm
-    ratio = hyg_lqd_ratio(start)
-    chg4w = ratio.pct_change(28) * 100
+    chg4w = hyg_lqd_4w_change_pct(start)
     spx = load_spx(start)
     idx = gross.index.intersection(chg4w.dropna().index)
     idx = idx[idx >= pd.Timestamp(start)]

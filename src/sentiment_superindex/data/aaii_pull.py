@@ -405,6 +405,40 @@ def _aaii_stale_days(series: pd.Series) -> int | None:
     return int(age.days)
 
 
+AAII_SURVEY_WEEKDAY = 3  # Thursday
+
+
+def _stockcharts_aaii(cached: pd.Series) -> pd.Series:
+    """This Thursday's bull-bear spread from StockCharts, only if the cache lacks it."""
+    from src.sentiment_superindex.data.stockcharts import (
+        date_weekly_print,
+        fetch_latest,
+        last_weekday_on_or_before,
+    )
+
+    today = pd.Timestamp.now().date()
+    thursday = last_weekday_on_or_before(today, AAII_SURVEY_WEEKDAY)
+    if not cached.empty and pd.Timestamp(cached.index.max()).date() >= thursday:
+        return pd.Series(dtype=float)
+    bulls = fetch_latest("!AAIIBULL")
+    bears = fetch_latest("!AAIIBEAR")
+    if bulls is None or bears is None:
+        return pd.Series(dtype=float)
+    spread = round(bulls - bears, 4)
+    when = date_weekly_print(
+        spread,
+        survey_weekday=AAII_SURVEY_WEEKDAY,
+        today=today,
+        last_cached_date=pd.Timestamp(cached.index.max()).date() if not cached.empty else None,
+        last_cached_value=float(cached.iloc[-1]) if not cached.empty else None,
+        tol=0.05,
+    )
+    if when is None:
+        return pd.Series(dtype=float)
+    logger.info("AAII from StockCharts: bulls %.2f bears %.2f spread %.2f (%s)", bulls, bears, spread, when)
+    return pd.Series([spread], index=pd.DatetimeIndex([pd.Timestamp(when)]), name="aaii_spread")
+
+
 def ingest_aaii_csv(path: Path) -> pd.Series:
     series = _parse_aaii_frame(pd.read_csv(path))
     if not series.empty:
@@ -439,6 +473,13 @@ def fetch_aaii_spread() -> pd.Series:
             source = xls_tag
 
     merged = merge_series(cached, live)
+    # StockCharts !AAIIBULL / !AAIIBEAR (Rohit sir's pointer after the 29 Jul gap). Free, no
+    # login, latest week only. Used only when aaii.com, the GitHub sync and the cached XLS have
+    # not got this week's Thursday survey; on 2026-11-23 it matched aaii.com exactly (-8.90).
+    sc_series = _stockcharts_aaii(merged)
+    if not sc_series.empty:
+        merged = merge_series(merged, sc_series)
+        source = "aaii_stockcharts"
     if merged.empty and CACHE_XLS.exists():
         fallback, xls_tag = _load_xls(CACHE_XLS)
         merged = merge_series(cached, fallback)

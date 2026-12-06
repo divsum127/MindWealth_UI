@@ -13,12 +13,32 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.sentiment_superindex.data.pull_all import load_all_series  # noqa: E402
-from src.sentiment_superindex.db.connection import init_db, persist_daily  # noqa: E402
+from src.sentiment_superindex.db.connection import get_connection, init_db, persist_daily  # noqa: E402
 from src.sentiment_superindex.engine.positioning import build_positioning_payload  # noqa: E402
 from src.sentiment_superindex.engine.ssi_score import (  # noqa: E402
     build_ssi_history,
     invalidate_ssi_history_cache,
 )
+
+
+def _prune_obsolete_rows(valid_dates: list[str]) -> int:
+    """Remove stale rows inside the rebuilt range that the engine no longer produces.
+
+    The writer is otherwise upsert-only. That allowed old weekend/holiday rows to survive forever,
+    including a 2026-09-07 row carrying a live Layer-4 regime after the no-lookahead fix. Limiting
+    deletion to the exact rebuilt range preserves older history during a partial rebuild.
+    """
+    if not valid_dates:
+        return 0
+    valid = set(valid_dates)
+    with get_connection() as conn:
+        stored = conn.execute(
+            "SELECT date FROM ssi_daily WHERE date BETWEEN ? AND ?",
+            (valid_dates[0], valid_dates[-1]),
+        ).fetchall()
+        obsolete = [row["date"] for row in stored if row["date"] not in valid]
+        conn.executemany("DELETE FROM ssi_daily WHERE date = ?", [(date,) for date in obsolete])
+    return len(obsolete)
 
 
 def rebuild_ssi_history(start: str = "2015-01-01", *, limit: int | None = None) -> dict[str, object]:
@@ -38,9 +58,11 @@ def rebuild_ssi_history(start: str = "2015-01-01", *, limit: int | None = None) 
         payload = build_positioning_payload(as_of)
         persist_daily(payload)
         count += 1
+    rows_removed = _prune_obsolete_rows(dates)
 
     return {
         "rows": count,
+        "rows_removed": rows_removed,
         "start": dates[0] if dates else None,
         "end": dates[-1] if dates else None,
         "latest_ssi_level": levels.iloc[-1] if not levels.empty else None,

@@ -52,6 +52,32 @@ def _pattern_matches(
     return all(test(value, threshold) for value, threshold, test in present)
 
 
+def patterns_signed_off() -> bool:
+    """Whether the two positioning patterns may be published as flags.
+
+    Driven by `cftc.positioning_patterns_signoff` in CONFIG.yaml. Defaults to **held**, so a
+    missing key never re-publishes a threshold nobody approved.
+    """
+    return str(_pattern_cfg().get("positioning_patterns_signoff", "held")).strip().lower() == "released"
+
+
+def pattern_signoff_block() -> dict[str, Any]:
+    """The sign-off state, published beside the (suppressed) flags so the reason travels."""
+    if patterns_signed_off():
+        return {"status": "RELEASED", "rules": pattern_rules()}
+    return {
+        "status": "HELD",
+        "since": "2026-08-04",
+        "reason": (
+            "Rohit sir declined both patterns on 2026-08-04 and re-opened them on 2026-08-24 "
+            "over the CFTC data break. On the corrected mean-median-gap ranking neither cell "
+            "beats PAR, and no cell is statistically distinguishable from null. Flags are "
+            "suppressed until he signs off; the cuts below are candidates, not production rules."
+        ),
+        "candidate_rules": pattern_rules(),
+    }
+
+
 def pattern_rules() -> dict[str, dict[str, float]]:
     """The active cuts, published so the UI can describe the rule it is actually showing.
 
@@ -98,16 +124,23 @@ def evaluate_cftc_positioning(
     if position_date and expected_release:
         import pandas as pd
 
-        pos_ts = pd.Timestamp(position_date)
-        release_date = (pos_ts + pd.Timedelta(days=3)).strftime("%Y-%m-%d")
+        from src.macro_intelligence.data.cot_release import release_date as _cot_release_date
+
+        pos_ts = pd.Timestamp(position_date).normalize()
+        # Holiday-aware release (Thanksgiving week -> Monday); position + 3 days showed the
+        # 24 Nov 2026 report as released Fri 27 Nov when it came out Mon 30 Nov.
+        release_date = _cot_release_date(pos_ts).strftime("%Y-%m-%d")
         # `next_release` used to be expected_release + 3 days. expected_release is the latest
         # Tuesday whose report is already due, so +3 lands on the Friday that has ALREADY
         # happened -- the tile advertised "next release Fri 14 Aug" on 18 Aug. CFTC publishes
-        # weekly, so the next one is the first Friday strictly after the as-of date.
-        next_ts = pd.Timestamp(release_date)
+        # weekly: walk the following position weeks to the first release not before the as-of
+        # date. The nightly run is at 04:00 ET, so a release later that same day is still next.
         as_of_ts = pd.Timestamp(as_of).normalize()
-        while next_ts <= as_of_ts:
-            next_ts += pd.Timedelta(days=7)
+        next_pos = pos_ts + pd.Timedelta(days=7)
+        next_ts = _cot_release_date(next_pos)
+        while next_ts < as_of_ts:
+            next_pos += pd.Timedelta(days=7)
+            next_ts = _cot_release_date(next_pos)
         next_release = next_ts.strftime("%Y-%m-%d")
     return {
         "fm_net": fm_net,

@@ -116,3 +116,103 @@ class TestCftcUnitBasis(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestReportDateParsingPerformancePath(unittest.TestCase):
+    """The legacy-format fast path must parse exactly what `format="mixed"` parsed.
+
+    `_parse_report_dates` handles two layouts: the yearly files are ISO, the 2006-2016 bulk file
+    is "M/D/YYYY 12:00:00 AM". The fallback used to hand every non-ISO row to `format="mixed"`,
+    which is per-element `dateutil` in Python. Profiling the SSI history rebuild on 2026-09-03
+    measured that single line at ~36.6s of a 37.5s call, repeated seven times per date. Trying the
+    known legacy format first is the C path; `"mixed"` stays behind it so an unrecognised layout
+    is still parsed rather than coerced to NaT and silently dropped -- the 2026-08-20 defect this
+    function's docstring records.
+    """
+
+    def _both_layouts(self) -> pd.Series:
+        return pd.Series(
+            [
+                "2023-05-02",                 # ISO, yearly file
+                "2017-01-03",                 # ISO
+                "6/13/2006 12:00:00 AM",      # legacy bulk file
+                "12/26/2016 12:00:00 AM",     # legacy bulk file
+                None,                         # genuinely absent
+            ]
+        )
+
+    def test_matches_the_mixed_fallback_exactly(self) -> None:
+        from src.macro_intelligence.data.cftc_pull import _parse_report_dates
+
+        values = self._both_layouts()
+        fast = _parse_report_dates(values)
+
+        iso = pd.to_datetime(values, format="%Y-%m-%d", errors="coerce")
+        missing = iso.isna() & values.notna()
+        reference = iso.copy()
+        reference.loc[missing] = pd.to_datetime(
+            values.loc[missing], errors="coerce", format="mixed"
+        )
+
+        self.assertTrue(fast.equals(reference))
+
+    def test_legacy_bulk_rows_are_not_dropped(self) -> None:
+        from src.macro_intelligence.data.cftc_pull import _parse_report_dates
+
+        parsed = _parse_report_dates(self._both_layouts())
+        self.assertEqual(parsed.isna().sum(), 1)  # only the genuine None
+        self.assertEqual(parsed.iloc[2], pd.Timestamp("2006-06-13"))
+        self.assertEqual(parsed.iloc[3], pd.Timestamp("2016-12-26"))
+
+    def test_an_unknown_layout_still_falls_through_to_mixed(self) -> None:
+        from src.macro_intelligence.data.cftc_pull import _parse_report_dates
+
+        parsed = _parse_report_dates(pd.Series(["13 Jun 2006"]))
+        self.assertEqual(parsed.iloc[0], pd.Timestamp("2006-06-13"))
+
+
+class TestDerivedSeriesCache(unittest.TestCase):
+    """`cftc_layer3_snapshot` asks for the FM/RM series seven times for one date."""
+
+    def test_second_call_is_served_from_cache(self) -> None:
+        from unittest.mock import patch
+
+        from src.macro_intelligence.data import cftc_pull as C
+
+        frame = pd.DataFrame({"x": [1]})
+        series = pd.Series([1.0], index=pd.DatetimeIndex(["2020-01-07"]))
+        C._TFF_SERIES_CACHE.clear()
+        with patch.object(C, "_download_frames", return_value=frame) as mock_dl, patch.object(
+            C, "_positioning_series", return_value=series
+        ) as mock_ps:
+            first = C.fetch_cftc_fast_money_net()
+            second = C.fetch_cftc_fast_money_net()
+        self.assertEqual(mock_dl.call_count, 1)
+        self.assertEqual(mock_ps.call_count, 1)
+        self.assertTrue(first.equals(second))
+        C._TFF_SERIES_CACHE.clear()
+
+    def test_a_fresh_zip_download_invalidates_the_derived_series(self) -> None:
+        """Otherwise a new download would be masked by a stale derived series."""
+        import inspect
+
+        from src.macro_intelligence.data import cftc_pull as C
+
+        for fn in (C.refresh_cftc_zip_if_stale, C.force_refresh_cftc_zip):
+            src = inspect.getsource(fn)
+            self.assertIn("_TFF_RAW_CACHE.clear()", src)
+            self.assertIn("_TFF_SERIES_CACHE.clear()", src)
+
+
+def test_full_history_pctile_has_52_week_warmup():
+    """macro_tasks 1g.4: no full-history rank before 52 weeks of history exist."""
+    import numpy as np
+    import pandas as pd
+
+    from src.sentiment_superindex.analysis.cftc_netoi_rerun import full_history_pctile
+
+    s = pd.Series(np.arange(120, dtype=float), index=pd.date_range("2006-06-13", periods=120, freq="7D"))
+    out = full_history_pctile(s, warmup_weeks=52)
+    assert out.iloc[:52].isna().all()
+    assert out.iloc[52:].notna().all()
+    assert out.index[52].strftime("%Y-%m-%d") == "2007-06-12"

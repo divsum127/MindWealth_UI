@@ -8,7 +8,7 @@ import pandas as pd
 
 from src.macro_intelligence.data.cftc_pull import fetch_cftc_asset_manager_net, fetch_cftc_fast_money_net
 from src.macro_intelligence.engine.percentiles import percentile_rank
-from src.sentiment_superindex.data.yahoo_inputs import hyg_lqd_ratio
+from src.sentiment_superindex.data.yahoo_inputs import hyg_lqd_4w_change_pct
 
 
 def evaluate_gross_net_divergence(as_of: str) -> dict[str, Any]:
@@ -37,22 +37,24 @@ def evaluate_gross_net_divergence(as_of: str) -> dict[str, Any]:
     rm_prev = float(rm_slice.iloc[-4])
     if rm_now >= rm_prev:
         return {**inactive, "gross_pctile": round(g_pct, 1)}
-    ratio = hyg_lqd_ratio(str(ts.date() - pd.Timedelta(days=400)))
-    chg4w = ratio.pct_change(28) * 100
+    chg4w = hyg_lqd_4w_change_pct(str(ts.date() - pd.Timedelta(days=400)))
     chg_slice = chg4w.loc[:ts].dropna()
     if chg_slice.empty:
         return inactive
-    hyg_chg = float(chg_slice.iloc[-1])
-    if hyg_chg >= -1.0:
+    # `+ 0.0` collapses -0.0, which round() produces for tiny negatives and the stored-payload
+    # contract forbids (see tests/test_ssi_contract.py negative-zero check).
+    hyg_chg_raw = float(chg_slice.iloc[-1])
+    hyg_chg = round(hyg_chg_raw, 2) + 0.0
+    if hyg_chg_raw >= -1.0:
         return {
             **inactive,
             "gross_pctile": round(g_pct, 1),
-            "hyg_lqd_4w_pct": round(hyg_chg, 2),
+            "hyg_lqd_4w_pct": hyg_chg,
         }
     return {
         "gross_net_divergence_active": True,
         "gross_net_divergence_label": "Gross/Net Divergence",
         "gross_pctile": round(g_pct, 1),
-        "hyg_lqd_4w_pct": round(hyg_chg, 2),
+        "hyg_lqd_4w_pct": hyg_chg,
         "gross_net_divergence_plain_english": "Gross positioning elevated; real money net falling; credit widening",
     }

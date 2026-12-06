@@ -35,10 +35,10 @@ SSI_INPUT_CADENCE: dict[str, str] = {
     "skew": "daily",
     "vix_ratio": "daily",
     "pct_above_200dma": "daily",
-    "dbmf_beta": "daily",
+    "rbsa_cta": "daily",
     "cftc_fm_net": "weekly",
     "cftc_rm_net": "weekly",
-    "gross_net": "weekly",
+    "rm_fm_div": "weekly",
     "margin_debt": "monthly",
 }
 
@@ -93,6 +93,37 @@ def coverage_policy() -> tuple[dict[str, int], float]:
         block.get("min_nominal_weight_retained", DEFAULT_MIN_NOMINAL_WEIGHT_RETAINED)
     )
     return min_count, min_weight
+
+
+def publication_lag_days(series_key: str) -> int:
+    """Days between an observation's own date and the date it was published.
+
+    Non-zero only where the source dates a print earlier than it releases it -- CFTC dates the
+    TFF report to the Tuesday position snapshot and publishes on the Friday. Used for both
+    availability (do not use a value before it existed) and age (measure staleness from release).
+    """
+    block = load_config().get("staleness") or {}
+    lags = block.get("publication_lag_days") or {}
+    return int(lags.get(series_key, 0))
+
+
+def release_period_days(cadence: str) -> int | None:
+    """Days between scheduled releases for a cadence, or None where misses are not counted."""
+    block = load_config().get("staleness") or {}
+    period = (block.get("release_period_days") or {}).get(cadence)
+    return int(period) if period else None
+
+
+def redistribution_policy(layer_key: str | None = None) -> tuple[float, frozenset[str]]:
+    """Return (cap_multiple, inputs that may never absorb weight) for a layer.
+
+    See the ``redistribution:`` block in ``SSI_CONFIG.yaml``.
+    """
+    block = load_config().get("redistribution") or {}
+    cap = float(block.get("cap_multiple", 1.5))
+    never = set(block.get("never_receive") or [])
+    never |= set((block.get("never_receive_by_layer") or {}).get(layer_key or "", []) or [])
+    return cap, frozenset(never)
 
 
 def weight_penalty_for(series_key: str) -> float:

@@ -40,7 +40,7 @@ def run_and_report() -> dict[str, Any]:
     items = [
         {"var": "NFCI", "job": "run_macro_friday_pull / pull_all", "status": "PASS"},
         {"var": "HY OAS", "job": "FRED pull", "status": "PASS"},
-        {"var": "VIX/VIX3M", "job": "Yahoo + SSI daily", "status": "PASS"},
+        {"var": "VXTS (VIX3M/VIX)", "job": "Yahoo + SSI daily", "status": "PASS"},
         {"var": "WTI/CNH/GSR", "job": "Friday pull", "status": "PASS"},
         {"var": "CFTC FM/RM", "job": "cftc_pull + Friday", "status": "PASS"},
         {"var": "Curve/WALCL/CAPE", "job": "FRED + scrape", "status": "PASS"},

@@ -9,6 +9,7 @@ current SSI inputs are FX, so today every field rounds to 2dp.
 
 from __future__ import annotations
 
+import math
 import sys
 import unittest
 from pathlib import Path
@@ -38,11 +39,11 @@ class TestRoundDisplayHelper(unittest.TestCase):
         self.assertEqual(_round_display(0.9787234042553191), 0.98)
         self.assertEqual(_round_display(0.7423256097837936, key="hyg_lqd"), 0.74)
         self.assertEqual(_round_display(1.165570862734967, key="vix_ratio"), 1.17)
-        self.assertEqual(_round_display(0.5566, key="dbmf_beta"), 0.56)
+        self.assertEqual(_round_display(0.5566, key="rbsa_cta"), 0.56)
 
     def test_negative_zero_normalizes_to_positive_zero(self):
         self.assertEqual(_round_display(-0.004), 0.0)
-        self.assertEqual(_round_display(-0.004, key="dbmf_beta"), 0.0)
+        self.assertEqual(_round_display(-0.004, key="rbsa_cta"), 0.0)
 
     def test_none_passes_through(self):
         self.assertIsNone(_round_display(None))
@@ -56,7 +57,7 @@ class TestRoundDisplayHelper(unittest.TestCase):
         self.assertEqual(_round_display(6.912345, key="usdcnh"), 6.9123)
 
     def test_non_currency_keys_get_two_decimals(self):
-        for key in ("skew", "mcclellan", "nh_nl_ratio", "hyg_lqd", "vix_ratio", "dbmf_beta", "cftc_fm_net"):
+        for key in ("skew", "mcclellan", "nh_nl_ratio", "hyg_lqd", "vix_ratio", "rbsa_cta", "cftc_fm_net"):
             self.assertEqual(_display_decimals(key), 2, f"{key} should round to 2dp, not a currency pair")
 
     def test_explicit_decimals_override_wins(self):
@@ -93,7 +94,7 @@ class TestPositioningPayloadRounding(unittest.TestCase):
                 "layer3": {
                     "score": -0.006,
                     "weight": 0.25,
-                    "components": {"dbmf_beta": {"raw": 0.5566123456, "norm": 0.05}},
+                    "components": {"rbsa_cta": {"raw": 0.5566123456, "norm": 0.05}},
                 },
             },
         }
@@ -183,6 +184,32 @@ class TestPositioningPayloadRounding(unittest.TestCase):
         self.assertEqual(aaii_meta["schedule_et"], "Thu")
         self.assertEqual(aaii_meta["stale_days"], 3)
         self.assertNotIn("pct_above_200dma", payload["inputs_meta"]["layer1"])
+
+
+class TestApiRoundingNegativeZero(unittest.TestCase):
+    """`api.services.macro_service._round2` must never emit -0.0.
+
+    Sheet row 70 ("DBMF Beta no longer displays '-0'") was closed on a front-end fix while the
+    API kept emitting the sign, so any other consumer still saw it. The engine-side
+    `_round_display` already collapsed it (positioning.py:61); this pins the API side to match.
+    """
+
+    def test_round2_collapses_negative_zero(self) -> None:
+        from api.services.macro_service import _round2
+
+        for value in (-0.001, -0.004, -0.0049, -0.0):
+            with self.subTest(value=value):
+                result = _round2(value)
+                self.assertEqual(result, 0.0)
+                # 0.0 and -0.0 compare equal, so assert the sign bit directly.
+                self.assertEqual(math.copysign(1.0, result), 1.0)
+
+    def test_round2_leaves_real_values_alone(self) -> None:
+        from api.services.macro_service import _round2
+
+        self.assertEqual(_round2(-0.26), -0.26)
+        self.assertEqual(_round2(144.123), 144.12)
+        self.assertIsNone(_round2(None))
 
 
 if __name__ == "__main__":

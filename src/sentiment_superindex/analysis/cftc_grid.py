@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+import pandas as pd
+
 from src.sentiment_superindex.analysis.cftc_grid_v2 import (
     LIQ_FM_THRESHOLDS,
     LIQ_RM_THRESHOLDS,
@@ -12,6 +14,7 @@ from src.sentiment_superindex.analysis.cftc_grid_v2 import (
     run_liquidity_exit_grid_v2,
     run_squeeze_grid_v2,
 )
+from src.sentiment_superindex.analysis.cftc_episode_metrics import max_drawdown_pct
 from src.sentiment_superindex.analysis.report_utils import save_artifact, write_md_snippet
 
 _H = ("4w", "8w", "12w")
@@ -27,7 +30,9 @@ __all__ = [
 ]
 
 
-def _legacy_metrics(cell: dict[str, Any], *, long_side: bool = True) -> dict[str, Any]:
+def _legacy_metrics(
+    cell: dict[str, Any], *, long_side: bool = True, spx: pd.Series | None = None
+) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for label in _H:
         m = cell.get("metrics", {}).get(label, {})
@@ -42,13 +47,13 @@ def _legacy_metrics(cell: dict[str, Any], *, long_side: bool = True) -> dict[str
             "worst": m.get("worst"),
             "sharpe": m.get("sharpe"),
         }
-    if not long_side:
+    if not long_side and spx is not None:
+        # Path drawdown over the 4w window, not the minimum of horizon returns (that went positive).
         dds = []
         for ep in cell.get("all_episodes", []):
-            vals = [ep.get(f"ret_{h}") for h in _H]
-            vals = [v for v in vals if v is not None]
-            if vals:
-                dds.append(min(vals))
+            dd = max_drawdown_pct(spx, pd.Timestamp(ep["date"]), 20)
+            if dd is not None:
+                dds.append(dd)
         if dds:
             import numpy as np
 
@@ -67,14 +72,14 @@ def _squeeze_to_legacy(row: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _liq_to_legacy(row: dict[str, Any]) -> dict[str, Any]:
+def _liq_to_legacy(row: dict[str, Any], spx: pd.Series | None = None) -> dict[str, Any]:
     return {
         "rm_max": row.get("rm_pct_max"),
         "fm_min": row.get("fm_pct_min"),
         "n": row.get("n_episodes", 0),
         "n_episodes": row.get("n_episodes", 0),
         "n_weeks": row.get("n_weeks", 0),
-        "metrics": _legacy_metrics(row, long_side=False),
+        "metrics": _legacy_metrics(row, long_side=False, spx=spx),
     }
 
 
@@ -89,8 +94,9 @@ def run_squeeze_grid(start: str = "2006-01-01") -> dict[str, Any]:
 def run_liquidity_exit_grid(start: str = "2006-01-01") -> dict[str, Any]:
     from src.sentiment_superindex.analysis.cftc_episode_metrics import load_analysis_context
 
-    raw = run_liquidity_exit_grid_v2(load_analysis_context(start=start, pctile_start="2006-01-01"))
-    rows = [_liq_to_legacy(r) for r in raw["rows"]]
+    ctx = load_analysis_context(start=start, pctile_start="2006-01-01")
+    raw = run_liquidity_exit_grid_v2(ctx)
+    rows = [_liq_to_legacy(r, ctx["spx"]) for r in raw["rows"]]
     return {"test_id": "04_liquidity_exit_grid", "rows": rows}
 
 
@@ -129,7 +135,7 @@ def run_and_report(start: str = "2006-01-01") -> dict[str, Any]:
     }
     liq = {
         "test_id": "04_liquidity_exit_grid",
-        "rows": [_liq_to_legacy(r) for r in liq_raw["rows"]],
+        "rows": [_liq_to_legacy(r, ctx["spx"]) for r in liq_raw["rows"]],
     }
     save_artifact("03_squeeze_grid", squeeze)
     save_artifact("04_liquidity_exit_grid", liq)

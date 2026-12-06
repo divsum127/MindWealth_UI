@@ -66,9 +66,19 @@ class TestPositioningCftcMeta(unittest.TestCase):
         self.assertEqual(meta["position_date"], "2026-07-29")
         self.assertEqual(meta["data_freshness"], "waiting_for_friday_release")
         self.assertTrue(meta["stale"])
-        self.assertEqual(meta["stale_days"], 6)
-        self.assertEqual(meta["max_stale_days"], 8)
-        self.assertEqual(meta["release_date"], "2026-08-01")
+        # Updated 2026-09-03: staleness is now measured from the RELEASE date, not the Tuesday
+        # position date. Positions 2026-07-29 publish Friday 2026-08-01, so on 2026-08-04 the data
+        # is 3 days old, not 6. Measuring from the Tuesday is what made an 8-day weekly cap expire
+        # every Wed/Thu before the next print could arrive — the failure Rohit sir predicted on
+        # 2026-08-02 and which had been happening since.
+        # Release = Friday of the position week (cot_release.release_date): 2026-07-31, so 4 days.
+        self.assertEqual(meta["stale_days"], 4)
+        self.assertEqual(meta["stale_days_basis"], "release_date")
+        # The position snapshot's own age is still published, for the tile that wants to say how
+        # old the underlying positions are.
+        self.assertEqual(meta["position_age_days"], 6)
+        self.assertEqual(meta["max_stale_days"], 13)
+        self.assertEqual(meta["release_date"], "2026-07-31")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,8 @@
+{
+  "as_of": "2026-10-16",
+  "notes": {
+    "hy_spread": "FRED returns only 2023-10 onward (ICE licence now limits FRED to a rolling ~3 years). Too short for any drift or window test; not scored."
+  },
+  "boot_reps": 500,
+  "boot_block_weeks": 13
+}

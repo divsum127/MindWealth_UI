@@ -16,6 +16,7 @@ from src.sentiment_superindex.data.scraper_utils import (
     save_cached_series,
 )
 from src.sentiment_superindex.data.pull_guard import log_pull_empty, log_pull_failure
+from src.sentiment_superindex.data.stockcharts import date_weekly_print, fetch_latest
 
 # The WordPress page carried the exposure table until roughly end of July 2026, then dropped it
 # in favour of iframes pointing at index.naaim.org. Kept as the first source because it is the
@@ -32,6 +33,15 @@ SOURCE_UNKNOWN = "naaim_legacy"
 # Tag reserved for rows typed in by hand while the public feed is unavailable. Nothing writes
 # it automatically -- it exists so a manual print is never mistaken for a scraped one.
 SOURCE_MANUAL = "manual"
+# StockCharts publishes the latest NAAIM print free as `!NAAIM` (found 2026-11-23 on Rohit sir's
+# StockCharts pointer). Latest value only, so each nightly files the new Wednesday print.
+SOURCE_STOCKCHARTS = "stockcharts"
+STOCKCHARTS_SYMBOL = "!NAAIM"
+# 2026-08-26 .. 2026-11-11 weekly prints read off the StockCharts !NAAIM daily chart (log axis,
+# fitted on seven known prints Jul 8 - Aug 19, worst error 0.12). Tagged so they are never
+# mistaken for an exact print; 11-11 (72.90) is exact from StockCharts' own 1-week change.
+SOURCE_CHART_READ = "stockcharts_chart_read"
+NAAIM_SURVEY_WEEKDAY = 2  # Wednesday
 
 
 def fetch_naaim_exposure() -> pd.Series:
@@ -58,10 +68,14 @@ def fetch_naaim_exposure() -> pd.Series:
     )
     live = _scrape_naaim()
     merged = merge_series(cached, live)
+    sc_live = _stockcharts_naaim(merged)
+    merged = merge_series(merged, sc_live)
     if not merged.empty:
         source = cached_source.reindex(merged.index)
         if not live.empty:
             source.loc[live.index.intersection(merged.index)] = SOURCE_SCRAPE
+        if not sc_live.empty:
+            source.loc[sc_live.index] = SOURCE_STOCKCHARTS
         source = source.fillna(SOURCE_UNKNOWN)
         save_cached_series(
             merged,
@@ -71,6 +85,26 @@ def fetch_naaim_exposure() -> pd.Series:
             extra_series=source,
         )
     return merged
+
+
+def _stockcharts_naaim(cached: pd.Series) -> pd.Series:
+    """This week's NAAIM print from StockCharts ``!NAAIM``, dated to its Wednesday survey."""
+    value = fetch_latest(STOCKCHARTS_SYMBOL)
+    if value is None:
+        log_pull_empty("ssi_naaim_stockcharts", note="StockCharts !NAAIM returned no value")
+        return pd.Series(dtype=float)
+    last_date = pd.Timestamp(cached.index[-1]).date() if not cached.empty else None
+    last_value = float(cached.iloc[-1]) if not cached.empty else None
+    when = date_weekly_print(
+        value,
+        survey_weekday=NAAIM_SURVEY_WEEKDAY,
+        today=pd.Timestamp.now().date(),
+        last_cached_date=last_date,
+        last_cached_value=last_value,
+    )
+    if when is None:
+        return pd.Series(dtype=float)
+    return pd.Series([value], index=pd.DatetimeIndex([pd.Timestamp(when)]), name="naaim_exposure")
 
 
 def _scrape_naaim() -> pd.Series:
