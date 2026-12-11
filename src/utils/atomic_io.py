@@ -66,4 +66,9 @@ def read_csv_optional_locked(path: Path, encoding: str = "utf-8") -> pd.DataFram
     if not path.exists():
         return pd.DataFrame()
     with _file_lock(_lock_path(path), exclusive=False):
-        return pd.read_csv(path, encoding=encoding)
+        try:
+            return pd.read_csv(path, encoding=encoding)
+        except pd.errors.EmptyDataError:
+            # A zero-column file (e.g. the 1-byte Claude shortlist CSV core writes when the
+            # synthesis fails) is "no rows", not a crash: the 1 Dec-9 Dec nightly sync died here.
+            return pd.DataFrame()
