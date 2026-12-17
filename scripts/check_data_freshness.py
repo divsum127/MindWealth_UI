@@ -10,11 +10,14 @@ Fails (exit 1, and emails REGRESSION_EMAIL_RECIPIENTS) when, for the last comple
 Born from the 4 Dec 2026 OOM (pages showed 3 Dec for days, nobody was told), the 8 Dec Claude report
 that lost 4 of 8 groups, and the empty-CSV crash that froze Conviction at 30 Nov.
 
+Pass --dry-run to run every check and print the result without sending the email (same exit code).
+
 Cron (UTC, after the 22:00 core run and syncs finish, ~04:20):
   45 5 * * 2-6 cd /home/ubuntu/uiv2/git/MindWealth_UI && .venv/bin/python scripts/check_data_freshness.py >> logs/data_freshness.log 2>&1
 """
 from __future__ import annotations
 
+import argparse
 import os
 import re
 import subprocess
@@ -132,7 +135,10 @@ def send_alert(body: str) -> None:
     print("alert emailed to", to)
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Check that the dev trade data is current and not degraded.")
+    parser.add_argument("--dry-run", action="store_true", help="run every check and print the result, never send the alert email")
+    args = parser.parse_args(argv)
     session = last_completed_session()
     problems = check(session) + check_pdf(session)
     stamp = datetime.now(timezone.utc).strftime("%F %T UTC")
@@ -141,7 +147,10 @@ def main() -> int:
         return 0
     body = f"Expected data for the {session} US session. Found:\n- " + "\n- ".join(problems)
     print(f"[{stamp}] STALE\n{body}")
-    send_alert(body)
+    if args.dry_run:
+        print("dry run, not emailing")
+    else:
+        send_alert(body)
     return 1
 
 
