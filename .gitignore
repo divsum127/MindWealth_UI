@@ -92,3 +92,4 @@ macro_intelligence/data/*.db-shm
 macro_intelligence/data/*.db-wal
 # separate project with its own git repo
 wealth-milestone-calculator/
+
