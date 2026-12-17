@@ -1,0 +1,16 @@
+{
+ "as_of":"2026-12-03",
+ "A_cftc":{"report_17nov":{"fm_net":-225274,"oi":2129804,"net_oi_pct":-10.58,"rank_3y_net_oi":94.87,"rank_full_net_oi":44.8,"rank_3y_raw":95.5,"tier":"RARE"},
+  "report_24nov":{"fm_net":-216622,"oi":2213110,"net_oi_pct":-9.79,"rank_3y_net_oi":95.51,"rank_full_net_oi":50.7,"tier":"EXTREME","first_extreme_row":"2026-11-30"},
+  "report_27oct":{"fm_net":-399879,"oi":1978590,"net_oi_pct":-20.21,"rank_3y_net_oi":19.7},
+  "rounded_94x":true,"tier_uses_unrounded":true,"real_positioning":true,"unit_break":false,
+  "net_short_shrink_pct_27oct_to_17nov":43.7,"oi_growth_pct":7.6,
+  "lookahead_finding":"daily_readings net/OI rank used position date (3 days before public) 2026-06-16..2026-10-30, 62 of 151 rows; consistent from 2026-11-02","table":"results/a_cftc_weekly.csv"},
+ "B_cape":{"window":"full history since 1881 (config pctile_window full)","period":"1881-01 to 2026-11-23","n":1752,"mean":17.83,"sd":7.67,"p50":16.63,"p2":6.36,"current":38.21,"current_pctile_full":97.7,"current_pctile_3y":64.9,"alert_label_fix":"tier_alerts._window_labels in working tree, uncommitted; stored values were always full history"},
+ "C_excel":{"file":"cape_multpl_vs_shiller.xlsx","months":1751,"range":"1881-01..2026-11","mean_abs_gap":0.0047,"max_abs_gap":0.48,"shiller_source":"shillerdata.com ie_data.xls (yale URL reachable but stale to Sep 2023)","multpl_daily_history_exists":false},
+ "D_wti":{"first_dev_row":"2026-11-04","code_committed":"2026-11-24 (19b7bdede)","on_prod":false,"prod_commit":"59e351294 2026-08-20"},
+ "E_timing":{"macro_cron_utc":"21:30 Mon-Fri (dev, --email --tier-alerts)","macro_ist":"03:01","prod_cron_utc":"18:00 no email","claude_chain_start_utc":"22:00 daily","claude_done_ist_range":"04:57..12:06","normal_gap_h_now":5,"gap_h_before_move":"8-9","dst_note":"UTC cron: 17:30 ET from 2027-03-14","nightly_et_config_unused":true},
+ "F_ppi":{"ingested":false,"pending_releases_types":["CPI","FOMC","NFP"],"fred_series_available":["PPIFIS","PPIACO","WPSFD49207"],"needs":"release dates (fred_release_ids PPI), actual m/m, consensus source"},
+ "G_misc":{"chatbot_history_commit":"0683872e5 2026-12-01 15:32 UTC","dev_api_started":"2026-12-02 09:26 UTC","prod_has_it":false,"mobile_audit":"8 Nov dev audit + 21 Nov iPhone report; U1-U10 fixed dev only, D1-D9 data issues open; no full pass after 26 Nov recorded","ahil_3c_confirmed":false,"dev_ahead_of_prod_commits":67,"prod_last_merge":"2026-08-20","prod_queue_pending":55,"merge_date_set":false},
+ "H_open_items":"see README section H"
+}

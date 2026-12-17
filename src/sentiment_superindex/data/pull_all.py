@@ -9,6 +9,7 @@ import pandas as pd
 from src.macro_intelligence.data.cftc_pull import (
     fetch_cftc_asset_manager_net,
     fetch_cftc_fast_money_net,
+    fetch_cftc_net_oi,
     refresh_cftc_zip_if_stale,
 )
 from src.sentiment_superindex.data.aaii_pull import fetch_aaii_spread
@@ -65,8 +66,10 @@ def load_all_series(force: bool = False) -> dict[str, pd.Series]:
             "mcclellan": fetch_mcclellan_oscillator("2010-01-01"),
             "skew": fetch_skew("1990-01-01"),
             "nh_nl_ratio": fetch_nh_nl_ratio("2010-01-01"),
-            "cftc_fm_net": fetch_cftc_fast_money_net(),
-            "cftc_rm_net": fetch_cftc_asset_manager_net(),
+            # Rohit 17 Dec 3b/3c: scored as net / open interest (the measure the CFTC card, Macro and
+            # combos B/D rank), not raw net contracts. The page still shows the contracts.
+            "cftc_fm_net": fetch_cftc_net_oi(),
+            "cftc_rm_net": fetch_cftc_net_oi(asset_manager=True),
             "rm_fm_div": rm_fm_divergence_series(),
             "margin_debt": fetch_margin_debt(),
         }

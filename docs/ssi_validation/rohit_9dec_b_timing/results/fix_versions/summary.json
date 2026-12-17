@@ -1,0 +1,535 @@
+{
+ "live_1997": {
+  "base": {
+   "timely": 0.132,
+   "up3": 0.681,
+   "bad": 0.276
+  },
+  "versions": {
+   "V0_BASE": {
+    "episodes_bought": 20,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 10,
+     "TIMELY": 7,
+     "TOO EARLY": 2,
+     "EARLY": 1
+    },
+    "timely_rate": 0.35,
+    "timely_edge_pts": 21.8,
+    "up3_rate": 0.6,
+    "up3_edge_pts": -8.1,
+    "wrong_or_too_early": 12,
+    "late": 0,
+    "median_r12_pct": 5.3,
+    "verdict": "timing 10+ pts over normal",
+    "timely_vs_V0_pts": 0.0
+   },
+   "V1_FALLING": {
+    "episodes_bought": 13,
+    "skipped": 7,
+    "labels": {
+     "TIMELY": 7,
+     "WRONG": 3,
+     "TOO EARLY": 2,
+     "EARLY": 1
+    },
+    "timely_rate": 0.538,
+    "timely_edge_pts": 40.7,
+    "up3_rate": 0.769,
+    "up3_edge_pts": 8.8,
+    "wrong_or_too_early": 5,
+    "late": 0,
+    "median_r12_pct": 18.0,
+    "verdict": "timing 10+ pts over normal",
+    "timely_vs_V0_pts": 18.8
+   },
+   "V2_NFCI": {
+    "episodes_bought": 16,
+    "skipped": 4,
+    "labels": {
+     "TIMELY": 7,
+     "WRONG": 6,
+     "TOO EARLY": 2,
+     "EARLY": 1
+    },
+    "timely_rate": 0.438,
+    "timely_edge_pts": 30.6,
+    "up3_rate": 0.75,
+    "up3_edge_pts": 6.9,
+    "wrong_or_too_early": 8,
+    "late": 0,
+    "median_r12_pct": 15.1,
+    "verdict": "timing 10+ pts over normal",
+    "timely_vs_V0_pts": 8.8
+   },
+   "V3_FALL_OR_NFCI": {
+    "episodes_bought": 12,
+    "skipped": 8,
+    "labels": {
+     "TIMELY": 7,
+     "TOO EARLY": 2,
+     "WRONG": 2,
+     "EARLY": 1
+    },
+    "timely_rate": 0.583,
+    "timely_edge_pts": 45.2,
+    "up3_rate": 0.833,
+    "up3_edge_pts": 15.2,
+    "wrong_or_too_early": 4,
+    "late": 0,
+    "median_r12_pct": 18.9,
+    "verdict": "timing 10+ pts over normal",
+    "timely_vs_V0_pts": 23.3
+   },
+   "V4_TURN10": {
+    "episodes_bought": 20,
+    "skipped": 0,
+    "labels": {
+     "LATE": 9,
+     "WRONG": 8,
+     "EARLY": 2,
+     "TIMELY": 1
+    },
+    "timely_rate": 0.05,
+    "timely_edge_pts": -8.2,
+    "up3_rate": 0.65,
+    "up3_edge_pts": -3.1,
+    "wrong_or_too_early": 8,
+    "late": 9,
+    "median_r12_pct": 7.8,
+    "verdict": "timing under 10 pts over normal",
+    "timely_vs_V0_pts": -30.0
+   },
+   "V5_MA20": {
+    "episodes_bought": 20,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 9,
+     "LATE": 5,
+     "EARLY": 3,
+     "TIMELY": 2,
+     "TOO EARLY": 1
+    },
+    "timely_rate": 0.1,
+    "timely_edge_pts": -3.2,
+    "up3_rate": 0.6,
+    "up3_edge_pts": -8.1,
+    "wrong_or_too_early": 10,
+    "late": 5,
+    "median_r12_pct": 7.8,
+    "verdict": "timing under 10 pts over normal",
+    "timely_vs_V0_pts": -25.0
+   },
+   "V6_CREDIT5": {
+    "episodes_bought": 12,
+    "skipped": 8,
+    "labels": {
+     "WRONG": 8,
+     "LATE": 3,
+     "TOO EARLY": 1
+    },
+    "timely_rate": 0.0,
+    "timely_edge_pts": -13.2,
+    "up3_rate": 0.667,
+    "up3_edge_pts": -1.4,
+    "wrong_or_too_early": 9,
+    "late": 3,
+    "median_r12_pct": -13.2,
+    "verdict": "timing under 10 pts over normal",
+    "timely_vs_V0_pts": -35.0
+   },
+   "V7_STAGED": {
+    "episodes_bought": 20,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 9,
+     "TIMELY": 8,
+     "TOO EARLY": 2,
+     "EARLY": 1
+    },
+    "timely_rate": 0.4,
+    "timely_edge_pts": 26.8,
+    "up3_rate": 0.65,
+    "up3_edge_pts": -3.1,
+    "wrong_or_too_early": 11,
+    "late": 0,
+    "median_r12_pct": null,
+    "verdict": "timing 10+ pts over normal",
+    "timely_vs_V0_pts": 5.0
+   },
+   "V8_FALL_THEN_TURN": {
+    "episodes_bought": 20,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 8,
+     "TIMELY": 7,
+     "TOO EARLY": 2,
+     "LATE": 2,
+     "EARLY": 1
+    },
+    "timely_rate": 0.35,
+    "timely_edge_pts": 21.8,
+    "up3_rate": 0.65,
+    "up3_edge_pts": -3.1,
+    "wrong_or_too_early": 10,
+    "late": 2,
+    "median_r12_pct": 9.6,
+    "verdict": "timing 10+ pts over normal",
+    "timely_vs_V0_pts": 0.0
+   }
+  }
+ },
+ "live_2009": {
+  "base": {
+   "timely": 0.123,
+   "up3": 0.755,
+   "bad": 0.202
+  },
+  "versions": {
+   "V0_BASE": {
+    "episodes_bought": 8,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 6,
+     "EARLY": 1,
+     "TOO EARLY": 1
+    },
+    "timely_rate": 0.75,
+    "timely_edge_pts": 62.7,
+    "up3_rate": 0.875,
+    "up3_edge_pts": 12.0,
+    "wrong_or_too_early": 1,
+    "late": 0,
+    "median_r12_pct": 19.7,
+    "verdict": "timing 10+ pts over normal",
+    "timely_vs_V0_pts": 0.0
+   },
+   "V1_FALLING": {
+    "episodes_bought": 8,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 6,
+     "EARLY": 1,
+     "TOO EARLY": 1
+    },
+    "timely_rate": 0.75,
+    "timely_edge_pts": 62.7,
+    "up3_rate": 0.875,
+    "up3_edge_pts": 12.0,
+    "wrong_or_too_early": 1,
+    "late": 0,
+    "median_r12_pct": 19.7,
+    "verdict": "timing 10+ pts over normal",
+    "timely_vs_V0_pts": 0.0
+   },
+   "V2_NFCI": {
+    "episodes_bought": 8,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 6,
+     "EARLY": 1,
+     "TOO EARLY": 1
+    },
+    "timely_rate": 0.75,
+    "timely_edge_pts": 62.7,
+    "up3_rate": 0.875,
+    "up3_edge_pts": 12.0,
+    "wrong_or_too_early": 1,
+    "late": 0,
+    "median_r12_pct": 19.7,
+    "verdict": "timing 10+ pts over normal",
+    "timely_vs_V0_pts": 0.0
+   },
+   "V3_FALL_OR_NFCI": {
+    "episodes_bought": 8,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 6,
+     "EARLY": 1,
+     "TOO EARLY": 1
+    },
+    "timely_rate": 0.75,
+    "timely_edge_pts": 62.7,
+    "up3_rate": 0.875,
+    "up3_edge_pts": 12.0,
+    "wrong_or_too_early": 1,
+    "late": 0,
+    "median_r12_pct": 19.7,
+    "verdict": "timing 10+ pts over normal",
+    "timely_vs_V0_pts": 0.0
+   },
+   "V4_TURN10": {
+    "episodes_bought": 8,
+    "skipped": 0,
+    "labels": {
+     "LATE": 6,
+     "EARLY": 1,
+     "TIMELY": 1
+    },
+    "timely_rate": 0.125,
+    "timely_edge_pts": 0.2,
+    "up3_rate": 0.875,
+    "up3_edge_pts": 12.0,
+    "wrong_or_too_early": 0,
+    "late": 6,
+    "median_r12_pct": 16.4,
+    "verdict": "timing under 10 pts over normal",
+    "timely_vs_V0_pts": -62.5
+   },
+   "V5_MA20": {
+    "episodes_bought": 8,
+    "skipped": 0,
+    "labels": {
+     "LATE": 4,
+     "EARLY": 2,
+     "TIMELY": 2
+    },
+    "timely_rate": 0.25,
+    "timely_edge_pts": 12.7,
+    "up3_rate": 0.875,
+    "up3_edge_pts": 12.0,
+    "wrong_or_too_early": 0,
+    "late": 4,
+    "median_r12_pct": 16.6,
+    "verdict": "timing 10+ pts over normal",
+    "timely_vs_V0_pts": -50.0
+   },
+   "V6_CREDIT5": {
+    "episodes_bought": 2,
+    "skipped": 6,
+    "labels": {
+     "LATE": 2
+    },
+    "timely_rate": 0.0,
+    "timely_edge_pts": -12.3,
+    "up3_rate": 1.0,
+    "up3_edge_pts": 24.5,
+    "wrong_or_too_early": 0,
+    "late": 2,
+    "median_r12_pct": 30.4,
+    "verdict": "Few episodes (2), not yet judged",
+    "timely_vs_V0_pts": -75.0
+   },
+   "V7_STAGED": {
+    "episodes_bought": 8,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 7,
+     "TOO EARLY": 1
+    },
+    "timely_rate": 0.875,
+    "timely_edge_pts": 75.2,
+    "up3_rate": 0.875,
+    "up3_edge_pts": 12.0,
+    "wrong_or_too_early": 1,
+    "late": 0,
+    "median_r12_pct": null,
+    "verdict": "timing 10+ pts over normal",
+    "timely_vs_V0_pts": 12.5
+   },
+   "V8_FALL_THEN_TURN": {
+    "episodes_bought": 8,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 6,
+     "EARLY": 1,
+     "TOO EARLY": 1
+    },
+    "timely_rate": 0.75,
+    "timely_edge_pts": 62.7,
+    "up3_rate": 0.875,
+    "up3_edge_pts": 12.0,
+    "wrong_or_too_early": 1,
+    "late": 0,
+    "median_r12_pct": 19.7,
+    "verdict": "timing 10+ pts over normal",
+    "timely_vs_V0_pts": 0.0
+   }
+  }
+ },
+ "test4_written_2009": {
+  "base": {
+   "timely": 0.123,
+   "up3": 0.755,
+   "bad": 0.202
+  },
+  "versions": {
+   "V0_BASE": {
+    "episodes_bought": 11,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 4,
+     "LATE": 2,
+     "EARLY": 2,
+     "WRONG": 2,
+     "TOO EARLY": 1
+    },
+    "timely_rate": 0.364,
+    "timely_edge_pts": 24.0,
+    "up3_rate": 0.818,
+    "up3_edge_pts": 6.3,
+    "wrong_or_too_early": 3,
+    "late": 2,
+    "median_r12_pct": 22.6,
+    "verdict": "timing 10+ pts over normal",
+    "timely_vs_V0_pts": -0.0
+   },
+   "V1_FALLING": {
+    "episodes_bought": 9,
+    "skipped": 2,
+    "labels": {
+     "LATE": 2,
+     "TIMELY": 2,
+     "EARLY": 2,
+     "WRONG": 2,
+     "TOO EARLY": 1
+    },
+    "timely_rate": 0.222,
+    "timely_edge_pts": 9.9,
+    "up3_rate": 0.778,
+    "up3_edge_pts": 2.2,
+    "wrong_or_too_early": 3,
+    "late": 2,
+    "median_r12_pct": 22.6,
+    "verdict": "timing under 10 pts over normal",
+    "timely_vs_V0_pts": -14.2
+   },
+   "V2_NFCI": {
+    "episodes_bought": 11,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 4,
+     "LATE": 2,
+     "EARLY": 2,
+     "WRONG": 2,
+     "TOO EARLY": 1
+    },
+    "timely_rate": 0.364,
+    "timely_edge_pts": 24.0,
+    "up3_rate": 0.818,
+    "up3_edge_pts": 6.3,
+    "wrong_or_too_early": 3,
+    "late": 2,
+    "median_r12_pct": 22.6,
+    "verdict": "timing 10+ pts over normal",
+    "timely_vs_V0_pts": -0.0
+   },
+   "V3_FALL_OR_NFCI": {
+    "episodes_bought": 9,
+    "skipped": 2,
+    "labels": {
+     "LATE": 2,
+     "TIMELY": 2,
+     "EARLY": 2,
+     "WRONG": 2,
+     "TOO EARLY": 1
+    },
+    "timely_rate": 0.222,
+    "timely_edge_pts": 9.9,
+    "up3_rate": 0.778,
+    "up3_edge_pts": 2.2,
+    "wrong_or_too_early": 3,
+    "late": 2,
+    "median_r12_pct": 22.6,
+    "verdict": "timing under 10 pts over normal",
+    "timely_vs_V0_pts": -14.2
+   },
+   "V4_TURN10": {
+    "episodes_bought": 11,
+    "skipped": 1,
+    "labels": {
+     "LATE": 9,
+     "WRONG": 1,
+     "TIMELY": 1
+    },
+    "timely_rate": 0.091,
+    "timely_edge_pts": -3.2,
+    "up3_rate": 0.727,
+    "up3_edge_pts": -2.8,
+    "wrong_or_too_early": 1,
+    "late": 9,
+    "median_r12_pct": 16.5,
+    "verdict": "timing under 10 pts over normal",
+    "timely_vs_V0_pts": -27.3
+   },
+   "V5_MA20": {
+    "episodes_bought": 11,
+    "skipped": 0,
+    "labels": {
+     "LATE": 6,
+     "TIMELY": 2,
+     "EARLY": 1,
+     "WRONG": 1,
+     "TOO EARLY": 1
+    },
+    "timely_rate": 0.182,
+    "timely_edge_pts": 5.9,
+    "up3_rate": 0.727,
+    "up3_edge_pts": -2.8,
+    "wrong_or_too_early": 2,
+    "late": 6,
+    "median_r12_pct": 16.5,
+    "verdict": "timing under 10 pts over normal",
+    "timely_vs_V0_pts": -18.2
+   },
+   "V6_CREDIT5": {
+    "episodes_bought": 7,
+    "skipped": 5,
+    "labels": {
+     "LATE": 5,
+     "TIMELY": 1,
+     "TOO EARLY": 1
+    },
+    "timely_rate": 0.143,
+    "timely_edge_pts": 2.0,
+    "up3_rate": 1.0,
+    "up3_edge_pts": 24.5,
+    "wrong_or_too_early": 1,
+    "late": 5,
+    "median_r12_pct": 24.3,
+    "verdict": "Few episodes (7), not yet judged",
+    "timely_vs_V0_pts": -22.1
+   },
+   "V7_STAGED": {
+    "episodes_bought": 11,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 6,
+     "EARLY": 3,
+     "TOO EARLY": 1,
+     "WRONG": 1
+    },
+    "timely_rate": 0.545,
+    "timely_edge_pts": 42.2,
+    "up3_rate": 0.909,
+    "up3_edge_pts": 15.4,
+    "wrong_or_too_early": 2,
+    "late": 0,
+    "median_r12_pct": null,
+    "verdict": "timing 10+ pts over normal",
+    "timely_vs_V0_pts": 18.1
+   },
+   "V8_FALL_THEN_TURN": {
+    "episodes_bought": 11,
+    "skipped": 0,
+    "labels": {
+     "LATE": 3,
+     "TIMELY": 3,
+     "EARLY": 2,
+     "WRONG": 2,
+     "TOO EARLY": 1
+    },
+    "timely_rate": 0.273,
+    "timely_edge_pts": 14.9,
+    "up3_rate": 0.818,
+    "up3_edge_pts": 6.3,
+    "wrong_or_too_early": 3,
+    "late": 3,
+    "median_r12_pct": 21.9,
+    "verdict": "timing 10+ pts over normal",
+    "timely_vs_V0_pts": -9.1
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+[     362ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:8514/api/v1/auth/me:0
+[     390ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:8514/api/v1/auth/me:0
+[     423ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[     423ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/page-alerts:0
+[     435ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/eXIeV2Dj.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/eXIeV2Dj.js:7:25929)
+[   42449ms] [ERROR] Hydration completed but contains mismatches. @ http://127.0.0.1:8514/_nuxt/eXIeV2Dj.js:1
+[  135078ms] [ERROR] Hydration completed but contains mismatches. @ http://127.0.0.1:8514/_nuxt/BxLaT4DO.js:1
+[  343594ms] [ERROR] Hydration completed but contains mismatches. @ http://127.0.0.1:8514/_nuxt/BxLaT4DO.js:1
+[  661725ms] [ERROR] Hydration completed but contains mismatches. @ http://127.0.0.1:8514/_nuxt/BxLaT4DO.js:1
+[  771046ms] [ERROR] Hydration completed but contains mismatches. @ http://127.0.0.1:8514/_nuxt/BxLaT4DO.js:1

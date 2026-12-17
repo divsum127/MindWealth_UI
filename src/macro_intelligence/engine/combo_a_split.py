@@ -41,6 +41,8 @@ def _vote_for(readings: dict[str, dict[str, Any]]) -> str:
 
 
 def _a_rows() -> pd.DataFrame:
+    from src.macro_intelligence.data.hy_release import known_at_close_enabled, reading_known_at_close
+
     with get_connection() as conn:
         rows = conn.execute(
             """SELECT cf.combo_id, cf.date, fr.spx_3m, fr.spx_6m
@@ -53,7 +55,10 @@ def _a_rows() -> pd.DataFrame:
             rd = conn.execute(
                 "SELECT * FROM daily_readings WHERE date = ? AND var_id IN ('NFCI','HY','WALCL','CNH')", (d,)
             ).fetchall()
-            votes.append(_vote_for({r["var_id"]: dict(r) for r in rd}))
+            readings = {r["var_id"]: dict(r) for r in rd}
+            if "HY" in readings and known_at_close_enabled("A"):
+                readings["HY"] = reading_known_at_close(conn, d) or readings["HY"]
+            votes.append(_vote_for(readings))
     df["side"] = votes
     df["date"] = pd.to_datetime(df["date"])
     return df
@@ -127,4 +132,4 @@ def split_summary_text(split: dict[str, Any] | None) -> str | None:
         return (f"{key} {h['hit_rate']:.0%} at 6M ({h['avg_return']:+.1f}% avg, {h['n']} matured of "
                 f"{s['episodes']} episodes{base}, {s['period'][0][:4]} to {s['period'][1][:4]})")
 
-    return f"PROVISIONAL, not validated: {one('BRAVE')}; {one('FEARFUL')}."
+    return f"Two sides scored separately: {one('BRAVE')}; {one('FEARFUL')}."

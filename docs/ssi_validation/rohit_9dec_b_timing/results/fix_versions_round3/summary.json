@@ -1,0 +1,770 @@
+{
+ "live_1997_2009": {
+  "normal": {
+   "timely": 0.142,
+   "up3": 0.583,
+   "avg_r3": 0.833,
+   "med_r3": 1.849
+  },
+  "versions": {
+   "V0": {
+    "episodes": 12,
+    "bought": 12,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 10,
+     "TOO EARLY": 1,
+     "TIMELY": 1
+    },
+    "timely": 1,
+    "bad": 11,
+    "late": 0,
+    "up3": 0.417,
+    "up3_edge_pts": -16.6,
+    "avg_r3": -3.0,
+    "med_r3": -1.5,
+    "avg_r12": -13.3,
+    "avg_dd3": -11.8,
+    "worst_r3": -25.7,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "V7": {
+    "episodes": 12,
+    "bought": 12,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 9,
+     "EARLY": 1,
+     "TIMELY": 1,
+     "TOO EARLY": 1
+    },
+    "timely": 1,
+    "bad": 10,
+    "late": 0,
+    "up3": 0.5,
+    "up3_edge_pts": -8.3,
+    "avg_r3": -1.2,
+    "med_r3": 0.5,
+    "avg_r12": -10.2,
+    "avg_dd3": -10.5,
+    "worst_r3": -21.3,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "Y1_GUARD_CAPIT": {
+    "episodes": 12,
+    "bought": 7,
+    "skipped": 5,
+    "labels": {
+     "WRONG": 4,
+     "TOO EARLY": 2,
+     "TIMELY": 1
+    },
+    "timely": 1,
+    "bad": 6,
+    "late": 0,
+    "up3": 0.571,
+    "up3_edge_pts": -1.1,
+    "avg_r3": 0.3,
+    "med_r3": 5.3,
+    "avg_r12": -1.6,
+    "avg_dd3": -11.7,
+    "worst_r3": -21.0,
+    "avg_invested": 1.0,
+    "bar": "Few episodes (7), not yet judged"
+   },
+   "Y2_GUARD_CAPIT_STAGED": {
+    "episodes": 12,
+    "bought": 7,
+    "skipped": 5,
+    "labels": {
+     "WRONG": 4,
+     "EARLY": 1,
+     "TIMELY": 1,
+     "TOO EARLY": 1
+    },
+    "timely": 1,
+    "bad": 5,
+    "late": 0,
+    "up3": 0.714,
+    "up3_edge_pts": 13.2,
+    "avg_r3": 1.8,
+    "med_r3": 4.3,
+    "avg_r12": -0.2,
+    "avg_dd3": -10.4,
+    "worst_r3": -21.0,
+    "avg_invested": 1.0,
+    "bar": "Few episodes (7), not yet judged"
+   },
+   "Y3_TREND_CAPIT_STAGED": {
+    "episodes": 12,
+    "bought": 7,
+    "skipped": 5,
+    "labels": {
+     "WRONG": 4,
+     "EARLY": 1,
+     "TIMELY": 1,
+     "TOO EARLY": 1
+    },
+    "timely": 1,
+    "bad": 5,
+    "late": 0,
+    "up3": 0.714,
+    "up3_edge_pts": 13.2,
+    "avg_r3": 1.8,
+    "med_r3": 4.3,
+    "avg_r12": -0.2,
+    "avg_dd3": -10.4,
+    "worst_r3": -21.0,
+    "avg_invested": 1.0,
+    "bar": "Few episodes (7), not yet judged"
+   },
+   "Y4_TREND_CAPIT_STEPS": {
+    "episodes": 12,
+    "bought": 7,
+    "skipped": 5,
+    "labels": {
+     "WRONG": 3,
+     "TOO EARLY": 2,
+     "TIMELY": 1,
+     "EARLY": 1
+    },
+    "timely": 1,
+    "bad": 5,
+    "late": 0,
+    "up3": 0.714,
+    "up3_edge_pts": 13.2,
+    "avg_r3": 3.7,
+    "med_r3": 2.7,
+    "avg_r12": 3.4,
+    "avg_dd3": -7.2,
+    "worst_r3": -10.7,
+    "avg_invested": 0.86,
+    "bar": "Few episodes (7), not yet judged"
+   },
+   "Y5_TREND_DEEP_STAGED": {
+    "episodes": 12,
+    "bought": 7,
+    "skipped": 5,
+    "labels": {
+     "WRONG": 4,
+     "EARLY": 2,
+     "TIMELY": 1
+    },
+    "timely": 1,
+    "bad": 4,
+    "late": 0,
+    "up3": 0.857,
+    "up3_edge_pts": 27.5,
+    "avg_r3": 5.0,
+    "med_r3": 4.3,
+    "avg_r12": 1.9,
+    "avg_dd3": -8.6,
+    "worst_r3": -11.6,
+    "avg_invested": 1.0,
+    "bar": "Few episodes (7), not yet judged"
+   },
+   "Y6_GUARD_DIVERGENCE": {
+    "episodes": 12,
+    "bought": 7,
+    "skipped": 5,
+    "labels": {
+     "WRONG": 3,
+     "LATE": 2,
+     "TIMELY": 1,
+     "EARLY": 1
+    },
+    "timely": 1,
+    "bad": 3,
+    "late": 2,
+    "up3": 0.857,
+    "up3_edge_pts": 27.5,
+    "avg_r3": 5.2,
+    "med_r3": 4.3,
+    "avg_r12": 3.0,
+    "avg_dd3": -7.0,
+    "worst_r3": -15.6,
+    "avg_invested": 1.0,
+    "bar": "Few episodes (7), not yet judged"
+   }
+  }
+ },
+ "live_2009_2026": {
+  "normal": {
+   "timely": 0.123,
+   "up3": 0.755,
+   "avg_r3": 3.249,
+   "med_r3": 3.985
+  },
+  "versions": {
+   "V0": {
+    "episodes": 8,
+    "bought": 8,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 6,
+     "EARLY": 1,
+     "TOO EARLY": 1
+    },
+    "timely": 6,
+    "bad": 1,
+    "late": 0,
+    "up3": 0.875,
+    "up3_edge_pts": 12.0,
+    "avg_r3": 8.2,
+    "med_r3": 5.9,
+    "avg_r12": 22.2,
+    "avg_dd3": -5.5,
+    "worst_r3": -4.4,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "V7": {
+    "episodes": 8,
+    "bought": 8,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 7,
+     "TOO EARLY": 1
+    },
+    "timely": 7,
+    "bad": 1,
+    "late": 0,
+    "up3": 0.875,
+    "up3_edge_pts": 12.0,
+    "avg_r3": 9.7,
+    "med_r3": 8.2,
+    "avg_r12": 23.6,
+    "avg_dd3": -4.4,
+    "worst_r3": -0.7,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "Y1_GUARD_CAPIT": {
+    "episodes": 8,
+    "bought": 8,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 6,
+     "EARLY": 1,
+     "TOO EARLY": 1
+    },
+    "timely": 6,
+    "bad": 1,
+    "late": 0,
+    "up3": 0.875,
+    "up3_edge_pts": 12.0,
+    "avg_r3": 8.2,
+    "med_r3": 5.9,
+    "avg_r12": 22.2,
+    "avg_dd3": -5.5,
+    "worst_r3": -4.4,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "Y2_GUARD_CAPIT_STAGED": {
+    "episodes": 8,
+    "bought": 8,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 7,
+     "TOO EARLY": 1
+    },
+    "timely": 7,
+    "bad": 1,
+    "late": 0,
+    "up3": 0.875,
+    "up3_edge_pts": 12.0,
+    "avg_r3": 9.7,
+    "med_r3": 8.2,
+    "avg_r12": 23.6,
+    "avg_dd3": -4.4,
+    "worst_r3": -0.7,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "Y3_TREND_CAPIT_STAGED": {
+    "episodes": 8,
+    "bought": 4,
+    "skipped": 4,
+    "labels": {
+     "TIMELY": 3,
+     "TOO EARLY": 1
+    },
+    "timely": 3,
+    "bad": 1,
+    "late": 0,
+    "up3": 1.0,
+    "up3_edge_pts": 24.5,
+    "avg_r3": 11.1,
+    "med_r3": 7.7,
+    "avg_r12": 25.7,
+    "avg_dd3": -7.2,
+    "worst_r3": 5.5,
+    "avg_invested": 1.0,
+    "bar": "Few episodes (4), not yet judged"
+   },
+   "Y4_TREND_CAPIT_STEPS": {
+    "episodes": 8,
+    "bought": 4,
+    "skipped": 4,
+    "labels": {
+     "TIMELY": 3,
+     "TOO EARLY": 1
+    },
+    "timely": 3,
+    "bad": 1,
+    "late": 0,
+    "up3": 1.0,
+    "up3_edge_pts": 24.5,
+    "avg_r3": 11.1,
+    "med_r3": 7.7,
+    "avg_r12": 25.7,
+    "avg_dd3": -7.2,
+    "worst_r3": 5.5,
+    "avg_invested": 1.0,
+    "bar": "Few episodes (4), not yet judged"
+   },
+   "Y5_TREND_DEEP_STAGED": {
+    "episodes": 8,
+    "bought": 4,
+    "skipped": 4,
+    "labels": {
+     "TIMELY": 3,
+     "TOO EARLY": 1
+    },
+    "timely": 3,
+    "bad": 1,
+    "late": 0,
+    "up3": 1.0,
+    "up3_edge_pts": 24.5,
+    "avg_r3": 11.1,
+    "med_r3": 7.7,
+    "avg_r12": 25.7,
+    "avg_dd3": -7.2,
+    "worst_r3": 5.5,
+    "avg_invested": 1.0,
+    "bar": "Few episodes (4), not yet judged"
+   },
+   "Y6_GUARD_DIVERGENCE": {
+    "episodes": 8,
+    "bought": 8,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 7,
+     "TOO EARLY": 1
+    },
+    "timely": 7,
+    "bad": 1,
+    "late": 0,
+    "up3": 0.875,
+    "up3_edge_pts": 12.0,
+    "avg_r3": 9.7,
+    "med_r3": 8.2,
+    "avg_r12": 23.6,
+    "avg_dd3": -4.4,
+    "worst_r3": -0.7,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   }
+  }
+ },
+ "test4_2009_2026": {
+  "normal": {
+   "timely": 0.123,
+   "up3": 0.755,
+   "avg_r3": 3.249,
+   "med_r3": 3.985
+  },
+  "versions": {
+   "V0": {
+    "episodes": 12,
+    "bought": 11,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 4,
+     "LATE": 2,
+     "EARLY": 2,
+     "WRONG": 2,
+     "TOO EARLY": 1
+    },
+    "timely": 4,
+    "bad": 3,
+    "late": 2,
+    "up3": 0.818,
+    "up3_edge_pts": 6.3,
+    "avg_r3": 6.2,
+    "med_r3": 5.6,
+    "avg_r12": 18.6,
+    "avg_dd3": -7.3,
+    "worst_r3": -1.9,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "V7": {
+    "episodes": 12,
+    "bought": 11,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 5,
+     "LATE": 2,
+     "EARLY": 2,
+     "TOO EARLY": 1,
+     "WRONG": 1
+    },
+    "timely": 5,
+    "bad": 2,
+    "late": 2,
+    "up3": 0.909,
+    "up3_edge_pts": 15.4,
+    "avg_r3": 8.6,
+    "med_r3": 10.1,
+    "avg_r12": 20.6,
+    "avg_dd3": -5.1,
+    "worst_r3": -8.9,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "Y1_GUARD_CAPIT": {
+    "episodes": 12,
+    "bought": 9,
+    "skipped": 2,
+    "labels": {
+     "LATE": 2,
+     "TIMELY": 2,
+     "EARLY": 2,
+     "WRONG": 2,
+     "TOO EARLY": 1
+    },
+    "timely": 2,
+    "bad": 3,
+    "late": 2,
+    "up3": 0.778,
+    "up3_edge_pts": 2.2,
+    "avg_r3": 5.7,
+    "med_r3": 5.6,
+    "avg_r12": 18.0,
+    "avg_dd3": -8.6,
+    "worst_r3": -1.9,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "Y2_GUARD_CAPIT_STAGED": {
+    "episodes": 12,
+    "bought": 9,
+    "skipped": 2,
+    "labels": {
+     "TIMELY": 3,
+     "LATE": 2,
+     "EARLY": 2,
+     "TOO EARLY": 1,
+     "WRONG": 1
+    },
+    "timely": 3,
+    "bad": 2,
+    "late": 2,
+    "up3": 0.889,
+    "up3_edge_pts": 13.4,
+    "avg_r3": 8.6,
+    "med_r3": 10.1,
+    "avg_r12": 20.7,
+    "avg_dd3": -6.0,
+    "worst_r3": -8.9,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "Y3_TREND_CAPIT_STAGED": {
+    "episodes": 12,
+    "bought": 9,
+    "skipped": 2,
+    "labels": {
+     "TIMELY": 3,
+     "LATE": 2,
+     "EARLY": 2,
+     "TOO EARLY": 1,
+     "WRONG": 1
+    },
+    "timely": 3,
+    "bad": 2,
+    "late": 2,
+    "up3": 0.889,
+    "up3_edge_pts": 13.4,
+    "avg_r3": 8.6,
+    "med_r3": 10.1,
+    "avg_r12": 20.7,
+    "avg_dd3": -6.0,
+    "worst_r3": -8.9,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "Y4_TREND_CAPIT_STEPS": {
+    "episodes": 12,
+    "bought": 9,
+    "skipped": 2,
+    "labels": {
+     "TIMELY": 3,
+     "LATE": 2,
+     "EARLY": 2,
+     "TOO EARLY": 1,
+     "WRONG": 1
+    },
+    "timely": 3,
+    "bad": 2,
+    "late": 2,
+    "up3": 0.889,
+    "up3_edge_pts": 13.4,
+    "avg_r3": 8.6,
+    "med_r3": 10.1,
+    "avg_r12": 20.7,
+    "avg_dd3": -6.0,
+    "worst_r3": -8.9,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "Y5_TREND_DEEP_STAGED": {
+    "episodes": 12,
+    "bought": 9,
+    "skipped": 2,
+    "labels": {
+     "TIMELY": 3,
+     "LATE": 2,
+     "EARLY": 2,
+     "TOO EARLY": 1,
+     "WRONG": 1
+    },
+    "timely": 3,
+    "bad": 2,
+    "late": 2,
+    "up3": 0.889,
+    "up3_edge_pts": 13.4,
+    "avg_r3": 8.6,
+    "med_r3": 10.1,
+    "avg_r12": 20.7,
+    "avg_dd3": -6.0,
+    "worst_r3": -8.9,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "Y6_GUARD_DIVERGENCE": {
+    "episodes": 12,
+    "bought": 9,
+    "skipped": 2,
+    "labels": {
+     "TIMELY": 3,
+     "LATE": 2,
+     "EARLY": 2,
+     "TOO EARLY": 1,
+     "WRONG": 1
+    },
+    "timely": 3,
+    "bad": 2,
+    "late": 2,
+    "up3": 0.889,
+    "up3_edge_pts": 13.4,
+    "avg_r3": 8.6,
+    "med_r3": 10.1,
+    "avg_r12": 20.7,
+    "avg_dd3": -6.0,
+    "worst_r3": -8.9,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   }
+  }
+ },
+ "live_1997_2026": {
+  "normal": {
+   "timely": 0.132,
+   "up3": 0.681,
+   "avg_r3": 2.209,
+   "med_r3": 3.254
+  },
+  "versions": {
+   "V0": {
+    "episodes": 20,
+    "bought": 20,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 10,
+     "TIMELY": 7,
+     "TOO EARLY": 2,
+     "EARLY": 1
+    },
+    "timely": 7,
+    "bad": 12,
+    "late": 0,
+    "up3": 0.6,
+    "up3_edge_pts": -8.1,
+    "avg_r3": 1.5,
+    "med_r3": 4.0,
+    "avg_r12": 0.9,
+    "avg_dd3": -9.3,
+    "worst_r3": -25.7,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "V7": {
+    "episodes": 20,
+    "bought": 20,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 9,
+     "TIMELY": 8,
+     "TOO EARLY": 2,
+     "EARLY": 1
+    },
+    "timely": 8,
+    "bad": 11,
+    "late": 0,
+    "up3": 0.65,
+    "up3_edge_pts": -3.1,
+    "avg_r3": 3.2,
+    "med_r3": 5.8,
+    "avg_r12": 3.3,
+    "avg_dd3": -8.1,
+    "worst_r3": -21.3,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "Y1_GUARD_CAPIT": {
+    "episodes": 20,
+    "bought": 15,
+    "skipped": 5,
+    "labels": {
+     "TIMELY": 7,
+     "WRONG": 4,
+     "TOO EARLY": 3,
+     "EARLY": 1
+    },
+    "timely": 7,
+    "bad": 7,
+    "late": 0,
+    "up3": 0.733,
+    "up3_edge_pts": 5.2,
+    "avg_r3": 4.5,
+    "med_r3": 5.6,
+    "avg_r12": 11.1,
+    "avg_dd3": -8.4,
+    "worst_r3": -21.0,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "Y2_GUARD_CAPIT_STAGED": {
+    "episodes": 20,
+    "bought": 15,
+    "skipped": 5,
+    "labels": {
+     "TIMELY": 8,
+     "WRONG": 4,
+     "TOO EARLY": 2,
+     "EARLY": 1
+    },
+    "timely": 8,
+    "bad": 6,
+    "late": 0,
+    "up3": 0.8,
+    "up3_edge_pts": 11.9,
+    "avg_r3": 6.0,
+    "med_r3": 7.7,
+    "avg_r12": 12.5,
+    "avg_dd3": -7.2,
+    "worst_r3": -21.0,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "Y3_TREND_CAPIT_STAGED": {
+    "episodes": 20,
+    "bought": 11,
+    "skipped": 9,
+    "labels": {
+     "TIMELY": 4,
+     "WRONG": 4,
+     "TOO EARLY": 2,
+     "EARLY": 1
+    },
+    "timely": 4,
+    "bad": 6,
+    "late": 0,
+    "up3": 0.818,
+    "up3_edge_pts": 13.7,
+    "avg_r3": 5.2,
+    "med_r3": 6.2,
+    "avg_r12": 9.2,
+    "avg_dd3": -9.3,
+    "worst_r3": -21.0,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "Y4_TREND_CAPIT_STEPS": {
+    "episodes": 20,
+    "bought": 11,
+    "skipped": 9,
+    "labels": {
+     "TIMELY": 4,
+     "WRONG": 3,
+     "TOO EARLY": 3,
+     "EARLY": 1
+    },
+    "timely": 4,
+    "bad": 6,
+    "late": 0,
+    "up3": 0.818,
+    "up3_edge_pts": 13.7,
+    "avg_r3": 6.4,
+    "med_r3": 5.5,
+    "avg_r12": 11.5,
+    "avg_dd3": -7.2,
+    "worst_r3": -10.7,
+    "avg_invested": 0.91,
+    "bar": "10+ pts over normal"
+   },
+   "Y5_TREND_DEEP_STAGED": {
+    "episodes": 20,
+    "bought": 11,
+    "skipped": 9,
+    "labels": {
+     "TIMELY": 4,
+     "WRONG": 4,
+     "EARLY": 2,
+     "TOO EARLY": 1
+    },
+    "timely": 4,
+    "bad": 5,
+    "late": 0,
+    "up3": 0.909,
+    "up3_edge_pts": 22.8,
+    "avg_r3": 7.2,
+    "med_r3": 6.2,
+    "avg_r12": 10.5,
+    "avg_dd3": -8.1,
+    "worst_r3": -11.6,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "Y6_GUARD_DIVERGENCE": {
+    "episodes": 20,
+    "bought": 15,
+    "skipped": 5,
+    "labels": {
+     "TIMELY": 8,
+     "WRONG": 3,
+     "LATE": 2,
+     "EARLY": 1,
+     "TOO EARLY": 1
+    },
+    "timely": 8,
+    "bad": 4,
+    "late": 2,
+    "up3": 0.867,
+    "up3_edge_pts": 18.6,
+    "avg_r3": 7.6,
+    "med_r3": 7.7,
+    "avg_r12": 14.0,
+    "avg_dd3": -5.6,
+    "worst_r3": -15.6,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   }
+  }
+ }
+}

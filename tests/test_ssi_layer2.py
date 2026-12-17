@@ -261,7 +261,8 @@ class TestPositioningPatternSignoffGate(unittest.TestCase):
             }
         )
         self.assertIsNone(flags["squeeze_setup"])
-        self.assertIsNone(flags["liquidity_exit"])
+        # Rohit 17 Dec 3g: liquidity exit is published as PROVISIONAL; squeeze stays held.
+        self.assertTrue(flags["liquidity_exit"])
         self.assertIsNone(flags["positioning_pattern"])
         self.assertEqual(flags["pattern_label"], "Not published - sign-off held")
         self.assertEqual(flags["pattern_signoff"]["status"], "HELD")

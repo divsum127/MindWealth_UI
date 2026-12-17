@@ -100,7 +100,7 @@ def test_a_plus_flag_only_and_episode_start(runic_db, monkeypatch):
     dates = ["2026-10-14", "2026-10-15", "2026-10-29", "2026-11-04"]
     _put(db, [(d, "GSR", 10.0) for d in dates])
     hy = {"2026-10-14": 20.0, "2026-10-15": 40.0, "2026-10-29": 2.0, "2026-11-04": 31.0}
-    monkeypatch.setattr(ew, "_hy_4wk_change_bps", lambda d: hy[d])
+    monkeypatch.setattr(ew, "_hy_4wk_change_bps", lambda d, *_a: hy[d])
     out = ew.a_plus_status("2026-11-04")
     assert out["is_active"] and out["publication_status"] == "FLAG ONLY"
     assert out["affects_dominant"] is False
@@ -113,7 +113,7 @@ def test_a_plus_inactive_when_one_leg_fails(runic_db, monkeypatch):
     import src.macro_intelligence.engine.early_warning as ew
 
     _put(db, [("2026-11-04", "GSR", 7.9)])
-    monkeypatch.setattr(ew, "_hy_4wk_change_bps", lambda d: 50.0)
+    monkeypatch.setattr(ew, "_hy_4wk_change_bps", lambda d, *_a: 50.0)
     out = ew.a_plus_status("2026-11-04")
     assert out["status"] == "INACTIVE" and out["active_since"] is None and out["legs_met"] == 1
 

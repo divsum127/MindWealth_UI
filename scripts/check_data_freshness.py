@@ -4,7 +4,8 @@
 Fails (exit 1, and emails REGRESSION_EMAIL_RECIPIENTS) when, for the last completed NYSE session:
   1. no dated outstanding_signal / new_signal report in trade_store/US matches it,
   2. the Claude signals report text is degraded (failed groups, or the surface_json block is cut off),
-  3. the Conviction daily snapshot (conviction_store/daily/<date>) is missing.
+  3. the nightly Claude PDF in core is missing, or its front page shows no signals at all,
+  4. the Conviction daily snapshot (conviction_store/daily/<date>) is missing.
 
 Born from the 4 Dec 2026 OOM (pages showed 3 Dec for days, nobody was told), the 8 Dec Claude report
 that lost 4 of 8 groups, and the empty-CSV crash that froze Conviction at 30 Nov.
@@ -16,12 +17,14 @@ from __future__ import annotations
 
 import os
 import re
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+CORE_US = Path("/home/ubuntu/MindWealth/trade_store/US")
 
 
 def last_completed_session(now: datetime | None = None) -> str:
@@ -43,6 +46,32 @@ def latest_date(directory: Path, pattern: str) -> str | None:
         if m:
             dates.append(m.group(1))
     return max(dates) if dates else None
+
+
+def pdf_text_problems(text: str) -> list[str]:
+    """Problems visible in the emailed PDF. The report text can be fine while the PDF is empty (8-11 Dec 2026)."""
+    problems = []
+    front = text.split("Page 1 of", 1)[0]
+    if "Best available" not in front and re.search(r"No signal\b(?!s)", front):
+        problems.append("Claude PDF front page shows 0 signals and no Best available list")
+    if re.search(r"Analysed[^\n]*\n(?:\s*\n)*\s*—", front):
+        problems.append("Claude PDF front page shows no analysed row count")
+    if "Regime context was not available" in text:
+        problems.append("Claude PDF has no market regime block")
+    if "Tier C review" not in text:
+        problems.append("Claude PDF has no Tier C review")
+    return problems
+
+
+def check_pdf(session: str, core_us: Path = CORE_US) -> list[str]:
+    pdf = core_us / f"{session}_claude_signals_report.pdf"
+    if not pdf.exists():
+        return [f"Claude signals report PDF for {session} is missing"]
+    try:
+        out = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, timeout=60, check=True)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return [f"Claude PDF could not be read: {exc}"]
+    return pdf_text_problems(out.stdout)
 
 
 def check(session: str, root: Path = ROOT) -> list[str]:
@@ -105,7 +134,7 @@ def send_alert(body: str) -> None:
 
 def main() -> int:
     session = last_completed_session()
-    problems = check(session)
+    problems = check(session) + check_pdf(session)
     stamp = datetime.now(timezone.utc).strftime("%F %T UTC")
     if not problems:
         print(f"[{stamp}] OK: data current for {session}")

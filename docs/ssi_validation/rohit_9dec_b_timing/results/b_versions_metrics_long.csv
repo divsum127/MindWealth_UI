@@ -1,0 +1,106 @@
+version,name,sample,episodes_total,bought,not_bought_or_skipped,timely,early,too_early,late,wrong,timely_pct,up3_pct,normal_up3_pct,up3_edge_pts,avg_3m_pct,median_3m_pct,normal_avg_3m_pct,avg_12m_pct,avg_worst_drop_3m_pct,worst_3m_pct,avg_invested,rohit_bar
+V0,Today's B (buy all at first fire),live_1997_2026,20,20,0,7,1,2,0,10,35.0,60.0,68.1,-8.1,1.5,4.0,2.2,0.9,-9.3,-25.7,1.0,under 10 pts over normal
+V0,Today's B (buy all at first fire),live_1997_2009,12,12,0,1,0,1,0,10,8.3,41.7,58.3,-16.6,-3.0,-1.5,0.8,-13.3,-11.8,-25.7,1.0,under 10 pts over normal
+V0,Today's B (buy all at first fire),live_2009_2026,8,8,0,6,1,1,0,0,75.0,87.5,75.5,12.0,8.2,5.9,3.2,22.2,-5.5,-4.4,1.0,PASS: 10+ pts over normal on 8+ episodes
+V0,Today's B (buy all at first fire),test4_2009_2026,12,11,0,4,2,1,2,2,36.4,81.8,75.5,6.3,6.2,5.6,3.2,18.6,-7.3,-1.9,1.0,under 10 pts over normal
+S7-TREND,Trend filter (skip),live_1997_2026,20,12,8,3,1,2,1,5,25.0,58.3,68.1,-9.8,4.2,5.4,2.2,3.4,-7.2,-9.8,1.0,under 10 pts over normal
+S7-TREND,Trend filter (skip),live_1997_2009,12,7,5,1,0,1,0,5,14.3,42.9,58.3,-15.4,1.5,-0.8,0.8,-12.8,-7.0,-9.8,1.0,"Few episodes (7), not yet judged"
+S7-TREND,Trend filter (skip),live_2009_2026,8,5,3,2,1,1,1,0,40.0,80.0,75.5,4.5,7.8,6.2,3.2,26.0,-7.4,-4.4,1.0,"Few episodes (5), not yet judged"
+S7-VOLTURN,Wait for VIX to ease 20%,live_1997_2026,20,20,0,1,3,0,8,8,5.0,65.0,68.1,-3.1,1.8,3.1,2.2,1.1,-8.5,-22.8,1.0,under 10 pts over normal
+S7-VOLTURN,Wait for VIX to ease 20%,live_1997_2009,12,12,0,0,1,0,3,8,0.0,58.3,58.3,0.1,-1.0,2.0,0.8,-10.1,-9.5,-22.8,1.0,under 10 pts over normal
+S7-VOLTURN,Wait for VIX to ease 20%,live_2009_2026,8,8,0,1,2,0,5,0,12.5,75.0,75.5,-0.5,6.0,6.3,3.2,17.9,-7.0,-3.1,1.0,under 10 pts over normal
+S7-CREDITTURN,Wait for credit to ease 10%,live_1997_2026,20,17,3,1,0,0,10,6,5.9,47.1,68.1,-21.0,1.0,-3.2,2.2,7.8,-6.6,-10.5,1.0,under 10 pts over normal
+S7-CREDITTURN,Wait for credit to ease 10%,live_1997_2009,12,9,3,0,0,0,3,6,0.0,22.2,58.3,-36.0,-3.7,-4.8,0.8,-5.4,-9.3,-10.5,1.0,under 10 pts over normal
+S7-CREDITTURN,Wait for credit to ease 10%,live_2009_2026,8,8,0,1,0,0,7,0,12.5,75.0,75.5,-0.5,6.4,5.7,3.2,22.6,-3.6,-4.5,1.0,under 10 pts over normal
+V1,Falling-market guard (skip),live_1997_2026,20,13,7,7,1,2,0,3,53.8,76.9,68.1,8.8,6.2,5.6,2.2,11.0,-6.1,-9.8,1.0,under 10 pts over normal
+V1,Falling-market guard (skip),live_1997_2009,12,5,7,1,0,1,0,3,20.0,60.0,58.3,1.7,2.8,5.3,0.8,-7.0,-7.1,-9.8,1.0,"Few episodes (5), not yet judged"
+V1,Falling-market guard (skip),live_2009_2026,8,8,0,6,1,1,0,0,75.0,87.5,75.5,12.0,8.2,5.9,3.2,22.2,-5.5,-4.4,1.0,PASS: 10+ pts over normal on 8+ episodes
+V1,Falling-market guard (skip),test4_2009_2026,12,9,2,2,2,1,2,2,22.2,77.8,75.5,2.2,5.8,5.6,3.2,18.0,-8.6,-1.9,1.0,under 10 pts over normal
+V2,Credit-crisis guard (NFCI > 0),live_1997_2026,20,16,4,7,1,2,0,6,43.8,75.0,68.1,6.9,4.8,5.4,2.2,8.5,-7.2,-16.1,1.0,under 10 pts over normal
+V2,Credit-crisis guard (NFCI > 0),live_1997_2009,12,8,4,1,0,1,0,6,12.5,62.5,58.3,4.2,1.3,1.7,0.8,-5.2,-8.9,-16.1,1.0,under 10 pts over normal
+V2,Credit-crisis guard (NFCI > 0),live_2009_2026,8,8,0,6,1,1,0,0,75.0,87.5,75.5,12.0,8.2,5.9,3.2,22.2,-5.5,-4.4,1.0,PASS: 10+ pts over normal on 8+ episodes
+V2,Credit-crisis guard (NFCI > 0),test4_2009_2026,12,11,0,4,2,1,2,2,36.4,81.8,75.5,6.3,6.2,5.6,3.2,18.6,-7.3,-1.9,1.0,under 10 pts over normal
+V3,V1 or V2 guard (skip),live_1997_2026,20,12,8,7,1,2,0,2,58.3,83.3,68.1,15.2,7.5,5.9,2.2,15.1,-5.7,-4.4,1.0,PASS: 10+ pts over normal on 8+ episodes
+V3,V1 or V2 guard (skip),live_1997_2009,12,4,8,1,0,1,0,2,25.0,75.0,58.3,16.7,6.0,5.9,0.8,0.9,-6.1,-2.1,1.0,"Few episodes (4), not yet judged"
+V3,V1 or V2 guard (skip),live_2009_2026,8,8,0,6,1,1,0,0,75.0,87.5,75.5,12.0,8.2,5.9,3.2,22.2,-5.5,-4.4,1.0,PASS: 10+ pts over normal on 8+ episodes
+V3,V1 or V2 guard (skip),test4_2009_2026,12,9,2,2,2,1,2,2,22.2,77.8,75.5,2.2,5.8,5.6,3.2,18.0,-8.6,-1.9,1.0,under 10 pts over normal
+V4,Price turn (2-week high),live_1997_2026,20,20,0,1,2,0,9,8,5.0,65.0,68.1,-3.1,1.8,2.2,2.2,2.1,-7.1,-22.8,1.0,under 10 pts over normal
+V4,Price turn (2-week high),live_1997_2009,12,12,0,0,1,0,3,8,0.0,50.0,58.3,-8.3,-1.9,-0.7,0.8,-11.4,-10.2,-22.8,1.0,under 10 pts over normal
+V4,Price turn (2-week high),live_2009_2026,8,8,0,1,1,0,6,0,12.5,87.5,75.5,12.0,7.4,6.7,3.2,22.4,-2.6,-6.6,1.0,PASS: 10+ pts over normal on 8+ episodes
+V4,Price turn (2-week high),test4_2009_2026,12,11,0,1,0,0,9,1,9.1,72.7,75.5,-2.8,5.0,6.2,3.2,18.7,-5.1,-16.9,1.0,under 10 pts over normal
+V5,Price turn (20-day average),live_1997_2026,20,20,0,2,3,1,5,9,10.0,60.0,68.1,-8.1,1.0,2.2,2.2,0.9,-8.1,-29.5,1.0,under 10 pts over normal
+V5,Price turn (20-day average),live_1997_2009,12,12,0,0,1,1,1,9,0.0,41.7,58.3,-16.6,-3.5,-1.4,0.8,-13.5,-11.9,-29.5,1.0,under 10 pts over normal
+V5,Price turn (20-day average),live_2009_2026,8,8,0,2,2,0,4,0,25.0,87.5,75.5,12.0,7.8,5.6,3.2,22.6,-2.4,-1.4,1.0,PASS: 10+ pts over normal on 8+ episodes
+V5,Price turn (20-day average),test4_2009_2026,12,11,0,2,1,1,6,1,18.2,72.7,75.5,-2.8,5.7,4.8,3.2,19.2,-4.4,-13.0,1.0,under 10 pts over normal
+V6,Credit stopped widening,live_1997_2026,20,12,8,0,0,1,3,8,0.0,66.7,68.1,-1.4,-2.1,3.9,2.2,-4.9,-12.7,-30.2,1.0,under 10 pts over normal
+V6,Credit stopped widening,live_1997_2009,12,10,2,0,0,1,1,8,0.0,60.0,58.3,1.7,-4.8,2.3,0.8,-11.9,-14.1,-30.2,1.0,under 10 pts over normal
+V6,Credit stopped widening,live_2009_2026,8,2,6,0,0,0,2,0,0.0,100.0,75.5,24.5,11.2,11.2,3.2,30.4,-5.7,5.1,1.0,"Few episodes (2), not yet judged"
+V6,Credit stopped widening,test4_2009_2026,12,7,4,1,0,1,5,0,14.3,100.0,75.5,24.5,9.5,8.4,3.2,23.5,-4.9,1.6,1.0,"Few episodes (7), not yet judged"
+V7,Staged thirds,live_1997_2026,20,20,0,8,1,2,0,9,40.0,65.0,68.1,-3.1,3.2,5.8,2.2,3.3,-8.0,-21.1,0.99,under 10 pts over normal
+V7,Staged thirds,live_1997_2009,12,12,0,1,1,1,0,9,8.3,50.0,58.3,-8.3,-1.2,0.5,0.8,-10.1,-10.4,-21.1,0.99,under 10 pts over normal
+V7,Staged thirds,live_2009_2026,8,8,0,7,0,1,0,0,87.5,87.5,75.5,12.0,9.6,8.1,3.2,23.4,-4.4,-0.7,0.99,PASS: 10+ pts over normal on 8+ episodes
+V7,Staged thirds,test4_2009_2026,12,11,0,5,2,1,2,1,45.5,90.9,75.5,15.4,8.5,10.0,3.2,20.4,-5.1,-8.8,0.99,PASS: 10+ pts over normal on 8+ episodes
+V8,Falling market then wait for turn,live_1997_2026,20,20,0,7,1,2,2,8,35.0,65.0,68.1,-3.1,2.5,5.2,2.2,2.0,-8.3,-22.8,1.0,under 10 pts over normal
+V8,Falling market then wait for turn,live_1997_2009,12,12,0,1,0,1,2,8,8.3,50.0,58.3,-8.3,-1.3,0.1,0.8,-11.5,-10.2,-22.8,1.0,under 10 pts over normal
+V8,Falling market then wait for turn,live_2009_2026,8,8,0,6,1,1,0,0,75.0,87.5,75.5,12.0,8.2,5.9,3.2,22.2,-5.5,-4.4,1.0,PASS: 10+ pts over normal on 8+ episodes
+V8,Falling market then wait for turn,test4_2009_2026,12,11,0,3,2,1,3,2,27.3,81.8,75.5,6.3,5.9,6.1,3.2,18.0,-7.2,-1.9,1.0,under 10 pts over normal
+W1,"Staged thirds, keep cash",live_1997_2026,20,20,0,8,1,2,0,9,40.0,75.0,68.1,6.9,1.9,2.1,2.2,2.0,-5.7,-20.6,0.58,under 10 pts over normal
+W1,"Staged thirds, keep cash",live_1997_2009,12,12,0,1,1,1,0,9,8.3,58.3,58.3,0.1,0.4,1.3,0.8,-4.0,-7.0,-20.6,0.66,under 10 pts over normal
+W1,"Staged thirds, keep cash",live_2009_2026,8,8,0,7,0,1,0,0,87.5,100.0,75.5,24.5,4.1,3.7,3.2,11.1,-3.6,1.7,0.45,PASS: 10+ pts over normal on 8+ episodes
+W1,"Staged thirds, keep cash",test4_2009_2026,12,11,0,6,2,1,1,1,54.5,90.9,75.5,15.4,5.2,4.2,3.2,12.8,-3.7,-0.6,0.57,PASS: 10+ pts over normal on 8+ episodes
+W2,Staged by time,live_1997_2026,20,20,0,1,4,2,4,9,5.0,65.0,68.1,-3.1,1.0,1.7,2.2,0.8,-8.0,-22.6,0.99,under 10 pts over normal
+W2,Staged by time,live_1997_2009,12,12,0,0,2,1,0,9,0.0,50.0,58.3,-8.3,-2.3,0.3,0.8,-11.2,-10.5,-22.6,0.99,under 10 pts over normal
+W2,Staged by time,live_2009_2026,8,8,0,1,2,1,4,0,12.5,87.5,75.5,12.0,5.8,5.7,3.2,18.9,-4.2,-2.5,0.99,PASS: 10+ pts over normal on 8+ episodes
+W2,Staged by time,test4_2009_2026,12,11,0,0,4,2,4,1,0.0,81.8,75.5,6.3,5.0,6.3,3.2,17.0,-5.3,-5.2,0.99,under 10 pts over normal
+W3,Staged thirds + guard (skip),live_1997_2026,20,12,8,8,1,1,0,2,66.7,91.7,68.1,23.6,9.3,8.1,2.2,16.7,-4.2,-0.7,0.99,PASS: 10+ pts over normal on 8+ episodes
+W3,Staged thirds + guard (skip),live_1997_2009,12,4,8,1,1,0,0,2,25.0,100.0,58.3,41.7,8.6,9.2,0.8,3.4,-3.9,1.3,0.99,"Few episodes (4), not yet judged"
+W3,Staged thirds + guard (skip),live_2009_2026,8,8,0,7,0,1,0,0,87.5,87.5,75.5,12.0,9.6,8.1,3.2,23.4,-4.4,-0.7,0.99,PASS: 10+ pts over normal on 8+ episodes
+W3,Staged thirds + guard (skip),test4_2009_2026,12,9,2,3,2,1,2,1,33.3,88.9,75.5,13.4,8.5,10.0,3.2,20.5,-6.0,-8.8,0.99,PASS: 10+ pts over normal on 8+ episodes
+W4,Staged keep-cash + guard,live_1997_2026,20,12,8,8,1,1,0,2,66.7,100.0,68.1,31.9,4.7,3.9,2.2,9.2,-3.2,1.7,0.5,PASS: 10+ pts over normal on 8+ episodes
+W4,Staged keep-cash + guard,live_1997_2009,12,4,8,1,1,0,0,2,25.0,100.0,58.3,41.7,6.0,3.9,0.8,5.2,-2.6,1.7,0.58,"Few episodes (4), not yet judged"
+W4,Staged keep-cash + guard,live_2009_2026,8,8,0,7,0,1,0,0,87.5,100.0,75.5,24.5,4.1,3.7,3.2,11.1,-3.6,1.7,0.45,PASS: 10+ pts over normal on 8+ episodes
+W4,Staged keep-cash + guard,test4_2009_2026,12,9,2,4,2,1,1,1,44.4,88.9,75.5,13.4,5.7,4.4,3.2,14.1,-4.4,-0.6,0.62,PASS: 10+ pts over normal on 8+ episodes
+W5,Half and half,live_1997_2026,20,20,0,7,2,2,0,9,35.0,70.0,68.1,1.9,3.3,6.2,2.2,3.2,-8.0,-20.7,1.0,under 10 pts over normal
+W5,Half and half,live_1997_2009,12,12,0,1,1,1,0,9,8.3,50.0,58.3,-8.3,-1.1,-1.1,0.8,-10.4,-10.4,-20.7,1.0,under 10 pts over normal
+W5,Half and half,live_2009_2026,8,8,0,6,1,1,0,0,75.0,100.0,75.5,24.5,9.8,7.5,3.2,23.6,-4.5,0.9,1.0,PASS: 10+ pts over normal on 8+ episodes
+W5,Half and half,test4_2009_2026,12,11,0,2,6,1,1,1,18.2,90.9,75.5,15.4,8.0,9.5,3.2,20.3,-5.4,-7.1,1.0,PASS: 10+ pts over normal on 8+ episodes
+W6,Only after 10% damage,live_1997_2026,20,11,9,4,0,0,0,7,36.4,54.5,68.1,-13.6,0.2,0.7,2.2,-2.0,-10.0,-25.7,1.0,under 10 pts over normal
+W6,Only after 10% damage,live_1997_2009,12,7,5,0,0,0,0,7,0.0,28.6,58.3,-29.7,-7.1,-2.6,0.8,-17.9,-15.2,-25.7,1.0,"Few episodes (7), not yet judged"
+W6,Only after 10% damage,live_2009_2026,8,4,4,4,0,0,0,0,100.0,100.0,75.5,24.5,13.0,11.6,3.2,25.9,-0.9,5.2,1.0,"Few episodes (4), not yet judged"
+W6,Only after 10% damage,test4_2009_2026,12,8,3,4,1,1,0,2,50.0,75.0,75.5,-0.5,6.9,7.7,3.2,17.8,-7.6,-1.9,1.0,under 10 pts over normal
+W7,Fear easing (VIX down on the day),live_1997_2026,20,17,3,5,0,3,0,9,29.4,64.7,68.1,-3.4,-0.6,1.7,2.2,-2.1,-10.6,-28.4,1.0,under 10 pts over normal
+W7,Fear easing (VIX down on the day),live_1997_2009,12,12,0,1,0,2,0,9,8.3,58.3,58.3,0.1,-3.3,0.6,0.8,-10.9,-12.1,-28.4,1.0,under 10 pts over normal
+W7,Fear easing (VIX down on the day),live_2009_2026,8,5,3,4,0,1,0,0,80.0,80.0,75.5,4.5,5.7,6.1,3.2,18.8,-7.0,-2.6,1.0,"Few episodes (5), not yet judged"
+W7,Fear easing (VIX down on the day),test4_2009_2026,12,10,1,3,2,1,2,2,30.0,60.0,75.5,-15.5,5.1,3.3,3.2,18.1,-7.4,-1.5,1.0,under 10 pts over normal
+W8,VIX curve back to normal,live_1997_2026,20,20,0,5,1,1,3,10,25.0,60.0,68.1,-8.1,0.3,2.2,2.2,1.0,-8.9,-27.9,1.0,under 10 pts over normal
+W8,VIX curve back to normal,live_1997_2009,12,12,0,1,0,1,0,10,8.3,33.3,58.3,-24.9,-5.4,-2.3,0.8,-14.1,-13.7,-27.9,1.0,under 10 pts over normal
+W8,VIX curve back to normal,live_2009_2026,8,8,0,4,1,0,3,0,50.0,100.0,75.5,24.5,8.8,6.9,3.2,23.7,-1.6,1.7,1.0,PASS: 10+ pts over normal on 8+ episodes
+W8,VIX curve back to normal,test4_2009_2026,12,11,0,2,1,0,6,2,18.2,72.7,75.5,-2.8,5.8,6.1,3.2,18.9,-5.1,-3.8,1.0,under 10 pts over normal
+W9,Staged by time + guard,live_1997_2026,20,12,8,1,4,1,4,2,8.3,83.3,68.1,15.2,5.5,4.8,2.2,12.7,-4.4,-2.5,0.99,PASS: 10+ pts over normal on 8+ episodes
+W9,Staged by time + guard,live_1997_2009,12,4,8,0,2,0,0,2,0.0,75.0,58.3,16.7,4.9,3.8,0.8,0.2,-4.8,-0.6,0.99,"Few episodes (4), not yet judged"
+W9,Staged by time + guard,live_2009_2026,8,8,0,1,2,1,4,0,12.5,87.5,75.5,12.0,5.8,5.7,3.2,18.9,-4.2,-2.5,0.99,PASS: 10+ pts over normal on 8+ episodes
+W9,Staged by time + guard,test4_2009_2026,12,9,2,0,3,2,3,1,0.0,77.8,75.5,2.2,5.1,8.4,3.2,17.6,-6.0,-5.2,0.99,under 10 pts over normal
+Y1,Falling market: buy only extreme fear,live_1997_2026,20,15,5,7,1,3,0,4,46.7,73.3,68.1,5.2,4.5,5.6,2.2,11.1,-8.4,-21.0,1.0,under 10 pts over normal
+Y1,Falling market: buy only extreme fear,live_1997_2009,12,7,5,1,0,2,0,4,14.3,57.1,58.3,-1.1,0.3,5.3,0.8,-1.6,-11.7,-21.0,1.0,"Few episodes (7), not yet judged"
+Y1,Falling market: buy only extreme fear,live_2009_2026,8,8,0,6,1,1,0,0,75.0,87.5,75.5,12.0,8.2,5.9,3.2,22.2,-5.5,-4.4,1.0,PASS: 10+ pts over normal on 8+ episodes
+Y1,Falling market: buy only extreme fear,test4_2009_2026,12,9,2,2,2,1,2,2,22.2,77.8,75.5,2.2,5.8,5.6,3.2,18.0,-8.6,-1.9,1.0,under 10 pts over normal
+Y2,Y1 + staged in normal markets,live_1997_2026,20,15,5,8,1,2,0,4,53.3,80.0,68.1,11.9,6.0,7.6,2.2,12.4,-7.2,-21.0,0.99,PASS: 10+ pts over normal on 8+ episodes
+Y2,Y1 + staged in normal markets,live_1997_2009,12,7,5,1,1,1,0,4,14.3,71.4,58.3,13.2,1.8,4.3,0.8,-0.2,-10.4,-21.0,0.99,"Few episodes (7), not yet judged"
+Y2,Y1 + staged in normal markets,live_2009_2026,8,8,0,7,0,1,0,0,87.5,87.5,75.5,12.0,9.6,8.1,3.2,23.4,-4.4,-0.7,0.99,PASS: 10+ pts over normal on 8+ episodes
+Y2,Y1 + staged in normal markets,test4_2009_2026,12,9,2,3,2,1,2,1,33.3,88.9,75.5,13.4,8.5,10.0,3.2,20.5,-6.0,-8.8,0.99,PASS: 10+ pts over normal on 8+ episodes
+Y3,Trend switch + extreme fear,live_1997_2026,20,11,9,4,1,2,0,4,36.4,81.8,68.1,13.7,5.1,6.2,2.2,9.1,-9.2,-21.0,0.99,PASS: 10+ pts over normal on 8+ episodes
+Y3,Trend switch + extreme fear,live_1997_2009,12,7,5,1,1,1,0,4,14.3,71.4,58.3,13.2,1.8,4.3,0.8,-0.2,-10.4,-21.0,0.99,"Few episodes (7), not yet judged"
+Y3,Trend switch + extreme fear,live_2009_2026,8,4,4,3,0,1,0,0,75.0,100.0,75.5,24.5,11.0,7.7,3.2,25.4,-7.1,5.4,0.99,"Few episodes (4), not yet judged"
+Y3,Trend switch + extreme fear,test4_2009_2026,12,9,2,3,2,1,2,1,33.3,88.9,75.5,13.4,8.5,10.0,3.2,20.5,-6.0,-8.8,0.99,PASS: 10+ pts over normal on 8+ episodes
+Y4,Trend switch + extreme fear in steps,live_1997_2026,20,11,9,4,1,3,0,3,36.4,81.8,68.1,13.7,6.4,5.4,2.2,11.4,-7.2,-10.6,0.9,PASS: 10+ pts over normal on 8+ episodes
+Y4,Trend switch + extreme fear in steps,live_1997_2009,12,7,5,1,1,2,0,3,14.3,71.4,58.3,13.2,3.7,2.7,0.8,3.4,-7.2,-10.6,0.85,"Few episodes (7), not yet judged"
+Y4,Trend switch + extreme fear in steps,live_2009_2026,8,4,4,3,0,1,0,0,75.0,100.0,75.5,24.5,11.0,7.7,3.2,25.4,-7.1,5.4,0.99,"Few episodes (4), not yet judged"
+Y4,Trend switch + extreme fear in steps,test4_2009_2026,12,9,2,3,2,1,2,1,33.3,88.9,75.5,13.4,8.5,10.0,3.2,20.5,-6.0,-8.8,0.99,PASS: 10+ pts over normal on 8+ episodes
+Y5,Trend switch + 30% depth,live_1997_2026,20,11,9,4,2,1,0,4,36.4,90.9,68.1,22.8,7.2,6.2,2.2,10.4,-8.1,-11.6,0.99,PASS: 10+ pts over normal on 8+ episodes
+Y5,Trend switch + 30% depth,live_1997_2009,12,7,5,1,2,0,0,4,14.3,85.7,58.3,27.5,4.9,4.3,0.8,1.8,-8.6,-11.6,0.99,"Few episodes (7), not yet judged"
+Y5,Trend switch + 30% depth,live_2009_2026,8,4,4,3,0,1,0,0,75.0,100.0,75.5,24.5,11.0,7.7,3.2,25.4,-7.1,5.4,0.99,"Few episodes (4), not yet judged"
+Y5,Trend switch + 30% depth,test4_2009_2026,12,9,2,3,2,1,2,1,33.3,88.9,75.5,13.4,8.5,10.0,3.2,20.5,-6.0,-8.8,0.99,PASS: 10+ pts over normal on 8+ episodes
+Y6,Bear bottom divergence,live_1997_2026,20,15,5,8,1,1,2,3,53.3,86.7,68.1,18.6,7.5,7.6,2.2,13.9,-5.6,-15.6,0.99,PASS: 10+ pts over normal on 8+ episodes
+Y6,Bear bottom divergence,live_1997_2009,12,7,5,1,1,0,2,3,14.3,85.7,58.3,27.5,5.1,4.3,0.8,3.0,-7.0,-15.6,0.99,"Few episodes (7), not yet judged"
+Y6,Bear bottom divergence,live_2009_2026,8,8,0,7,0,1,0,0,87.5,87.5,75.5,12.0,9.6,8.1,3.2,23.4,-4.4,-0.7,0.99,PASS: 10+ pts over normal on 8+ episodes
+Y6,Bear bottom divergence,test4_2009_2026,12,9,2,3,2,1,2,1,33.3,88.9,75.5,13.4,8.5,10.0,3.2,20.5,-6.0,-8.8,0.99,PASS: 10+ pts over normal on 8+ episodes

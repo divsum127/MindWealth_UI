@@ -1,0 +1,990 @@
+{
+ "live_1997_2009": {
+  "normal": {
+   "timely": 0.142,
+   "up3": 0.583,
+   "avg_r3": 0.833,
+   "med_r3": 1.849
+  },
+  "versions": {
+   "V0": {
+    "bought": 12,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 10,
+     "TOO EARLY": 1,
+     "TIMELY": 1
+    },
+    "timely": 0.083,
+    "bad": 11,
+    "late": 0,
+    "up3": 0.417,
+    "up3_edge_pts": -16.6,
+    "avg_r3": -3.0,
+    "med_r3": -1.5,
+    "avg_r12": -13.3,
+    "avg_dd3": -11.8,
+    "worst_r3": -25.7,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "V7": {
+    "bought": 12,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 9,
+     "EARLY": 1,
+     "TIMELY": 1,
+     "TOO EARLY": 1
+    },
+    "timely": 0.083,
+    "bad": 10,
+    "late": 0,
+    "up3": 0.5,
+    "up3_edge_pts": -8.3,
+    "avg_r3": -1.2,
+    "med_r3": 0.5,
+    "avg_r12": -10.2,
+    "avg_dd3": -10.5,
+    "worst_r3": -21.3,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "W1_STAGED_CASH": {
+    "bought": 12,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 9,
+     "EARLY": 1,
+     "TIMELY": 1,
+     "TOO EARLY": 1
+    },
+    "timely": 0.083,
+    "bad": 10,
+    "late": 0,
+    "up3": 0.583,
+    "up3_edge_pts": 0.1,
+    "avg_r3": 0.4,
+    "med_r3": 1.3,
+    "avg_r12": -4.1,
+    "avg_dd3": -7.1,
+    "worst_r3": -20.8,
+    "avg_invested": 0.67,
+    "bar": "under 10 pts"
+   },
+   "W2_STAGED_TIME": {
+    "bought": 12,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 9,
+     "EARLY": 2,
+     "TOO EARLY": 1
+    },
+    "timely": 0.0,
+    "bad": 10,
+    "late": 0,
+    "up3": 0.5,
+    "up3_edge_pts": -8.3,
+    "avg_r3": -2.3,
+    "med_r3": 0.3,
+    "avg_r12": -11.3,
+    "avg_dd3": -10.7,
+    "worst_r3": -22.8,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "W3_STAGED_GUARD": {
+    "bought": 4,
+    "skipped": 8,
+    "labels": {
+     "WRONG": 2,
+     "EARLY": 1,
+     "TIMELY": 1
+    },
+    "timely": 0.25,
+    "bad": 2,
+    "late": 0,
+    "up3": 1.0,
+    "up3_edge_pts": 41.7,
+    "avg_r3": 8.6,
+    "med_r3": 9.2,
+    "avg_r12": 3.4,
+    "avg_dd3": -3.9,
+    "worst_r3": 1.4,
+    "avg_invested": 1.0,
+    "bar": "Few episodes (4), not yet judged"
+   },
+   "W4_STAGED_CASH_GUARD": {
+    "bought": 4,
+    "skipped": 8,
+    "labels": {
+     "WRONG": 2,
+     "EARLY": 1,
+     "TIMELY": 1
+    },
+    "timely": 0.25,
+    "bad": 2,
+    "late": 0,
+    "up3": 1.0,
+    "up3_edge_pts": 41.7,
+    "avg_r3": 6.1,
+    "med_r3": 3.9,
+    "avg_r12": 5.2,
+    "avg_dd3": -2.6,
+    "worst_r3": 1.8,
+    "avg_invested": 0.58,
+    "bar": "Few episodes (4), not yet judged"
+   },
+   "W5_HALF_HALF": {
+    "bought": 12,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 9,
+     "EARLY": 1,
+     "TIMELY": 1,
+     "TOO EARLY": 1
+    },
+    "timely": 0.083,
+    "bad": 10,
+    "late": 0,
+    "up3": 0.5,
+    "up3_edge_pts": -8.3,
+    "avg_r3": -1.1,
+    "med_r3": -1.1,
+    "avg_r12": -10.4,
+    "avg_dd3": -10.4,
+    "worst_r3": -20.7,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "W6_DEPTH10": {
+    "bought": 7,
+    "skipped": 5,
+    "labels": {
+     "WRONG": 7
+    },
+    "timely": 0.0,
+    "bad": 7,
+    "late": 0,
+    "up3": 0.286,
+    "up3_edge_pts": -29.7,
+    "avg_r3": -7.1,
+    "med_r3": -2.6,
+    "avg_r12": -17.9,
+    "avg_dd3": -15.2,
+    "worst_r3": -25.7,
+    "avg_invested": 1.0,
+    "bar": "Few episodes (7), not yet judged"
+   },
+   "W7_FEAR_EASING": {
+    "bought": 12,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 9,
+     "TOO EARLY": 2,
+     "TIMELY": 1
+    },
+    "timely": 0.083,
+    "bad": 11,
+    "late": 0,
+    "up3": 0.583,
+    "up3_edge_pts": 0.1,
+    "avg_r3": -3.3,
+    "med_r3": 0.7,
+    "avg_r12": -10.9,
+    "avg_dd3": -12.1,
+    "worst_r3": -28.4,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "W8_CURVE_NORMAL": {
+    "bought": 12,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 10,
+     "TOO EARLY": 1,
+     "TIMELY": 1
+    },
+    "timely": 0.083,
+    "bad": 11,
+    "late": 0,
+    "up3": 0.333,
+    "up3_edge_pts": -24.9,
+    "avg_r3": -5.4,
+    "med_r3": -2.4,
+    "avg_r12": -14.2,
+    "avg_dd3": -13.7,
+    "worst_r3": -27.9,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "W9_STAGED_TIME_GUARD": {
+    "bought": 4,
+    "skipped": 8,
+    "labels": {
+     "EARLY": 2,
+     "WRONG": 2
+    },
+    "timely": 0.0,
+    "bad": 2,
+    "late": 0,
+    "up3": 0.75,
+    "up3_edge_pts": 16.7,
+    "avg_r3": 4.9,
+    "med_r3": 3.8,
+    "avg_r12": 0.2,
+    "avg_dd3": -4.8,
+    "worst_r3": -0.6,
+    "avg_invested": 1.0,
+    "bar": "Few episodes (4), not yet judged"
+   }
+  }
+ },
+ "live_2009_2026": {
+  "normal": {
+   "timely": 0.123,
+   "up3": 0.755,
+   "avg_r3": 3.249,
+   "med_r3": 3.985
+  },
+  "versions": {
+   "V0": {
+    "bought": 8,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 6,
+     "EARLY": 1,
+     "TOO EARLY": 1
+    },
+    "timely": 0.75,
+    "bad": 1,
+    "late": 0,
+    "up3": 0.875,
+    "up3_edge_pts": 12.0,
+    "avg_r3": 8.2,
+    "med_r3": 5.9,
+    "avg_r12": 22.2,
+    "avg_dd3": -5.5,
+    "worst_r3": -4.4,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "V7": {
+    "bought": 8,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 7,
+     "TOO EARLY": 1
+    },
+    "timely": 0.875,
+    "bad": 1,
+    "late": 0,
+    "up3": 0.875,
+    "up3_edge_pts": 12.0,
+    "avg_r3": 9.7,
+    "med_r3": 8.2,
+    "avg_r12": 23.6,
+    "avg_dd3": -4.4,
+    "worst_r3": -0.7,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "W1_STAGED_CASH": {
+    "bought": 8,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 7,
+     "TOO EARLY": 1
+    },
+    "timely": 0.875,
+    "bad": 1,
+    "late": 0,
+    "up3": 1.0,
+    "up3_edge_pts": 24.5,
+    "avg_r3": 4.1,
+    "med_r3": 3.8,
+    "avg_r12": 11.3,
+    "avg_dd3": -3.6,
+    "worst_r3": 1.7,
+    "avg_invested": 0.46,
+    "bar": "10+ pts over normal"
+   },
+   "W2_STAGED_TIME": {
+    "bought": 8,
+    "skipped": 0,
+    "labels": {
+     "LATE": 4,
+     "EARLY": 2,
+     "TIMELY": 1,
+     "TOO EARLY": 1
+    },
+    "timely": 0.125,
+    "bad": 1,
+    "late": 4,
+    "up3": 0.875,
+    "up3_edge_pts": 12.0,
+    "avg_r3": 5.9,
+    "med_r3": 5.8,
+    "avg_r12": 19.1,
+    "avg_dd3": -4.2,
+    "worst_r3": -2.5,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "W3_STAGED_GUARD": {
+    "bought": 8,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 7,
+     "TOO EARLY": 1
+    },
+    "timely": 0.875,
+    "bad": 1,
+    "late": 0,
+    "up3": 0.875,
+    "up3_edge_pts": 12.0,
+    "avg_r3": 9.7,
+    "med_r3": 8.2,
+    "avg_r12": 23.6,
+    "avg_dd3": -4.4,
+    "worst_r3": -0.7,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "W4_STAGED_CASH_GUARD": {
+    "bought": 8,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 7,
+     "TOO EARLY": 1
+    },
+    "timely": 0.875,
+    "bad": 1,
+    "late": 0,
+    "up3": 1.0,
+    "up3_edge_pts": 24.5,
+    "avg_r3": 4.1,
+    "med_r3": 3.8,
+    "avg_r12": 11.3,
+    "avg_dd3": -3.6,
+    "worst_r3": 1.7,
+    "avg_invested": 0.46,
+    "bar": "10+ pts over normal"
+   },
+   "W5_HALF_HALF": {
+    "bought": 8,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 6,
+     "EARLY": 1,
+     "TOO EARLY": 1
+    },
+    "timely": 0.75,
+    "bad": 1,
+    "late": 0,
+    "up3": 1.0,
+    "up3_edge_pts": 24.5,
+    "avg_r3": 9.8,
+    "med_r3": 7.5,
+    "avg_r12": 23.6,
+    "avg_dd3": -4.5,
+    "worst_r3": 0.9,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "W6_DEPTH10": {
+    "bought": 4,
+    "skipped": 4,
+    "labels": {
+     "TIMELY": 4
+    },
+    "timely": 1.0,
+    "bad": 0,
+    "late": 0,
+    "up3": 1.0,
+    "up3_edge_pts": 24.5,
+    "avg_r3": 13.0,
+    "med_r3": 11.6,
+    "avg_r12": 25.9,
+    "avg_dd3": -0.9,
+    "worst_r3": 5.2,
+    "avg_invested": 1.0,
+    "bar": "Few episodes (4), not yet judged"
+   },
+   "W7_FEAR_EASING": {
+    "bought": 5,
+    "skipped": 3,
+    "labels": {
+     "TIMELY": 4,
+     "TOO EARLY": 1
+    },
+    "timely": 0.8,
+    "bad": 1,
+    "late": 0,
+    "up3": 0.8,
+    "up3_edge_pts": 4.5,
+    "avg_r3": 5.7,
+    "med_r3": 6.1,
+    "avg_r12": 18.9,
+    "avg_dd3": -7.0,
+    "worst_r3": -2.6,
+    "avg_invested": 1.0,
+    "bar": "Few episodes (5), not yet judged"
+   },
+   "W8_CURVE_NORMAL": {
+    "bought": 8,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 4,
+     "LATE": 3,
+     "EARLY": 1
+    },
+    "timely": 0.5,
+    "bad": 0,
+    "late": 3,
+    "up3": 1.0,
+    "up3_edge_pts": 24.5,
+    "avg_r3": 8.8,
+    "med_r3": 7.0,
+    "avg_r12": 23.6,
+    "avg_dd3": -1.6,
+    "worst_r3": 1.7,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "W9_STAGED_TIME_GUARD": {
+    "bought": 8,
+    "skipped": 0,
+    "labels": {
+     "LATE": 4,
+     "EARLY": 2,
+     "TIMELY": 1,
+     "TOO EARLY": 1
+    },
+    "timely": 0.125,
+    "bad": 1,
+    "late": 4,
+    "up3": 0.875,
+    "up3_edge_pts": 12.0,
+    "avg_r3": 5.9,
+    "med_r3": 5.8,
+    "avg_r12": 19.1,
+    "avg_dd3": -4.2,
+    "worst_r3": -2.5,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   }
+  }
+ },
+ "test4_2009_2026": {
+  "normal": {
+   "timely": 0.123,
+   "up3": 0.755,
+   "avg_r3": 3.249,
+   "med_r3": 3.985
+  },
+  "versions": {
+   "V0": {
+    "bought": 11,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 4,
+     "LATE": 2,
+     "EARLY": 2,
+     "WRONG": 2,
+     "TOO EARLY": 1
+    },
+    "timely": 0.364,
+    "bad": 3,
+    "late": 2,
+    "up3": 0.818,
+    "up3_edge_pts": 6.3,
+    "avg_r3": 6.2,
+    "med_r3": 5.6,
+    "avg_r12": 18.6,
+    "avg_dd3": -7.3,
+    "worst_r3": -1.9,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "V7": {
+    "bought": 11,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 5,
+     "LATE": 2,
+     "EARLY": 2,
+     "TOO EARLY": 1,
+     "WRONG": 1
+    },
+    "timely": 0.455,
+    "bad": 2,
+    "late": 2,
+    "up3": 0.909,
+    "up3_edge_pts": 15.4,
+    "avg_r3": 8.6,
+    "med_r3": 10.1,
+    "avg_r12": 20.6,
+    "avg_dd3": -5.1,
+    "worst_r3": -8.9,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "W1_STAGED_CASH": {
+    "bought": 11,
+    "skipped": 0,
+    "labels": {
+     "TIMELY": 6,
+     "EARLY": 2,
+     "TOO EARLY": 1,
+     "LATE": 1,
+     "WRONG": 1
+    },
+    "timely": 0.545,
+    "bad": 2,
+    "late": 1,
+    "up3": 0.909,
+    "up3_edge_pts": 15.4,
+    "avg_r3": 5.3,
+    "med_r3": 4.3,
+    "avg_r12": 12.9,
+    "avg_dd3": -3.7,
+    "worst_r3": -0.6,
+    "avg_invested": 0.58,
+    "bar": "10+ pts over normal"
+   },
+   "W2_STAGED_TIME": {
+    "bought": 11,
+    "skipped": 0,
+    "labels": {
+     "EARLY": 4,
+     "LATE": 4,
+     "TOO EARLY": 2,
+     "WRONG": 1
+    },
+    "timely": 0.0,
+    "bad": 3,
+    "late": 4,
+    "up3": 0.818,
+    "up3_edge_pts": 6.3,
+    "avg_r3": 5.1,
+    "med_r3": 6.4,
+    "avg_r12": 17.2,
+    "avg_dd3": -5.4,
+    "worst_r3": -5.2,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "W3_STAGED_GUARD": {
+    "bought": 9,
+    "skipped": 2,
+    "labels": {
+     "TIMELY": 3,
+     "LATE": 2,
+     "EARLY": 2,
+     "TOO EARLY": 1,
+     "WRONG": 1
+    },
+    "timely": 0.333,
+    "bad": 2,
+    "late": 2,
+    "up3": 0.889,
+    "up3_edge_pts": 13.4,
+    "avg_r3": 8.6,
+    "med_r3": 10.1,
+    "avg_r12": 20.7,
+    "avg_dd3": -6.0,
+    "worst_r3": -8.9,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "W4_STAGED_CASH_GUARD": {
+    "bought": 9,
+    "skipped": 2,
+    "labels": {
+     "TIMELY": 4,
+     "EARLY": 2,
+     "TOO EARLY": 1,
+     "LATE": 1,
+     "WRONG": 1
+    },
+    "timely": 0.444,
+    "bad": 2,
+    "late": 1,
+    "up3": 0.889,
+    "up3_edge_pts": 13.4,
+    "avg_r3": 5.8,
+    "med_r3": 4.5,
+    "avg_r12": 14.2,
+    "avg_dd3": -4.4,
+    "worst_r3": -0.6,
+    "avg_invested": 0.63,
+    "bar": "10+ pts over normal"
+   },
+   "W5_HALF_HALF": {
+    "bought": 11,
+    "skipped": 0,
+    "labels": {
+     "EARLY": 6,
+     "TIMELY": 2,
+     "TOO EARLY": 1,
+     "LATE": 1,
+     "WRONG": 1
+    },
+    "timely": 0.182,
+    "bad": 2,
+    "late": 1,
+    "up3": 0.909,
+    "up3_edge_pts": 15.4,
+    "avg_r3": 8.0,
+    "med_r3": 9.5,
+    "avg_r12": 20.3,
+    "avg_dd3": -5.4,
+    "worst_r3": -7.1,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "W6_DEPTH10": {
+    "bought": 8,
+    "skipped": 4,
+    "labels": {
+     "TIMELY": 4,
+     "WRONG": 2,
+     "TOO EARLY": 1,
+     "EARLY": 1
+    },
+    "timely": 0.5,
+    "bad": 3,
+    "late": 0,
+    "up3": 0.75,
+    "up3_edge_pts": -0.5,
+    "avg_r3": 6.9,
+    "med_r3": 7.7,
+    "avg_r12": 17.8,
+    "avg_dd3": -7.6,
+    "worst_r3": -1.9,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "W7_FEAR_EASING": {
+    "bought": 10,
+    "skipped": 2,
+    "labels": {
+     "TIMELY": 3,
+     "EARLY": 2,
+     "LATE": 2,
+     "WRONG": 2,
+     "TOO EARLY": 1
+    },
+    "timely": 0.3,
+    "bad": 3,
+    "late": 2,
+    "up3": 0.6,
+    "up3_edge_pts": -15.5,
+    "avg_r3": 5.1,
+    "med_r3": 3.2,
+    "avg_r12": 18.1,
+    "avg_dd3": -7.4,
+    "worst_r3": -1.5,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "W8_CURVE_NORMAL": {
+    "bought": 11,
+    "skipped": 0,
+    "labels": {
+     "LATE": 6,
+     "TIMELY": 2,
+     "WRONG": 2,
+     "EARLY": 1
+    },
+    "timely": 0.182,
+    "bad": 2,
+    "late": 6,
+    "up3": 0.727,
+    "up3_edge_pts": -2.8,
+    "avg_r3": 5.8,
+    "med_r3": 6.1,
+    "avg_r12": 18.9,
+    "avg_dd3": -5.1,
+    "worst_r3": -3.8,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "W9_STAGED_TIME_GUARD": {
+    "bought": 9,
+    "skipped": 2,
+    "labels": {
+     "EARLY": 3,
+     "LATE": 3,
+     "TOO EARLY": 2,
+     "WRONG": 1
+    },
+    "timely": 0.0,
+    "bad": 3,
+    "late": 3,
+    "up3": 0.778,
+    "up3_edge_pts": 2.2,
+    "avg_r3": 5.2,
+    "med_r3": 8.5,
+    "avg_r12": 17.7,
+    "avg_dd3": -6.0,
+    "worst_r3": -5.2,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   }
+  }
+ },
+ "live_1997_2026": {
+  "normal": {
+   "timely": 0.132,
+   "up3": 0.681,
+   "avg_r3": 2.209,
+   "med_r3": 3.254
+  },
+  "versions": {
+   "V0": {
+    "bought": 20,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 10,
+     "TIMELY": 7,
+     "TOO EARLY": 2,
+     "EARLY": 1
+    },
+    "timely": 0.35,
+    "bad": 12,
+    "late": 0,
+    "up3": 0.6,
+    "up3_edge_pts": -8.1,
+    "avg_r3": 1.5,
+    "med_r3": 4.0,
+    "avg_r12": 0.9,
+    "avg_dd3": -9.3,
+    "worst_r3": -25.7,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "V7": {
+    "bought": 20,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 9,
+     "TIMELY": 8,
+     "TOO EARLY": 2,
+     "EARLY": 1
+    },
+    "timely": 0.4,
+    "bad": 11,
+    "late": 0,
+    "up3": 0.65,
+    "up3_edge_pts": -3.1,
+    "avg_r3": 3.2,
+    "med_r3": 5.8,
+    "avg_r12": 3.3,
+    "avg_dd3": -8.1,
+    "worst_r3": -21.3,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "W1_STAGED_CASH": {
+    "bought": 20,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 9,
+     "TIMELY": 8,
+     "TOO EARLY": 2,
+     "EARLY": 1
+    },
+    "timely": 0.4,
+    "bad": 11,
+    "late": 0,
+    "up3": 0.75,
+    "up3_edge_pts": 6.9,
+    "avg_r3": 1.9,
+    "med_r3": 2.1,
+    "avg_r12": 2.1,
+    "avg_dd3": -5.7,
+    "worst_r3": -20.8,
+    "avg_invested": 0.58,
+    "bar": "under 10 pts"
+   },
+   "W2_STAGED_TIME": {
+    "bought": 20,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 9,
+     "EARLY": 4,
+     "LATE": 4,
+     "TOO EARLY": 2,
+     "TIMELY": 1
+    },
+    "timely": 0.05,
+    "bad": 11,
+    "late": 4,
+    "up3": 0.65,
+    "up3_edge_pts": -3.1,
+    "avg_r3": 1.0,
+    "med_r3": 1.7,
+    "avg_r12": 0.8,
+    "avg_dd3": -8.1,
+    "worst_r3": -22.8,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "W3_STAGED_GUARD": {
+    "bought": 12,
+    "skipped": 8,
+    "labels": {
+     "TIMELY": 8,
+     "WRONG": 2,
+     "EARLY": 1,
+     "TOO EARLY": 1
+    },
+    "timely": 0.667,
+    "bad": 3,
+    "late": 0,
+    "up3": 0.917,
+    "up3_edge_pts": 23.6,
+    "avg_r3": 9.4,
+    "med_r3": 8.2,
+    "avg_r12": 16.9,
+    "avg_dd3": -4.3,
+    "worst_r3": -0.7,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   },
+   "W4_STAGED_CASH_GUARD": {
+    "bought": 12,
+    "skipped": 8,
+    "labels": {
+     "TIMELY": 8,
+     "WRONG": 2,
+     "EARLY": 1,
+     "TOO EARLY": 1
+    },
+    "timely": 0.667,
+    "bad": 3,
+    "late": 0,
+    "up3": 1.0,
+    "up3_edge_pts": 31.9,
+    "avg_r3": 4.8,
+    "med_r3": 3.9,
+    "avg_r12": 9.3,
+    "avg_dd3": -3.3,
+    "worst_r3": 1.7,
+    "avg_invested": 0.5,
+    "bar": "10+ pts over normal"
+   },
+   "W5_HALF_HALF": {
+    "bought": 20,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 9,
+     "TIMELY": 7,
+     "EARLY": 2,
+     "TOO EARLY": 2
+    },
+    "timely": 0.35,
+    "bad": 11,
+    "late": 0,
+    "up3": 0.7,
+    "up3_edge_pts": 1.9,
+    "avg_r3": 3.3,
+    "med_r3": 6.2,
+    "avg_r12": 3.2,
+    "avg_dd3": -8.0,
+    "worst_r3": -20.7,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "W6_DEPTH10": {
+    "bought": 11,
+    "skipped": 9,
+    "labels": {
+     "WRONG": 7,
+     "TIMELY": 4
+    },
+    "timely": 0.364,
+    "bad": 7,
+    "late": 0,
+    "up3": 0.545,
+    "up3_edge_pts": -13.6,
+    "avg_r3": 0.2,
+    "med_r3": 0.7,
+    "avg_r12": -2.0,
+    "avg_dd3": -10.0,
+    "worst_r3": -25.7,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "W7_FEAR_EASING": {
+    "bought": 17,
+    "skipped": 3,
+    "labels": {
+     "WRONG": 9,
+     "TIMELY": 5,
+     "TOO EARLY": 3
+    },
+    "timely": 0.294,
+    "bad": 12,
+    "late": 0,
+    "up3": 0.647,
+    "up3_edge_pts": -3.4,
+    "avg_r3": -0.6,
+    "med_r3": 1.7,
+    "avg_r12": -2.1,
+    "avg_dd3": -10.6,
+    "worst_r3": -28.4,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "W8_CURVE_NORMAL": {
+    "bought": 20,
+    "skipped": 0,
+    "labels": {
+     "WRONG": 10,
+     "TIMELY": 5,
+     "LATE": 3,
+     "TOO EARLY": 1,
+     "EARLY": 1
+    },
+    "timely": 0.25,
+    "bad": 11,
+    "late": 3,
+    "up3": 0.6,
+    "up3_edge_pts": -8.1,
+    "avg_r3": 0.3,
+    "med_r3": 2.2,
+    "avg_r12": 1.0,
+    "avg_dd3": -8.9,
+    "worst_r3": -27.9,
+    "avg_invested": 1.0,
+    "bar": "under 10 pts"
+   },
+   "W9_STAGED_TIME_GUARD": {
+    "bought": 12,
+    "skipped": 8,
+    "labels": {
+     "EARLY": 4,
+     "LATE": 4,
+     "WRONG": 2,
+     "TIMELY": 1,
+     "TOO EARLY": 1
+    },
+    "timely": 0.083,
+    "bad": 3,
+    "late": 4,
+    "up3": 0.833,
+    "up3_edge_pts": 15.2,
+    "avg_r3": 5.6,
+    "med_r3": 4.8,
+    "avg_r12": 12.8,
+    "avg_dd3": -4.4,
+    "worst_r3": -2.5,
+    "avg_invested": 1.0,
+    "bar": "10+ pts over normal"
+   }
+  }
+ }
+}

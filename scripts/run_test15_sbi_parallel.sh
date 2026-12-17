@@ -3,7 +3,11 @@
 set -euo pipefail
 MW="/home/ubuntu/MindWealth"
 UI="/home/ubuntu/uiv2/git/MindWealth_UI"
-PY="${MW}/.venv/bin/python"
+# MUST be the 3.10 venv, not .venv (3.12). The only Linux build of the MindWealth C++ module is
+# cpp_functions.cpython-310-x86_64-linux-gnu.so; under 3.12 "import cpp_functions" resolves to the
+# cpp_functions/ DIRECTORY as an empty namespace package (0 symbols, no ImportError), so every
+# backtest call fails silently. That is what made the 2026-08-12 Test 15 run report n=0.
+PY="${MW}/venv/bin/python"
 SCRIPT="${UI}/scripts/mindwealth_adapters/sbi_breadth.py"
 LOGDIR="/tmp/sbi_shards"
 mkdir -p "${LOGDIR}"
@@ -11,6 +15,20 @@ mkdir -p "${LOGDIR}"
 pkill -f "sbi_breadth.py --start" 2>/dev/null || true
 sleep 2
 rm -f /tmp/sbi_full_out.json /tmp/sbi_short_dates.json
+
+# Clear the per-shard caches too, unless the caller explicitly asks to resume.
+#
+# This script cleared the merged outputs but left /tmp/sbi_shard_*.json alone, and each of those
+# carries `scan_complete: true`. The 2026-08-11 run wrote four of them holding zero short dates
+# (the scan was silently failing -- 3.12 interpreter, uninitialised data module), so every later
+# re-run read `scan_complete` and returned n=0 in about twenty seconds without scanning a single
+# date. A broken result that reproduces instantly looks exactly like a robust one. Verified on
+# 2026-09-03: a re-run with both root causes fixed still returned n=0 purely from these files.
+if [[ "${RESUME:-0}" != "1" ]]; then
+  rm -f /tmp/sbi_shard_*.json
+else
+  echo "RESUME=1: keeping existing /tmp/sbi_shard_*.json (only do this to continue an interrupted scan)"
+fi
 
 run_shard() {
   local id="$1" start="$2" end="$3"

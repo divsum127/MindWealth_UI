@@ -57,3 +57,21 @@ def test_last_completed_session_skips_weekend():
     from datetime import datetime, timezone
     assert cdf.last_completed_session(datetime(2026, 12, 7, 10, 0, tzinfo=timezone.utc)) == "2026-12-04"
     assert cdf.last_completed_session(datetime(2026, 12, 9, 5, 45, tzinfo=timezone.utc)) == "2026-12-08"
+
+
+def test_empty_looking_pdf_flagged():
+    ok = "Best available 5 Direction 5 / 0 Top composite 83 Page 1 of 11 Tier C review"
+    empty = "Shortlisted 0 Direction 0/0 Top composite No signal Page 1 of 8 Tier C review"
+    assert cdf.pdf_text_problems(ok) == []
+    assert any("0 signals" in p for p in cdf.pdf_text_problems(empty))
+
+
+def test_missing_pdf_flagged(tmp_path):
+    assert "missing" in cdf.check_pdf("2026-12-11", tmp_path)[0]
+
+
+def test_blank_analysed_tile_flagged():
+    blank = "Analysed      Best available\n\n   —             5\nPage 1 of 10 Tier C review"
+    filled = "Analysed      Best available\n\n   71            5\nPage 1 of 10 Tier C review"
+    assert any("analysed" in p for p in cdf.pdf_text_problems(blank))
+    assert cdf.pdf_text_problems(filled) == []

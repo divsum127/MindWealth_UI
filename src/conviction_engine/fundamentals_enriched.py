@@ -180,6 +180,14 @@ def fetch_yfinance_enriched(ticker: str, max_attempts: int = 3) -> dict[str, Any
             if close.index.tz is not None:
                 close.index = close.index.tz_localize(None)
             result["price_history"] = close
+            # Splits since listing: Yahoo prices are adjusted for them and SEC EPS is
+            # not, so the SEC P/E history divides each EPS by the splits after it.
+            if "Stock Splits" in hist.columns:
+                splits = hist["Stock Splits"]
+                splits = splits[splits.fillna(0) > 0]
+                if splits.index.tz is not None:
+                    splits.index = splits.index.tz_localize(None)
+                result["splits"] = splits
     except Exception as exc:
         result["errors"].append(f"history: {exc}")
 
@@ -828,8 +836,13 @@ def build_fundamentals_from_raw(raw: dict[str, Any]) -> dict[str, Any]:
                     gp_common = gp_sorted.loc[common_idx].sort_index()
                     gm_recent = float(gp_common.iloc[-1] / rev_common.iloc[-1]) if rev_common.iloc[-1] else None
                     gm_older = float(gp_common.iloc[-5] / rev_common.iloc[-5]) if rev_common.iloc[-5] else None
-                    if gm_recent is not None and gm_older and gm_older > 0:
-                        fundamentals["gross_margin_trend"] = (gm_recent - gm_older) / gm_older
+                    # Absolute change in margin points (0.01 = 100bp), the unit the FD
+                    # vote's "≥100bp" means. It used to be the relative change of the
+                    # margin, so AMD's 40.0% → 53.8% read as "35.09% ≥ 100bp" (Rohit 21
+                    # Oct). The SEC TTM-on-TTM figure replaces this when available.
+                    if gm_recent is not None and gm_older is not None:
+                        fundamentals["gross_margin_trend"] = gm_recent - gm_older
+                        fundamentals["gross_margin_trend_basis"] = "yf_quarter_vs_year_ago_quarter"
             break
 
     held_pct = _float_or_none(info.get("heldPercentInsiders"))
@@ -910,41 +923,44 @@ def build_fundamentals_from_raw(raw: dict[str, Any]) -> dict[str, Any]:
                 quarterly_eps_series = reconstructed
                 eps_source_label = "reconstructed_net_income_over_shares"
 
-        if quarterly_eps_series is not None:
-            pe_bundle = compute_pe_history(price_hist, quarterly_eps_series)
-            if pe_bundle.get("values"):
-                pe_bundle["meta"]["source"] = "yfinance"
-                pe_bundle["meta"]["eps_source"] = eps_source_label
-                ticker = fundamentals.get("ticker") or raw.get("ticker")
-                is_fpi_alias = bool(ticker) and ticker.upper() in FOREIGN_PRIVATE_ISSUER_ALIASES
-                if pe_bundle["meta"].get("insufficient_20y") and ticker and (is_us_ticker(ticker) or is_fpi_alias):
-                    # SEC EDGAR first: free, unlimited, deeper (~15-19y vs FMP's
-                    # free-tier 5y cap) — confirmed live 2026-07-24. FMP is only
-                    # tried when SEC has genuinely nothing for this ticker (e.g.
-                    # foreign private issuer filing 20-F, or not in SEC's CIK map).
-                    # ``is_fpi_alias`` (2026-07-29): a handful of Canadian ``.TO``
-                    # tickers fail ``is_us_ticker()`` but are explicitly allowlisted
-                    # in ``FOREIGN_PRIVATE_ISSUER_ALIASES`` — see pe_history_sec.py.
-                    sec_bundle = fetch_pe_history_sec(ticker, price_hist)
-                    if sec_bundle and sec_bundle["meta"]["point_count"] > pe_bundle["meta"]["point_count"]:
-                        pe_bundle = sec_bundle
-                    if sec_bundle is None:
-                        fmp_bundle = fetch_pe_history_fmp(ticker, target_years=PE_HISTORY_TARGET_YEARS)
-                        if fmp_bundle and fmp_bundle["meta"]["point_count"] > pe_bundle["meta"]["point_count"]:
-                            pe_bundle = fmp_bundle
-                fundamentals["pe_20y_array"] = pe_bundle["values"]
-                fundamentals["pe_history_meta"] = pe_bundle["meta"]
+        # The SEC/FMP attempt no longer depends on yfinance having an EPS row. Yahoo
+        # dropped NVDA's quarterly EPS rows, so this whole block, SEC included, was
+        # skipped and the stale unadjusted history survived a full recalc (15 Dec 2026).
+        pe_bundle = compute_pe_history(price_hist, quarterly_eps_series if quarterly_eps_series is not None else pd.Series(dtype=float))
+        if pe_bundle.get("values"):
+            pe_bundle["meta"]["source"] = "yfinance"
+            pe_bundle["meta"]["eps_source"] = eps_source_label
+        ticker = fundamentals.get("ticker") or raw.get("ticker")
+        is_fpi_alias = bool(ticker) and ticker.upper() in FOREIGN_PRIVATE_ISSUER_ALIASES
+        if pe_bundle["meta"].get("insufficient_20y") and ticker and (is_us_ticker(ticker) or is_fpi_alias):
+            # SEC EDGAR first: free, unlimited, deeper (~15-19y vs FMP's
+            # free-tier 5y cap) — confirmed live 2026-07-24. FMP is only
+            # tried when SEC has genuinely nothing for this ticker (e.g.
+            # foreign private issuer filing 20-F, or not in SEC's CIK map).
+            # ``is_fpi_alias`` (2026-07-29): a handful of Canadian ``.TO``
+            # tickers fail ``is_us_ticker()`` but are explicitly allowlisted
+            # in ``FOREIGN_PRIVATE_ISSUER_ALIASES`` — see pe_history_sec.py.
+            sec_bundle = fetch_pe_history_sec(ticker, price_hist, splits=raw.get("splits"))
+            if sec_bundle and sec_bundle["meta"]["point_count"] > pe_bundle["meta"]["point_count"]:
+                pe_bundle = sec_bundle
+            if sec_bundle is None:
+                fmp_bundle = fetch_pe_history_fmp(ticker, target_years=PE_HISTORY_TARGET_YEARS)
+                if fmp_bundle and fmp_bundle["meta"]["point_count"] > pe_bundle["meta"]["point_count"]:
+                    pe_bundle = fmp_bundle
+        if pe_bundle.get("values"):
+            fundamentals["pe_20y_array"] = pe_bundle["values"]
+            fundamentals["pe_history_meta"] = pe_bundle["meta"]
 
-                # Tier 3 (item 16): non-US tickers never get the SEC/FMP deep-history
-                # attempt above (US-only gate), so a thin yfinance-only bundle (whether
-                # from a direct EPS row or the Tier 2 net-income/shares reconstruction
-                # above) is the final result for them — flag it explicitly with a point
-                # count rather than silently leaving `insufficient_20y` as the only
-                # signal, or blocking the ticker / requiring a manual CSV entry.
-                meta = pe_bundle["meta"]
-                if meta.get("insufficient_20y") and meta.get("point_count", 0) < 8:
-                    fundamentals["pe_history_thin"] = True
-                    fundamentals["pe_history_years"] = meta.get("years_available", 0.0)
+        # Tier 3 (item 16): non-US tickers never get the SEC/FMP deep-history
+        # attempt above (US-only gate), so a thin yfinance-only bundle (whether
+        # from a direct EPS row or the Tier 2 net-income/shares reconstruction
+        # above) is the final result for them — flag it explicitly with a point
+        # count rather than silently leaving `insufficient_20y` as the only
+        # signal, or blocking the ticker / requiring a manual CSV entry.
+        meta = pe_bundle["meta"]
+        if meta.get("insufficient_20y") and meta.get("point_count", 0) < 8:
+            fundamentals["pe_history_thin"] = True
+            fundamentals["pe_history_years"] = meta.get("years_available", 0.0)
 
     if fundamentals.get("revenue_growth_yoy") is not None:
         fundamentals["revenue_growth"] = fundamentals["revenue_growth_yoy"]
@@ -1052,6 +1068,20 @@ def map_to_engine_fundamentals(enriched: dict[str, Any]) -> dict[str, Any]:
         "effective_tax_rate_is_fallback",
         "effective_tax_rate",
         "pe_ttm_adjusted",
+        "gross_margin_trend_basis",
+        "gross_margin_ttm",
+        "gross_margin_ttm_prior",
+        "revenue_yoy_rates",
+        "revenue_latest_quarter",
+        "fcf_yoy_basis",
+        "fcf_ttm_sec",
+        "fcf_margin_sec",
+        "fcf_latest_quarter",
+        "shares_basis",
+        "buyback_spend_ttm_sec",
+        "buyback_spend_prior_year_sec",
+        "rsu_tax_withholding_ttm",
+        "sbc_ttm",
     ]
     out = {k: enriched[k] for k in keys if k in enriched and enriched[k] is not None}
     if enriched.get("gross_margin_computed") is not None and "gross_margin" not in out:
@@ -1059,9 +1089,43 @@ def map_to_engine_fundamentals(enriched: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def merge_sec_fd_inputs(enriched: dict[str, Any], sec: dict[str, Any]) -> None:
+    """Fill the FD-vote inputs yfinance's five quarters cannot reach (see sec_quarterly).
+
+    SEC replaces the margin trend (TTM on TTM beats one quarter against one quarter, which
+    a single inventory charge can swing by 1,000bp) and the share count (cover-page count
+    on exact dates). Everything else only fills a gap, so yfinance-sourced scoring inputs
+    such as ``fcf_ttm`` and ``buyback_spend_ttm`` are unchanged.
+    """
+    if not sec:
+        return
+    for key in ("gross_margin_trend", "gross_margin_trend_basis", "gross_margin_ttm", "gross_margin_ttm_prior",
+                "shares_outstanding_now", "shares_outstanding_12m_ago", "shares_outstanding_change_pct", "shares_basis"):
+        if sec.get(key) is not None:
+            enriched[key] = sec[key]
+    for key in ("revenue_accelerating", "revenue_yoy_rates", "revenue_latest_quarter",
+                "fcf_prior_year", "fcf_growth_yoy", "fcf_margin_prior", "fcf_yoy_basis"):
+        if enriched.get(key) is None and sec.get(key) is not None:
+            enriched[key] = sec[key]
+    if enriched.get("fcf_yoy_basis") == "sec_ttm_vs_prior_ttm":
+        # Both legs of the FCF comparison from one source, so the vote compares like with like.
+        for key in ("fcf_ttm_sec", "fcf_margin_sec", "fcf_latest_quarter"):
+            if sec.get(key) is not None:
+                enriched[key] = sec[key]
+    for key in ("buyback_spend_ttm_sec", "buyback_spend_prior_year_sec", "rsu_tax_withholding_ttm", "sbc_ttm"):
+        if sec.get(key) is not None:
+            enriched[key] = sec[key]
+
+
 def fetch_and_compute_fundamentals(ticker: str) -> dict[str, Any]:
     raw = fetch_yfinance_enriched(ticker)
     enriched = build_fundamentals_from_raw(raw)
+    try:
+        from .sec_quarterly import derive_fd_inputs, fetch_sec_quarterly
+
+        merge_sec_fd_inputs(enriched, derive_fd_inputs(fetch_sec_quarterly(ticker)))
+    except Exception:
+        logger.debug("fundamentals_enriched: SEC quarterly fill failed for %s", ticker, exc_info=True)
     engine = map_to_engine_fundamentals(enriched)
     # Transient fields for divergence bootstrap (not persisted in JSON store)
     if enriched.get("price_history_series") is not None:

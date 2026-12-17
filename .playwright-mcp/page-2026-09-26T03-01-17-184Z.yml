@@ -1,0 +1,61 @@
+- main [ref=e4]:
+  - generic [ref=e5]:
+    - generic [ref=e6]:
+      - generic [ref=e7]: MindWealth · Alpha Terminal
+      - heading "Systematic discipline. Macro intelligence. One platform." [level=1] [ref=e8]: Systematic discipline.Macro intelligence.One platform.
+      - paragraph [ref=e9]: A rules-based quant model with a 10-year backtested track record — layered with a live macro intelligence engine, a 13-signal Super Sentiment Index, and a fundamental Conviction Engine. Built for serious capital.
+      - generic [ref=e10]:
+        - generic [ref=e11]:
+          - generic [ref=e12]: 71.82%
+          - text: AVG WIN RATE
+          - generic [ref=e13]: simple approved-gate average · 16 gates · as of 2026-09-24 · 73.95% trade-weighted
+        - generic [ref=e14]:
+          - generic [ref=e15]: 10.9%
+          - text: AVG 10YR CAGR
+        - generic [ref=e16]:
+          - generic [ref=e17]: "9"
+          - text: FUNCTIONS
+        - generic [ref=e18]:
+          - generic [ref=e19]: "7"
+          - text: MACRO COMBOS
+      - generic [ref=e20]:
+        - generic [ref=e21]: Runic Macro Engine
+        - generic [ref=e22]: Super Sentiment Index · 13 signals
+        - generic [ref=e23]: Conviction Engine v5
+        - generic [ref=e24]: Systematic + Fundamental
+        - generic [ref=e25]: 2-Layer Overwatch
+        - generic [ref=e26]: Agentic Morning Brief
+      - link "Enter Alpha Terminal →" [ref=e27] [cursor=pointer]:
+        - /url: /dashboard
+    - generic [ref=e28]:
+      - generic [ref=e29]: WHAT MAKES IT DIFFERENT
+      - generic [ref=e30]:
+        - generic [ref=e31]: 01 · SIGNAL ENGINE
+        - generic [ref=e32]: 10 Backtested Strategy Functions
+        - generic [ref=e33]:
+          - text: FractalTrack, TrendPulse, DeltaDrift, BandMatrix, SigmaShell, PulseGauge, SBI, AltitudeAlpha, OscillatorDelta, BaselineDivergence. Each independently backtested. Forward-test monitored live.
+          - emphasis [ref=e34]: Price-action rules. No discretion.
+      - generic [ref=e35]:
+        - generic [ref=e36]: 02 · RUNIC MACRO AGENT
+        - generic [ref=e37]: Macro Pattern Library — Historical Analog Tables
+        - generic [ref=e38]:
+          - text: 12 macro variables at extrema. "This setup occurred 5 times since 1990 — here's the forward return table at 1W/1M/2M/3M." Rare (≤8 instances, ≥80% hit rate) AND z-score extreme.
+          - emphasis [ref=e39]: Macro-only. Does not replicate existing functions.
+      - generic [ref=e40]:
+        - generic [ref=e41]: 03 · SUPER SENTIMENT INDEX
+        - generic [ref=e42]: 13-Signal Composite Sentiment Score
+        - generic [ref=e43]:
+          - text: AAII + NAAIM + Put/Call EMA + CNN F&G + VIX term structure + %200DMA + McClellan + NH/NL + HY spreads + COT Real/Fast Money + DBMF intraday CTA proxy. Score −3 to +3.
+          - emphasis [ref=e44]: Separate long/short entry rules.
+      - generic [ref=e45]:
+        - generic [ref=e46]: 04 · CONVICTION ENGINE v5
+        - generic [ref=e47]: 15-Dimension Fundamental Modifier
+        - generic [ref=e48]:
+          - text: BQ score, valuation tax, FS cap, yield trap hard gate. Modifies position sizing per signal.
+          - emphasis [ref=e49]: Where systematic discipline meets Graham's margin of safety.
+      - generic [ref=e50]:
+        - generic [ref=e51]: 05 · PORTFOLIO SIZER + OVERWATCH
+        - generic [ref=e52]: Cluster Budgets + Regime-Aware Sizing + 2-Layer Monitoring
+        - generic [ref=e53]:
+          - text: "VIX regime (low/normal/stress) sets cluster budgets. PulseGauge multiplier adjusts further. Layer 1: BT vs FWD performance. Layer 2: data pipeline + auto-correction."
+          - emphasis [ref=e54]: Never fails silently.

@@ -12,7 +12,7 @@
 
 | File | Type | Modified |
 |---|---|---|
-| `docs/instruction_docs/conviction_engine_issues/conviction_sheet_pending_updates.md` | md | 2026-10-25 |
+| `docs/instruction_docs/conviction_engine_issues/conviction_sheet_pending_updates.md` | md | 2026-10-26 |
 | `docs/instruction_docs/conviction_engine_issues/parth_conviction_ui_handoff_2026-10-25.md` | md | 2026-10-25 |
 | `docs/instruction_docs/conviction_engine_issues/sp500_point_in_time_bq_replay_scope.md` | md | 2026-10-25 |
 | `docs/instruction_docs/conviction_engine_issues/consolidated_note_2026-07-28_section_5_7_correction.md` | md | 2026-10-25 |
@@ -31,6 +31,7 @@
 
 | Thread | First | Last | Msgs |
 |---|---|---|---|
+| [question on what affects stock prices](https://mail.google.com/mail/u/0/#all/1a1409d56ab05b26) | 2026-10-16 | 2026-10-16 | 2 |
 | [Comments; Answers to the 4 questions - Re: conviction engine fixe](https://mail.google.com/mail/u/0/#all/1a0d2e5829a0cf71) | 2026-09-24 | 2026-09-24 | 1 |
 | [Re: conviction engine fixes and some doubts](https://mail.google.com/mail/u/0/#all/1a0baba655f22dd8) | 2026-09-21 | 2026-09-21 | 1 |
 | [checking your conviction engine implementation](https://mail.google.com/mail/u/0/#all/1a040e09e8d2b5b7) | 2026-08-26 | 2026-09-10 | 3 |
@@ -52,7 +53,12 @@
 
 | Started | Chat | Prompts | Resume |
 |---|---|---|---|
-| 2026-10-22 | <command-message>refer</command-message> <command-name>/refe | 18 | `claude --resume 4072d9d6` |
+| 2026-12-14 | (no human prompt) | 0 | `claude --resume df1b7d5c` |
+| 2026-12-03 | (no human prompt) | 0 | `claude --resume 78f99ab5` |
+| 2026-12-01 | <system-reminder> Linked sessions now (status, not an instru | 5 | `claude --resume e13b7f58` |
+| 2026-11-19 | <system-reminder> Linked sessions now (status, not an instru | 1 | `claude --resume aff3f752` |
+| 2026-11-05 | <system-reminder> Linked sessions now (status, not an instru | 6 | `claude --resume 13579d9a` |
+| 2026-10-22 | <command-message>refer</command-message> <command-name>/refe | 22 | `claude --resume 4072d9d6` |
 | 2026-10-07 | [Codex] | Conviction Engine — recalculate stored records | | | 1 | `claude --resume b890add5` |
 | 2026-09-22 | [Codex] # Files mentioned by the user: ## ROHIT_REPLY_DRAFT. | 18 | `claude --resume 573ea857` |
 | 2026-09-22 | [Codex] get all context from Analyze conviction engine conte | 2 | `claude --resume 7e6c9d14` |
@@ -64,43 +70,51 @@
 
 ## Calls, meetings & messages
 
-_No calls or messages recorded for this feature._
+| Date | Channel | Record | Open actions here | Mentions here |
+|---|---|---|---|---|
+| 2026-10-30 | whatsapp | `docs/memory/conversations/2026-10-30_whatsapp_rohit.md` | C1030-A05, C1030-A06 | 1 |
+
+_Full list and quotes: `docs/memory/CONVERSATIONS.md`._
 
 ## Owed to prod
 
 | Age | Block | Anchor |
 |---|---|---|
-| 66d | Claude v3 Addendum §1 follow-ups: 9H schema parity + NaN convicti | `docs/dev_to_prod_migration_todos.md#L1100` |
-| 60d | Design-review Section I fixes + exit_fired / tier bugs | `docs/dev_to_prod_migration_todos.md#L1115` |
-| 59d | Nuxt frontend: shortlist rows no longer relabelled Tier A | `docs/dev_to_prod_migration_todos.md#L824` |
-| 59d | Conviction engine: adjusted-EPS coverage, yield-trap dividend bas | `docs/dev_to_prod_migration_todos.md#L848` |
-| 38d | Conviction Engine approval gates, confidence hardening and audit  | `docs/dev_to_prod_migration_todos.md#L508` |
-| 36d | Conviction Engine live audit API and Nuxt verification view | `docs/dev_to_prod_migration_todos.md#L457` |
-| 33d | Conviction audit semantics and provenance, API 1.17.0 | `docs/dev_to_prod_migration_todos.md#L419` |
-| 10d | Rohit WhatsApp 15 Oct: web Nightly Brief formatting, RARE/EXTREME | `docs/dev_to_prod_migration_todos.md#L155` |
-| 0d | Conviction Engine: Rohit 21/24 Sep decisions, dividend specials,  | `docs/dev_to_prod_migration_todos.md#L24` |
+| 118d | Claude v3 Addendum §1 follow-ups: 9H schema parity + NaN convicti | `docs/dev_to_prod_migration_todos.md#L1304` |
+| 112d | Design-review Section I fixes + exit_fired / tier bugs | `docs/dev_to_prod_migration_todos.md#L1319` |
+| 111d | Nuxt frontend: shortlist rows no longer relabelled Tier A | `docs/dev_to_prod_migration_todos.md#L1028` |
+| 111d | Conviction engine: adjusted-EPS coverage, yield-trap dividend bas | `docs/dev_to_prod_migration_todos.md#L1052` |
+| 105d | Conviction: agentic dimension provenance, issuer adjusted EPS, di | `docs/dev_to_prod_migration_todos.md#L217` |
+| 90d | Conviction Engine approval gates, confidence hardening and audit  | `docs/dev_to_prod_migration_todos.md#L712` |
+| 88d | Conviction Engine live audit API and Nuxt verification view | `docs/dev_to_prod_migration_todos.md#L661` |
+| 85d | Conviction audit semantics and provenance, API 1.17.0 | `docs/dev_to_prod_migration_todos.md#L623` |
+| 62d | Rohit WhatsApp 15 Oct: web Nightly Brief formatting, RARE/EXTREME | `docs/dev_to_prod_migration_todos.md#L359` |
+| 52d | Conviction Engine: Rohit 21/24 Sep decisions, dividend specials,  | `docs/dev_to_prod_migration_todos.md#L226` |
+| 41d | Conviction on-demand research (agents + Tavily) | `docs/dev_to_prod_migration_todos.md#L157` |
+| 41d | Conviction FD votes: SEC quarterly depth, margin in bp, buyback l | `docs/dev_to_prod_migration_todos.md#L165` |
+| 15d | Tier alert percentile label shows each variable's real window (CA | `docs/dev_to_prod_migration_todos.md#L80` |
 
-## Job status entries (35)
+## Job status entries (45)
 
 | Date | Status | Entry | Anchor |
 |---|---|---|---|
-| 2026-10-25 | SUCCESSFUL | **Conviction Engine + Conviction page to-do audit and new `conviction` | `docs/mindwealth_ui_job_status.md#L204` |
-| 2026-10-25 | SUCCESSFUL | **Conviction Engine to-dos worked end to end on dev (CE-01/02/03/04/05 | `docs/mindwealth_ui_job_status.md#L210` |
-| 2026-10-25 | SUCCESSFUL | **Conviction to-dos, second batch (CE-06/10/11/12/13/18/20/21/29/31/35 | `docs/mindwealth_ui_job_status.md#L227` |
-| 2026-10-24 | SUCCESSFUL | **macro_tasks 5c.2 — label the tier basis (absolute gate vs percentile | `docs/mindwealth_ui_job_status.md#L266` |
-| 2026-10-07 | SUCCESSFUL | **Audit Conviction Engine stored-record recalculation status and recov | `docs/mindwealth_ui_job_status.md#L634` |
-| 2026-09-26 | SUCCESSFUL | **8514 audit: Portfolio conviction population disclosure MW-020** — SU | `docs/mindwealth_ui_job_status.md#L3379` |
-| 2026-09-26 | SUCCESSFUL | **8514 audit: Shareable Conviction depth MW-017** — SUCCESSFUL ON DEV | `docs/mindwealth_ui_job_status.md#L3364` |
-| 2026-09-26 | SUCCESSFUL | **8514 audit: Conviction dimension disclosure MW-043** — SUCCESSFUL ON | `docs/mindwealth_ui_job_status.md#L3358` |
-| 2026-09-26 | SUCCESSFUL | **8514 audit: Conviction sizing safeguard MW-016** — SUCCESSFUL ON DEV | `docs/mindwealth_ui_job_status.md#L3352` |
-| 2026-09-23 | SUCCESSFUL | **Create a human-written V2 of the Conviction Engine reply to Rohit si | `docs/mindwealth_ui_job_status.md#L724` |
-| 2026-09-23 | SUCCESSFUL | **Create an evidence-reconciled V4 of the Conviction Engine reply to R | `docs/mindwealth_ui_job_status.md#L730` |
-| 2026-09-22 | SUCCESSFUL | **Restructure the Conviction Engine reply to Rohit as a complete quest | `docs/mindwealth_ui_job_status.md#L752` |
-| 2026-09-22 | SUCCESSFUL | **Conviction audit clarification, evidence provenance and dev redeploy | `docs/mindwealth_ui_job_status.md#L746` |
-| 2026-09-19 | SUCCESSFUL | **Conviction Engine fixes integrated and deployed to the development w | `docs/mindwealth_ui_job_status.md#L768` |
-| 2026-09-17 | SUCCESSFUL | **Conviction Engine full issue/mail audit, safe fixes, alternative-sou | `docs/mindwealth_ui_job_status.md#L784` |
+| 2026-12-15 | SUCCESSFUL | **S18 NVDA P/E percentile wrong (93rd at P/E 16) and S19 NVDA yield tr | `docs/mindwealth_ui_job_status.md#L190` |
+| 2026-12-01 | SUCCESSFUL | **Group reply doc: every "Check before sending" item confirmed, exact  | `docs/mindwealth_ui_job_status.md#L417` |
+| 2026-11-27 | SUCCESSFUL | **Chatbot macro variable history: value on a date, low/high/average ov | `docs/mindwealth_ui_job_status.md#L451` |
+| 2026-11-25 | SUCCESSFUL | **wttsp task: Rohit's 30 Oct WhatsApp batch (G VXTS threshold, 5d/5e n | `docs/mindwealth_ui_job_status.md#L492` |
+| 2026-11-23 | SUCCESSFUL | **Macro display and data fixes from Rohit's WhatsApp: W32 (daily close | `docs/mindwealth_ui_job_status.md#L672` |
+| 2026-11-19 | SUCCESSFUL | **Chatbot called SFTBY "#2 in the current BUY candidates list" under " | `docs/mindwealth_ui_job_status.md#L707` |
+| 2026-11-05 | SUCCESSFUL | **Conviction on-demand research button: agent dimensions + Tavily per  | `docs/mindwealth_ui_job_status.md#L861` |
+| 2026-11-05 | SUCCESSFUL | **Conviction FD votes on AMD: "35.09% ≥ 100bp", FCF/revenue "unknown", | `docs/mindwealth_ui_job_status.md#L853` |
+| 2026-11-05 | SUCCESSFUL | **`ssi` and `conviction` tabs: same column O "Added on / Source" (user | `docs/mindwealth_ui_job_status.md#L897` |
+| 2026-10-26 | SUCCESSFUL | **Conviction loop: finish open conviction-tab to-dos end to end (user' | `docs/mindwealth_ui_job_status.md#L979` |
+| 2026-10-25 | SUCCESSFUL | **Conviction Engine to-dos worked end to end on dev (CE-01/02/03/04/05 | `docs/mindwealth_ui_job_status.md#L1022` |
+| 2026-10-25 | SUCCESSFUL | **Conviction Engine + Conviction page to-do audit and new `conviction` | `docs/mindwealth_ui_job_status.md#L1016` |
+| 2026-10-25 | SUCCESSFUL | **Conviction to-dos, second batch (CE-06/10/11/12/13/18/20/21/29/31/35 | `docs/mindwealth_ui_job_status.md#L1039` |
+| 2026-10-24 | SUCCESSFUL | **macro_tasks 5c.2 — label the tier basis (absolute gate vs percentile | `docs/mindwealth_ui_job_status.md#L1078` |
+| 2026-10-07 | SUCCESSFUL | **Audit Conviction Engine stored-record recalculation status and recov | `docs/mindwealth_ui_job_status.md#L1446` |
 
-_20 older entries — see `docs/mindwealth_ui_job_status.md`._
+_30 older entries — see `docs/mindwealth_ui_job_status.md`._
 <!-- MEMORY:END generated -->
 
 ## Decisions ledger
@@ -123,6 +137,8 @@ Every row needs a source. `msg:<id>` points at a mail in `index.jsonl`;
 | 2026-09-24 | Corrected dividend method approved globally, conditional on excluding extraordinary dividends and period mismatches ("YES assuming the dividend itself is being computed carefuylly … not corrupted by an extraordinary dividend") | msg:1a0d2e5829a0cf71 | specials classifier + data-gap hold (2026-10-25, dev); penalty flag still off until the diff is sent |
 | 2026-09-24 | Two-name agent comparison approved (NVDA, Google), agent dimensions stay **request-only** ("yes approve for 2 names and yes (request only(") | msg:1a0d2e5829a0cf71 | `scripts/conviction_agent_pilot.py` (not yet run) |
 | 2026-09-21 | Mixed businesses: dominant operating segment is the tie-break, with documented overrides ("yes to the first part of. your q in general") | msg:1a0c341380f3954b | not coded |
+| 2026-11-05 | FD votes source quarter depth from SEC companyfacts for US filers (yfinance's 5 quarters cannot compute revenue acceleration or FCF YoY). Margin trend = absolute margin points, TTM vs prior TTM; buyback vote stays on net share count, label shows repurchase $, RSU withholding and SBC. Dev decision under Rohit's 21 Oct complaint, same source tier as his 28 July note §8 | whatsapp:2026-10-21 (AMD screenshots) | `src/conviction_engine/sec_quarterly.py`, `fd_votes.py` (dev, uncommitted) |
+| 2026-11-05 | On-demand research = Rohit's "click Tavily and ask for it to be filled up". Agent dimensions run per click (scored, sourced, persisted in manual_overrides); Tavily results are cited context only, never scored, per the 19 Sep Tavily decision | whatsapp:2026-10-21 + user go-ahead 2026-11-05 | `src/conviction_engine/on_demand_research.py`, Nuxt `ConvictionResearchButton.vue` (dev, uncommitted) |
 
 ## Open questions
 
@@ -136,6 +152,11 @@ what is not" ledger — keep it honest.
 | 2 | Which paid data provider, at what cost, for point-in-time trailing EPS (20-year P/E percentile, item D) and dividend declaration text/period labels (C2)? | — | — | NOT_ASKED | — |
 | 3 | Capital-intensive telco/utility valuation spec — Rohit said he is writing it. Until then telcos and regulated utilities gate as COVERAGE INCOMPLETE (dev, 2026-10-25) | 2026-09-01 | mail msg:1a05bedfe8ea89a8 | ASKED (he owes us) — interim policy ANSWERED 24 Sep | msg:1a0d2e5829a0cf71 "till i do, keep as not covered." |
 | 4 | 10 Sep forward to Ahil: Divyanshu to run **live testing** of the engine with Ahil; Ahil to judge whether the engine in its current form **adds value**. Also a chase — no reply to his 1 Sep mail (A–G) is on record | 2026-09-10 | mail msg:1a08a5d1b0ac373a | NOT_ASKED — action on us; re-chased by Rohit 24 Sep ("yes chase Ahil please"). Blocked on the dev recalc (sheet `conviction` CE-27) | msg:1a0d2e5829a0cf71 |
+| 5 | Buyback vote: should gross repurchase count when dilution hides it? NVDA bought back $55B TTM yet net shares −0.8% (stable); AMD $221M TTM vs $1.57B prior year, net +0.7%. Option: positive when repurchase ≥ X% of market cap and net shares not up ≥1% | — | — | NOT_ASKED | — |
+| 6 | BQ Gross Margin Trend: now ±200bp absolute (was relative ≈ ±100bp on a 50% margin name). Keep 200bp or align with the FD vote's 100bp? | — | — | NOT_ASKED | — |
+| 7 | On-demand research button (Rohit 21 Oct): built on dev 2026-11-05 (agent dims per click, $5/request and $20/day caps; Tavily context per FD vote, not scored). Confirm Tavily-found numbers stay unscored, the caps, and who may click on prod | — | — | NOT_ASKED — built, needs his confirmation | — |
+| 8 | yfinance buyback spend includes RSU tax withholding, so `buyback_suspension_flag` can mis-fire. Move the flag to SEC `PaymentsForRepurchaseOfCommonStock`? | — | — | NOT_ASKED | — |
+| 9 | CEO quality: 23 of 33 US records know the CEO only "since at least" a date (proxy PvP window), so the objective TSR-vs-SPY score is skipped by design. Score TSR over that partial window (labelled), or keep relying on the on-demand agent? | — | — | NOT_ASKED | — |
 
 ## 17 September 2026 close-out
 

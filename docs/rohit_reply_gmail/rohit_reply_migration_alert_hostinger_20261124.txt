@@ -1,0 +1,38 @@
+Hi sir,
+
+Three things from your mails of 14, 19 and 22 Nov, in the order that matters: why the alert link failed, what I suggest for the move to mindwealth.co, and the Hostinger renewal.
+
+PART 1: YOUR QUESTIONS, INLINE
+
+> i was reminded of this bec when i clicked the hyperlink OPEN THE MACRO PAGE, i got the below
+
+The link in the alert is https://www.mindwealth.co/macro. I checked it today: mindwealth.co still points to the old Hostinger website (a PHP site, not our app), so there is no macro page at that address and it returns 404. Our app currently runs on its own server addresses (8512 for production, 8514 for dev). Until the domain moves I will change the alert link so it opens the app where it works. Once the domain is migrated the original link will work as it is.
+
+> lets discuss - when best to migrate mindwealth 8512/8514 site to mindwealth.co
+
+My suggestion is to move as soon as you are happy with the pages, and not wait for the old site. The move itself is a DNS change plus the web server and the SSL certificate on our server, and we can keep the old address live until the switch. The only fixed date is the Hostinger plan expiry on 29 Nov (see below), so I would decide the plan first and then pick the cut-over day. Tell me a day that suits you and I will do it outside market hours.
+
+> wha mindwealth.co should look like - exampl,e exactly what we have in 8514/12 , some improved version of this, whether any aspects of past shd be retained and what is argument if any ofr that
+
+My suggestion: the app as it is on 8512 becomes the whole site, with the login page as the front door. The old site is a coaching and training page that has nothing in common with the terminal, so I would keep only what you want visible to the public, for example a short public page with who we are and a login button. The argument for keeping it is a public face for people who find the domain; the argument against is that it confuses visitors who expect the terminal. Please tell me which one you prefer.
+
+PART 2: HOSTINGER
+
+> 14 Nov: lets discuss. 22 Nov: am assumin gi shd ignroe this one?
+
+On the "Your deal is in hPanel" mail: yes, you can ignore it. It is only a promotion for another plan.
+
+The ones that matter: the renewal of Premium Web Hosting for mindwealth.co (155.62 USD with tax) was declined by the bank on 22 Nov, and Hostinger's reply shows the plan expiring on 29 Nov 2026. I am not touching the payment. If the app takes over the domain the web hosting plan itself may not be needed, but the domain registration and DNS must stay active.
+
+PART 3: ONE QUESTION FOR YOU
+
+1. Renew or not
+
+> 14 Nov: "lets discuss"
+
+Where it stands: payment declined on 22 Nov, plan expires on 29 Nov. If we go ahead with the move first, the hosting plan may not be needed, but I am not sure whether DNS stays editable if the plan lapses, so I would rather keep it running until the DNS switch is done.
+
+My question: shall we renew for now (Ahil updates the card) and cancel after the cut-over, or let it lapse? It decides whether the domain keeps working after 29 Nov.
+
+Thanks,
+Divyanshu

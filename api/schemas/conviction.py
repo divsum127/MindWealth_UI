@@ -86,3 +86,19 @@ class HealthResponse(BaseModel):
     version: str
     conviction_store: str
     conviction_store_writable: bool
+
+
+class ResearchRequest(BaseModel):
+    """On-demand research for one ticker (Rohit 21 Oct 2026)."""
+
+    dimensions: list[str] = Field(
+        default_factory=list,
+        description='Agentic BQ dimensions to research: ceo_quality, competitive_moat, macro_tailwind, '
+        'deal_delay_risk, reinvestment_runway, or ["all_not_run"]. Scored, with sources.',
+    )
+    fields: list[str] = Field(
+        default_factory=list,
+        description="FD vote inputs to look up via Tavily: revenue, margins, fcf, eps_revisions, buybacks. "
+        "Shown as cited context, not scored.",
+    )
+    requested_by: str | None = Field(default=None, max_length=200)

@@ -29,8 +29,10 @@ class TestComboMetadata(unittest.TestCase):
         self.assertEqual(horizon_display_label("spx_12m"), "12M")
 
     def test_combo_g_no_hit_rate(self) -> None:
-        self.assertIsNone(combo_bullish("G"))
-        self.assertFalse(combo_show_hit_rate("G"))
+        # Rohit 30 Nov: G1/G2 replace G; their evidence lives in g_signals / combo_cards.
+        for g in ("G1", "G2"):
+            self.assertIsNone(combo_bullish(g))
+            self.assertFalse(combo_show_hit_rate(g))
 
     def test_combo_b_bullish_3m(self) -> None:
         self.assertTrue(combo_bullish("B"))
@@ -64,7 +66,7 @@ class TestComboMetadata(unittest.TestCase):
         self.assertAlmostEqual(stats["avg_return_primary"], -0.3499)
         # macro_tasks 3a.1: a frozen panel that has not passed rules b-e is PROVISIONAL.
         self.assertEqual(stats["publication_status"], "PROVISIONAL")
-        self.assertEqual(format_hit_rate_display(stats), ("56.5% (1W) provisional n=46", "-0.3% (1W)"))
+        self.assertEqual(format_hit_rate_display(stats), ("56.5% (1W) n=46", "-0.3% (1W)"))
 
     def test_combo_e_suppresses_metric_until_mr004_is_resolved(self) -> None:
         stats = combo_hit_rate_stats("E")

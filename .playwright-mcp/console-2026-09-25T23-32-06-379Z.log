@@ -1,0 +1,531 @@
+[   15379ms] [WARNING] %cssr:warn%c [Vue warn]: Failed to resolve component: MacroRegimePills
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+      background: #f39c12;
+      border-radius: 0.5em;
+      color: white;
+      font-weight: bold;
+      padding: 2px 0.5em;
+      at <RunicOverviewPanel>
+at <Macro>
+at <RouteProvider>
+at <RouterView>
+at <NuxtPage>
+at <Terminal>
+at <AsyncComponentWrapper>
+at <LayoutLoader>
+at <NuxtLayoutProvider>
+at <NuxtLayout>
+at <App>
+at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/consola/dist/browser.mjs?v=9d6bea60:47
+[   15380ms] [WARNING] %cssr:warn%c [Vue warn]: Failed to resolve component: MacroSsiPanel
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+      background: #f39c12;
+      border-radius: 0.5em;
+      color: white;
+      font-weight: bold;
+      padding: 2px 0.5em;
+      at <RunicOverviewPanel>
+at <Macro>
+at <RouteProvider>
+at <RouterView>
+at <NuxtPage>
+at <Terminal>
+at <AsyncComponentWrapper>
+at <LayoutLoader>
+at <NuxtLayoutProvider>
+at <NuxtLayout>
+at <App>
+at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/consola/dist/browser.mjs?v=9d6bea60:47
+[   15381ms] [WARNING] %cssr:warn%c [Vue warn]: Component <Anonymous> is missing template or render function. 
+      background: #f39c12;
+      border-radius: 0.5em;
+      color: white;
+      font-weight: bold;
+      padding: 2px 0.5em;
+      at <Anonymous>
+at <RunicOverviewPanel>
+at <Macro>
+at <RouteProvider>
+at <RouterView>
+at <NuxtPage>
+at <Terminal>
+at <AsyncComponentWrapper>
+at <LayoutLoader>
+at <NuxtLayoutProvider>
+at <NuxtLayout>
+at <App>
+at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/consola/dist/browser.mjs?v=9d6bea60:47
+[   15381ms] [WARNING] %cssr:warn%c [Vue warn]: Component <Anonymous> is missing template or render function. 
+      background: #f39c12;
+      border-radius: 0.5em;
+      color: white;
+      font-weight: bold;
+      padding: 2px 0.5em;
+      at <Anonymous>
+at <RunicOverviewPanel>
+at <Macro>
+at <RouteProvider>
+at <RouterView>
+at <NuxtPage>
+at <Terminal>
+at <AsyncComponentWrapper>
+at <LayoutLoader>
+at <NuxtLayoutProvider>
+at <NuxtLayout>
+at <App>
+at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/consola/dist/browser.mjs?v=9d6bea60:47
+[   15390ms] [WARNING] [Vue warn]: onMounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement. @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[   15550ms] [INFO] <Suspense> is an experimental feature and its API will likely change. @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:7244
+[   16463ms] [LOG] ✨ %cNuxt DevTools %c Press Shift + Alt + D to open DevTools color: black; border-radius: 3px 0 0 3px; padding: 2px 2px 1px 10px; background: #00DC82 border-radius: 0 3px 3px 0; padding: 2px 10px 1px 2px; background: #00DC8220  @ http://127.0.0.1:3000/_nuxt/node_modules/@nuxt/devtools/dist/runtime/plugins/devtools.client.js?v=9d6bea60:51
+[   16601ms] [WARNING] [Vue warn]: Failed to resolve component: MacroRegimePills
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <RunicOverviewPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< undefined > > 
+  at <AsyncComponentWrapper ref=Ref< undefined > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[   16603ms] [WARNING] [Vue warn]: Failed to resolve component: MacroSsiPanel
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <RunicOverviewPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< undefined > > 
+  at <AsyncComponentWrapper ref=Ref< undefined > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[   16610ms] [WARNING] [Vue warn]: Hydration node mismatch:
+- rendered on server: JSHandle@node  
+- expected on client: MacroRegimePills 
+  at <RunicOverviewPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< undefined > > 
+  at <AsyncComponentWrapper ref=Ref< undefined > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[   16611ms] [ERROR] Hydration completed but contains mismatches. @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:1887
+[   16612ms] [WARNING] [Vue warn]: Hydration node mismatch:
+- rendered on server: JSHandle@node  
+- expected on client: MacroSsiPanel 
+  at <RunicOverviewPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< undefined > > 
+  at <AsyncComponentWrapper ref=Ref< undefined > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[   16667ms] [WARNING] [Vue warn]: Hydration node mismatch:
+- rendered on server: JSHandle@node  
+- expected on client: Symbol(v-cmt) 
+  at <RunicAnalogPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< undefined > > 
+  at <AsyncComponentWrapper ref=Ref< undefined > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[   16669ms] [WARNING] [Vue warn]: Hydration node mismatch:
+- rendered on server: JSHandle@node  
+- expected on client: div 
+  at <RunicAnalogPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< undefined > > 
+  at <AsyncComponentWrapper ref=Ref< undefined > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[   16673ms] [WARNING] [Vue warn]: Hydration children mismatch on JSHandle@node 
+Server rendered element contains fewer child nodes than client vdom. 
+  at <RunicAnalogPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< undefined > > 
+  at <AsyncComponentWrapper ref=Ref< undefined > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[   17149ms] [ERROR] Failed to load resource: the server responded with a status of 429 (Rate limit exceeded) @ http://127.0.0.1:3000/api/overwatch:0
+[   17158ms] [ERROR] Failed to load resource: the server responded with a status of 429 (Rate limit exceeded) @ http://127.0.0.1:3000/api/page-alerts:0
+[   17544ms] [ERROR] Failed to load resource: the server responded with a status of 429 (Rate limit exceeded) @ http://127.0.0.1:3000/api/overwatch:0
+[   17547ms] [ERROR] Failed to load resource: the server responded with a status of 429 (Rate limit exceeded) @ http://127.0.0.1:3000/api/page-alerts:0
+[   17644ms] FetchError: [GET] "/api/overwatch": 429 Rate limit exceeded
+    at async $fetchRaw2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:327:14)
+    at async $fetch2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:332:15)
+    at async poll (http://127.0.0.1:3000/_nuxt/composables/useOverwatch.ts:124:20)
+[  338890ms] [WARNING] [Vue warn]: Failed to resolve component: MacroRegimePills
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <RunicOverviewPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< Proxy(Object) > > 
+  at <AsyncComponentWrapper ref=Ref< Proxy(Object) > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[  338897ms] [WARNING] [Vue warn]: Failed to resolve component: MacroSsiPanel
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <RunicOverviewPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< Proxy(Object) > > 
+  at <AsyncComponentWrapper ref=Ref< Proxy(Object) > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[  339184ms] [WARNING] [Vue warn]: Failed to resolve component: MacroRegimePills
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <RunicOverviewPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< Proxy(Object) > > 
+  at <AsyncComponentWrapper ref=Ref< Proxy(Object) > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[  339186ms] [WARNING] [Vue warn]: Failed to resolve component: MacroSsiPanel
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <RunicOverviewPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< Proxy(Object) > > 
+  at <AsyncComponentWrapper ref=Ref< Proxy(Object) > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[  339251ms] [WARNING] [Vue warn]: Failed to resolve component: MacroRegimePills
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <RunicOverviewPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< Proxy(Object) > > 
+  at <AsyncComponentWrapper ref=Ref< Proxy(Object) > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[  339257ms] [WARNING] [Vue warn]: Failed to resolve component: MacroSsiPanel
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <RunicOverviewPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< Proxy(Object) > > 
+  at <AsyncComponentWrapper ref=Ref< Proxy(Object) > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[  339322ms] [WARNING] [Vue warn]: Failed to resolve component: MacroRegimePills
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <RunicOverviewPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< Proxy(Object) > > 
+  at <AsyncComponentWrapper ref=Ref< Proxy(Object) > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[  339324ms] [WARNING] [Vue warn]: Failed to resolve component: MacroSsiPanel
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <RunicOverviewPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< Proxy(Object) > > 
+  at <AsyncComponentWrapper ref=Ref< Proxy(Object) > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[  339485ms] [WARNING] [Vue warn]: Failed to resolve component: MacroRegimePills
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <RunicOverviewPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< Proxy(Object) > > 
+  at <AsyncComponentWrapper ref=Ref< Proxy(Object) > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[  339487ms] [WARNING] [Vue warn]: Failed to resolve component: MacroSsiPanel
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <RunicOverviewPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< Proxy(Object) > > 
+  at <AsyncComponentWrapper ref=Ref< Proxy(Object) > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[  353308ms] [LOG] %cssr:success%c Vite server hmr 11 files 
+      background: #2ecc71;
+      border-radius: 0.5em;
+      color: white;
+      font-weight: bold;
+      padding: 2px 0.5em;
+      in 657.544ms 
+  at vite_node_entry_default (node_modules/@nuxt/vite-builder/dist/vite-node-entry.mjs)
+  at process.processTicksAndRejections (node:internal/process/task_queues)
+  at async Object.renderToString (node_modules/vue-bundle-renderer/dist/runtime.mjs)
+ @ http://127.0.0.1:3000/_nuxt/node_modules/consola/dist/browser.mjs?v=9d6bea60:47
+[  353309ms] [WARNING] %cssr:warn%c [Vue warn]: Failed to resolve component: MacroRegimePills
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+      background: #f39c12;
+      border-radius: 0.5em;
+      color: white;
+      font-weight: bold;
+      padding: 2px 0.5em;
+      at <RunicOverviewPanel>
+at <Macro>
+at <RouteProvider>
+at <RouterView>
+at <NuxtPage>
+at <Terminal>
+at <AsyncComponentWrapper>
+at <LayoutLoader>
+at <NuxtLayoutProvider>
+at <NuxtLayout>
+at <App>
+at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/consola/dist/browser.mjs?v=9d6bea60:47
+[  353309ms] [WARNING] %cssr:warn%c [Vue warn]: Failed to resolve component: MacroSsiPanel
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+      background: #f39c12;
+      border-radius: 0.5em;
+      color: white;
+      font-weight: bold;
+      padding: 2px 0.5em;
+      at <RunicOverviewPanel>
+at <Macro>
+at <RouteProvider>
+at <RouterView>
+at <NuxtPage>
+at <Terminal>
+at <AsyncComponentWrapper>
+at <LayoutLoader>
+at <NuxtLayoutProvider>
+at <NuxtLayout>
+at <App>
+at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/consola/dist/browser.mjs?v=9d6bea60:47
+[  353309ms] [WARNING] %cssr:warn%c [Vue warn]: Component <Anonymous> is missing template or render function. 
+      background: #f39c12;
+      border-radius: 0.5em;
+      color: white;
+      font-weight: bold;
+      padding: 2px 0.5em;
+      at <Anonymous>
+at <RunicOverviewPanel>
+at <Macro>
+at <RouteProvider>
+at <RouterView>
+at <NuxtPage>
+at <Terminal>
+at <AsyncComponentWrapper>
+at <LayoutLoader>
+at <NuxtLayoutProvider>
+at <NuxtLayout>
+at <App>
+at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/consola/dist/browser.mjs?v=9d6bea60:47
+[  353310ms] [WARNING] %cssr:warn%c [Vue warn]: Component <Anonymous> is missing template or render function. 
+      background: #f39c12;
+      border-radius: 0.5em;
+      color: white;
+      font-weight: bold;
+      padding: 2px 0.5em;
+      at <Anonymous>
+at <RunicOverviewPanel>
+at <Macro>
+at <RouteProvider>
+at <RouterView>
+at <NuxtPage>
+at <Terminal>
+at <AsyncComponentWrapper>
+at <LayoutLoader>
+at <NuxtLayoutProvider>
+at <NuxtLayout>
+at <App>
+at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/consola/dist/browser.mjs?v=9d6bea60:47
+[  353318ms] [WARNING] [Vue warn]: onMounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement. @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[  353405ms] [INFO] <Suspense> is an experimental feature and its API will likely change. @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:7244
+[  353532ms] [LOG] ✨ %cNuxt DevTools %c Press Shift + Alt + D to open DevTools color: black; border-radius: 3px 0 0 3px; padding: 2px 2px 1px 10px; background: #00DC82 border-radius: 0 3px 3px 0; padding: 2px 10px 1px 2px; background: #00DC8220  @ http://127.0.0.1:3000/_nuxt/node_modules/@nuxt/devtools/dist/runtime/plugins/devtools.client.js?v=9d6bea60:51
+[  353709ms] [WARNING] [Vue warn]: Failed to resolve component: MacroRegimePills
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <RunicOverviewPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< undefined > > 
+  at <AsyncComponentWrapper ref=Ref< undefined > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[  353711ms] [WARNING] [Vue warn]: Failed to resolve component: MacroSsiPanel
+If this is a native custom element, make sure to exclude it from component resolution via compilerOptions.isCustomElement. 
+  at <RunicOverviewPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< undefined > > 
+  at <AsyncComponentWrapper ref=Ref< undefined > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[  353719ms] [WARNING] [Vue warn]: Hydration node mismatch:
+- rendered on server: JSHandle@node  
+- expected on client: MacroRegimePills 
+  at <RunicOverviewPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< undefined > > 
+  at <AsyncComponentWrapper ref=Ref< undefined > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[  353721ms] [ERROR] Hydration completed but contains mismatches. @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:1887
+[  353722ms] [WARNING] [Vue warn]: Hydration node mismatch:
+- rendered on server: JSHandle@node  
+- expected on client: MacroSsiPanel 
+  at <RunicOverviewPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< undefined > > 
+  at <AsyncComponentWrapper ref=Ref< undefined > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[  353765ms] [WARNING] [Vue warn]: Hydration node mismatch:
+- rendered on server: JSHandle@node  
+- expected on client: Symbol(v-cmt) 
+  at <RunicAnalogPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< undefined > > 
+  at <AsyncComponentWrapper ref=Ref< undefined > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[  353769ms] [WARNING] [Vue warn]: Hydration node mismatch:
+- rendered on server: JSHandle@node  
+- expected on client: div 
+  at <RunicAnalogPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< undefined > > 
+  at <AsyncComponentWrapper ref=Ref< undefined > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[  353772ms] [WARNING] [Vue warn]: Hydration children mismatch on JSHandle@node 
+Server rendered element contains fewer child nodes than client vdom. 
+  at <RunicAnalogPanel > 
+  at <Macro onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< undefined > > 
+  at <RouteProvider key="/macro" vnode= {__v_isVNode: true, __v_skip: true, type: Object, props: Object, key: null} route= {fullPath: /macro, hash: , query: Object, name: macro, path: /macro}  ... > 
+  at <RouterView name=undefined route=undefined > 
+  at <NuxtPage > 
+  at <Terminal ref=Ref< undefined > > 
+  at <AsyncComponentWrapper ref=Ref< undefined > > 
+  at <LayoutLoader key="terminal" layoutProps= {ref: RefImpl} name="terminal" > 
+  at <NuxtLayoutProvider layoutProps= {ref: RefImpl} key="terminal" name="terminal"  ... > 
+  at <NuxtLayout > 
+  at <App key=4 > 
+  at <NuxtRoot> @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[  354159ms] [ERROR] Failed to load resource: the server responded with a status of 429 (Rate limit exceeded) @ http://127.0.0.1:3000/api/page-alerts:0
+[  354164ms] [ERROR] Failed to load resource: the server responded with a status of 429 (Rate limit exceeded) @ http://127.0.0.1:3000/api/overwatch:0
+[  354436ms] [ERROR] Failed to load resource: the server responded with a status of 429 (Rate limit exceeded) @ http://127.0.0.1:3000/api/page-alerts:0
+[  354438ms] [ERROR] Failed to load resource: the server responded with a status of 429 (Rate limit exceeded) @ http://127.0.0.1:3000/api/overwatch:0
+[  354470ms] FetchError: [GET] "/api/overwatch": 429 Rate limit exceeded
+    at async $fetchRaw2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:327:14)
+    at async $fetch2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:332:15)
+    at async poll (http://127.0.0.1:3000/_nuxt/composables/useOverwatch.ts:124:20)

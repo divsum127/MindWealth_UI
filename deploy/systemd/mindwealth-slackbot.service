@@ -1,0 +1,24 @@
+# Slack task bot (Socket Mode, no port). Install:
+#   sudo cp deploy/systemd/mindwealth-slackbot.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now mindwealth-slackbot
+# Run exactly ONE instance per Slack app: two Socket Mode connections split events.
+# DEV-ONLY: paths point at the git clone; switch to /home/ubuntu/uiv2/prod/MindWealth_UI at prod cutover.
+[Unit]
+Description=MindWealth Slack task bot (slack tasks tab)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/uiv2/git/MindWealth_UI
+EnvironmentFile=-/home/ubuntu/uiv2/git/MindWealth_UI/.env
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/home/ubuntu/uiv2/git/MindWealth_UI/slackbot/.venv/bin/python -m slackbot.app
+Restart=always
+RestartSec=5
+StartLimitIntervalSec=0
+
+[Install]
+WantedBy=multi-user.target

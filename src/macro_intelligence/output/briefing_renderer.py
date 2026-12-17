@@ -14,8 +14,9 @@ from src.macro_intelligence.engine.vix_bypass import VIX_BYPASS_BANNER
 
 logger = logging.getLogger(__name__)
 
-_COMBO_ORDER = "ABCDEFG"
-_COMBO_TOTAL_LEGS = {"A": 4, "B": 3, "C": 3, "D": 3, "E": 3, "F": 2, "G": 3}
+# Rohit 30 Nov 2026: G1/G2 replace G; D-confirmed sits next to D.
+_COMBO_ORDER = ["A", "B", "C", "D", "D_CONF", "E", "F", "G1", "G2"]
+_COMBO_TOTAL_LEGS = {"A": 4, "B": 3, "C": 3, "D": 3, "D_CONF": 3, "E": 3, "F": 2, "G": 3, "G1": 3, "G2": 3}
 
 
 def _watch_combo_ids(watch_list: list[Any]) -> set[str]:
@@ -45,7 +46,7 @@ def _all_time_combo_stats() -> dict[str, dict]:
     from src.macro_intelligence.engine.combo_metadata import combo_hit_rate_stats, format_hit_rate_display
 
     stats: dict[str, dict] = {}
-    for letter in "ABCDEFG":
+    for letter in _COMBO_ORDER:
         s = combo_hit_rate_stats(letter)
         hr_txt, avg_txt = format_hit_rate_display(s)
         stats[letter] = {
@@ -114,13 +115,13 @@ def _pctile_window_labels() -> dict[str, str]:
         return {}
 
 
-def _fmt_pctile(val: float | None, window: str | None = None) -> str:
+def _fmt_pctile(val: float | None, window: str | None = None, decimals: int = 0) -> str:
     """Percentile rank, always 0 to 100 points. _fmt_pct guesses fraction vs percent from the size
     of the number, so a VXTS rank of 1.2 printed as 120% (Rohit 21 Nov: "how can VXTS percentile
     be above 100?"). Ranks are never fractions."""
     if val is None:
         return "—"
-    text = f"{min(100.0, max(0.0, float(val))):.0f}%"
+    text = f"{min(100.0, max(0.0, float(val))):.{decimals}f}%"
     return f"{text} ({window})" if window else text
 
 
@@ -221,6 +222,8 @@ def build_combo_status_rows(payload: dict[str, Any]) -> list[dict[str, Any]]:
     watch_map = _watch_combo_map(payload.get("watch_combos", []))
     db_stats = _all_time_combo_stats()
     c_cancel = _combo_c_cancelled_row(payload)
+    cards = payload.get("combo_cards") or {}
+    g_signals = payload.get("g_signals") or {}
     rows: list[dict[str, Any]] = []
     for letter in _COMBO_ORDER:
         label = labels.get(letter, letter)
@@ -228,6 +231,10 @@ def build_combo_status_rows(payload: dict[str, Any]) -> list[dict[str, Any]]:
         s = db_stats.get(letter, {})
         hr_disp = s.get("hit_rate_display", "—")
         avg_disp = s.get("avg_return_display", "—")
+        card = cards.get(letter) or {}
+        if letter in ("G1", "G2") and g_signals.get(letter):
+            rows.append(_g_status_row(letter, label, g_signals[letter], directions.get(letter, "—")))
+            continue
         if letter == "C" and c_cancel and letter not in active:
             rows.append(
                 {
@@ -333,7 +340,73 @@ def build_combo_status_rows(payload: dict[str, Any]) -> list[dict[str, Any]]:
                     "avg_return_3m": avg_disp,
                 }
             )
+    for row in rows:
+        card = cards.get(row["combo"]) or {}
+        if card.get("provisional_text"):
+            # Rohit 30 Nov decisions 9 + 10: the card stats replace the old panels for display
+            # (retires D's frozen "56.5% (1W) n=46" study panel and the 26% base everywhere).
+            row["hit_rate_3m"] = card["provisional_text"]
+            p = card.get("p_value")
+            row["avg_return_3m"] = (f"{card.get('measure') or ''} ({card.get('horizon')})"
+                                    + (f", p={p:.2f}" if p is not None else ""))
+            row["provisional_text"] = card["provisional_text"]
+            row["p_value"] = card.get("p_value")
+            row["low_n"] = card.get("low_n")
+        if row["combo"] in ("D", "D_CONF") and card.get("card_text"):
+            row["card_text"] = card["card_text"]
+            if row.get("status") == "ACTIVE" and card.get("fired_text"):
+                row["fired_text"] = card["fired_text"]
     return rows
+
+
+def _g_status_row(letter: str, label: str, sig: dict[str, Any], direction: str) -> dict[str, Any]:
+    """Combo-status row for G1/G2 from the lifecycle (state, trigger, SPX vs trigger, legs)."""
+    from src.macro_intelligence.engine.evidence_wording import outcome_label, refire_text
+
+    state = str(sig.get("state") or "INACTIVE")
+    legs = [leg.get("leg") for leg in sig.get("legs") or [] if leg.get("met")]
+    if state in ("ACTIVE", "CONFIRMED"):
+        from src.macro_intelligence.engine.g_lifecycle import state_display
+
+        dur = (f"{sig.get('state_display') or state_display(sig)} · SPX "
+               f"{sig.get('spx_vs_trigger_pct'):+.1f}% vs trigger {sig.get('trigger_spx_close'):,.2f} · "
+               f"{sig.get('message') or ''}").rstrip(" ·")
+        if sig.get("refire_count"):
+            dur += f" · {refire_text(sig['refire_count'])}"
+    elif state in ("RECENTLY_RESOLVED", "FAILED"):
+        dur = sig.get("state_display") or (
+            f"{outcome_label(sig.get('outcome') or state, sig.get('confirmed_date'))} (fired {sig.get('first_trigger_date')})")
+    else:
+        dur = f"{len(legs)}/3 legs today" + (f" ({', '.join(legs)})" if legs else "")
+    ev = sig.get("evidence") or {}
+    return {
+        "combo": letter,
+        "name": label,
+        "status": state,
+        "status_label": sig.get("state_label") or outcome_label(state, sig.get("confirmed_date")),
+        "duration": dur,
+        "direction": direction,
+        "hit_rate_3m": ev.get("provisional_text") or "—",
+        "avg_return_3m": "—",
+        "label": sig.get("label"),
+        "provisional_text": ev.get("provisional_text"),
+    }
+
+
+def build_active_items(payload: dict[str, Any]) -> list[str]:
+    """Nightly report active-items lines (Rohit 30 Nov, G point 4; D/D-confirmed cards)."""
+    lines: list[str] = []
+    for v in ("G1", "G2"):
+        sig = (payload.get("g_signals") or {}).get(v) or {}
+        if sig.get("active_items_line"):
+            lines.append(sig["active_items_line"])
+    for k, name in (("D", "D"), ("D_CONF", "D-confirmed")):
+        d = (payload.get("d_cards") or {}).get(k) or {}
+        if d.get("fired"):
+            lines.append(f"{d.get('fired_text') or name + ' FIRED'} · {d.get('provisional_text') or ''}".strip(" ·"))
+        elif d:
+            lines.append(f"{name}: {d.get('status')} · {d.get('provisional_text') or ''}".strip(" ·"))
+    return lines
 
 
 def build_regime_grid(payload: dict[str, Any]) -> list[tuple[str, str]]:
@@ -436,6 +509,17 @@ def _fmt_current(vid: str, raw: Any, tier: str, row: dict[str, Any]) -> str:
     return _fmt_num(raw)
 
 
+def _fmt_cftc_card(card: dict[str, Any]) -> str:
+    """Rohit 30 Nov decision 2: net, open interest, net/OI %, 3y rank (decides), full-history rank, tier."""
+    def num(v: Any, fmt: str) -> str:
+        return "—" if v is None else format(float(v), fmt)
+
+    return (f"net {num(card.get('fm_net'), ',.0f')} · OI {num(card.get('open_interest'), ',.0f')} · "
+            f"net/OI {num(card.get('net_oi_pct'), '+.2f')}% · 3y rank {num(card.get('pctile_3y'), '.1f')}th "
+            f"(decides) · full-history {num(card.get('pctile_full'), '.1f')}th · {card.get('tier') or '—'}"
+            f" (positions {card.get('report_date') or '?'}, released {card.get('release_date') or '?'})")
+
+
 def build_variable_rows(payload: dict[str, Any]) -> list[dict[str, Any]]:
     links = _combo_links()
     rows: list[dict[str, Any]] = []
@@ -444,9 +528,14 @@ def build_variable_rows(payload: dict[str, Any]) -> list[dict[str, Any]]:
         tier = row.get("tier", "NORMAL")
         raw = row.get("current")
         pctile = row.get("pctile_3yr")
-        direction = row.get("direction")
-        if direction is None:
-            direction = _derive_direction(vid, raw, pctile)
+        # Rohit 30 Nov check 1: HIGH/LOW (VXTS STEEP/INVERTED), never UP/DOWN as a call.
+        from src.macro_intelligence.engine.percentiles import direction_label
+
+        # Verifier 3 Dec: a NORMAL row has no signal; never derive one (NFCI read "TIGHT" at NORMAL).
+        if str(tier).upper() in ("RARE", "EXTREME"):
+            direction = row.get("direction_label") or direction_label(vid, row.get("direction")) or ""
+        else:
+            direction = ""
         combos_for_var = []
         for letter, vars_str in links.items():
             if vid in vars_str.split(","):
@@ -456,10 +545,12 @@ def build_variable_rows(payload: dict[str, Any]) -> list[dict[str, Any]]:
             "variable": vid,
             "current": _fmt_current(vid, raw, tier, row),
             "tier": tier,
-            "pctile_3yr": _fmt_pctile(pctile, _pctile_window_labels().get(vid)),
+            "pctile_3yr": _fmt_pctile(pctile, _pctile_window_labels().get(vid), decimals=1 if vid == "CFTC" else 0),
             "direction": direction,
             "combos": ",".join(combos_for_var) if combos_for_var else "—",
         }
+        if vid == "CFTC" and payload.get("cftc_card"):
+            entry["current"] = _fmt_cftc_card(payload["cftc_card"])
         if vid == "CFTC":
             entry["source_note"] = row.get("source_note") or (
                 "CFTC.gov TFF · S&P 500 Consolidated · Lev Money net"
@@ -496,6 +587,7 @@ def build_briefing_sections(payload: dict[str, Any]) -> dict[str, Any]:
         "dominant_reason": payload.get("dominant_reason", ""),
         "brave_fearful": posture_display(payload.get("brave_fearful_display") or payload.get("brave_fearful")),
         "combo_rows": build_combo_status_rows(payload),
+        "active_items": build_active_items(payload),
         "regime_grid": build_regime_grid(payload),
         "narrative": payload.get("narrative", ""),
         "variable_rows": build_variable_rows(payload),
@@ -538,13 +630,19 @@ def render_html(payload: dict[str, Any]) -> str:
         combo_html += (
             f'<tr style="{row_style}">'
             f"<td><b>{r['combo']}</b> — {r['name']}</td>"
-            f"<td><b>{r['status']}</b></td>"
+            f"<td><b>{r.get('status_label') or r['status']}</b></td>"
             f"<td>{r['duration']}</td>"
             f"<td>{r['direction']}</td>"
-            f"<td>{r['hit_rate_3m']}</td>"
+            f"<td>{r['hit_rate_3m']}"
+            + (f"<br/><span style='font-size:9px'>{escape(str(r['provisional_text']))}</span>"
+               if r.get("provisional_text") and r.get("provisional_text") != r.get("hit_rate_3m") else "")
+            + f"</td>"
             f"<td>{r['avg_return_3m']}</td>"
             f"</tr>"
         )
+    active_html = "".join(f"<li>{escape(line)}</li>" for line in s.get("active_items") or [])
+    if active_html:
+        active_html = f'<div class="section-head">Active Items</div><ul style="font-size:10px;margin-left:16px">{active_html}</ul>'
 
     # 3-column regime grid
     grid_items = s["regime_grid"]
@@ -658,6 +756,8 @@ td{{border:1px solid {_BORDER};padding:5px 8px;font-size:10px;vertical-align:top
       </tr>
       {combo_html}
     </table>
+
+    {active_html}
 
     <!-- REGIME GRID -->
     <div class="section-head">Current Regime State</div>
@@ -871,7 +971,7 @@ def render_pdf(payload: dict[str, Any], pdf_path: Path) -> None:
                 combo_para(r["status"], on_color=on_color, bold=True, nowrap=True),
                 Paragraph(_pdf_duration_html(r["duration"]), style_combo_cell_w if on_color else style_combo_cell),
                 combo_para(r["direction"], on_color=on_color, nowrap=True),
-                combo_para(r["hit_rate_3m"], on_color=on_color, nowrap=True),
+                combo_para(r["hit_rate_3m"], on_color=on_color, nowrap=False),
                 combo_para(r["avg_return_3m"], on_color=on_color, nowrap=True),
             ]
         )
@@ -939,10 +1039,17 @@ def render_pdf(payload: dict[str, Any], pdf_path: Path) -> None:
     story.append(regime_tbl)
     story.append(Spacer(1, 8))
 
+    from xml.sax.saxutils import escape as _esc
+
+    if s.get("active_items"):
+        story.append(_section_header("ACTIVE ITEMS", W, c_navy_light, style_h2))
+        for line in s["active_items"]:
+            story.append(Paragraph(_esc("• " + line), style_narrative))
+        story.append(Spacer(1, 6))
+
     # ── Narrative ─────────────────────────────────────────────────────────────
     story.append(_section_header("MACRO INTELLIGENCE BRIEFING", W, c_navy_light, style_h2))
     narrative = s["narrative"] or "Narrative pending."
-    from xml.sax.saxutils import escape as _esc
 
     for para in narrative.split("\n\n"):
         lines = [ln.strip() for ln in para.split("\n") if ln.strip()]

@@ -382,10 +382,10 @@ Includes shared backtest columns (see §4.1) plus portfolio-specific:
 | `Function` | Strategy or Combined row | `TRENDPULSE` |
 | `Total New Long Signal` | Count of new long signals today | `5` |
 | `Last 6 Month Top 10 Percentile No of Long Signal` | 90th-percentile daily long count (6 mo) | `13` |
-| `Today Long Signal Percentile From Top (Last 6 Month)` | Where today ranks vs 6 mo (100 = busiest) | `37.02` |
+| `Today Long Signal Percentile From Top (Last 6 Month)` | Where today ranks from the busiest day vs 6 mo (lower = busier; 10 = top 10%) | `37.02` |
 | `Total New Short Signal` | Count of new short signals today | `0` |
 | `Last 6 Month Top 10 Percentile No of Short Signal` | 90th-percentile daily short count | `1` |
-| `Today Short Signal Percentile From Top (Last 6 Month)` | Short-busyness percentile | `100.0` |
+| `Today Short Signal Percentile From Top (Last 6 Month)` | Short-busyness percentile from top (lower = busier; 100 with zero signals = quiet) | `100.0` |
 
 **Dedup key:** `Function` + `Date`.
 

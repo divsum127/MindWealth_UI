@@ -17,6 +17,18 @@ from src.macro_intelligence.engine.dominant import (
     priority_ranking,
 )
 
+
+import pytest  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _every_combo_can_set_the_posture(monkeypatch):
+    """These tests cover the ranking / flip logic itself. CONFIG's no_posture list (Rohit 11 Dec
+    points 18-20: C, E, A FEARFUL) is covered by tests/test_no_posture_combos.py."""
+    monkeypatch.setattr("src.macro_intelligence.engine.dominant.no_posture_set", lambda: set())
+
+
+
 # Priority order after Rohit's 2026-08-06 sign-off:
 #   B(100) > C(90) > F(80) > E(70) > D(60) > G(50) > A(40)
 # plus a general low-n rule: any combo with fewer than 5 matured episodes ranks BELOW

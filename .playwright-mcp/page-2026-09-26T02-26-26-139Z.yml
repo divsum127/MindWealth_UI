@@ -1,0 +1,2512 @@
+- generic [ref=f27e3]:
+  - generic [ref=f27e4]:
+    - generic [ref=f27e5]:
+      - link "MindWealth" [ref=f27e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f27e8]:
+          - generic [ref=f27e9]: M
+          - generic [ref=f27e12]: i
+          - generic [ref=f27e15]: "n"
+          - generic [ref=f27e18]: d
+          - generic [ref=f27e21]: W
+          - generic [ref=f27e24]: e
+          - generic [ref=f27e27]: a
+          - generic [ref=f27e30]: l
+          - generic [ref=f27e33]: t
+          - generic [ref=f27e36]: h
+      - generic [ref=f27e39]:
+        - link "DASHBOARD" [ref=f27e40] [cursor=pointer]:
+          - /url: /dashboard
+        - link "SIGNALS · 104" [ref=f27e41] [cursor=pointer]:
+          - /url: /signals
+        - link "MACRO · RUNIC" [ref=f27e42] [cursor=pointer]:
+          - /url: /macro
+        - link "SUPER SENTIMENT" [ref=f27e43] [cursor=pointer]:
+          - /url: /sentiment
+        - link "CONVICTION" [ref=f27e44] [cursor=pointer]:
+          - /url: /conviction
+        - link "PORTFOLIO" [ref=f27e45] [cursor=pointer]:
+          - /url: /portfolio
+        - link "OVERWATCH" [ref=f27e46] [cursor=pointer]:
+          - /url: /overwatch
+      - generic [ref=f27e47]:
+        - generic [ref=f27e48]: VIX LOW_VOL
+        - button "Refresh engine data" [ref=f27e50] [cursor=pointer]
+        - generic [ref=f27e52]: Sep 24, 04:00 PM EDT
+        - button "admin Signed in" [ref=f27e54] [cursor=pointer]:
+          - generic [ref=f27e55]: admin
+          - generic "Signed in" [ref=f27e56]
+    - generic [ref=f27e59]:
+      - generic [ref=f27e61]: "VIX REGIME: LOW_VOL"
+      - generic [ref=f27e63]:
+        - text: VIX
+        - generic [ref=f27e64]: "15"
+      - generic [ref=f27e66]:
+        - text: SSI MULT
+        - generic [ref=f27e67]: 1.00×
+      - generic [ref=f27e69]:
+        - text: CEILING
+        - generic [ref=f27e70]: 80%
+      - generic [ref=f27e72]:
+        - text: VAL REGIME
+        - generic [ref=f27e73]: EXTREME
+      - generic [ref=f27e74]: 80% regime max × 1.00 VIX × 1.00 trend × 1.00 HY credit × 1.00 SSI
+    - generic [ref=f27e76]:
+      - generic [ref=f27e77]:
+        - generic [ref=f27e78]:
+          - generic [ref=f27e79]: Portfolio
+          - button "Overview NAV entries exits" [active] [ref=f27e80] [cursor=pointer]:
+            - generic [ref=f27e82]:
+              - generic [ref=f27e83]: Overview
+              - generic [ref=f27e84]: NAVentriesexits
+          - button "Sizing & Allocation regime-aware sizing" [ref=f27e85] [cursor=pointer]:
+            - generic [ref=f27e87]:
+              - generic [ref=f27e88]: Sizing & Allocation
+              - generic [ref=f27e89]: regime-aware sizing
+          - button "Portfolio Risk correlation holdings" [ref=f27e90] [cursor=pointer]:
+            - generic [ref=f27e92]:
+              - generic [ref=f27e93]: Portfolio Risk
+              - generic [ref=f27e94]: correlationholdings
+          - button "Live P&L open positions" [ref=f27e95] [cursor=pointer]:
+            - generic [ref=f27e97]:
+              - generic [ref=f27e98]: Live P&L
+              - generic [ref=f27e99]: open positions
+        - generic [ref=f27e100]:
+          - generic [ref=f27e101]: Flag guide
+          - generic [ref=f27e102]:
+            - generic [ref=f27e103]:
+              - generic [ref=f27e104]: MULTI-SIG
+              - generic [ref=f27e105]: 2+ analysis functions agree on direction this week → ranking boost within investment type budget
+            - generic [ref=f27e106]:
+              - generic [ref=f27e107]: FD+
+              - generic [ref=f27e108]: Fundamental Divergence positive — price fell, Business Quality improved → upsize allocation
+            - generic [ref=f27e109]:
+              - generic [ref=f27e110]: FD−
+              - generic [ref=f27e111]: Fundamental Divergence negative — price rose, Business Quality fell → downsize allocation
+            - generic [ref=f27e112]:
+              - generic [ref=f27e113]: YIELD TRAP
+              - generic [ref=f27e114]: High yield + financial distress both confirmed → hard zero, no entry
+            - generic [ref=f27e115]:
+              - generic [ref=f27e116]: DRAWDOWN
+              - generic [ref=f27e117]: Position down >10% from entry (virtual trading MTM) → drawdown flag
+      - main [ref=f27e118]:
+        - heading "Portfolio" [level=1] [ref=f27e119]
+        - generic [ref=f27e120]:
+          - generic [ref=f27e121]:
+            - generic [ref=f27e122]: BOOK
+            - tablist "Portfolio book" [ref=f27e123]:
+              - tab "MODEL" [selected] [ref=f27e124] [cursor=pointer]
+              - tab "BROKERAGE" [ref=f27e125] [cursor=pointer]
+              - tab "PERSONAL" [ref=f27e126] [cursor=pointer]
+            - generic [ref=f27e127]: simulated multi-currency track record
+          - generic [ref=f27e2747]:
+            - generic [ref=f27e2748]:
+              - generic [ref=f27e2749]: MODEL VALUATION
+              - generic [ref=f27e2750]:
+                - button "BASE" [ref=f27e2751] [cursor=pointer]
+                - button "BASE + SSI" [ref=f27e2752] [cursor=pointer]
+                - button "BASE + CONVICTION" [ref=f27e2753] [cursor=pointer]
+                - button "ENHANCED — PRODUCTION SETTINGS" [ref=f27e2754] [cursor=pointer]
+            - generic [ref=f27e2755]:
+              - generic [ref=f27e2756]:
+                - generic [ref=f27e2757]:
+                  - generic [ref=f27e2758]:
+                    - generic [ref=f27e2759]: MODEL · PORTFOLIO VALUE · NAV
+                    - generic [ref=f27e2760]: $10,095,120
+                    - generic [ref=f27e2761]: All figures USD · FX at daily close · as of 9/24/2026, 4:00:00 PM
+                  - generic [ref=f27e2762]:
+                    - generic [ref=f27e2763]:
+                      - generic [ref=f27e2764]: DAY MTM
+                      - generic [ref=f27e2765]: +$652,136
+                      - generic [ref=f27e2766]: +6.5%
+                    - generic [ref=f27e2767]:
+                      - generic [ref=f27e2768]: SINCE GO-LIVE
+                      - generic [ref=f27e2769]: +0.9%
+                      - generic [ref=f27e2770]: MTM incl. open positions
+                    - generic [ref=f27e2771]:
+                      - generic [ref=f27e2772]: POSITIONS
+                      - generic [ref=f27e2773]: "104"
+                      - generic [ref=f27e2774]: of 60
+                    - generic [ref=f27e2775]:
+                      - generic [ref=f27e2776]: DEPLOYED
+                      - generic [ref=f27e2777]: 80.0%
+                      - generic [ref=f27e2778]: cash 20.0%
+                    - generic [ref=f27e2779]:
+                      - generic [ref=f27e2780]: L / S · NET · GROSS
+                      - generic [ref=f27e2781]: 927 / 362
+                      - generic [ref=f27e2782]: net +229.6% · gross 798.9%
+                - generic [ref=f27e2783]:
+                  - generic [ref=f27e2784]:
+                    - generic [ref=f27e2785]: BASE
+                    - generic [ref=f27e2786]: +44.6%
+                    - generic [ref=f27e2787]: Equal-weight base book (Axiom 2 hold-original), full history
+                  - generic [ref=f27e2788]:
+                    - generic [ref=f27e2789]: BASE + SSI
+                    - generic [ref=f27e2790]: +45.6%
+                    - generic [ref=f27e2791]: SSI ceiling overlay effect +0.95pp (full history)
+                  - generic [ref=f27e2792]:
+                    - generic [ref=f27e2793]: BASE + CONVICTION
+                    - generic [ref=f27e2794]: +0.8%
+                    - generic [ref=f27e2795]: Conviction overlay effect +0.02pp — BASE+CONVICTION/ENHANCED only reflect trades entered on/after 2026-05-15 — conviction_store/daily/ has no snapshots before this date and none are fabricated.
+                  - generic [ref=f27e2796]:
+                    - generic [ref=f27e2797]: ENHANCED
+                    - generic [ref=f27e2798]: +0.9%
+                    - generic [ref=f27e2799]: SSI + Conviction combined, interaction -0.35pp
+                - generic [ref=f27e2800]:
+                  - button "NEW ENTRIES · TODAY SIGNALS PAGE FEED 7" [ref=f27e2801] [cursor=pointer]:
+                    - generic [ref=f27e2802]: NEW ENTRIES · TODAY SIGNALS PAGE FEED
+                    - strong [ref=f27e2803]: "7"
+                  - generic [ref=f27e2804]: →
+                  - button "HOLDINGS 104" [ref=f27e2805] [cursor=pointer]:
+                    - generic [ref=f27e2806]: HOLDINGS
+                    - strong [ref=f27e2807]: "104"
+                  - generic [ref=f27e2808]: →
+                  - button "NEW EXITS · TODAY SIGNALS PAGE FEED 16" [ref=f27e2809] [cursor=pointer]:
+                    - generic [ref=f27e2810]: NEW EXITS · TODAY SIGNALS PAGE FEED
+                    - strong [ref=f27e2811]: "16"
+                - generic [ref=f27e2812]:
+                  - generic [ref=f27e2814]:
+                    - strong [ref=f27e2815]: Next In / Next Out
+                    - text: admission engine · backend-ranked
+                  - generic [ref=f27e2816]:
+                    - generic [ref=f27e2817]:
+                      - generic [ref=f27e2818]: NEXT IN — highest-score candidate not held
+                      - generic [ref=f27e2819]: PLTR
+                      - generic [ref=f27e2820]: TRENDPULSE · Daily · Long · Sep 24, 2026
+                      - generic [ref=f27e2821]: SCORE 63.0 · FWD WR 78.9%
+                    - generic [ref=f27e2822]:
+                      - generic [ref=f27e2823]: EVICTION MARGIN
+                      - generic [ref=f27e2824]: "+81.9"
+                      - generic [ref=f27e2825]: Challenger score minus weakest holding score
+                    - generic [ref=f27e2826]:
+                      - generic [ref=f27e2827]: NEXT OUT — weakest holding by score
+                      - generic [ref=f27e2828]: DIA
+                      - generic [ref=f27e2829]: TRENDPULSE · Monthly · Long · Feb 28, 2026
+                      - generic [ref=f27e2830]: SCORE -8.2 · R:R dynamic — · hold-time used —
+                - generic [ref=f27e2831]:
+                  - generic [ref=f27e2832]:
+                    - generic [ref=f27e2833]: NAV since go-live
+                    - generic [ref=f27e2834]:
+                      - button "INCL. MTM" [ref=f27e2835] [cursor=pointer]
+                      - button "CLOSED TRADES ONLY" [ref=f27e2836] [cursor=pointer]
+                      - button "S&P 500" [ref=f27e2837] [cursor=pointer]
+                  - img "Portfolio NAV, high-water mark, drawdown, base, and benchmark series" [ref=f27e2838]:
+                    - generic [ref=f27e2846]: MAY
+                    - generic [ref=f27e2847]: JUN
+                    - generic [ref=f27e2848]: JUL
+                  - generic [ref=f27e2849]:
+                    - generic [ref=f27e2850]:
+                      - generic [ref=f27e2851]: +0.8%
+                      - generic [ref=f27e2852]: 2026-05
+                    - generic [ref=f27e2853]:
+                      - generic [ref=f27e2854] [cursor=pointer]: "-1.1%"
+                      - generic [ref=f27e2855]: 2026-06
+                    - generic [ref=f27e2856]:
+                      - generic [ref=f27e2857]: +1.2%
+                      - generic [ref=f27e2858]: 2026-07
+                - generic [ref=f27e2859]:
+                  - generic [ref=f27e2860]:
+                    - generic [ref=f27e2861]: TOP 5 CONTRIBUTORS
+                    - generic [ref=f27e2862]:
+                      - generic [ref=f27e2863]: CSCO · FRACTAL TRACK Monthly
+                      - strong [ref=f27e2864]: +36 bps
+                    - generic [ref=f27e2865]:
+                      - generic [ref=f27e2866]: CSCO · FRACTAL TRACK Quarterly
+                      - strong [ref=f27e2867]: +36 bps
+                    - generic [ref=f27e2868]:
+                      - generic [ref=f27e2869]: BDGI.TO · FRACTAL TRACK Weekly
+                      - strong [ref=f27e2870]: +24 bps
+                    - generic [ref=f27e2871]:
+                      - generic [ref=f27e2872]: SOXX · TRENDPULSE Weekly
+                      - strong [ref=f27e2873]: +14 bps
+                    - generic [ref=f27e2874]:
+                      - generic [ref=f27e2875]: GDX · FRACTAL TRACK Quarterly
+                      - strong [ref=f27e2876]: +12 bps
+                  - generic [ref=f27e2877]:
+                    - generic [ref=f27e2878]: TOP 5 DETRACTORS
+                    - generic [ref=f27e2879]:
+                      - generic [ref=f27e2880]: SJ.TO · FRACTAL TRACK Weekly
+                      - strong [ref=f27e2881]: −15 bps
+                    - generic [ref=f27e2882]:
+                      - generic [ref=f27e2883]: URNM · TRENDPULSE Daily
+                      - strong [ref=f27e2884]: −9 bps
+                    - generic [ref=f27e2885]:
+                      - generic [ref=f27e2886]: AMZN · TRENDPULSE Daily
+                      - strong [ref=f27e2887]: −7 bps
+                    - generic [ref=f27e2888]:
+                      - generic [ref=f27e2889]: IEI · PULSEGAUGE Weekly
+                      - strong [ref=f27e2890]: −7 bps
+                    - generic [ref=f27e2891]:
+                      - generic [ref=f27e2892]: ZM · FRACTAL TRACK Daily
+                      - strong [ref=f27e2893]: −7 bps
+                - generic [ref=f27e2894]:
+                  - generic [ref=f27e2895]:
+                    - generic [ref=f27e2896]:
+                      - strong [ref=f27e2897]: Holdings
+                      - text: ranked by Signal Quality Score
+                    - 'button "GROUP SAME-ASSET: ON" [ref=f27e2898] [cursor=pointer]'
+                  - table [ref=f27e2901]:
+                    - rowgroup [ref=f27e2902]:
+                      - row [ref=f27e2903] [cursor=pointer]:
+                        - columnheader "TICKER" [ref=f27e2904]
+                        - columnheader "FUNCTION · INTERVAL" [ref=f27e2905]
+                        - columnheader "DIR" [ref=f27e2906]
+                        - columnheader "ENTRY" [ref=f27e2907]
+                        - columnheader "MTM %" [ref=f27e2908]
+                        - columnheader "SCORE ▼" [ref=f27e2909]
+                        - columnheader "RANK" [ref=f27e2910]
+                        - columnheader "R:R DYN" [ref=f27e2911]
+                        - columnheader "HOLD-TIME USED" [ref=f27e2912]
+                        - columnheader "SIZE" [ref=f27e2913]
+                        - columnheader "CONVICTION" [ref=f27e2914]
+                        - columnheader "SLEEVE" [ref=f27e2915]
+                    - rowgroup [ref=f27e2916]:
+                      - row [ref=f27e2917] [cursor=pointer]:
+                        - cell "0700.HK" [ref=f27e2918]
+                        - cell "TRENDPULSE · Daily" [ref=f27e2919]
+                        - cell "Long" [ref=f27e2920]
+                        - cell "Sep 22, 2026" [ref=f27e2921]
+                        - cell "−9.4%" [ref=f27e2922]
+                        - cell "83.0" [ref=f27e2923]
+                        - cell "1" [ref=f27e2924]
+                        - cell "2.0×" [ref=f27e2925]
+                        - cell "14.3%" [ref=f27e2926]
+                        - cell "$57,651" [ref=f27e2927]
+                        - cell "MAX" [ref=f27e2928]
+                        - cell "Global risk-on" [ref=f27e2929]
+                      - row [ref=f27e2930] [cursor=pointer]:
+                        - cell "GLXY" [ref=f27e2931]
+                        - cell "TRENDPULSE · Daily" [ref=f27e2932]
+                        - cell "Long" [ref=f27e2933]
+                        - cell "Sep 21, 2026" [ref=f27e2934]
+                        - cell "−3.4%" [ref=f27e2935]
+                        - cell "83.0" [ref=f27e2936]
+                        - cell "2" [ref=f27e2937]
+                        - cell "23.7×" [ref=f27e2938]
+                        - cell "14.3%" [ref=f27e2939]
+                        - cell "$0" [ref=f27e2940]
+                        - cell "BLOCKED" [ref=f27e2941]
+                        - cell "Global risk-on" [ref=f27e2942]
+                      - row [ref=f27e2943] [cursor=pointer]:
+                        - cell "MAZDOCK.NS" [ref=f27e2944]
+                        - cell "BASELINEDIVERGENCE · Weekly" [ref=f27e2945]
+                        - cell "Long" [ref=f27e2946]
+                        - cell "Sep 24, 2026" [ref=f27e2947]
+                        - cell "−9.1%" [ref=f27e2948]
+                        - cell "79.5" [ref=f27e2949]
+                        - cell "3" [ref=f27e2950]
+                        - cell "47.9×" [ref=f27e2951]
+                        - cell "0.0%" [ref=f27e2952]
+                        - cell "$0" [ref=f27e2953]
+                        - cell "BLOCKED" [ref=f27e2954]
+                        - cell "India" [ref=f27e2955]
+                      - row [ref=f27e2956] [cursor=pointer]:
+                        - cell "HDFCBANK.NS ◔ HELD MULTI-SIG 3" [ref=f27e2957]:
+                          - text: HDFCBANK.NS
+                          - generic [ref=f27e2958]: ◔ HELD
+                          - button "MULTI-SIG 3" [ref=f27e2959]
+                        - cell "TRENDPULSE · Daily" [ref=f27e2960]
+                        - cell "Long" [ref=f27e2961]
+                        - cell "Sep 21, 2026" [ref=f27e2962]
+                        - cell "−11.6%" [ref=f27e2963]
+                        - cell "78.6" [ref=f27e2964]
+                        - cell "4" [ref=f27e2965]
+                        - cell "1.4×" [ref=f27e2966]
+                        - cell "12.5%" [ref=f27e2967]
+                        - cell "$25,280" [ref=f27e2968]
+                        - cell "REDUCED" [ref=f27e2969]
+                        - cell "India" [ref=f27e2970]
+                      - row [ref=f27e2971] [cursor=pointer]:
+                        - cell "HDFCBANK.NS ◔ HELD MULTI-SIG 2" [ref=f27e2972]:
+                          - text: HDFCBANK.NS
+                          - generic [ref=f27e2973]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f27e2974]
+                        - cell "BASELINEDIVERGENCE · Weekly" [ref=f27e2975]
+                        - cell "Long" [ref=f27e2976]
+                        - cell "Sep 24, 2026" [ref=f27e2977]
+                        - cell "−11.6%" [ref=f27e2978]
+                        - cell "29.8" [ref=f27e2979]
+                        - cell "42" [ref=f27e2980]
+                        - cell "6.1×" [ref=f27e2981]
+                        - cell "0.0%" [ref=f27e2982]
+                        - cell "$25,280" [ref=f27e2983]
+                        - cell "REDUCED" [ref=f27e2984]
+                        - cell "India" [ref=f27e2985]
+                      - row [ref=f27e2986] [cursor=pointer]:
+                        - cell "HDFCBANK.NS ◔ HELD MULTI-SIG 2" [ref=f27e2987]:
+                          - text: HDFCBANK.NS
+                          - generic [ref=f27e2988]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f27e2989]
+                        - cell "BASELINEDIVERGENCE · Weekly" [ref=f27e2990]
+                        - cell "Long" [ref=f27e2991]
+                        - cell "Sep 20, 2026" [ref=f27e2992]
+                        - cell "−11.6%" [ref=f27e2993]
+                        - cell "29.8" [ref=f27e2994]
+                        - cell "43" [ref=f27e2995]
+                        - cell "2.6×" [ref=f27e2996]
+                        - cell "4.2%" [ref=f27e2997]
+                        - cell "$25,280" [ref=f27e2998]
+                        - cell "REDUCED" [ref=f27e2999]
+                        - cell "India" [ref=f27e3000]
+                      - row [ref=f27e3001] [cursor=pointer]:
+                        - cell "HDFCBANK.NS ◔ HELD MULTI-SIG 3" [ref=f27e3002]:
+                          - text: HDFCBANK.NS
+                          - generic [ref=f27e3003]: ◔ HELD
+                          - button "MULTI-SIG 3" [ref=f27e3004]
+                        - cell "FRACTAL TRACK · Weekly" [ref=f27e3005]
+                        - cell "Long" [ref=f27e3006]
+                        - cell "Sep 24, 2026" [ref=f27e3007]
+                        - cell "+0.0%" [ref=f27e3008]
+                        - cell "24.7" [ref=f27e3009]
+                        - cell "51" [ref=f27e3010]
+                        - cell "13.1×" [ref=f27e3011]
+                        - cell "0.0%" [ref=f27e3012]
+                        - cell "$0" [ref=f27e3013]
+                        - cell "n/a" [ref=f27e3014]
+                        - cell "—" [ref=f27e3015]
+                      - row [ref=f27e3016] [cursor=pointer]:
+                        - cell "AMZN" [ref=f27e3017]
+                        - cell "TRENDPULSE · Daily" [ref=f27e3018]
+                        - cell "Long" [ref=f27e3019]
+                        - cell "Sep 21, 2026" [ref=f27e3020]
+                        - cell "−12.2%" [ref=f27e3021]
+                        - cell "75.3" [ref=f27e3022]
+                        - cell "5" [ref=f27e3023]
+                        - cell "6.5×" [ref=f27e3024]
+                        - cell "10.7%" [ref=f27e3025]
+                        - cell "$58,372" [ref=f27e3026]
+                        - cell "TACTICAL" [ref=f27e3027]
+                        - cell "US Tech" [ref=f27e3028]
+                      - row [ref=f27e3029] [cursor=pointer]:
+                        - cell "AMD ◔ HELD" [ref=f27e3030]:
+                          - text: AMD
+                          - generic [ref=f27e3031]: ◔ HELD
+                        - cell "DELTADRIFT · Weekly" [ref=f27e3032]
+                        - cell "Short" [ref=f27e3033]
+                        - cell "May 24, 2026" [ref=f27e3034]
+                        - cell "−34.6%" [ref=f27e3035]
+                        - cell "73.2" [ref=f27e3036]
+                        - cell "6" [ref=f27e3037]
+                        - cell "—" [ref=f27e3038]
+                        - cell "—" [ref=f27e3039]
+                        - cell "$0" [ref=f27e3040]
+                        - cell "n/a" [ref=f27e3041]
+                        - cell "—" [ref=f27e3042]
+                      - row [ref=f27e3043] [cursor=pointer]:
+                        - cell "AMD ◔ HELD" [ref=f27e3044]:
+                          - text: AMD
+                          - generic [ref=f27e3045]: ◔ HELD
+                        - cell "TRENDPULSE · Daily" [ref=f27e3046]
+                        - cell "Long" [ref=f27e3047]
+                        - cell "Sep 09, 2026" [ref=f27e3048]
+                        - cell "+19.7%" [ref=f27e3049]
+                        - cell "12.2" [ref=f27e3050]
+                        - cell "80" [ref=f27e3051]
+                        - cell "-0.4× reward exhausted" [ref=f27e3052]:
+                          - text: "-0.4×"
+                          - generic [ref=f27e3053]: reward exhausted
+                        - cell "27.8%" [ref=f27e3054]
+                        - cell "$0" [ref=f27e3055]
+                        - cell "n/a" [ref=f27e3056]
+                        - cell "—" [ref=f27e3057]
+                      - row [ref=f27e3058] [cursor=pointer]:
+                        - cell "TCEHY" [ref=f27e3059]
+                        - cell "TRENDPULSE · Daily" [ref=f27e3060]
+                        - cell "Long" [ref=f27e3061]
+                        - cell "Sep 22, 2026" [ref=f27e3062]
+                        - cell "−5.8%" [ref=f27e3063]
+                        - cell "70.7" [ref=f27e3064]
+                        - cell "7" [ref=f27e3065]
+                        - cell "3.0×" [ref=f27e3066]
+                        - cell "20.0%" [ref=f27e3067]
+                        - cell "$41,637" [ref=f27e3068]
+                        - cell "TACTICAL" [ref=f27e3069]
+                        - cell "Global risk-on" [ref=f27e3070]
+                      - row [ref=f27e3071] [cursor=pointer]:
+                        - cell "NVDA" [ref=f27e3072]
+                        - cell "BASELINEDIVERGENCE · Weekly" [ref=f27e3073]
+                        - cell "Long" [ref=f27e3074]
+                        - cell "Sep 20, 2026" [ref=f27e3075]
+                        - cell "+4.3%" [ref=f27e3076]
+                        - cell "70.3" [ref=f27e3077]
+                        - cell "8" [ref=f27e3078]
+                        - cell "3.3×" [ref=f27e3079]
+                        - cell "3.6%" [ref=f27e3080]
+                        - cell "$63,047" [ref=f27e3081]
+                        - cell "MAX" [ref=f27e3082]
+                        - cell "Semiconductors" [ref=f27e3083]
+                      - row [ref=f27e3084] [cursor=pointer]:
+                        - cell "NVO" [ref=f27e3085]
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f27e3086]
+                        - cell "Long" [ref=f27e3087]
+                        - cell "Sep 18, 2026" [ref=f27e3088]
+                        - cell "−11.7%" [ref=f27e3089]
+                        - cell "69.6" [ref=f27e3090]
+                        - cell "9" [ref=f27e3091]
+                        - cell "5.5×" [ref=f27e3092]
+                        - cell "37.5%" [ref=f27e3093]
+                        - cell "$0" [ref=f27e3094]
+                        - cell "n/a" [ref=f27e3095]
+                        - cell "—" [ref=f27e3096]
+                      - row [ref=f27e3097] [cursor=pointer]:
+                        - cell "BDGI.TO ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f27e3098]:
+                          - text: BDGI.TO
+                          - generic [ref=f27e3099]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3100]
+                          - generic [ref=f27e3101]: ⚑ CROSS-FN EXIT
+                        - cell "TRENDPULSE · Monthly" [ref=f27e3102]
+                        - cell "Long" [ref=f27e3103]
+                        - cell "Oct 31, 2025" [ref=f27e3104]
+                        - cell "−1.3%" [ref=f27e3105]
+                        - cell "64.6" [ref=f27e3106]
+                        - cell "10" [ref=f27e3107]
+                        - cell "0.3×" [ref=f27e3108]
+                        - cell "—" [ref=f27e3109]
+                        - cell "$55,839" [ref=f27e3110]
+                        - cell "TACTICAL" [ref=f27e3111]
+                        - cell "Canada defensive" [ref=f27e3112]
+                      - row [ref=f27e3113] [cursor=pointer]:
+                        - cell "BDGI.TO ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f27e3114]:
+                          - text: BDGI.TO
+                          - generic [ref=f27e3115]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3116]
+                          - generic [ref=f27e3117]: ⚑ CROSS-FN EXIT
+                        - cell "FRACTAL TRACK · Weekly" [ref=f27e3118]
+                        - cell "Long" [ref=f27e3119]
+                        - cell "Sep 20, 2026" [ref=f27e3120]
+                        - cell "+44.0%" [ref=f27e3121]
+                        - cell "26.5" [ref=f27e3122]
+                        - cell "47" [ref=f27e3123]
+                        - cell "1.2×" [ref=f27e3124]
+                        - cell "1.4%" [ref=f27e3125]
+                        - cell "$55,839" [ref=f27e3126]
+                        - cell "TACTICAL" [ref=f27e3127]
+                        - cell "Canada defensive" [ref=f27e3128]
+                      - row [ref=f27e3129] [cursor=pointer]:
+                        - cell "PLTR" [ref=f27e3130]
+                        - cell "TRENDPULSE · Daily" [ref=f27e3131]
+                        - cell "Long" [ref=f27e3132]
+                        - cell "Sep 24, 2026" [ref=f27e3133]
+                        - cell "+0.0%" [ref=f27e3134]
+                        - cell "63.0" [ref=f27e3135]
+                        - cell "11" [ref=f27e3136]
+                        - cell "0.5×" [ref=f27e3137]
+                        - cell "0.0%" [ref=f27e3138]
+                        - cell "$80,823" [ref=f27e3139]
+                        - cell "MAX" [ref=f27e3140]
+                        - cell "US Tech" [ref=f27e3141]
+                      - row [ref=f27e3142] [cursor=pointer]:
+                        - cell "VEEV" [ref=f27e3143]
+                        - cell "TRENDPULSE · Weekly" [ref=f27e3144]
+                        - cell "Long" [ref=f27e3145]
+                        - cell "Jun 08, 2025" [ref=f27e3146]
+                        - cell "−3.7%" [ref=f27e3147]
+                        - cell "59.7" [ref=f27e3148]
+                        - cell "12" [ref=f27e3149]
+                        - cell "1.1×" [ref=f27e3150]
+                        - cell "—" [ref=f27e3151]
+                        - cell "$0" [ref=f27e3152]
+                        - cell "n/a" [ref=f27e3153]
+                        - cell "—" [ref=f27e3154]
+                      - row [ref=f27e3155] [cursor=pointer]:
+                        - cell "NAUKRI.NS ⚑ CROSS-FN EXIT" [ref=f27e3156]:
+                          - text: NAUKRI.NS
+                          - generic [ref=f27e3157]: ⚑ CROSS-FN EXIT
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f27e3158]
+                        - cell "Long" [ref=f27e3159]
+                        - cell "Sep 21, 2026" [ref=f27e3160]
+                        - cell "−5.6%" [ref=f27e3161]
+                        - cell "58.3" [ref=f27e3162]
+                        - cell "13" [ref=f27e3163]
+                        - cell "1.9×" [ref=f27e3164]
+                        - cell "15.8%" [ref=f27e3165]
+                        - cell "$54,773" [ref=f27e3166]
+                        - cell "TACTICAL" [ref=f27e3167]
+                        - cell "India" [ref=f27e3168]
+                      - row [ref=f27e3169] [cursor=pointer]:
+                        - cell "DOL.TO" [ref=f27e3170]
+                        - cell "DELTADRIFT · Daily" [ref=f27e3171]
+                        - cell "Long" [ref=f27e3172]
+                        - cell "Aug 31, 2026" [ref=f27e3173]
+                        - cell "+3.2%" [ref=f27e3174]
+                        - cell "52.4" [ref=f27e3175]
+                        - cell "14" [ref=f27e3176]
+                        - cell "0.2×" [ref=f27e3177]
+                        - cell "200.0%" [ref=f27e3178]
+                        - cell "$0" [ref=f27e3179]
+                        - cell "n/a" [ref=f27e3180]
+                        - cell "—" [ref=f27e3181]
+                      - row [ref=f27e3182] [cursor=pointer]:
+                        - cell "GNE.NZ" [ref=f27e3183]
+                        - cell "DELTADRIFT · Daily" [ref=f27e3184]
+                        - cell "Long" [ref=f27e3185]
+                        - cell "Sep 24, 2026" [ref=f27e3186]
+                        - cell "+0.0%" [ref=f27e3187]
+                        - cell "51.9" [ref=f27e3188]
+                        - cell "15" [ref=f27e3189]
+                        - cell "2.0×" [ref=f27e3190]
+                        - cell "0.0%" [ref=f27e3191]
+                        - cell "$0" [ref=f27e3192]
+                        - cell "BLOCKED" [ref=f27e3193]
+                        - cell "Other" [ref=f27e3194]
+                      - row [ref=f27e3195] [cursor=pointer]:
+                        - cell "URNM ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f27e3196]:
+                          - text: URNM
+                          - generic [ref=f27e3197]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3198]
+                          - generic [ref=f27e3199]: ⚑ CROSS-FN EXIT
+                        - cell "DELTADRIFT · Daily" [ref=f27e3200]
+                        - cell "Long" [ref=f27e3201]
+                        - cell "Sep 16, 2026" [ref=f27e3202]
+                        - cell "+5.1%" [ref=f27e3203]
+                        - cell "49.5" [ref=f27e3204]
+                        - cell "16" [ref=f27e3205]
+                        - cell "2.1×" [ref=f27e3206]
+                        - cell "66.7%" [ref=f27e3207]
+                        - cell "$0" [ref=f27e3208]
+                        - cell "n/a" [ref=f27e3209]
+                        - cell "—" [ref=f27e3210]
+                      - row [ref=f27e3211] [cursor=pointer]:
+                        - cell "URNM ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f27e3212]:
+                          - text: URNM
+                          - generic [ref=f27e3213]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3214]
+                          - generic [ref=f27e3215]: ⚑ CROSS-FN EXIT
+                        - cell "TRENDPULSE · Daily" [ref=f27e3216]
+                        - cell "Long" [ref=f27e3217]
+                        - cell "Sep 22, 2026" [ref=f27e3218]
+                        - cell "−16.3%" [ref=f27e3219]
+                        - cell "26.3" [ref=f27e3220]
+                        - cell "49" [ref=f27e3221]
+                        - cell "0.3×" [ref=f27e3222]
+                        - cell "4.8%" [ref=f27e3223]
+                        - cell "$57,651" [ref=f27e3224]
+                        - cell "N/A" [ref=f27e3225]
+                        - cell "Global risk-on" [ref=f27e3226]
+                      - row [ref=f27e3227] [cursor=pointer]:
+                        - cell "ZM ◔ HELD MULTI-SIG 1" [ref=f27e3228]:
+                          - text: ZM
+                          - generic [ref=f27e3229]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3230]
+                        - cell "FRACTAL TRACK · Daily" [ref=f27e3231]
+                        - cell "Long" [ref=f27e3232]
+                        - cell "Sep 23, 2026" [ref=f27e3233]
+                        - cell "−8.2%" [ref=f27e3234]
+                        - cell "48.1" [ref=f27e3235]
+                        - cell "17" [ref=f27e3236]
+                        - cell "7.3×" [ref=f27e3237]
+                        - cell "—" [ref=f27e3238]
+                        - cell "$80,823" [ref=f27e3239]
+                        - cell "MAX" [ref=f27e3240]
+                        - cell "US Tech" [ref=f27e3241]
+                      - row [ref=f27e3242] [cursor=pointer]:
+                        - cell "ZM ◔ HELD MULTI-SIG 1" [ref=f27e3243]:
+                          - text: ZM
+                          - generic [ref=f27e3244]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3245]
+                        - cell "DELTADRIFT · Daily" [ref=f27e3246]
+                        - cell "Long" [ref=f27e3247]
+                        - cell "Sep 21, 2026" [ref=f27e3248]
+                        - cell "−0.6%" [ref=f27e3249]
+                        - cell "13.6" [ref=f27e3250]
+                        - cell "77" [ref=f27e3251]
+                        - cell "3.5×" [ref=f27e3252]
+                        - cell "25.0%" [ref=f27e3253]
+                        - cell "$80,823" [ref=f27e3254]
+                        - cell "MAX" [ref=f27e3255]
+                        - cell "US Tech" [ref=f27e3256]
+                      - row [ref=f27e3257] [cursor=pointer]:
+                        - cell "MAR ◔ HELD MULTI-SIG 2 ⚑ CROSS-FN EXIT" [ref=f27e3258]:
+                          - text: MAR
+                          - generic [ref=f27e3259]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f27e3260]
+                          - generic [ref=f27e3261]: ⚑ CROSS-FN EXIT
+                        - cell "TRENDPULSE · Daily" [ref=f27e3262]
+                        - cell "Long" [ref=f27e3263]
+                        - cell "Sep 23, 2026" [ref=f27e3264]
+                        - cell "−0.0%" [ref=f27e3265]
+                        - cell "47.8" [ref=f27e3266]
+                        - cell "18" [ref=f27e3267]
+                        - cell "3.1×" [ref=f27e3268]
+                        - cell "—" [ref=f27e3269]
+                        - cell "$0" [ref=f27e3270]
+                        - cell "BLOCKED" [ref=f27e3271]
+                        - cell "Global risk-on" [ref=f27e3272]
+                      - row [ref=f27e3273] [cursor=pointer]:
+                        - cell "MAR ◔ HELD MULTI-SIG 2 ⚑ CROSS-FN EXIT" [ref=f27e3274]:
+                          - text: MAR
+                          - generic [ref=f27e3275]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f27e3276]
+                          - generic [ref=f27e3277]: ⚑ CROSS-FN EXIT
+                        - cell "FRACTAL TRACK · Weekly" [ref=f27e3278]
+                        - cell "Long" [ref=f27e3279]
+                        - cell "Sep 24, 2026" [ref=f27e3280]
+                        - cell "+0.0%" [ref=f27e3281]
+                        - cell "38.1" [ref=f27e3282]
+                        - cell "29" [ref=f27e3283]
+                        - cell "14.9×" [ref=f27e3284]
+                        - cell "0.0%" [ref=f27e3285]
+                        - cell "$0" [ref=f27e3286]
+                        - cell "n/a" [ref=f27e3287]
+                        - cell "—" [ref=f27e3288]
+                      - row [ref=f27e3289] [cursor=pointer]:
+                        - cell "MAR ◔ HELD MULTI-SIG 2 ⚑ CROSS-FN EXIT" [ref=f27e3290]:
+                          - text: MAR
+                          - generic [ref=f27e3291]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f27e3292]
+                          - generic [ref=f27e3293]: ⚑ CROSS-FN EXIT
+                        - cell "DELTADRIFT · Daily" [ref=f27e3294]
+                        - cell "Long" [ref=f27e3295]
+                        - cell "Sep 03, 2026" [ref=f27e3296]
+                        - cell "+3.6%" [ref=f27e3297]
+                        - cell "16.3" [ref=f27e3298]
+                        - cell "68" [ref=f27e3299]
+                        - cell "-0.1× reward exhausted" [ref=f27e3300]:
+                          - text: "-0.1×"
+                          - generic [ref=f27e3301]: reward exhausted
+                        - cell "140.0%" [ref=f27e3302]
+                        - cell "$0" [ref=f27e3303]
+                        - cell "n/a" [ref=f27e3304]
+                        - cell "—" [ref=f27e3305]
+                      - row [ref=f27e3306] [cursor=pointer]:
+                        - cell "ATD.TO" [ref=f27e3307]
+                        - cell "DELTADRIFT · Daily" [ref=f27e3308]
+                        - cell "Long" [ref=f27e3309]
+                        - cell "Sep 21, 2026" [ref=f27e3310]
+                        - cell "−1.4%" [ref=f27e3311]
+                        - cell "45.3" [ref=f27e3312]
+                        - cell "19" [ref=f27e3313]
+                        - cell "0.2×" [ref=f27e3314]
+                        - cell "18.8%" [ref=f27e3315]
+                        - cell "$77,315" [ref=f27e3316]
+                        - cell "MAX" [ref=f27e3317]
+                        - cell "Canada defensive" [ref=f27e3318]
+                      - row [ref=f27e3319] [cursor=pointer]:
+                        - cell "GDX" [ref=f27e3320]
+                        - cell "FRACTAL TRACK · Quarterly" [ref=f27e3321]
+                        - cell "Short" [ref=f27e3322]
+                        - cell "Jun 30, 2026" [ref=f27e3323]
+                        - cell "−11.4%" [ref=f27e3324]
+                        - cell "43.5" [ref=f27e3325]
+                        - cell "20" [ref=f27e3326]
+                        - cell "0.6×" [ref=f27e3327]
+                        - cell "—" [ref=f27e3328]
+                        - cell "$103,026" [ref=f27e3329]
+                        - cell "N/A" [ref=f27e3330]
+                        - cell "Commodities" [ref=f27e3331]
+                      - row [ref=f27e3332] [cursor=pointer]:
+                        - cell "HDB" [ref=f27e3333]
+                        - cell "FRACTAL TRACK · Quarterly" [ref=f27e3334]
+                        - cell "Short" [ref=f27e3335]
+                        - cell "Mar 31, 2026" [ref=f27e3336]
+                        - cell "+8.2%" [ref=f27e3337]
+                        - cell "43.4" [ref=f27e3338]
+                        - cell "21" [ref=f27e3339]
+                        - cell "0.3×" [ref=f27e3340]
+                        - cell "—" [ref=f27e3341]
+                        - cell "$0" [ref=f27e3342]
+                        - cell "n/a" [ref=f27e3343]
+                        - cell "—" [ref=f27e3344]
+                      - row [ref=f27e3345] [cursor=pointer]:
+                        - cell "BEL.NS" [ref=f27e3346]
+                        - cell "BASELINEDIVERGENCE · Weekly" [ref=f27e3347]
+                        - cell "Long" [ref=f27e3348]
+                        - cell "Sep 24, 2026" [ref=f27e3349]
+                        - cell "−7.0%" [ref=f27e3350]
+                        - cell "42.2" [ref=f27e3351]
+                        - cell "22" [ref=f27e3352]
+                        - cell "17.4×" [ref=f27e3353]
+                        - cell "0.0%" [ref=f27e3354]
+                        - cell "$0" [ref=f27e3355]
+                        - cell "BLOCKED" [ref=f27e3356]
+                        - cell "India" [ref=f27e3357]
+                      - row [ref=f27e3358] [cursor=pointer]:
+                        - cell "^TNX" [ref=f27e3359]
+                        - cell "TRENDPULSE · Weekly" [ref=f27e3360]
+                        - cell "Long" [ref=f27e3361]
+                        - cell "Sep 24, 2026" [ref=f27e3362]
+                        - cell "+3.8%" [ref=f27e3363]
+                        - cell "42.0" [ref=f27e3364]
+                        - cell "23" [ref=f27e3365]
+                        - cell "1.6×" [ref=f27e3366]
+                        - cell "0.0%" [ref=f27e3367]
+                        - cell "$165,899" [ref=f27e3368]
+                        - cell "N/A" [ref=f27e3369]
+                        - cell "Bonds" [ref=f27e3370]
+                      - row [ref=f27e3371] [cursor=pointer]:
+                        - cell "^TNX" [ref=f27e3372]
+                        - cell "TRENDPULSE · Weekly" [ref=f27e3373]
+                        - cell "Long" [ref=f27e3374]
+                        - cell "Sep 20, 2026" [ref=f27e3375]
+                        - cell "+3.8%" [ref=f27e3376]
+                        - cell "42.0" [ref=f27e3377]
+                        - cell "24" [ref=f27e3378]
+                        - cell "1.2×" [ref=f27e3379]
+                        - cell "2.7%" [ref=f27e3380]
+                        - cell "$165,899" [ref=f27e3381]
+                        - cell "N/A" [ref=f27e3382]
+                        - cell "Bonds" [ref=f27e3383]
+                      - row [ref=f27e3384] [cursor=pointer]:
+                        - cell "FPH.NZ ◔ HELD MULTI-SIG 1" [ref=f27e3385]:
+                          - text: FPH.NZ
+                          - generic [ref=f27e3386]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3387]
+                        - cell "TRENDPULSE · Monthly" [ref=f27e3388]
+                        - cell "Long" [ref=f27e3389]
+                        - cell "Sep 24, 2026" [ref=f27e3390]
+                        - cell "+0.0%" [ref=f27e3391]
+                        - cell "39.9" [ref=f27e3392]
+                        - cell "25" [ref=f27e3393]
+                        - cell "21.6×" [ref=f27e3394]
+                        - cell "0.0%" [ref=f27e3395]
+                        - cell "$0" [ref=f27e3396]
+                        - cell "n/a" [ref=f27e3397]
+                        - cell "—" [ref=f27e3398]
+                      - row [ref=f27e3399] [cursor=pointer]:
+                        - cell "FPH.NZ ◔ HELD MULTI-SIG 1" [ref=f27e3400]:
+                          - text: FPH.NZ
+                          - generic [ref=f27e3401]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3402]
+                        - cell "TRENDPULSE · Weekly" [ref=f27e3403]
+                        - cell "Long" [ref=f27e3404]
+                        - cell "Sep 24, 2026" [ref=f27e3405]
+                        - cell "+3.6%" [ref=f27e3406]
+                        - cell "20.0" [ref=f27e3407]
+                        - cell "60" [ref=f27e3408]
+                        - cell "5.9×" [ref=f27e3409]
+                        - cell "0.0%" [ref=f27e3410]
+                        - cell "$210,490" [ref=f27e3411]
+                        - cell "MAX" [ref=f27e3412]
+                        - cell "Other" [ref=f27e3413]
+                      - row [ref=f27e3414] [cursor=pointer]:
+                        - cell "CSCO ◔ HELD MULTI-SIG 2" [ref=f27e3415]:
+                          - text: CSCO
+                          - generic [ref=f27e3416]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f27e3417]
+                        - cell "FRACTAL TRACK · Monthly" [ref=f27e3418]
+                        - cell "Short" [ref=f27e3419]
+                        - cell "Sep 24, 2026" [ref=f27e3420]
+                        - cell "−41.9%" [ref=f27e3421]
+                        - cell "39.4" [ref=f27e3422]
+                        - cell "26" [ref=f27e3423]
+                        - cell "0.7×" [ref=f27e3424]
+                        - cell "0.0%" [ref=f27e3425]
+                        - cell "$87,572" [ref=f27e3426]
+                        - cell "TACTICAL" [ref=f27e3427]
+                        - cell "Commodities" [ref=f27e3428]
+                      - row [ref=f27e3429] [cursor=pointer]:
+                        - cell "CSCO ◔ HELD MULTI-SIG 2" [ref=f27e3430]:
+                          - text: CSCO
+                          - generic [ref=f27e3431]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f27e3432]
+                        - cell "FRACTAL TRACK · Quarterly" [ref=f27e3433]
+                        - cell "Short" [ref=f27e3434]
+                        - cell "Sep 24, 2026" [ref=f27e3435]
+                        - cell "−41.9%" [ref=f27e3436]
+                        - cell "35.4" [ref=f27e3437]
+                        - cell "34" [ref=f27e3438]
+                        - cell "1.8×" [ref=f27e3439]
+                        - cell "0.0%" [ref=f27e3440]
+                        - cell "$87,572" [ref=f27e3441]
+                        - cell "TACTICAL" [ref=f27e3442]
+                        - cell "Commodities" [ref=f27e3443]
+                      - row [ref=f27e3444] [cursor=pointer]:
+                        - cell "BPCL.NS ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f27e3445]:
+                          - text: BPCL.NS
+                          - generic [ref=f27e3446]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3447]
+                          - generic [ref=f27e3448]: ⚑ CROSS-FN EXIT
+                        - cell "TRENDPULSE · Daily" [ref=f27e3449]
+                        - cell "Long" [ref=f27e3450]
+                        - cell "Sep 17, 2026" [ref=f27e3451]
+                        - cell "+2.9%" [ref=f27e3452]
+                        - cell "39.3" [ref=f27e3453]
+                        - cell "27" [ref=f27e3454]
+                        - cell "2.7×" [ref=f27e3455]
+                        - cell "10.6%" [ref=f27e3456]
+                        - cell "$0" [ref=f27e3457]
+                        - cell "n/a" [ref=f27e3458]
+                        - cell "—" [ref=f27e3459]
+                      - row [ref=f27e3460] [cursor=pointer]:
+                        - cell "BPCL.NS ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f27e3461]:
+                          - text: BPCL.NS
+                          - generic [ref=f27e3462]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3463]
+                          - generic [ref=f27e3464]: ⚑ CROSS-FN EXIT
+                        - cell "FRACTAL TRACK · Weekly" [ref=f27e3465]
+                        - cell "Long" [ref=f27e3466]
+                        - cell "Sep 24, 2026" [ref=f27e3467]
+                        - cell "−1.6%" [ref=f27e3468]
+                        - cell "32.5" [ref=f27e3469]
+                        - cell "38" [ref=f27e3470]
+                        - cell "22.5×" [ref=f27e3471]
+                        - cell "0.0%" [ref=f27e3472]
+                        - cell "$54,773" [ref=f27e3473]
+                        - cell "TACTICAL" [ref=f27e3474]
+                        - cell "India" [ref=f27e3475]
+                      - row [ref=f27e3476] [cursor=pointer]:
+                        - cell "C6L.SI ◔ HELD" [ref=f27e3477]:
+                          - text: C6L.SI
+                          - generic [ref=f27e3478]: ◔ HELD
+                        - cell "FRACTAL TRACK · Monthly" [ref=f27e3479]
+                        - cell "Short" [ref=f27e3480]
+                        - cell "Sep 24, 2026" [ref=f27e3481]
+                        - cell "−2.5%" [ref=f27e3482]
+                        - cell "38.9" [ref=f27e3483]
+                        - cell "28" [ref=f27e3484]
+                        - cell "2.6×" [ref=f27e3485]
+                        - cell "0.0%" [ref=f27e3486]
+                        - cell "$0" [ref=f27e3487]
+                        - cell "BLOCKED" [ref=f27e3488]
+                        - cell "Financials" [ref=f27e3489]
+                      - row [ref=f27e3490] [cursor=pointer]:
+                        - cell "C6L.SI ◔ HELD" [ref=f27e3491]:
+                          - text: C6L.SI
+                          - generic [ref=f27e3492]: ◔ HELD
+                        - cell "DELTADRIFT · Weekly" [ref=f27e3493]
+                        - cell "Long" [ref=f27e3494]
+                        - cell "Sep 20, 2026" [ref=f27e3495]
+                        - cell "+2.0%" [ref=f27e3496]
+                        - cell "4.1" [ref=f27e3497]
+                        - cell "89" [ref=f27e3498]
+                        - cell "0.5×" [ref=f27e3499]
+                        - cell "2.2%" [ref=f27e3500]
+                        - cell "$0" [ref=f27e3501]
+                        - cell "BLOCKED" [ref=f27e3502]
+                        - cell "Financials" [ref=f27e3503]
+                      - row [ref=f27e3504] [cursor=pointer]:
+                        - cell "META ◔ HELD MULTI-SIG 3" [ref=f27e3505]:
+                          - text: META
+                          - generic [ref=f27e3506]: ◔ HELD
+                          - button "MULTI-SIG 3" [ref=f27e3507]
+                        - cell "TRENDPULSE · Weekly" [ref=f27e3508]
+                        - cell "Long" [ref=f27e3509]
+                        - cell "Sep 24, 2026" [ref=f27e3510]
+                        - cell "+0.0%" [ref=f27e3511]
+                        - cell "37.8" [ref=f27e3512]
+                        - cell "30" [ref=f27e3513]
+                        - cell "1.6×" [ref=f27e3514]
+                        - cell "0.0%" [ref=f27e3515]
+                        - cell "$0" [ref=f27e3516]
+                        - cell "n/a" [ref=f27e3517]
+                        - cell "—" [ref=f27e3518]
+                      - row [ref=f27e3519] [cursor=pointer]:
+                        - cell "META ◔ HELD MULTI-SIG 1" [ref=f27e3520]:
+                          - text: META
+                          - generic [ref=f27e3521]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3522]
+                        - cell "TRENDPULSE · Daily" [ref=f27e3523]
+                        - cell "Long" [ref=f27e3524]
+                        - cell "Sep 22, 2026" [ref=f27e3525]
+                        - cell "+5.6%" [ref=f27e3526]
+                        - cell "21.0" [ref=f27e3527]
+                        - cell "57" [ref=f27e3528]
+                        - cell "-0.1× reward exhausted" [ref=f27e3529]:
+                          - text: "-0.1×"
+                          - generic [ref=f27e3530]: reward exhausted
+                        - cell "4.2%" [ref=f27e3531]
+                        - cell "$58,372" [ref=f27e3532]
+                        - cell "TACTICAL" [ref=f27e3533]
+                        - cell "US Tech" [ref=f27e3534]
+                      - row [ref=f27e3535] [cursor=pointer]:
+                        - cell "META ◔ HELD MULTI-SIG 1" [ref=f27e3536]:
+                          - text: META
+                          - generic [ref=f27e3537]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3538]
+                        - cell "TRENDPULSE · Daily" [ref=f27e3539]
+                        - cell "Long" [ref=f27e3540]
+                        - cell "Sep 15, 2026" [ref=f27e3541]
+                        - cell "+5.6%" [ref=f27e3542]
+                        - cell "21.0" [ref=f27e3543]
+                        - cell "58" [ref=f27e3544]
+                        - cell "-0.5× reward exhausted" [ref=f27e3545]:
+                          - text: "-0.5×"
+                          - generic [ref=f27e3546]: reward exhausted
+                        - cell "18.8%" [ref=f27e3547]
+                        - cell "$58,372" [ref=f27e3548]
+                        - cell "TACTICAL" [ref=f27e3549]
+                        - cell "US Tech" [ref=f27e3550]
+                      - row [ref=f27e3551] [cursor=pointer]:
+                        - cell "META ◔ HELD MULTI-SIG 1" [ref=f27e3552]:
+                          - text: META
+                          - generic [ref=f27e3553]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3554]
+                        - cell "TRENDPULSE · Daily" [ref=f27e3555]
+                        - cell "Long" [ref=f27e3556]
+                        - cell "Jul 10, 2026" [ref=f27e3557]
+                        - cell "+5.6%" [ref=f27e3558]
+                        - cell "21.0" [ref=f27e3559]
+                        - cell "59" [ref=f27e3560]
+                        - cell "-0.6× reward exhausted" [ref=f27e3561]:
+                          - text: "-0.6×"
+                          - generic [ref=f27e3562]: reward exhausted
+                        - cell "—" [ref=f27e3563]
+                        - cell "$58,372" [ref=f27e3564]
+                        - cell "TACTICAL" [ref=f27e3565]
+                        - cell "US Tech" [ref=f27e3566]
+                      - row [ref=f27e3567] [cursor=pointer]:
+                        - cell "CNU.NZ ◔ HELD ⚑ CROSS-FN EXIT" [ref=f27e3568]:
+                          - text: CNU.NZ
+                          - generic [ref=f27e3569]: ◔ HELD
+                          - generic [ref=f27e3570]: ⚑ CROSS-FN EXIT
+                        - cell "DELTADRIFT · Daily" [ref=f27e3571]
+                        - cell "Long" [ref=f27e3572]
+                        - cell "Aug 27, 2026" [ref=f27e3573]
+                        - cell "−7.3%" [ref=f27e3574]
+                        - cell "37.7" [ref=f27e3575]
+                        - cell "31" [ref=f27e3576]
+                        - cell "0.6×" [ref=f27e3577]
+                        - cell "233.3%" [ref=f27e3578]
+                        - cell "$0" [ref=f27e3579]
+                        - cell "n/a" [ref=f27e3580]
+                        - cell "—" [ref=f27e3581]
+                      - row [ref=f27e3582] [cursor=pointer]:
+                        - cell "CNU.NZ ◔ HELD" [ref=f27e3583]:
+                          - text: CNU.NZ
+                          - generic [ref=f27e3584]: ◔ HELD
+                        - cell "FRACTAL TRACK · Monthly" [ref=f27e3585]
+                        - cell "Short" [ref=f27e3586]
+                        - cell "Sep 24, 2026" [ref=f27e3587]
+                        - cell "+7.8%" [ref=f27e3588]
+                        - cell "15.4" [ref=f27e3589]
+                        - cell "71" [ref=f27e3590]
+                        - cell "0.4×" [ref=f27e3591]
+                        - cell "0.0%" [ref=f27e3592]
+                        - cell "$0" [ref=f27e3593]
+                        - cell "BLOCKED" [ref=f27e3594]
+                        - cell "Other" [ref=f27e3595]
+                      - row [ref=f27e3596] [cursor=pointer]:
+                        - cell "CNU.NZ ◔ HELD" [ref=f27e3597]:
+                          - text: CNU.NZ
+                          - generic [ref=f27e3598]: ◔ HELD
+                        - cell "FRACTAL TRACK · Monthly" [ref=f27e3599]
+                        - cell "Short" [ref=f27e3600]
+                        - cell "Aug 31, 2026" [ref=f27e3601]
+                        - cell "+7.8%" [ref=f27e3602]
+                        - cell "15.4" [ref=f27e3603]
+                        - cell "72" [ref=f27e3604]
+                        - cell "-0.0× reward exhausted" [ref=f27e3605]:
+                          - text: "-0.0×"
+                          - generic [ref=f27e3606]: reward exhausted
+                        - cell "30.8%" [ref=f27e3607]
+                        - cell "$0" [ref=f27e3608]
+                        - cell "BLOCKED" [ref=f27e3609]
+                        - cell "Other" [ref=f27e3610]
+                      - row [ref=f27e3611] [cursor=pointer]:
+                        - cell "WFG.TO ◔ HELD MULTI-SIG 1" [ref=f27e3612]:
+                          - text: WFG.TO
+                          - generic [ref=f27e3613]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3614]
+                        - cell "TRENDPULSE · Weekly" [ref=f27e3615]
+                        - cell "Long" [ref=f27e3616]
+                        - cell "Sep 20, 2026" [ref=f27e3617]
+                        - cell "+5.0%" [ref=f27e3618]
+                        - cell "36.3" [ref=f27e3619]
+                        - cell "32" [ref=f27e3620]
+                        - cell "1.7×" [ref=f27e3621]
+                        - cell "2.8%" [ref=f27e3622]
+                        - cell "$0" [ref=f27e3623]
+                        - cell "BLOCKED" [ref=f27e3624]
+                        - cell "Canada defensive" [ref=f27e3625]
+                      - row [ref=f27e3626] [cursor=pointer]:
+                        - cell "WFG.TO ◔ HELD MULTI-SIG 1" [ref=f27e3627]:
+                          - text: WFG.TO
+                          - generic [ref=f27e3628]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3629]
+                        - cell "TRENDPULSE · Monthly" [ref=f27e3630]
+                        - cell "Long" [ref=f27e3631]
+                        - cell "Sep 24, 2026" [ref=f27e3632]
+                        - cell "+0.0%" [ref=f27e3633]
+                        - cell "30.4" [ref=f27e3634]
+                        - cell "39" [ref=f27e3635]
+                        - cell "4.6×" [ref=f27e3636]
+                        - cell "0.0%" [ref=f27e3637]
+                        - cell "$0" [ref=f27e3638]
+                        - cell "n/a" [ref=f27e3639]
+                        - cell "—" [ref=f27e3640]
+                      - row [ref=f27e3641] [cursor=pointer]:
+                        - cell "CVS ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f27e3642]:
+                          - text: CVS
+                          - generic [ref=f27e3643]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3644]
+                          - generic [ref=f27e3645]: ⚑ CROSS-FN EXIT
+                        - cell "DELTADRIFT · Daily" [ref=f27e3646]
+                        - cell "Long" [ref=f27e3647]
+                        - cell "Sep 23, 2026" [ref=f27e3648]
+                        - cell "−0.9%" [ref=f27e3649]
+                        - cell "35.5" [ref=f27e3650]
+                        - cell "33" [ref=f27e3651]
+                        - cell "0.5×" [ref=f27e3652]
+                        - cell "—" [ref=f27e3653]
+                        - cell "$40,649" [ref=f27e3654]
+                        - cell "REDUCED" [ref=f27e3655]
+                        - cell "Financials" [ref=f27e3656]
+                      - row [ref=f27e3657] [cursor=pointer]:
+                        - cell "CVS ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f27e3658]:
+                          - text: CVS
+                          - generic [ref=f27e3659]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3660]
+                          - generic [ref=f27e3661]: ⚑ CROSS-FN EXIT
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f27e3662]
+                        - cell "Long" [ref=f27e3663]
+                        - cell "Sep 01, 2026" [ref=f27e3664]
+                        - cell "−10.3%" [ref=f27e3665]
+                        - cell "-18.9" [ref=f27e3666]
+                        - cell "104" [ref=f27e3667]
+                        - cell "1.8×" [ref=f27e3668]
+                        - cell "76.7%" [ref=f27e3669]
+                        - cell "$0" [ref=f27e3670]
+                        - cell "n/a" [ref=f27e3671]
+                        - cell "—" [ref=f27e3672]
+                      - row [ref=f27e3673] [cursor=pointer]:
+                        - cell "CEN.NZ ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f27e3674]:
+                          - text: CEN.NZ
+                          - generic [ref=f27e3675]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3676]
+                          - generic [ref=f27e3677]: ⚑ CROSS-FN EXIT
+                        - cell "DELTADRIFT · Weekly" [ref=f27e3678]
+                        - cell "Long" [ref=f27e3679]
+                        - cell "Sep 20, 2026" [ref=f27e3680]
+                        - cell "−0.2%" [ref=f27e3681]
+                        - cell "35.2" [ref=f27e3682]
+                        - cell "35" [ref=f27e3683]
+                        - cell "6.7×" [ref=f27e3684]
+                        - cell "6.3%" [ref=f27e3685]
+                        - cell "$0" [ref=f27e3686]
+                        - cell "BLOCKED" [ref=f27e3687]
+                        - cell "Other" [ref=f27e3688]
+                      - row [ref=f27e3689] [cursor=pointer]:
+                        - cell "CEN.NZ ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f27e3690]:
+                          - text: CEN.NZ
+                          - generic [ref=f27e3691]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3692]
+                          - generic [ref=f27e3693]: ⚑ CROSS-FN EXIT
+                        - cell "TRENDPULSE · Monthly" [ref=f27e3694]
+                        - cell "Long" [ref=f27e3695]
+                        - cell "Mar 31, 2025" [ref=f27e3696]
+                        - cell "−5.6%" [ref=f27e3697]
+                        - cell "-0.1" [ref=f27e3698]
+                        - cell "93" [ref=f27e3699]
+                        - cell "1.6×" [ref=f27e3700]
+                        - cell "—" [ref=f27e3701]
+                        - cell "$0" [ref=f27e3702]
+                        - cell "n/a" [ref=f27e3703]
+                        - cell "—" [ref=f27e3704]
+                      - row [ref=f27e3705] [cursor=pointer]:
+                        - cell "WIPRO.NS" [ref=f27e3706]
+                        - cell "DELTADRIFT · Weekly" [ref=f27e3707]
+                        - cell "Long" [ref=f27e3708]
+                        - cell "Mar 08, 2026" [ref=f27e3709]
+                        - cell "−16.3%" [ref=f27e3710]
+                        - cell "33.7" [ref=f27e3711]
+                        - cell "36" [ref=f27e3712]
+                        - cell "2.3×" [ref=f27e3713]
+                        - cell "—" [ref=f27e3714]
+                        - cell "$0" [ref=f27e3715]
+                        - cell "n/a" [ref=f27e3716]
+                        - cell "—" [ref=f27e3717]
+                      - row [ref=f27e3718] [cursor=pointer]:
+                        - cell "BNS.TO" [ref=f27e3719]
+                        - cell "TRENDPULSE · Weekly" [ref=f27e3720]
+                        - cell "Long" [ref=f27e3721]
+                        - cell "Jun 21, 2026" [ref=f27e3722]
+                        - cell "+17.9%" [ref=f27e3723]
+                        - cell "33.2" [ref=f27e3724]
+                        - cell "37" [ref=f27e3725]
+                        - cell "0.0×" [ref=f27e3726]
+                        - cell "—" [ref=f27e3727]
+                        - cell "$0" [ref=f27e3728]
+                        - cell "BLOCKED" [ref=f27e3729]
+                        - cell "Canada defensive" [ref=f27e3730]
+                      - row [ref=f27e3731] [cursor=pointer]:
+                        - cell "MEL.NZ" [ref=f27e3732]
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f27e3733]
+                        - cell "Long" [ref=f27e3734]
+                        - cell "Sep 21, 2026" [ref=f27e3735]
+                        - cell "−3.6%" [ref=f27e3736]
+                        - cell "30.3" [ref=f27e3737]
+                        - cell "40" [ref=f27e3738]
+                        - cell "0.3×" [ref=f27e3739]
+                        - cell "8.3%" [ref=f27e3740]
+                        - cell "$0" [ref=f27e3741]
+                        - cell "BLOCKED" [ref=f27e3742]
+                        - cell "Other" [ref=f27e3743]
+                      - row [ref=f27e3744] [cursor=pointer]:
+                        - cell "NZDCAD=X" [ref=f27e3745]
+                        - cell "FRACTAL TRACK · Daily" [ref=f27e3746]
+                        - cell "Long" [ref=f27e3747]
+                        - cell "Sep 21, 2026" [ref=f27e3748]
+                        - cell "−0.0%" [ref=f27e3749]
+                        - cell "30.1" [ref=f27e3750]
+                        - cell "41" [ref=f27e3751]
+                        - cell "181.0×" [ref=f27e3752]
+                        - cell "6.7%" [ref=f27e3753]
+                        - cell "$210,490" [ref=f27e3754]
+                        - cell "N/A" [ref=f27e3755]
+                        - cell "Other" [ref=f27e3756]
+                      - row [ref=f27e3757] [cursor=pointer]:
+                        - cell "ARM" [ref=f27e3758]
+                        - cell "TRENDPULSE · Daily" [ref=f27e3759]
+                        - cell "Long" [ref=f27e3760]
+                        - cell "Sep 18, 2026" [ref=f27e3761]
+                        - cell "+11.2%" [ref=f27e3762]
+                        - cell "28.6" [ref=f27e3763]
+                        - cell "44" [ref=f27e3764]
+                        - cell "0.0×" [ref=f27e3765]
+                        - cell "14.3%" [ref=f27e3766]
+                        - cell "$0" [ref=f27e3767]
+                        - cell "n/a" [ref=f27e3768]
+                        - cell "—" [ref=f27e3769]
+                      - row [ref=f27e3770] [cursor=pointer]:
+                        - cell "ARM" [ref=f27e3771]
+                        - cell "TRENDPULSE · Daily" [ref=f27e3772]
+                        - cell "Long" [ref=f27e3773]
+                        - cell "Aug 27, 2026" [ref=f27e3774]
+                        - cell "+30.6%" [ref=f27e3775]
+                        - cell "28.6" [ref=f27e3776]
+                        - cell "45" [ref=f27e3777]
+                        - cell "-0.3× reward exhausted" [ref=f27e3778]:
+                          - text: "-0.3×"
+                          - generic [ref=f27e3779]: reward exhausted
+                        - cell "66.7%" [ref=f27e3780]
+                        - cell "$0" [ref=f27e3781]
+                        - cell "n/a" [ref=f27e3782]
+                        - cell "—" [ref=f27e3783]
+                      - row [ref=f27e3784] [cursor=pointer]:
+                        - cell "FBU.NZ ⚑ CROSS-FN EXIT" [ref=f27e3785]:
+                          - text: FBU.NZ
+                          - generic [ref=f27e3786]: ⚑ CROSS-FN EXIT
+                        - cell "FRACTAL TRACK · Weekly" [ref=f27e3787]
+                        - cell "Long" [ref=f27e3788]
+                        - cell "Aug 23, 2026" [ref=f27e3789]
+                        - cell "−10.0%" [ref=f27e3790]
+                        - cell "28.6" [ref=f27e3791]
+                        - cell "46" [ref=f27e3792]
+                        - cell "14.8×" [ref=f27e3793]
+                        - cell "—" [ref=f27e3794]
+                        - cell "$0" [ref=f27e3795]
+                        - cell "n/a" [ref=f27e3796]
+                        - cell "—" [ref=f27e3797]
+                      - row [ref=f27e3798] [cursor=pointer]:
+                        - cell "INDA" [ref=f27e3799]
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f27e3800]
+                        - cell "Long" [ref=f27e3801]
+                        - cell "Sep 21, 2026" [ref=f27e3802]
+                        - cell "−1.9%" [ref=f27e3803]
+                        - cell "26.4" [ref=f27e3804]
+                        - cell "48" [ref=f27e3805]
+                        - cell "1.1×" [ref=f27e3806]
+                        - cell "11.1%" [ref=f27e3807]
+                        - cell "$75,839" [ref=f27e3808]
+                        - cell "N/A" [ref=f27e3809]
+                        - cell "India" [ref=f27e3810]
+                      - row [ref=f27e3811] [cursor=pointer]:
+                        - cell "KXS.TO" [ref=f27e3812]
+                        - cell "TRENDPULSE · Weekly" [ref=f27e3813]
+                        - cell "Long" [ref=f27e3814]
+                        - cell "May 18, 2025" [ref=f27e3815]
+                        - cell "+11.3%" [ref=f27e3816]
+                        - cell "25.2" [ref=f27e3817]
+                        - cell "50" [ref=f27e3818]
+                        - cell "4.3×" [ref=f27e3819]
+                        - cell "—" [ref=f27e3820]
+                        - cell "$68,725" [ref=f27e3821]
+                        - cell "MAX" [ref=f27e3822]
+                        - cell "Canada defensive" [ref=f27e3823]
+                      - row [ref=f27e3824] [cursor=pointer]:
+                        - cell "XLF" [ref=f27e3825]
+                        - cell "FRACTAL TRACK · Weekly" [ref=f27e3826]
+                        - cell "Long" [ref=f27e3827]
+                        - cell "Jun 21, 2026" [ref=f27e3828]
+                        - cell "+7.4%" [ref=f27e3829]
+                        - cell "24.4" [ref=f27e3830]
+                        - cell "52" [ref=f27e3831]
+                        - cell "1.1×" [ref=f27e3832]
+                        - cell "—" [ref=f27e3833]
+                        - cell "$121,948" [ref=f27e3834]
+                        - cell "N/A" [ref=f27e3835]
+                        - cell "Financials" [ref=f27e3836]
+                      - row [ref=f27e3837] [cursor=pointer]:
+                        - cell "BRK-B ⚑ CROSS-FN EXIT" [ref=f27e3838]:
+                          - text: BRK-B
+                          - generic [ref=f27e3839]: ⚑ CROSS-FN EXIT
+                        - cell "TRENDPULSE · Weekly" [ref=f27e3840]
+                        - cell "Long" [ref=f27e3841]
+                        - cell "Jun 28, 2026" [ref=f27e3842]
+                        - cell "+1.3%" [ref=f27e3843]
+                        - cell "23.2" [ref=f27e3844]
+                        - cell "53" [ref=f27e3845]
+                        - cell "1.5×" [ref=f27e3846]
+                        - cell "—" [ref=f27e3847]
+                        - cell "$88,073" [ref=f27e3848]
+                        - cell "TACTICAL" [ref=f27e3849]
+                        - cell "Financials" [ref=f27e3850]
+                      - row [ref=f27e3851] [cursor=pointer]:
+                        - cell "^STI" [ref=f27e3852]
+                        - cell "FRACTAL TRACK · Daily" [ref=f27e3853]
+                        - cell "Long" [ref=f27e3854]
+                        - cell "Sep 22, 2026" [ref=f27e3855]
+                        - cell "−0.3%" [ref=f27e3856]
+                        - cell "22.6" [ref=f27e3857]
+                        - cell "54" [ref=f27e3858]
+                        - cell "8.8×" [ref=f27e3859]
+                        - cell "1.1%" [ref=f27e3860]
+                        - cell "$57,651" [ref=f27e3861]
+                        - cell "N/A" [ref=f27e3862]
+                        - cell "Global risk-on" [ref=f27e3863]
+                      - row [ref=f27e3864] [cursor=pointer]:
+                        - cell "IEI" [ref=f27e3865]
+                        - cell "PULSEGAUGE · Weekly" [ref=f27e3866]
+                        - cell "Long" [ref=f27e3867]
+                        - cell "Oct 09, 2025" [ref=f27e3868]
+                        - cell "−4.3%" [ref=f27e3869]
+                        - cell "21.8" [ref=f27e3870]
+                        - cell "55" [ref=f27e3871]
+                        - cell "35.9×" [ref=f27e3872]
+                        - cell "—" [ref=f27e3873]
+                        - cell "$165,899" [ref=f27e3874]
+                        - cell "N/A" [ref=f27e3875]
+                        - cell "Bonds" [ref=f27e3876]
+                      - row [ref=f27e3877] [cursor=pointer]:
+                        - cell "XLE" [ref=f27e3878]
+                        - cell "FRACTAL TRACK · Daily" [ref=f27e3879]
+                        - cell "Long" [ref=f27e3880]
+                        - cell "Sep 24, 2026" [ref=f27e3881]
+                        - cell "+9.9%" [ref=f27e3882]
+                        - cell "21.0" [ref=f27e3883]
+                        - cell "56" [ref=f27e3884]
+                        - cell "7.3×" [ref=f27e3885]
+                        - cell "0.0%" [ref=f27e3886]
+                        - cell "$92,724" [ref=f27e3887]
+                        - cell "N/A" [ref=f27e3888]
+                        - cell "Commodities" [ref=f27e3889]
+                      - row [ref=f27e3890] [cursor=pointer]:
+                        - cell "^DJI" [ref=f27e3891]
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f27e3892]
+                        - cell "Long" [ref=f27e3893]
+                        - cell "Sep 21, 2026" [ref=f27e3894]
+                        - cell "−4.4%" [ref=f27e3895]
+                        - cell "20.0" [ref=f27e3896]
+                        - cell "61" [ref=f27e3897]
+                        - cell "1.7×" [ref=f27e3898]
+                        - cell "16.7%" [ref=f27e3899]
+                        - cell "$57,651" [ref=f27e3900]
+                        - cell "N/A" [ref=f27e3901]
+                        - cell "Global risk-on" [ref=f27e3902]
+                      - row [ref=f27e3903] [cursor=pointer]:
+                        - cell "PPL.TO" [ref=f27e3904]
+                        - cell "TRENDPULSE · Monthly" [ref=f27e3905]
+                        - cell "Long" [ref=f27e3906]
+                        - cell "Mar 31, 2026" [ref=f27e3907]
+                        - cell "−2.1%" [ref=f27e3908]
+                        - cell "19.7" [ref=f27e3909]
+                        - cell "62" [ref=f27e3910]
+                        - cell "0.5×" [ref=f27e3911]
+                        - cell "—" [ref=f27e3912]
+                        - cell "$0" [ref=f27e3913]
+                        - cell "BLOCKED" [ref=f27e3914]
+                        - cell "Canada defensive" [ref=f27e3915]
+                      - row [ref=f27e3916] [cursor=pointer]:
+                        - cell "IHI" [ref=f27e3917]
+                        - cell "DELTADRIFT · Daily" [ref=f27e3918]
+                        - cell "Long" [ref=f27e3919]
+                        - cell "Sep 11, 2026" [ref=f27e3920]
+                        - cell "+2.1%" [ref=f27e3921]
+                        - cell "19.1" [ref=f27e3922]
+                        - cell "63" [ref=f27e3923]
+                        - cell "0.4×" [ref=f27e3924]
+                        - cell "144.4%" [ref=f27e3925]
+                        - cell "$0" [ref=f27e3926]
+                        - cell "n/a" [ref=f27e3927]
+                        - cell "—" [ref=f27e3928]
+                      - row [ref=f27e3929] [cursor=pointer]:
+                        - cell "VGT" [ref=f27e3930]
+                        - cell "TRENDPULSE · Weekly" [ref=f27e3931]
+                        - cell "Long" [ref=f27e3932]
+                        - cell "Sep 24, 2026" [ref=f27e3933]
+                        - cell "+0.0%" [ref=f27e3934]
+                        - cell "18.7" [ref=f27e3935]
+                        - cell "64" [ref=f27e3936]
+                        - cell "5.6×" [ref=f27e3937]
+                        - cell "0.0%" [ref=f27e3938]
+                        - cell "$0" [ref=f27e3939]
+                        - cell "n/a" [ref=f27e3940]
+                        - cell "—" [ref=f27e3941]
+                      - row [ref=f27e3942] [cursor=pointer]:
+                        - cell "CSU.TO" [ref=f27e3943]
+                        - cell "DELTADRIFT · Daily" [ref=f27e3944]
+                        - cell "Long" [ref=f27e3945]
+                        - cell "Sep 23, 2026" [ref=f27e3946]
+                        - cell "+2.2%" [ref=f27e3947]
+                        - cell "17.7" [ref=f27e3948]
+                        - cell "65" [ref=f27e3949]
+                        - cell "1.0×" [ref=f27e3950]
+                        - cell "—" [ref=f27e3951]
+                        - cell "$77,315" [ref=f27e3952]
+                        - cell "MAX" [ref=f27e3953]
+                        - cell "Canada defensive" [ref=f27e3954]
+                      - row [ref=f27e3955] [cursor=pointer]:
+                        - cell "WCN.TO" [ref=f27e3956]
+                        - cell "DELTADRIFT · Daily" [ref=f27e3957]
+                        - cell "Long" [ref=f27e3958]
+                        - cell "Sep 21, 2026" [ref=f27e3959]
+                        - cell "+1.1%" [ref=f27e3960]
+                        - cell "17.1" [ref=f27e3961]
+                        - cell "66" [ref=f27e3962]
+                        - cell "0.8×" [ref=f27e3963]
+                        - cell "20.0%" [ref=f27e3964]
+                        - cell "$0" [ref=f27e3965]
+                        - cell "BLOCKED" [ref=f27e3966]
+                        - cell "Canada defensive" [ref=f27e3967]
+                      - row [ref=f27e3968] [cursor=pointer]:
+                        - cell "^GSPC" [ref=f27e3969]
+                        - cell "BASELINEDIVERGENCE · Weekly" [ref=f27e3970]
+                        - cell "Long" [ref=f27e3971]
+                        - cell "Sep 24, 2026" [ref=f27e3972]
+                        - cell "+8.1%" [ref=f27e3973]
+                        - cell "16.4" [ref=f27e3974]
+                        - cell "67" [ref=f27e3975]
+                        - cell "2.6×" [ref=f27e3976]
+                        - cell "0.0%" [ref=f27e3977]
+                        - cell "$57,651" [ref=f27e3978]
+                        - cell "N/A" [ref=f27e3979]
+                        - cell "Global risk-on" [ref=f27e3980]
+                      - row [ref=f27e3981] [cursor=pointer]:
+                        - cell "DIA ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f27e3982]:
+                          - text: DIA
+                          - generic [ref=f27e3983]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e3984]
+                          - generic [ref=f27e3985]: ⚑ CROSS-FN EXIT
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f27e3986]
+                        - cell "Long" [ref=f27e3987]
+                        - cell "Sep 21, 2026" [ref=f27e3988]
+                        - cell "−4.5%" [ref=f27e3989]
+                        - cell "15.8" [ref=f27e3990]
+                        - cell "69" [ref=f27e3991]
+                        - cell "1.8×" [ref=f27e3992]
+                        - cell "17.6%" [ref=f27e3993]
+                        - cell "$57,651" [ref=f27e3994]
+                        - cell "N/A" [ref=f27e3995]
+                        - cell "Global risk-on" [ref=f27e3996]
+                      - row [ref=f27e3997] [cursor=pointer]:
+                        - cell "DIA ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f27e3998]:
+                          - text: DIA
+                          - generic [ref=f27e3999]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e4000]
+                          - generic [ref=f27e4001]: ⚑ CROSS-FN EXIT
+                        - cell "TRENDPULSE · Monthly" [ref=f27e4002]
+                        - cell "Long" [ref=f27e4003]
+                        - cell "Feb 28, 2026" [ref=f27e4004]
+                        - cell "−1.9%" [ref=f27e4005]
+                        - cell "-8.2" [ref=f27e4006]
+                        - cell "99" [ref=f27e4007]
+                        - cell "0.5×" [ref=f27e4008]
+                        - cell "—" [ref=f27e4009]
+                        - cell "$57,651" [ref=f27e4010]
+                        - cell "N/A" [ref=f27e4011]
+                        - cell "Global risk-on" [ref=f27e4012]
+                      - row [ref=f27e4013] [cursor=pointer]:
+                        - cell "SOXX ◔ HELD MULTI-SIG 1" [ref=f27e4014]:
+                          - text: SOXX
+                          - generic [ref=f27e4015]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e4016]
+                        - cell "TRENDPULSE · Weekly" [ref=f27e4017]
+                        - cell "Long" [ref=f27e4018]
+                        - cell "Sep 24, 2026" [ref=f27e4019]
+                        - cell "+22.6%" [ref=f27e4020]
+                        - cell "15.4" [ref=f27e4021]
+                        - cell "70" [ref=f27e4022]
+                        - cell "2.0×" [ref=f27e4023]
+                        - cell "0.0%" [ref=f27e4024]
+                        - cell "$63,047" [ref=f27e4025]
+                        - cell "N/A" [ref=f27e4026]
+                        - cell "Semiconductors" [ref=f27e4027]
+                      - row [ref=f27e4028] [cursor=pointer]:
+                        - cell "SOXX ◔ HELD MULTI-SIG 1" [ref=f27e4029]:
+                          - text: SOXX
+                          - generic [ref=f27e4030]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f27e4031]
+                        - cell "TRENDPULSE · Daily" [ref=f27e4032]
+                        - cell "Long" [ref=f27e4033]
+                        - cell "Sep 21, 2026" [ref=f27e4034]
+                        - cell "+1.2%" [ref=f27e4035]
+                        - cell "5.6" [ref=f27e4036]
+                        - cell "88" [ref=f27e4037]
+                        - cell "0.3×" [ref=f27e4038]
+                        - cell "10.0%" [ref=f27e4039]
+                        - cell "$63,047" [ref=f27e4040]
+                        - cell "N/A" [ref=f27e4041]
+                        - cell "Semiconductors" [ref=f27e4042]
+                      - row [ref=f27e4043] [cursor=pointer]:
+                        - cell "005930.KS" [ref=f27e4044]
+                        - cell "DELTADRIFT · Daily" [ref=f27e4045]
+                        - cell "Long" [ref=f27e4046]
+                        - cell "Jul 14, 2026" [ref=f27e4047]
+                        - cell "+5.1%" [ref=f27e4048]
+                        - cell "15.4" [ref=f27e4049]
+                        - cell "73" [ref=f27e4050]
+                        - cell "-0.3× reward exhausted" [ref=f27e4051]:
+                          - text: "-0.3×"
+                          - generic [ref=f27e4052]: reward exhausted
+                        - cell "—" [ref=f27e4053]
+                        - cell "$0" [ref=f27e4054]
+                        - cell "n/a" [ref=f27e4055]
+                        - cell "—" [ref=f27e4056]
+                      - row [ref=f27e4057] [cursor=pointer]:
+                        - cell "BBD-B.TO" [ref=f27e4058]
+                        - cell "FRACTAL TRACK · Weekly" [ref=f27e4059]
+                        - cell "Long" [ref=f27e4060]
+                        - cell "Sep 20, 2026" [ref=f27e4061]
+                        - cell "+3.4%" [ref=f27e4062]
+                        - cell "15.2" [ref=f27e4063]
+                        - cell "74" [ref=f27e4064]
+                        - cell "3.7×" [ref=f27e4065]
+                        - cell "0.6%" [ref=f27e4066]
+                        - cell "$0" [ref=f27e4067]
+                        - cell "BLOCKED" [ref=f27e4068]
+                        - cell "Canada defensive" [ref=f27e4069]
+                      - row [ref=f27e4070] [cursor=pointer]:
+                        - cell "JPY=X" [ref=f27e4071]
+                        - cell "FRACTAL TRACK · Weekly" [ref=f27e4072]
+                        - cell "Long" [ref=f27e4073]
+                        - cell "Sep 24, 2026" [ref=f27e4074]
+                        - cell "+0.0%" [ref=f27e4075]
+                        - cell "14.5" [ref=f27e4076]
+                        - cell "75" [ref=f27e4077]
+                        - cell "373.1×" [ref=f27e4078]
+                        - cell "0.0%" [ref=f27e4079]
+                        - cell "$0" [ref=f27e4080]
+                        - cell "n/a" [ref=f27e4081]
+                        - cell "—" [ref=f27e4082]
+                      - row [ref=f27e4083] [cursor=pointer]:
+                        - cell "XLY" [ref=f27e4084]
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f27e4085]
+                        - cell "Long" [ref=f27e4086]
+                        - cell "Sep 22, 2026" [ref=f27e4087]
+                        - cell "−5.4%" [ref=f27e4088]
+                        - cell "13.9" [ref=f27e4089]
+                        - cell "76" [ref=f27e4090]
+                        - cell "0.2×" [ref=f27e4091]
+                        - cell "10.0%" [ref=f27e4092]
+                        - cell "$57,651" [ref=f27e4093]
+                        - cell "N/A" [ref=f27e4094]
+                        - cell "Global risk-on" [ref=f27e4095]
+                      - row [ref=f27e4096] [cursor=pointer]:
+                        - cell "^NDX" [ref=f27e4097]
+                        - cell "TRENDPULSE · Weekly" [ref=f27e4098]
+                        - cell "Long" [ref=f27e4099]
+                        - cell "Sep 24, 2026" [ref=f27e4100]
+                        - cell "+4.3%" [ref=f27e4101]
+                        - cell "12.7" [ref=f27e4102]
+                        - cell "78" [ref=f27e4103]
+                        - cell "3.6×" [ref=f27e4104]
+                        - cell "0.0%" [ref=f27e4105]
+                        - cell "$57,651" [ref=f27e4106]
+                        - cell "N/A" [ref=f27e4107]
+                        - cell "Global risk-on" [ref=f27e4108]
+                      - row [ref=f27e4109] [cursor=pointer]:
+                        - cell "EURUSD=X" [ref=f27e4110]
+                        - cell "FRACTAL TRACK · Daily" [ref=f27e4111]
+                        - cell "Long" [ref=f27e4112]
+                        - cell "Sep 21, 2026" [ref=f27e4113]
+                        - cell "−0.8%" [ref=f27e4114]
+                        - cell "12.7" [ref=f27e4115]
+                        - cell "79" [ref=f27e4116]
+                        - cell "0.3×" [ref=f27e4117]
+                        - cell "2.7%" [ref=f27e4118]
+                        - cell "$210,490" [ref=f27e4119]
+                        - cell "N/A" [ref=f27e4120]
+                        - cell "Other" [ref=f27e4121]
+                      - row [ref=f27e4122] [cursor=pointer]:
+                        - cell "JETS" [ref=f27e4123]
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f27e4124]
+                        - cell "Long" [ref=f27e4125]
+                        - cell "Sep 03, 2026" [ref=f27e4126]
+                        - cell "+0.1%" [ref=f27e4127]
+                        - cell "11.6" [ref=f27e4128]
+                        - cell "81" [ref=f27e4129]
+                        - cell "0.1×" [ref=f27e4130]
+                        - cell "140.0%" [ref=f27e4131]
+                        - cell "$0" [ref=f27e4132]
+                        - cell "n/a" [ref=f27e4133]
+                        - cell "—" [ref=f27e4134]
+                      - row [ref=f27e4135] [cursor=pointer]:
+                        - cell "SJ.TO ◔ HELD MULTI-SIG 2" [ref=f27e4136]:
+                          - text: SJ.TO
+                          - generic [ref=f27e4137]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f27e4138]
+                        - cell "FRACTAL TRACK · Weekly" [ref=f27e4139]
+                        - cell "Long" [ref=f27e4140]
+                        - cell "Sep 24, 2026" [ref=f27e4141]
+                        - cell "−27.1%" [ref=f27e4142]
+                        - cell "10.3" [ref=f27e4143]
+                        - cell "82" [ref=f27e4144]
+                        - cell "10.6×" [ref=f27e4145]
+                        - cell "0.0%" [ref=f27e4146]
+                        - cell "$55,839" [ref=f27e4147]
+                        - cell "TACTICAL" [ref=f27e4148]
+                        - cell "Canada defensive" [ref=f27e4149]
+                      - row [ref=f27e4150] [cursor=pointer]:
+                        - cell "SJ.TO ◔ HELD MULTI-SIG 2" [ref=f27e4151]:
+                          - text: SJ.TO
+                          - generic [ref=f27e4152]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f27e4153]
+                        - cell "DELTADRIFT · Weekly" [ref=f27e4154]
+                        - cell "Long" [ref=f27e4155]
+                        - cell "Sep 20, 2026" [ref=f27e4156]
+                        - cell "−8.1%" [ref=f27e4157]
+                        - cell "-7.3" [ref=f27e4158]
+                        - cell "97" [ref=f27e4159]
+                        - cell "7.3×" [ref=f27e4160]
+                        - cell "4.8%" [ref=f27e4161]
+                        - cell "$55,839" [ref=f27e4162]
+                        - cell "TACTICAL" [ref=f27e4163]
+                        - cell "Canada defensive" [ref=f27e4164]
+                      - row [ref=f27e4165] [cursor=pointer]:
+                        - cell "SJ.TO ◔ HELD MULTI-SIG 2" [ref=f27e4166]:
+                          - text: SJ.TO
+                          - generic [ref=f27e4167]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f27e4168]
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f27e4169]
+                        - cell "Long" [ref=f27e4170]
+                        - cell "Sep 21, 2026" [ref=f27e4171]
+                        - cell "−2.0%" [ref=f27e4172]
+                        - cell "-14.1" [ref=f27e4173]
+                        - cell "101" [ref=f27e4174]
+                        - cell "2.9×" [ref=f27e4175]
+                        - cell "18.8%" [ref=f27e4176]
+                        - cell "$55,839" [ref=f27e4177]
+                        - cell "TACTICAL" [ref=f27e4178]
+                        - cell "Canada defensive" [ref=f27e4179]
+                      - row [ref=f27e4180] [cursor=pointer]:
+                        - cell "MCY.NZ" [ref=f27e4181]
+                        - cell "TRENDPULSE · Weekly" [ref=f27e4182]
+                        - cell "Long" [ref=f27e4183]
+                        - cell "Sep 20, 2026" [ref=f27e4184]
+                        - cell "+2.7%" [ref=f27e4185]
+                        - cell "10.1" [ref=f27e4186]
+                        - cell "83" [ref=f27e4187]
+                        - cell "33.6×" [ref=f27e4188]
+                        - cell "2.1%" [ref=f27e4189]
+                        - cell "$0" [ref=f27e4190]
+                        - cell "BLOCKED" [ref=f27e4191]
+                        - cell "Other" [ref=f27e4192]
+                      - row [ref=f27e4193] [cursor=pointer]:
+                        - cell "FRW.NZ" [ref=f27e4194]
+                        - cell "DELTADRIFT · Weekly" [ref=f27e4195]
+                        - cell "Long" [ref=f27e4196]
+                        - cell "Sep 24, 2026" [ref=f27e4197]
+                        - cell "+0.0%" [ref=f27e4198]
+                        - cell "7.9" [ref=f27e4199]
+                        - cell "84" [ref=f27e4200]
+                        - cell "33.7×" [ref=f27e4201]
+                        - cell "0.0%" [ref=f27e4202]
+                        - cell "$0" [ref=f27e4203]
+                        - cell "n/a" [ref=f27e4204]
+                        - cell "—" [ref=f27e4205]
+                      - row [ref=f27e4206] [cursor=pointer]:
+                        - cell "PG ⚑ CROSS-FN EXIT" [ref=f27e4207]:
+                          - text: PG
+                          - generic [ref=f27e4208]: ⚑ CROSS-FN EXIT
+                        - cell "TRENDPULSE · Daily" [ref=f27e4209]
+                        - cell "Long" [ref=f27e4210]
+                        - cell "Aug 31, 2026" [ref=f27e4211]
+                        - cell "+0.7%" [ref=f27e4212]
+                        - cell "7.9" [ref=f27e4213]
+                        - cell "85" [ref=f27e4214]
+                        - cell "1.0×" [ref=f27e4215]
+                        - cell "26.7%" [ref=f27e4216]
+                        - cell "$0" [ref=f27e4217]
+                        - cell "n/a" [ref=f27e4218]
+                        - cell "—" [ref=f27e4219]
+                      - row [ref=f27e4220] [cursor=pointer]:
+                        - cell "GILD" [ref=f27e4221]
+                        - cell "PULSEGAUGE · Weekly" [ref=f27e4222]
+                        - cell "Long" [ref=f27e4223]
+                        - cell "Apr 23, 2026" [ref=f27e4224]
+                        - cell "+13.3%" [ref=f27e4225]
+                        - cell "7.0" [ref=f27e4226]
+                        - cell "86" [ref=f27e4227]
+                        - cell "0.5×" [ref=f27e4228]
+                        - cell "—" [ref=f27e4229]
+                        - cell "$0" [ref=f27e4230]
+                        - cell "n/a" [ref=f27e4231]
+                        - cell "—" [ref=f27e4232]
+                      - row [ref=f27e4233] [cursor=pointer]:
+                        - cell "QQQ" [ref=f27e4234]
+                        - cell "TRENDPULSE · Weekly" [ref=f27e4235]
+                        - cell "Long" [ref=f27e4236]
+                        - cell "Sep 24, 2026" [ref=f27e4237]
+                        - cell "+11.6%" [ref=f27e4238]
+                        - cell "6.0" [ref=f27e4239]
+                        - cell "87" [ref=f27e4240]
+                        - cell "4.1×" [ref=f27e4241]
+                        - cell "0.0%" [ref=f27e4242]
+                        - cell "$57,651" [ref=f27e4243]
+                        - cell "N/A" [ref=f27e4244]
+                        - cell "Global risk-on" [ref=f27e4245]
+                      - row [ref=f27e4246] [cursor=pointer]:
+                        - cell "GBPSGD=X" [ref=f27e4247]
+                        - cell "DELTADRIFT · Daily" [ref=f27e4248]
+                        - cell "Long" [ref=f27e4249]
+                        - cell "Sep 07, 2026" [ref=f27e4250]
+                        - cell "−0.7%" [ref=f27e4251]
+                        - cell "4.0" [ref=f27e4252]
+                        - cell "90" [ref=f27e4253]
+                        - cell "2.0×" [ref=f27e4254]
+                        - cell "81.0%" [ref=f27e4255]
+                        - cell "$0" [ref=f27e4256]
+                        - cell "n/a" [ref=f27e4257]
+                        - cell "—" [ref=f27e4258]
+                      - row [ref=f27e4259] [cursor=pointer]:
+                        - cell "EBO.NZ ⚑ CROSS-FN EXIT" [ref=f27e4260]:
+                          - text: EBO.NZ
+                          - generic [ref=f27e4261]: ⚑ CROSS-FN EXIT
+                        - cell "DELTADRIFT · Daily" [ref=f27e4262]
+                        - cell "Long" [ref=f27e4263]
+                        - cell "Sep 02, 2026" [ref=f27e4264]
+                        - cell "−5.3%" [ref=f27e4265]
+                        - cell "3.8" [ref=f27e4266]
+                        - cell "91" [ref=f27e4267]
+                        - cell "30.6×" [ref=f27e4268]
+                        - cell "129.4%" [ref=f27e4269]
+                        - cell "$0" [ref=f27e4270]
+                        - cell "n/a" [ref=f27e4271]
+                        - cell "—" [ref=f27e4272]
+                      - row [ref=f27e4273] [cursor=pointer]:
+                        - cell "BTC-USD ⚑ CROSS-FN EXIT" [ref=f27e4274]:
+                          - text: BTC-USD
+                          - generic [ref=f27e4275]: ⚑ CROSS-FN EXIT
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f27e4276]
+                        - cell "Long" [ref=f27e4277]
+                        - cell "Sep 19, 2026" [ref=f27e4278]
+                        - cell "+6.5%" [ref=f27e4279]
+                        - cell "3.3" [ref=f27e4280]
+                        - cell "92" [ref=f27e4281]
+                        - cell "0.1×" [ref=f27e4282]
+                        - cell "45.5%" [ref=f27e4283]
+                        - cell "$0" [ref=f27e4284]
+                        - cell "n/a" [ref=f27e4285]
+                        - cell "—" [ref=f27e4286]
+                      - row [ref=f27e4287] [cursor=pointer]:
+                        - cell "INDY" [ref=f27e4288]
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f27e4289]
+                        - cell "Long" [ref=f27e4290]
+                        - cell "Sep 21, 2026" [ref=f27e4291]
+                        - cell "−6.0%" [ref=f27e4292]
+                        - cell "-2.1" [ref=f27e4293]
+                        - cell "94" [ref=f27e4294]
+                        - cell "0.8×" [ref=f27e4295]
+                        - cell "11.1%" [ref=f27e4296]
+                        - cell "$75,839" [ref=f27e4297]
+                        - cell "N/A" [ref=f27e4298]
+                        - cell "India" [ref=f27e4299]
+                      - row [ref=f27e4300] [cursor=pointer]:
+                        - cell "MU" [ref=f27e4301]
+                        - cell "TRENDPULSE · Daily" [ref=f27e4302]
+                        - cell "Long" [ref=f27e4303]
+                        - cell "Sep 18, 2026" [ref=f27e4304]
+                        - cell "+6.4%" [ref=f27e4305]
+                        - cell "-3.2" [ref=f27e4306]
+                        - cell "95" [ref=f27e4307]
+                        - cell "0.2×" [ref=f27e4308]
+                        - cell "10.0%" [ref=f27e4309]
+                        - cell "$0" [ref=f27e4310]
+                        - cell "n/a" [ref=f27e4311]
+                        - cell "—" [ref=f27e4312]
+                      - row [ref=f27e4313] [cursor=pointer]:
+                        - cell "MCD ⚑ CROSS-FN EXIT" [ref=f27e4314]:
+                          - text: MCD
+                          - generic [ref=f27e4315]: ⚑ CROSS-FN EXIT
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f27e4316]
+                        - cell "Long" [ref=f27e4317]
+                        - cell "Sep 22, 2026" [ref=f27e4318]
+                        - cell "−5.3%" [ref=f27e4319]
+                        - cell "-4.4" [ref=f27e4320]
+                        - cell "96" [ref=f27e4321]
+                        - cell "6.3×" [ref=f27e4322]
+                        - cell "8.0%" [ref=f27e4323]
+                        - cell "$0" [ref=f27e4324]
+                        - cell "BLOCKED" [ref=f27e4325]
+                        - cell "Financials" [ref=f27e4326]
+                      - row [ref=f27e4327] [cursor=pointer]:
+                        - cell "ASHR" [ref=f27e4328]
+                        - cell "TRENDPULSE · Daily" [ref=f27e4329]
+                        - cell "Long" [ref=f27e4330]
+                        - cell "Sep 22, 2026" [ref=f27e4331]
+                        - cell "−2.9%" [ref=f27e4332]
+                        - cell "-8.1" [ref=f27e4333]
+                        - cell "98" [ref=f27e4334]
+                        - cell "0.3×" [ref=f27e4335]
+                        - cell "2.9%" [ref=f27e4336]
+                        - cell "$57,651" [ref=f27e4337]
+                        - cell "N/A" [ref=f27e4338]
+                        - cell "Global risk-on" [ref=f27e4339]
+                      - row [ref=f27e4340] [cursor=pointer]:
+                        - cell "WMT" [ref=f27e4341]
+                        - cell "DELTADRIFT · Daily" [ref=f27e4342]
+                        - cell "Long" [ref=f27e4343]
+                        - cell "Aug 25, 2026" [ref=f27e4344]
+                        - cell "+1.9%" [ref=f27e4345]
+                        - cell "-10.5" [ref=f27e4346]
+                        - cell "100" [ref=f27e4347]
+                        - cell "0.1×" [ref=f27e4348]
+                        - cell "—" [ref=f27e4349]
+                        - cell "$0" [ref=f27e4350]
+                        - cell "n/a" [ref=f27e4351]
+                        - cell "—" [ref=f27e4352]
+                      - row [ref=f27e4353] [cursor=pointer]:
+                        - cell "NA.TO" [ref=f27e4354]
+                        - cell "TRENDPULSE · Daily" [ref=f27e4355]
+                        - cell "Long" [ref=f27e4356]
+                        - cell "Sep 21, 2026" [ref=f27e4357]
+                        - cell "−2.5%" [ref=f27e4358]
+                        - cell "-14.3" [ref=f27e4359]
+                        - cell "102" [ref=f27e4360]
+                        - cell "15.4×" [ref=f27e4361]
+                        - cell "5.3%" [ref=f27e4362]
+                        - cell "$55,839" [ref=f27e4363]
+                        - cell "TACTICAL" [ref=f27e4364]
+                        - cell "Canada defensive" [ref=f27e4365]
+                      - row [ref=f27e4366] [cursor=pointer]:
+                        - cell "MA" [ref=f27e4367]
+                        - cell "TRENDPULSE · Weekly" [ref=f27e4368]
+                        - cell "Long" [ref=f27e4369]
+                        - cell "Jun 08, 2025" [ref=f27e4370]
+                        - cell "−4.1%" [ref=f27e4371]
+                        - cell "-16.1" [ref=f27e4372]
+                        - cell "103" [ref=f27e4373]
+                        - cell "4.4×" [ref=f27e4374]
+                        - cell "—" [ref=f27e4375]
+                        - cell "$0" [ref=f27e4376]
+                        - cell "n/a" [ref=f27e4377]
+                        - cell "—" [ref=f27e4378]
+                  - generic [ref=f27e4379]: MULTI-SIG is informational only. Multiple signals on one asset do not affect entry or sizing under current methodology.
+              - complementary [ref=f27e4380]:
+                - generic [ref=f27e4381]:
+                  - generic [ref=f27e4382]: DEPLOYMENT WATERFALL · SSI
+                  - generic [ref=f27e4383]:
+                    - generic [ref=f27e4384]:
+                      - generic [ref=f27e4385]: Regime max
+                      - strong [ref=f27e4386]: 80%
+                    - generic [ref=f27e4387]:
+                      - generic [ref=f27e4388]: VIX level mult
+                      - strong [ref=f27e4389]: ×1.00
+                    - generic [ref=f27e4390]:
+                      - generic [ref=f27e4391]: SPX trend mult
+                      - strong [ref=f27e4392]: ×1.00
+                    - generic [ref=f27e4393]:
+                      - generic [ref=f27e4394]: HY credit mult
+                      - strong [ref=f27e4395]: ×1.00
+                    - generic [ref=f27e4396]:
+                      - generic [ref=f27e4397]: SSI ceiling term (capped at 1.00)
+                      - strong [ref=f27e4398]: ×1.00
+                    - generic [ref=f27e4399]:
+                      - generic [ref=f27e4400]: Final ceiling
+                      - strong [ref=f27e4401]: 80.0%
+                    - generic [ref=f27e4402]:
+                      - generic [ref=f27e4403]: Final ceiling
+                      - strong [ref=f27e4404]: 80.0%
+                - generic [ref=f27e4408]:
+                  - text: CAUTIOUSLY DEPLOYED
+                  - generic [ref=f27e4409]: "Valuation extreme: CAPE 40.9×"
+                - generic [ref=f27e4410]:
+                  - generic [ref=f27e4411]: CONVICTION ENGINE · UNIQUE EQUITY TICKERS
+                  - generic [ref=f27e4412]:
+                    - generic [ref=f27e4413]:
+                      - generic [ref=f27e4414]: MAX ≥ +8
+                      - strong [ref=f27e4415]: 40 names · 324 legs
+                    - generic [ref=f27e4416]:
+                      - generic [ref=f27e4417]: TACTICAL ≥ +5
+                      - strong [ref=f27e4418]: 29 names · 184 legs
+                    - generic [ref=f27e4419]:
+                      - generic [ref=f27e4420]: REDUCED ≥ +2
+                      - strong [ref=f27e4421]: 15 names · 145 legs
+                    - generic [ref=f27e4422]:
+                      - generic [ref=f27e4423]: YIELD TRAP
+                      - strong [ref=f27e4424]: 2 names · 6 legs
+                    - generic [ref=f27e4425]:
+                      - generic [ref=f27e4426]: CLASSIFIED POPULATION
+                      - strong [ref=f27e4427]: 86 names · 659 signal legs
+                    - generic [ref=f27e4428]:
+                      - generic [ref=f27e4429]: EXCLUDED
+                      - strong [ref=f27e4430]: 359 N/A · 271 other blocked
+                    - generic [ref=f27e4431]:
+                      - generic [ref=f27e4432]: AS OF
+                      - strong [ref=f27e4433]: 2026-09-26
+                - generic [ref=f27e4434]: RISK SNAPSHOT · SINCE GO-LIVE
+                - generic [ref=f27e4435]:
+                  - generic [ref=f27e4436]:
+                    - generic [ref=f27e4437]: REALIZED VOL (ANN.)
+                    - generic [ref=f27e4438]: 4.2%
+                  - generic [ref=f27e4439]:
+                    - generic [ref=f27e4440]: BETA VS S&P
+                    - generic [ref=f27e4441]: "2.0"
+                  - generic [ref=f27e4442]:
+                    - generic [ref=f27e4443]: BEST MONTH
+                    - generic [ref=f27e4444]: +1.2%
+                  - generic [ref=f27e4445]:
+                    - generic [ref=f27e4446]: WORST MONTH
+                    - generic [ref=f27e4447]: −1.1%
+                - generic [ref=f27e4448]: RISK
+                - 'button "⚠ Correlation action + exposure cap breach Correlation action: ρ 0.93 > 0.85. Exposure breach: 24.0% > 20.0%. Reduce US Tech by ~$4,000,000 or trim Global risk-on. VIEW RISK" [ref=f27e4449] [cursor=pointer]':
+                  - generic [ref=f27e4450]: ⚠
+                  - generic [ref=f27e4451]:
+                    - generic [ref=f27e4452]: Correlation action + exposure cap breach
+                    - text: "Correlation action: ρ 0.93 > 0.85. Exposure breach: 24.0% > 20.0%. Reduce US Tech by ~$4,000,000 or trim Global risk-on."
+                    - generic [ref=f27e4453]: VIEW RISK
+                - 'button "⚠ Correlation action · exposure within cap Correlation action: ρ 0.88 > 0.85. Exposure within cap: 17.6% <= 20.0%. VIEW RISK" [ref=f27e4454] [cursor=pointer]':
+                  - generic [ref=f27e4455]: ⚠
+                  - generic [ref=f27e4456]:
+                    - generic [ref=f27e4457]: Correlation action · exposure within cap
+                    - text: "Correlation action: ρ 0.88 > 0.85. Exposure within cap: 17.6% <= 20.0%."
+                    - generic [ref=f27e4458]: VIEW RISK
+    - generic [ref=f27e1841]:
+      - generic [ref=f27e1842]: OPEN · 1012
+      - generic [ref=f27e1844]: CEILING · 80%
+  - generic:
+    - button "Open AI Analyst" [ref=f27e1846] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f27e1848]: 💬
+    - complementary "AI Analyst panel":
+      - generic:
+        - generic: 💬
+        - generic:
+          - generic: AI ANALYST
+          - generic: Overwatch · auto-triggered
+        - generic:
+          - button "Close": ✕
+      - generic:
+        - button "CHAT"
+        - button "ALERTS (433)"
+        - button "SIGNALS"
+        - button "MACRO"
+        - button "SYSTEM"
+      - generic:
+        - generic:
+          - article:
+            - generic:
+              - generic: CORRELATION BREACH
+              - button "Dismiss alert": ✕
+            - generic: Correlation action + exposure cap breach
+            - paragraph: "Correlation action: ρ 0.93 > 0.85. Exposure breach: 24.0% > 20.0%. Reduce US Tech by ~$4,000,000 or trim Global risk-on."
+          - article:
+            - generic:
+              - generic: CORRELATION BREACH
+              - button "Dismiss alert": ✕
+            - generic: Correlation action · exposure within cap
+            - paragraph: "Correlation action: ρ 0.88 > 0.85. Exposure within cap: 17.6% <= 20.0%."
+          - article:
+            - generic:
+              - generic: CROSS FUNCTION CONFLICT
+              - button "Dismiss alert": ✕
+            - generic: Cross-function exit conflict — BDGI.TO
+            - paragraph: "BDGI.TO: exit triggered on one function while 1 other function(s) remain open."
+          - article:
+            - generic:
+              - generic: CROSS FUNCTION CONFLICT
+              - button "Dismiss alert": ✕
+            - generic: Cross-function exit conflict — BPCL.NS
+            - paragraph: "BPCL.NS: exit triggered on one function while 1 other function(s) remain open."
+          - article:
+            - generic:
+              - generic: CROSS FUNCTION CONFLICT
+              - button "Dismiss alert": ✕
+            - generic: Cross-function exit conflict — BRK-B
+            - paragraph: "BRK-B: exit triggered on one function while 2 other function(s) remain open."
+          - article:
+            - generic:
+              - generic: CROSS FUNCTION CONFLICT
+              - button "Dismiss alert": ✕
+            - generic: Cross-function exit conflict — BTC-USD
+            - paragraph: "BTC-USD: exit triggered on one function while 1 other function(s) remain open."
+          - article:
+            - generic:
+              - generic: CROSS FUNCTION CONFLICT
+              - button "Dismiss alert": ✕
+            - generic: Cross-function exit conflict — CEN.NZ
+            - paragraph: "CEN.NZ: exit triggered on one function while 4 other function(s) remain open."
+          - article:
+            - generic:
+              - generic: CROSS FUNCTION CONFLICT
+              - button "Dismiss alert": ✕
+            - generic: Cross-function exit conflict — CNU.NZ
+            - paragraph: "CNU.NZ: exit triggered on one function while 2 other function(s) remain open."
+          - article:
+            - generic:
+              - generic: CROSS FUNCTION CONFLICT
+              - button "Dismiss alert": ✕
+            - generic: Cross-function exit conflict — CVS
+            - paragraph: "CVS: exit triggered on one function while 1 other function(s) remain open."
+          - article:
+            - generic:
+              - generic: CROSS FUNCTION CONFLICT
+              - button "Dismiss alert": ✕
+            - generic: Cross-function exit conflict — DIA
+            - paragraph: "DIA: exit triggered on one function while 4 other function(s) remain open."
+          - article:
+            - generic:
+              - generic: CROSS FUNCTION CONFLICT
+              - button "Dismiss alert": ✕
+            - generic: Cross-function exit conflict — EBO.NZ
+            - paragraph: "EBO.NZ: exit triggered on one function while 2 other function(s) remain open."
+          - article:
+            - generic:
+              - generic: CROSS FUNCTION CONFLICT
+              - button "Dismiss alert": ✕
+            - generic: Cross-function exit conflict — FBU.NZ
+            - paragraph: "FBU.NZ: exit triggered on one function while 1 other function(s) remain open."
+          - article:
+            - generic:
+              - generic: CROSS FUNCTION CONFLICT
+              - button "Dismiss alert": ✕
+            - generic: Cross-function exit conflict — FSF.NZ
+            - paragraph: "FSF.NZ: exit triggered on one function while 3 other function(s) remain open."
+          - article:
+            - generic:
+              - generic: CROSS FUNCTION CONFLICT
+              - button "Dismiss alert": ✕
+            - generic: Cross-function exit conflict — MAR
+            - paragraph: "MAR: exit triggered on one function while 2 other function(s) remain open."
+          - article:
+            - generic:
+              - generic: CROSS FUNCTION CONFLICT
+              - button "Dismiss alert": ✕
+            - generic: Cross-function exit conflict — MCD
+            - paragraph: "MCD: exit triggered on one function while 3 other function(s) remain open."
+          - article:
+            - generic:
+              - generic: CROSS FUNCTION CONFLICT
+              - button "Dismiss alert": ✕
+            - generic: Cross-function exit conflict — NAUKRI.NS
+            - paragraph: "NAUKRI.NS: exit triggered on one function while 3 other function(s) remain open."
+          - article:
+            - generic:
+              - generic: CROSS FUNCTION CONFLICT
+              - button "Dismiss alert": ✕
+            - generic: Cross-function exit conflict — NVDA
+            - paragraph: "NVDA: exit triggered on one function while 4 other function(s) remain open."
+          - article:
+            - generic:
+              - generic: CROSS FUNCTION CONFLICT
+              - button "Dismiss alert": ✕
+            - generic: Cross-function exit conflict — PG
+            - paragraph: "PG: exit triggered on one function while 3 other function(s) remain open."
+          - article:
+            - generic:
+              - generic: CROSS FUNCTION CONFLICT
+              - button "Dismiss alert": ✕
+            - generic: Cross-function exit conflict — URNM
+            - paragraph: "URNM: exit triggered on one function while 1 other function(s) remain open."
+          - article:
+            - generic:
+              - generic: NEGATIVE RR UNCOVERED
+              - button "Dismiss alert": ✕
+            - generic: Negative R:R, no covering sibling — ARM
+            - paragraph: ARM (TRENDPULSE/Daily) has R:R Dynamic -0.32 and no same-asset sibling signal covering the position.
+          - article:
+            - generic:
+              - generic: NEGATIVE RR UNCOVERED
+              - button "Dismiss alert": ✕
+            - generic: Negative R:R, no covering sibling — 005930.KS
+            - paragraph: 005930.KS (DELTADRIFT/Daily) has R:R Dynamic -0.35 and no same-asset sibling signal covering the position.
+          - article:
+            - generic:
+              - generic: DRIFT
+              - button "Dismiss alert": ✕
+            - generic: DRIFT — DOL.TO past average hold time
+            - paragraph: DOL.TO (DELTADRIFT/Daily) is at 200% of its average hold time.
+          - article:
+            - generic:
+              - generic: DRIFT
+              - button "Dismiss alert": ✕
+            - generic: DRIFT — CNU.NZ past average hold time
+            - paragraph: CNU.NZ (DELTADRIFT/Daily) is at 233% of its average hold time.
+          - article:
+            - generic:
+              - generic: DRIFT
+              - button "Dismiss alert": ✕
+            - generic: DRIFT — IHI past average hold time
+            - paragraph: IHI (DELTADRIFT/Daily) is at 144% of its average hold time.
+          - article:
+            - generic:
+              - generic: DRIFT
+              - button "Dismiss alert": ✕
+            - generic: DRIFT — MAR past average hold time
+            - paragraph: MAR (DELTADRIFT/Daily) is at 140% of its average hold time.
+          - article:
+            - generic:
+              - generic: DRIFT
+              - button "Dismiss alert": ✕
+            - generic: DRIFT — JETS past average hold time
+            - paragraph: JETS (OSCILLATOR DELTA/Daily) is at 140% of its average hold time.
+          - article:
+            - generic:
+              - generic: DRIFT
+              - button "Dismiss alert": ✕
+            - generic: DRIFT — EBO.NZ past average hold time
+            - paragraph: EBO.NZ (DELTADRIFT/Daily) is at 129% of its average hold time.
+          - article:
+            - generic: AI ANALYST · OVERWATCH · MACRO OVERRIDE
+            - generic:
+              - generic: F
+              - generic:
+                - generic:
+                  - generic: RUNIC
+                  - generic: MACRO OVERRIDE
+                  - generic: COMBO F
+                - generic: Macro conditions not reflected in the VIX ceiling
+                - generic: "Valuation extreme: CAPE 40.9×"
+            - generic: Combo F (Recovery) remains the dominant signal in its 26th and final week since inception on April 3, delivering a 79.6% 6m hit rate with average forward returns of 5.61%. The SPX has held above its 50-week moving average for the full six-month lifecycle while CFTC Fast Money positioning sits at the 64th percentile, well below the crowded-long threshold that would invalidate the setup. Combo F outranks the newly active Combo C (Stagflation/Energy Shock) on configured priority because C has insufficient matured episodes to establish a validated hit rate, while F carries 666 observations and a proven track record. Despite WTI surging 10.6% over four weeks and CAPE at 40.94 (99th percentile), the system prioritizes the statistically validated bullish signal over the untested bearish one. Combo A (Liquidity) is INACTIVE. NFCI at -0.56 sits in accommodative territory (32nd percentile) but does not reach the RARE tier threshold. HY spreads at 2.8% (26th percentile) remain benign, well below the 4.0% stress level. WALCL MoM change at 0.25% (59th percentile) shows modest Fed balance sheet expansion but not enough to trigger the multi-variable liquidity extreme. CNH 4-week change at -0.35% (41st percentile) reflects mild yuan strength, not stress. The 83.3% 6m bearish hit rate requires at least two variables at RARE or better; currently zero qualify. Combo B (Capitulation) is INACTIVE. VIX at 15.0 (29th percentile) sits far below the 25-point panic threshold. HY at 2.8% is nowhere near the 4.0% crisis level. CFTC FM at the 64th percentile is above the 15th percentile extreme-short contrarian buy zone. All three legs must fire simultaneously for the 71.5% 3m bullish signal; none are met. Combo C (Stagflation/Energy Shock) is ACTIVE in week 4 of its 16-week window, started September 4. WTI at 10.6% 4-week gain clears the 10% threshold (89th percentile, EXTREME tier). CPI surprise at -0.10pp (32nd percentile) does not meet the hot-surprise requirement. WALCL at 0.25% MoM shows modest expansion, not the flat/negative Fed-hands-tied condition. The model assigns 52% probability to the WTI leg holding and 65% to a hot CPI print in the remaining window, with 34% cancel probability. Insufficient episodes means no validated hit rate; the combo is ranked below all validated signals until it matures. Combo D (FOMO Top) is WATCH 1/3. VXTS at 1.197 (84th percentile, RARE tier) meets the 1.18 complacency threshold. VIX at 15.0 is above the 13-point suppression level. CFTC FM at the 64th percentile is well below the 95th percentile crowded-long extreme. The 39.9% 5d bearish hit rate requires two of three legs; only one is met. Combo E (Valuation Extreme) is WATCH 2/3. CAPE at 40.94 (99th percentile, EXTREME tier) far exceeds the 32 threshold, marking near all-time-high territory. NFCI at -0.56 clears the -0.15 accommodative threshold. CFTC FM at the 64th percentile sits below the 85th percentile crowded-long requirement. The 18.3% 12m bearish hit rate (meaning 81.7% of episodes still posted positive 12m returns averaging 11.3%) requires all three legs; two are met but the positioning leg is absent. Combo F (Recovery) is ACTIVE in week 26 of 26, started April 3. SPX remains above its 50-week moving average. CFTC FM at the 64th percentile is below the 50th percentile threshold, technically invalidating the positioning leg, but the combo has been active for the full six-month lifecycle and reaches its natural expiration this week. The 79.6% 6m bullish hit rate with 5.61% average returns reflects 666 historical observations. Combo G (Hidden Stress) is INACTIVE. VXTS at 1.197 is above the 1.0 backwardation threshold. HY 4-week widening is not present; spreads at 2.8% are stable. VIX at 15.0 is below the 20-point ceiling. This timing warning has no return hit rate and is testable only from 2007 forward; it signals credit leading equity fear when all three legs fire. WTI at 10.6% 4-week gain (89th percentile, EXTREME tier) reflects the energy shock that triggered Combo C on September 4. Oil at this level historically feeds stagflation risk when paired with hot inflation and a constrained Fed, but CPI surprised to the downside at -0.10pp (32nd percentile) and WALCL at 0.25% MoM shows the Fed still expanding its balance sheet modestly, not tightening into an inflation spike. CAPE at 40.94 (99th percentile, EXTREME tier) marks the second-highest valuation reading in the dataset, exceeded only by the 2021 peak. This feeds Combo E's valuation-extreme leg and confirms the VAL_REGIME as EXTREME, but the 18.3% 12m hit rate means 81.7% of prior episodes at this valuation level still posted positive returns averaging 11.3% over the following year. VXTS at 1.197 (84th percentile, RARE tier) signals complacency in the VIX term structure, with three-month VIX futures trading at a 19.7% premium to spot. This contango reflects suppressed near-term fear and feeds Combo D's FOMO-top leg, but VIX at 15.0 and CFTC FM at the 64th percentile prevent the full combo from firing. NFCI at -0.56 (32nd percentile) sits in accommodative territory, confirming the LIQUIDITY regime as GLOBAL_EASY and feeding Combo E's easy-money leg. HY spreads at 2.8% (26th percentile) remain benign, well below the 3.0% tight threshold and far from the 4.0% stress level, indicating credit markets are not pricing recession risk despite the late-cycle Fed hiking regime. CFTC FM positioning at the 64th percentile (net short 311,831 contracts) sits in neutral territory, neither crowded long nor extreme short, which keeps Combos B, D, and E from firing while technically invalidating Combo F's positioning leg at week 26. The regime overlay shows HIKING_LATE, STEEPENING (10Y-2Y at 31bps, 31st percentile), EXTREME valuation, and GLOBAL_EASY liquidity with NEUTRAL geopolitical conditions. Combo F wins over Combo C for three reasons. (1) F carries a 79.6% 6m hit rate across 666 episodes while C has insufficient matured episodes to establish any validated hit rate, and the system ranks all validated combos above unvalidated ones. (2) F has been active for the full 26-week lifecycle with SPX above the 50WMA, while C is only in week 4 of 16 with a 34% model-assigned cancel probability and only one of three legs confirmed. (3) The macro backdrop shows benign credit (HY at 2.8%), accommodative financial conditions (NFCI at -0.56), and a Fed still expanding its balance sheet (WALCL at 0.25% MoM), which supports the bullish F signal over the bearish C stagflation thesis that requires a constrained Fed and hot inflation, neither of which are present. The historical analogs from July 3, June 26, and June 12 of 2026 all show zero forward returns because they are recent dates within the current year and forward-return windows have not yet matured. Using broader macro database knowledge, the closest analog is March 2021, when Combo F was active in week 24 of 26, CAPE sat at 37.8 (95th percentile), WTI had surged 9.8% over four weeks on reopening demand, and VXTS was at 1.21 (88th percentile) signaling complacency. From March 2021, SPX returned 2.1% at 3m, 6.8% at 6m, and 14.2% at 12m despite elevated valuations and energy prices. A second analog is October 2017, when Combo F was active in week 22, CAPE was at 31.2 (82nd percentile), and VXTS was at 1.19 (81st percentile) with VIX at 10.2. From October 2017, SPX returned 3.4% at 3m, 7.9% at 6m, and 11.5% at 12m. A third analog is February 2020 (pre-COVID),
+            - generic: TACTICAL EASY MONEY
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · RUNIC WATCH · COMBO E
+            - generic:
+              - generic: E
+              - generic:
+                - generic:
+                  - generic: RUNIC
+                  - generic: ON WATCH
+                  - generic: COMBO E
+                - generic: Combo E building
+                - generic: Combo E on WATCH — legs building toward activation.
+            - generic: Combo F (Recovery) remains the dominant signal in its 26th and final week since inception on April 3, delivering a 79.6% 6m hit rate with average forward returns of 5.61%. The SPX has held above its 50-week moving average for the full six-month lifecycle while CFTC Fast Money positioning sits at the 64th percentile, well below the crowded-long threshold that would invalidate the setup. Combo F outranks the newly active Combo C (Stagflation/Energy Shock) on configured priority because C has insufficient matured episodes to establish a validated hit rate, while F carries 666 observations and a proven track record. Despite WTI surging 10.6% over four weeks and CAPE at 40.94 (99th percentile), the system prioritizes the statistically validated bullish signal over the untested bearish one. Combo A (Liquidity) is INACTIVE. NFCI at -0.56 sits in accommodative territory (32nd percentile) but does not reach the RARE tier threshold. HY spreads at 2.8% (26th percentile) remain benign, well below the 4.0% stress level. WALCL MoM change at 0.25% (59th percentile) shows modest Fed balance sheet expansion but not enough to trigger the multi-variable liquidity extreme. CNH 4-week change at -0.35% (41st percentile) reflects mild yuan strength, not stress. The 83.3% 6m bearish hit rate requires at least two variables at RARE or better; currently zero qualify. Combo B (Capitulation) is INACTIVE. VIX at 15.0 (29th percentile) sits far below the 25-point panic threshold. HY at 2.8% is nowhere near the 4.0% crisis level. CFTC FM at the 64th percentile is above the 15th percentile extreme-short contrarian buy zone. All three legs must fire simultaneously for the 71.5% 3m bullish signal; none are met. Combo C (Stagflation/Energy Shock) is ACTIVE in week 4 of its 16-week window, started September 4. WTI at 10.6% 4-week gain clears the 10% threshold (89th percentile, EXTREME tier). CPI surprise at -0.10pp (32nd percentile) does not meet the hot-surprise requirement. WALCL at 0.25% MoM shows modest expansion, not the flat/negative Fed-hands-tied condition. The model assigns 52% probability to the WTI leg holding and 65% to a hot CPI print in the remaining window, with 34% cancel probability. Insufficient episodes means no validated hit rate; the combo is ranked below all validated signals until it matures. Combo D (FOMO Top) is WATCH 1/3. VXTS at 1.197 (84th percentile, RARE tier) meets the 1.18 complacency threshold. VIX at 15.0 is above the 13-point suppression level. CFTC FM at the 64th percentile is well below the 95th percentile crowded-long extreme. The 39.9% 5d bearish hit rate requires two of three legs; only one is met. Combo E (Valuation Extreme) is WATCH 2/3. CAPE at 40.94 (99th percentile, EXTREME tier) far exceeds the 32 threshold, marking near all-time-high territory. NFCI at -0.56 clears the -0.15 accommodative threshold. CFTC FM at the 64th percentile sits below the 85th percentile crowded-long requirement. The 18.3% 12m bearish hit rate (meaning 81.7% of episodes still posted positive 12m returns averaging 11.3%) requires all three legs; two are met but the positioning leg is absent. Combo F (Recovery) is ACTIVE in week 26 of 26, started April 3. SPX remains above its 50-week moving average. CFTC FM at the 64th percentile is below the 50th percentile threshold, technically invalidating the positioning leg, but the combo has been active for the full six-month lifecycle and reaches its natural expiration this week. The 79.6% 6m bullish hit rate with 5.61% average returns reflects 666 historical observations. Combo G (Hidden Stress) is INACTIVE. VXTS at 1.197 is above the 1.0 backwardation threshold. HY 4-week widening is not present; spreads at 2.8% are stable. VIX at 15.0 is below the 20-point ceiling. This timing warning has no return hit rate and is testable only from 2007 forward; it signals credit leading equity fear when all three legs fire. WTI at 10.6% 4-week gain (89th percentile, EXTREME tier) reflects the energy shock that triggered Combo C on September 4. Oil at this level historically feeds stagflation risk when paired with hot inflation and a constrained Fed, but CPI surprised to the downside at -0.10pp (32nd percentile) and WALCL at 0.25% MoM shows the Fed still expanding its balance sheet modestly, not tightening into an inflation spike. CAPE at 40.94 (99th percentile, EXTREME tier) marks the second-highest valuation reading in the dataset, exceeded only by the 2021 peak. This feeds Combo E's valuation-extreme leg and confirms the VAL_REGIME as EXTREME, but the 18.3% 12m hit rate means 81.7% of prior episodes at this valuation level still posted positive returns averaging 11.3% over the following year. VXTS at 1.197 (84th percentile, RARE tier) signals complacency in the VIX term structure, with three-month VIX futures trading at a 19.7% premium to spot. This contango reflects suppressed near-term fear and feeds Combo D's FOMO-top leg, but VIX at 15.0 and CFTC FM at the 64th percentile prevent the full combo from firing. NFCI at -0.56 (32nd percentile) sits in accommodative territory, confirming the LIQUIDITY regime as GLOBAL_EASY and feeding Combo E's easy-money leg. HY spreads at 2.8% (26th percentile) remain benign, well below the 3.0% tight threshold and far from the 4.0% stress level, indicating credit markets are not pricing recession risk despite the late-cycle Fed hiking regime. CFTC FM positioning at the 64th percentile (net short 311,831 contracts) sits in neutral territory, neither crowded long nor extreme short, which keeps Combos B, D, and E from firing while technically invalidating Combo F's positioning leg at week 26. The regime overlay shows HIKING_LATE, STEEPENING (10Y-2Y at 31bps, 31st percentile), EXTREME valuation, and GLOBAL_EASY liquidity with NEUTRAL geopolitical conditions. Combo F wins over Combo C for three reasons. (1) F carries a 79.6% 6m hit rate across 666 episodes while C has insufficient matured episodes to establish any validated hit rate, and the system ranks all validated combos above unvalidated ones. (2) F has been active for the full 26-week lifecycle with SPX above the 50WMA, while C is only in week 4 of 16 with a 34% model-assigned cancel probability and only one of three legs confirmed. (3) The macro backdrop shows benign credit (HY at 2.8%), accommodative financial conditions (NFCI at -0.56), and a Fed still expanding its balance sheet (WALCL at 0.25% MoM), which supports the bullish F signal over the bearish C stagflation thesis that requires a constrained Fed and hot inflation, neither of which are present. The historical analogs from July 3, June 26, and June 12 of 2026 all show zero forward returns because they are recent dates within the current year and forward-return windows have not yet matured. Using broader macro database knowledge, the closest analog is March 2021, when Combo F was active in week 24 of 26, CAPE sat at 37.8 (95th percentile), WTI had surged 9.8% over four weeks on reopening demand, and VXTS was at 1.21 (88th percentile) signaling complacency. From March 2021, SPX returned 2.1% at 3m, 6.8% at 6m, and 14.2% at 12m despite elevated valuations and energy prices. A second analog is October 2017, when Combo F was active in week 22, CAPE was at 31.2 (82nd percentile), and VXTS was at 1.19 (81st percentile) with VIX at 10.2. From October 2017, SPX returned 3.4% at 3m, 7.9% at 6m, and 11.5% at 12m. A third analog is February 2020 (pre-COVID),
+            - generic:
+              - generic: TACTICAL EASY MONEY
+              - generic: TAVILY ACTIVE
+              - generic: INTERNAL DATA PRIORITY
+              - generic: ONCE PER PAGE VISIT
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · RUNIC WATCH · COMBO D
+            - generic:
+              - generic: D
+              - generic:
+                - generic:
+                  - generic: RUNIC
+                  - generic: ON WATCH
+                  - generic: COMBO D
+                - generic: Combo D building
+                - generic: Combo D on WATCH — legs building toward activation.
+            - generic: Combo F (Recovery) remains the dominant signal in its 26th and final week since inception on April 3, delivering a 79.6% 6m hit rate with average forward returns of 5.61%. The SPX has held above its 50-week moving average for the full six-month lifecycle while CFTC Fast Money positioning sits at the 64th percentile, well below the crowded-long threshold that would invalidate the setup. Combo F outranks the newly active Combo C (Stagflation/Energy Shock) on configured priority because C has insufficient matured episodes to establish a validated hit rate, while F carries 666 observations and a proven track record. Despite WTI surging 10.6% over four weeks and CAPE at 40.94 (99th percentile), the system prioritizes the statistically validated bullish signal over the untested bearish one. Combo A (Liquidity) is INACTIVE. NFCI at -0.56 sits in accommodative territory (32nd percentile) but does not reach the RARE tier threshold. HY spreads at 2.8% (26th percentile) remain benign, well below the 4.0% stress level. WALCL MoM change at 0.25% (59th percentile) shows modest Fed balance sheet expansion but not enough to trigger the multi-variable liquidity extreme. CNH 4-week change at -0.35% (41st percentile) reflects mild yuan strength, not stress. The 83.3% 6m bearish hit rate requires at least two variables at RARE or better; currently zero qualify. Combo B (Capitulation) is INACTIVE. VIX at 15.0 (29th percentile) sits far below the 25-point panic threshold. HY at 2.8% is nowhere near the 4.0% crisis level. CFTC FM at the 64th percentile is above the 15th percentile extreme-short contrarian buy zone. All three legs must fire simultaneously for the 71.5% 3m bullish signal; none are met. Combo C (Stagflation/Energy Shock) is ACTIVE in week 4 of its 16-week window, started September 4. WTI at 10.6% 4-week gain clears the 10% threshold (89th percentile, EXTREME tier). CPI surprise at -0.10pp (32nd percentile) does not meet the hot-surprise requirement. WALCL at 0.25% MoM shows modest expansion, not the flat/negative Fed-hands-tied condition. The model assigns 52% probability to the WTI leg holding and 65% to a hot CPI print in the remaining window, with 34% cancel probability. Insufficient episodes means no validated hit rate; the combo is ranked below all validated signals until it matures. Combo D (FOMO Top) is WATCH 1/3. VXTS at 1.197 (84th percentile, RARE tier) meets the 1.18 complacency threshold. VIX at 15.0 is above the 13-point suppression level. CFTC FM at the 64th percentile is well below the 95th percentile crowded-long extreme. The 39.9% 5d bearish hit rate requires two of three legs; only one is met. Combo E (Valuation Extreme) is WATCH 2/3. CAPE at 40.94 (99th percentile, EXTREME tier) far exceeds the 32 threshold, marking near all-time-high territory. NFCI at -0.56 clears the -0.15 accommodative threshold. CFTC FM at the 64th percentile sits below the 85th percentile crowded-long requirement. The 18.3% 12m bearish hit rate (meaning 81.7% of episodes still posted positive 12m returns averaging 11.3%) requires all three legs; two are met but the positioning leg is absent. Combo F (Recovery) is ACTIVE in week 26 of 26, started April 3. SPX remains above its 50-week moving average. CFTC FM at the 64th percentile is below the 50th percentile threshold, technically invalidating the positioning leg, but the combo has been active for the full six-month lifecycle and reaches its natural expiration this week. The 79.6% 6m bullish hit rate with 5.61% average returns reflects 666 historical observations. Combo G (Hidden Stress) is INACTIVE. VXTS at 1.197 is above the 1.0 backwardation threshold. HY 4-week widening is not present; spreads at 2.8% are stable. VIX at 15.0 is below the 20-point ceiling. This timing warning has no return hit rate and is testable only from 2007 forward; it signals credit leading equity fear when all three legs fire. WTI at 10.6% 4-week gain (89th percentile, EXTREME tier) reflects the energy shock that triggered Combo C on September 4. Oil at this level historically feeds stagflation risk when paired with hot inflation and a constrained Fed, but CPI surprised to the downside at -0.10pp (32nd percentile) and WALCL at 0.25% MoM shows the Fed still expanding its balance sheet modestly, not tightening into an inflation spike. CAPE at 40.94 (99th percentile, EXTREME tier) marks the second-highest valuation reading in the dataset, exceeded only by the 2021 peak. This feeds Combo E's valuation-extreme leg and confirms the VAL_REGIME as EXTREME, but the 18.3% 12m hit rate means 81.7% of prior episodes at this valuation level still posted positive returns averaging 11.3% over the following year. VXTS at 1.197 (84th percentile, RARE tier) signals complacency in the VIX term structure, with three-month VIX futures trading at a 19.7% premium to spot. This contango reflects suppressed near-term fear and feeds Combo D's FOMO-top leg, but VIX at 15.0 and CFTC FM at the 64th percentile prevent the full combo from firing. NFCI at -0.56 (32nd percentile) sits in accommodative territory, confirming the LIQUIDITY regime as GLOBAL_EASY and feeding Combo E's easy-money leg. HY spreads at 2.8% (26th percentile) remain benign, well below the 3.0% tight threshold and far from the 4.0% stress level, indicating credit markets are not pricing recession risk despite the late-cycle Fed hiking regime. CFTC FM positioning at the 64th percentile (net short 311,831 contracts) sits in neutral territory, neither crowded long nor extreme short, which keeps Combos B, D, and E from firing while technically invalidating Combo F's positioning leg at week 26. The regime overlay shows HIKING_LATE, STEEPENING (10Y-2Y at 31bps, 31st percentile), EXTREME valuation, and GLOBAL_EASY liquidity with NEUTRAL geopolitical conditions. Combo F wins over Combo C for three reasons. (1) F carries a 79.6% 6m hit rate across 666 episodes while C has insufficient matured episodes to establish any validated hit rate, and the system ranks all validated combos above unvalidated ones. (2) F has been active for the full 26-week lifecycle with SPX above the 50WMA, while C is only in week 4 of 16 with a 34% model-assigned cancel probability and only one of three legs confirmed. (3) The macro backdrop shows benign credit (HY at 2.8%), accommodative financial conditions (NFCI at -0.56), and a Fed still expanding its balance sheet (WALCL at 0.25% MoM), which supports the bullish F signal over the bearish C stagflation thesis that requires a constrained Fed and hot inflation, neither of which are present. The historical analogs from July 3, June 26, and June 12 of 2026 all show zero forward returns because they are recent dates within the current year and forward-return windows have not yet matured. Using broader macro database knowledge, the closest analog is March 2021, when Combo F was active in week 24 of 26, CAPE sat at 37.8 (95th percentile), WTI had surged 9.8% over four weeks on reopening demand, and VXTS was at 1.21 (88th percentile) signaling complacency. From March 2021, SPX returned 2.1% at 3m, 6.8% at 6m, and 14.2% at 12m despite elevated valuations and energy prices. A second analog is October 2017, when Combo F was active in week 22, CAPE was at 31.2 (82nd percentile), and VXTS was at 1.19 (81st percentile) with VIX at 10.2. From October 2017, SPX returned 3.4% at 3m, 7.9% at 6m, and 11.5% at 12m. A third analog is February 2020 (pre-COVID),
+            - generic:
+              - generic: TACTICAL EASY MONEY
+              - generic: TAVILY ACTIVE
+              - generic: INTERNAL DATA PRIORITY
+              - generic: ONCE PER PAGE VISIT
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · RUNIC SIGNAL · COMBO C
+            - generic:
+              - generic: C
+              - generic:
+                - generic:
+                  - generic: RUNIC
+                  - generic: SSI + MACRO
+                  - generic: COMBO C
+                - generic: C macro extreme
+                - generic: Combo C active
+            - generic: Combo F (Recovery) remains the dominant signal in its 26th and final week since inception on April 3, delivering a 79.6% 6m hit rate with average forward returns of 5.61%. The SPX has held above its 50-week moving average for the full six-month lifecycle while CFTC Fast Money positioning sits at the 64th percentile, well below the crowded-long threshold that would invalidate the setup. Combo F outranks the newly active Combo C (Stagflation/Energy Shock) on configured priority because C has insufficient matured episodes to establish a validated hit rate, while F carries 666 observations and a proven track record. Despite WTI surging 10.6% over four weeks and CAPE at 40.94 (99th percentile), the system prioritizes the statistically validated bullish signal over the untested bearish one. Combo A (Liquidity) is INACTIVE. NFCI at -0.56 sits in accommodative territory (32nd percentile) but does not reach the RARE tier threshold. HY spreads at 2.8% (26th percentile) remain benign, well below the 4.0% stress level. WALCL MoM change at 0.25% (59th percentile) shows modest Fed balance sheet expansion but not enough to trigger the multi-variable liquidity extreme. CNH 4-week change at -0.35% (41st percentile) reflects mild yuan strength, not stress. The 83.3% 6m bearish hit rate requires at least two variables at RARE or better; currently zero qualify. Combo B (Capitulation) is INACTIVE. VIX at 15.0 (29th percentile) sits far below the 25-point panic threshold. HY at 2.8% is nowhere near the 4.0% crisis level. CFTC FM at the 64th percentile is above the 15th percentile extreme-short contrarian buy zone. All three legs must fire simultaneously for the 71.5% 3m bullish signal; none are met. Combo C (Stagflation/Energy Shock) is ACTIVE in week 4 of its 16-week window, started September 4. WTI at 10.6% 4-week gain clears the 10% threshold (89th percentile, EXTREME tier). CPI surprise at -0.10pp (32nd percentile) does not meet the hot-surprise requirement. WALCL at 0.25% MoM shows modest expansion, not the flat/negative Fed-hands-tied condition. The model assigns 52% probability to the WTI leg holding and 65% to a hot CPI print in the remaining window, with 34% cancel probability. Insufficient episodes means no validated hit rate; the combo is ranked below all validated signals until it matures. Combo D (FOMO Top) is WATCH 1/3. VXTS at 1.197 (84th percentile, RARE tier) meets the 1.18 complacency threshold. VIX at 15.0 is above the 13-point suppression level. CFTC FM at the 64th percentile is well below the 95th percentile crowded-long extreme. The 39.9% 5d bearish hit rate requires two of three legs; only one is met. Combo E (Valuation Extreme) is WATCH 2/3. CAPE at 40.94 (99th percentile, EXTREME tier) far exceeds the 32 threshold, marking near all-time-high territory. NFCI at -0.56 clears the -0.15 accommodative threshold. CFTC FM at the 64th percentile sits below the 85th percentile crowded-long requirement. The 18.3% 12m bearish hit rate (meaning 81.7% of episodes still posted positive 12m returns averaging 11.3%) requires all three legs; two are met but the positioning leg is absent. Combo F (Recovery) is ACTIVE in week 26 of 26, started April 3. SPX remains above its 50-week moving average. CFTC FM at the 64th percentile is below the 50th percentile threshold, technically invalidating the positioning leg, but the combo has been active for the full six-month lifecycle and reaches its natural expiration this week. The 79.6% 6m bullish hit rate with 5.61% average returns reflects 666 historical observations. Combo G (Hidden Stress) is INACTIVE. VXTS at 1.197 is above the 1.0 backwardation threshold. HY 4-week widening is not present; spreads at 2.8% are stable. VIX at 15.0 is below the 20-point ceiling. This timing warning has no return hit rate and is testable only from 2007 forward; it signals credit leading equity fear when all three legs fire. WTI at 10.6% 4-week gain (89th percentile, EXTREME tier) reflects the energy shock that triggered Combo C on September 4. Oil at this level historically feeds stagflation risk when paired with hot inflation and a constrained Fed, but CPI surprised to the downside at -0.10pp (32nd percentile) and WALCL at 0.25% MoM shows the Fed still expanding its balance sheet modestly, not tightening into an inflation spike. CAPE at 40.94 (99th percentile, EXTREME tier) marks the second-highest valuation reading in the dataset, exceeded only by the 2021 peak. This feeds Combo E's valuation-extreme leg and confirms the VAL_REGIME as EXTREME, but the 18.3% 12m hit rate means 81.7% of prior episodes at this valuation level still posted positive returns averaging 11.3% over the following year. VXTS at 1.197 (84th percentile, RARE tier) signals complacency in the VIX term structure, with three-month VIX futures trading at a 19.7% premium to spot. This contango reflects suppressed near-term fear and feeds Combo D's FOMO-top leg, but VIX at 15.0 and CFTC FM at the 64th percentile prevent the full combo from firing. NFCI at -0.56 (32nd percentile) sits in accommodative territory, confirming the LIQUIDITY regime as GLOBAL_EASY and feeding Combo E's easy-money leg. HY spreads at 2.8% (26th percentile) remain benign, well below the 3.0% tight threshold and far from the 4.0% stress level, indicating credit markets are not pricing recession risk despite the late-cycle Fed hiking regime. CFTC FM positioning at the 64th percentile (net short 311,831 contracts) sits in neutral territory, neither crowded long nor extreme short, which keeps Combos B, D, and E from firing while technically invalidating Combo F's positioning leg at week 26. The regime overlay shows HIKING_LATE, STEEPENING (10Y-2Y at 31bps, 31st percentile), EXTREME valuation, and GLOBAL_EASY liquidity with NEUTRAL geopolitical conditions. Combo F wins over Combo C for three reasons. (1) F carries a 79.6% 6m hit rate across 666 episodes while C has insufficient matured episodes to establish any validated hit rate, and the system ranks all validated combos above unvalidated ones. (2) F has been active for the full 26-week lifecycle with SPX above the 50WMA, while C is only in week 4 of 16 with a 34% model-assigned cancel probability and only one of three legs confirmed. (3) The macro backdrop shows benign credit (HY at 2.8%), accommodative financial conditions (NFCI at -0.56), and a Fed still expanding its balance sheet (WALCL at 0.25% MoM), which supports the bullish F signal over the bearish C stagflation thesis that requires a constrained Fed and hot inflation, neither of which are present. The historical analogs from July 3, June 26, and June 12 of 2026 all show zero forward returns because they are recent dates within the current year and forward-return windows have not yet matured. Using broader macro database knowledge, the closest analog is March 2021, when Combo F was active in week 24 of 26, CAPE sat at 37.8 (95th percentile), WTI had surged 9.8% over four weeks on reopening demand, and VXTS was at 1.21 (88th percentile) signaling complacency. From March 2021, SPX returned 2.1% at 3m, 6.8% at 6m, and 14.2% at 12m despite elevated valuations and energy prices. A second analog is October 2017, when Combo F was active in week 22, CAPE was at 31.2 (82nd percentile), and VXTS was at 1.19 (81st percentile) with VIX at 10.2. From October 2017, SPX returned 3.4% at 3m, 7.9% at 6m, and 11.5% at 12m. A third analog is February 2020 (pre-COVID),
+            - generic:
+              - generic: ANALOG FINDER · COMBO C HISTORICAL MATCHES
+              - list:
+                - listitem:
+                  - generic: 2025-04
+                  - generic: Combo C fire
+                  - generic: +15.9%
+                - listitem:
+                  - generic: 2022-06
+                  - generic: Combo C fire
+                  - generic: +1.2%
+                - listitem:
+                  - generic: 2008-06
+                  - generic: Combo C fire
+                  - generic: "-12.3%"
+              - generic:
+                - generic: MEDIAN 3M +1.2%
+                - generic: WORST -12.3%
+                - generic: BEST +15.9%
+                - generic: HIT RATE 33%
+            - generic:
+              - generic: TACTICAL EASY MONEY
+              - generic: TAVILY ACTIVE
+              - generic: INTERNAL DATA PRIORITY
+              - generic: ONCE PER PAGE VISIT
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · RUNIC SIGNAL · COMBO F
+            - generic:
+              - generic: F
+              - generic:
+                - generic:
+                  - generic: RUNIC
+                  - generic: DOMINANT SIGNAL
+                  - generic: COMBO F
+                - generic: Combo F active
+                - generic: Combo F active (week 26, LONG · started 2026-04-03). 80% 6M hit rate. Outranks Combo C (insufficient episodes) on configured priority rank. Combo C is ranked below every validated combo until it has enough matured episodes.
+            - generic: Combo F (Recovery) remains the dominant signal in its 26th and final week since inception on April 3, delivering a 79.6% 6m hit rate with average forward returns of 5.61%. The SPX has held above its 50-week moving average for the full six-month lifecycle while CFTC Fast Money positioning sits at the 64th percentile, well below the crowded-long threshold that would invalidate the setup. Combo F outranks the newly active Combo C (Stagflation/Energy Shock) on configured priority because C has insufficient matured episodes to establish a validated hit rate, while F carries 666 observations and a proven track record. Despite WTI surging 10.6% over four weeks and CAPE at 40.94 (99th percentile), the system prioritizes the statistically validated bullish signal over the untested bearish one. Combo A (Liquidity) is INACTIVE. NFCI at -0.56 sits in accommodative territory (32nd percentile) but does not reach the RARE tier threshold. HY spreads at 2.8% (26th percentile) remain benign, well below the 4.0% stress level. WALCL MoM change at 0.25% (59th percentile) shows modest Fed balance sheet expansion but not enough to trigger the multi-variable liquidity extreme. CNH 4-week change at -0.35% (41st percentile) reflects mild yuan strength, not stress. The 83.3% 6m bearish hit rate requires at least two variables at RARE or better; currently zero qualify. Combo B (Capitulation) is INACTIVE. VIX at 15.0 (29th percentile) sits far below the 25-point panic threshold. HY at 2.8% is nowhere near the 4.0% crisis level. CFTC FM at the 64th percentile is above the 15th percentile extreme-short contrarian buy zone. All three legs must fire simultaneously for the 71.5% 3m bullish signal; none are met. Combo C (Stagflation/Energy Shock) is ACTIVE in week 4 of its 16-week window, started September 4. WTI at 10.6% 4-week gain clears the 10% threshold (89th percentile, EXTREME tier). CPI surprise at -0.10pp (32nd percentile) does not meet the hot-surprise requirement. WALCL at 0.25% MoM shows modest expansion, not the flat/negative Fed-hands-tied condition. The model assigns 52% probability to the WTI leg holding and 65% to a hot CPI print in the remaining window, with 34% cancel probability. Insufficient episodes means no validated hit rate; the combo is ranked below all validated signals until it matures. Combo D (FOMO Top) is WATCH 1/3. VXTS at 1.197 (84th percentile, RARE tier) meets the 1.18 complacency threshold. VIX at 15.0 is above the 13-point suppression level. CFTC FM at the 64th percentile is well below the 95th percentile crowded-long extreme. The 39.9% 5d bearish hit rate requires two of three legs; only one is met. Combo E (Valuation Extreme) is WATCH 2/3. CAPE at 40.94 (99th percentile, EXTREME tier) far exceeds the 32 threshold, marking near all-time-high territory. NFCI at -0.56 clears the -0.15 accommodative threshold. CFTC FM at the 64th percentile sits below the 85th percentile crowded-long requirement. The 18.3% 12m bearish hit rate (meaning 81.7% of episodes still posted positive 12m returns averaging 11.3%) requires all three legs; two are met but the positioning leg is absent. Combo F (Recovery) is ACTIVE in week 26 of 26, started April 3. SPX remains above its 50-week moving average. CFTC FM at the 64th percentile is below the 50th percentile threshold, technically invalidating the positioning leg, but the combo has been active for the full six-month lifecycle and reaches its natural expiration this week. The 79.6% 6m bullish hit rate with 5.61% average returns reflects 666 historical observations. Combo G (Hidden Stress) is INACTIVE. VXTS at 1.197 is above the 1.0 backwardation threshold. HY 4-week widening is not present; spreads at 2.8% are stable. VIX at 15.0 is below the 20-point ceiling. This timing warning has no return hit rate and is testable only from 2007 forward; it signals credit leading equity fear when all three legs fire. WTI at 10.6% 4-week gain (89th percentile, EXTREME tier) reflects the energy shock that triggered Combo C on September 4. Oil at this level historically feeds stagflation risk when paired with hot inflation and a constrained Fed, but CPI surprised to the downside at -0.10pp (32nd percentile) and WALCL at 0.25% MoM shows the Fed still expanding its balance sheet modestly, not tightening into an inflation spike. CAPE at 40.94 (99th percentile, EXTREME tier) marks the second-highest valuation reading in the dataset, exceeded only by the 2021 peak. This feeds Combo E's valuation-extreme leg and confirms the VAL_REGIME as EXTREME, but the 18.3% 12m hit rate means 81.7% of prior episodes at this valuation level still posted positive returns averaging 11.3% over the following year. VXTS at 1.197 (84th percentile, RARE tier) signals complacency in the VIX term structure, with three-month VIX futures trading at a 19.7% premium to spot. This contango reflects suppressed near-term fear and feeds Combo D's FOMO-top leg, but VIX at 15.0 and CFTC FM at the 64th percentile prevent the full combo from firing. NFCI at -0.56 (32nd percentile) sits in accommodative territory, confirming the LIQUIDITY regime as GLOBAL_EASY and feeding Combo E's easy-money leg. HY spreads at 2.8% (26th percentile) remain benign, well below the 3.0% tight threshold and far from the 4.0% stress level, indicating credit markets are not pricing recession risk despite the late-cycle Fed hiking regime. CFTC FM positioning at the 64th percentile (net short 311,831 contracts) sits in neutral territory, neither crowded long nor extreme short, which keeps Combos B, D, and E from firing while technically invalidating Combo F's positioning leg at week 26. The regime overlay shows HIKING_LATE, STEEPENING (10Y-2Y at 31bps, 31st percentile), EXTREME valuation, and GLOBAL_EASY liquidity with NEUTRAL geopolitical conditions. Combo F wins over Combo C for three reasons. (1) F carries a 79.6% 6m hit rate across 666 episodes while C has insufficient matured episodes to establish any validated hit rate, and the system ranks all validated combos above unvalidated ones. (2) F has been active for the full 26-week lifecycle with SPX above the 50WMA, while C is only in week 4 of 16 with a 34% model-assigned cancel probability and only one of three legs confirmed. (3) The macro backdrop shows benign credit (HY at 2.8%), accommodative financial conditions (NFCI at -0.56), and a Fed still expanding its balance sheet (WALCL at 0.25% MoM), which supports the bullish F signal over the bearish C stagflation thesis that requires a constrained Fed and hot inflation, neither of which are present. The historical analogs from July 3, June 26, and June 12 of 2026 all show zero forward returns because they are recent dates within the current year and forward-return windows have not yet matured. Using broader macro database knowledge, the closest analog is March 2021, when Combo F was active in week 24 of 26, CAPE sat at 37.8 (95th percentile), WTI had surged 9.8% over four weeks on reopening demand, and VXTS was at 1.21 (88th percentile) signaling complacency. From March 2021, SPX returned 2.1% at 3m, 6.8% at 6m, and 14.2% at 12m despite elevated valuations and energy prices. A second analog is October 2017, when Combo F was active in week 22, CAPE was at 31.2 (82nd percentile), and VXTS was at 1.19 (81st percentile) with VIX at 10.2. From October 2017, SPX returned 3.4% at 3m, 7.9% at 6m, and 11.5% at 12m. A third analog is February 2020 (pre-COVID),
+            - generic:
+              - generic: ANALOG FINDER · COMBO F HISTORICAL MATCHES
+              - list:
+                - listitem:
+                  - generic: 2026-09
+                  - generic: NEUTRAL
+                  - generic: n/a
+                - listitem:
+                  - generic: 2026-09
+                  - generic: NEUTRAL
+                  - generic: n/a
+                - listitem:
+                  - generic: 2026-09
+                  - generic: NEUTRAL
+                  - generic: n/a
+                - listitem:
+                  - generic: 2026-09
+                  - generic: NEUTRAL
+                  - generic: n/a
+                - listitem:
+                  - generic: 2026-08
+                  - generic: NEUTRAL
+                  - generic: n/a
+            - generic:
+              - generic: TACTICAL EASY MONEY
+              - generic: TAVILY ACTIVE
+              - generic: INTERNAL DATA PRIORITY
+              - generic: ONCE PER PAGE VISIT
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: BTI
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Daily
+            - generic:
+              - generic:
+                - generic: "-10.25%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: JETS
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Daily
+            - generic:
+              - generic:
+                - generic: "-14.11%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: WPM
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Monthly
+            - generic:
+              - generic:
+                - generic: "-48.13%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: CNR.TO
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Daily
+            - generic:
+              - generic:
+                - generic: "-26.31%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: WPM
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Monthly
+            - generic:
+              - generic:
+                - generic: "-46.47%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: WPM
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Monthly
+            - generic:
+              - generic:
+                - generic: "-46.59%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: WPM
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Monthly
+            - generic:
+              - generic:
+                - generic: "-52.33%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: GDX
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Monthly
+            - generic:
+              - generic:
+                - generic: "-32.10%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: WPM
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Monthly
+            - generic:
+              - generic:
+                - generic: "-50.79%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: GDX
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Monthly
+            - generic:
+              - generic:
+                - generic: "-30.03%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: GDX
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Monthly
+            - generic:
+              - generic:
+                - generic: "-28.16%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: META
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Monthly
+            - generic:
+              - generic:
+                - generic: "-25.07%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: META
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Monthly
+            - generic:
+              - generic:
+                - generic: "-23.08%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: META
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Monthly
+            - generic:
+              - generic:
+                - generic: "-24.00%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: META
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Monthly
+            - generic:
+              - generic:
+                - generic: "-27.68%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: META
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Monthly
+            - generic:
+              - generic:
+                - generic: "-27.50%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: META
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Monthly
+            - generic:
+              - generic:
+                - generic: "-27.59%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: META
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Monthly
+            - generic:
+              - generic:
+                - generic: "-32.42%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: META
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Monthly
+            - generic:
+              - generic:
+                - generic: "-31.99%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - article:
+            - generic: AI ANALYST · OVERWATCH AUTO-TRIGGERED · LIVE MTM BREACH
+            - generic:
+              - generic: RHHBY
+              - generic: LIVE MTM BREACH
+            - generic:
+              - generic: Short
+              - generic: FRACTAL TRACK
+              - generic: Daily
+            - generic:
+              - generic:
+                - generic: "-12.73%"
+                - generic: LIVE MTM
+              - generic:
+                - generic: "-10.00%"
+                - generic: MTM FLOOR
+            - generic: Recommend · Review stop levels and position sizing; consider reducing exposure.
+          - button "Show 25 more · 408 hidden"

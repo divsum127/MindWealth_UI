@@ -13,6 +13,18 @@ if str(_ROOT) not in sys.path:
 
 from src.macro_intelligence.engine.dominant import determine_dominant_combo, resolve_dominant
 
+
+import pytest  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _every_combo_can_set_the_posture(monkeypatch):
+    """These tests cover the ranking / flip logic itself. CONFIG's no_posture list (Rohit 11 Dec
+    points 18-20: C, E, A FEARFUL) is covered by tests/test_no_posture_combos.py."""
+    monkeypatch.setattr("src.macro_intelligence.engine.dominant.no_posture_set", lambda: set())
+
+
+
 FAKE_STATS: dict[str, dict] = {
     "A": {
         "show_hit_rate": True,
@@ -289,8 +301,8 @@ class TestDominantReasonDbIntegration(unittest.TestCase):
             self.skipTest("runic_output.json missing")
         data = json.loads(path.read_text())
         active = data.get("active_combos", [])
-        if not active:
-            self.skipTest("no active combos in fixture")
+        if len(active) < 2:
+            self.skipTest("needs two live combos for an outranks clause")
         _, reason, _ = resolve_dominant(active)
         self.assertNotIn("week None", reason)
         self.assertNotIn("horizon fit", reason)

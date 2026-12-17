@@ -1,0 +1,253 @@
+- generic [ref=f55e3]:
+  - generic [ref=f55e4]:
+    - generic [ref=f55e5]:
+      - link "MindWealth" [ref=f55e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f55e8]:
+          - generic [ref=f55e9]: M
+          - generic [ref=f55e12]: i
+          - generic [ref=f55e15]: "n"
+          - generic [ref=f55e18]: d
+          - generic [ref=f55e21]: W
+          - generic [ref=f55e24]: e
+          - generic [ref=f55e27]: a
+          - generic [ref=f55e30]: l
+          - generic [ref=f55e33]: t
+          - generic [ref=f55e36]: h
+      - generic [ref=f55e39]:
+        - link "DASHBOARD" [ref=f55e40] [cursor=pointer]:
+          - /url: /dashboard
+        - link "SIGNALS · 104" [ref=f55e41] [cursor=pointer]:
+          - /url: /signals
+        - link "MACRO · RUNIC" [ref=f55e42] [cursor=pointer]:
+          - /url: /macro
+        - link "SUPER SENTIMENT" [ref=f55e43] [cursor=pointer]:
+          - /url: /sentiment
+        - link "CONVICTION" [ref=f55e44] [cursor=pointer]:
+          - /url: /conviction
+        - link "PORTFOLIO" [ref=f55e45] [cursor=pointer]:
+          - /url: /portfolio
+        - link "OVERWATCH" [ref=f55e46] [cursor=pointer]:
+          - /url: /overwatch
+      - generic [ref=f55e47]:
+        - generic [ref=f55e48]: F WK26 · C WK4
+        - button "Refresh engine data" [ref=f55e50] [cursor=pointer]
+        - generic [ref=f55e52]: Sep 24, 04:00 PM EDT
+        - button "admin Signed in" [ref=f55e54] [cursor=pointer]:
+          - generic [ref=f55e55]: admin
+          - generic "Signed in" [ref=f55e56]
+    - generic [ref=f55e59]:
+      - generic [ref=f55e61]: TAC EASY MONEY
+      - generic [ref=f55e62]:
+        - generic [ref=f55e64]:
+          - text: DOMINANT
+          - generic [ref=f55e65]: F
+        - generic [ref=f55e67]:
+          - text: ACTIVE
+          - generic [ref=f55e68]: F wk26 LON · C wk4 SHO
+        - generic [ref=f55e70]:
+          - text: WATCH
+          - generic [ref=f55e71]: D 1/3 · E 2/3
+        - generic [ref=f55e73]:
+          - text: C CANCEL
+          - generic [ref=f55e74]: 0/4
+        - generic [ref=f55e76]:
+          - text: CFTC
+          - generic [ref=f55e77]: PENDING CFTC
+        - generic [ref=f55e79]:
+          - text: WTI 4W
+          - generic [ref=f55e80]: +10.6%
+    - generic [ref=f55e81]:
+      - generic [ref=f55e82]:
+        - generic [ref=f55e83]:
+          - generic [ref=f55e84]: Active Combos
+          - button "Combo C Stagflation / Energy Shock wk 4 SHORT" [ref=f55e85] [cursor=pointer]:
+            - generic [ref=f55e87]:
+              - generic [ref=f55e88]: Combo CStagflation / Energy Shock
+              - generic [ref=f55e89]: wk 4 SHORT
+          - button "Combo F Recovery / Re-entry Signal wk 26 LONG" [ref=f55e90] [cursor=pointer]:
+            - generic [ref=f55e92]:
+              - generic [ref=f55e93]: Combo FRecovery / Re-entry Signal
+              - generic [ref=f55e94]: wk 26 LONG
+        - generic [ref=f55e95]: Watch
+        - generic [ref=f55e97]: Recently Resolved
+      - main [ref=f55e99]:
+        - heading "Macro · Runic" [level=1] [ref=f55e100]
+        - generic [ref=f55e101]:
+          - generic [ref=f55e103]:
+            - button "OVERVIEW" [ref=f55e104] [cursor=pointer]
+            - button "12 VARIABLES" [ref=f55e105] [cursor=pointer]
+            - button "7 NAMED COMBOS" [ref=f55e106] [cursor=pointer]
+            - button "COMBO TRACKER" [ref=f55e107] [cursor=pointer]
+            - button "ANALOG TABLES" [ref=f55e108] [cursor=pointer]
+            - button "NIGHTLY BRIEF" [ref=f55e109] [cursor=pointer]
+          - generic "Macro analytical content, vertically scrollable" [ref=f55e110]:
+            - generic [ref=f55e111]:
+              - generic [ref=f55e112]:
+                - generic [ref=f55e113]:
+                  - generic [ref=f55e114]: "● FED CYCLE (FRED_DFF): HIKING_LATE"
+                  - generic [ref=f55e115]: "● YIELD CURVE (T10Y2Y): STEEPENING"
+                  - generic [ref=f55e116]: "● GEOPOLITICAL (Claude API): NEUTRAL"
+                  - generic [ref=f55e117]: "● VALUATION (CAPE): EXTREME"
+                  - generic [ref=f55e118]: "● LIQUIDITY (NFCI): GLOBAL_EASY"
+                - generic [ref=f55e119]: 2026-09-25
+              - generic [ref=f55e120]: TACTICAL EASY MONEY
+              - generic [ref=f55e122]:
+                - generic [ref=f55e123]:
+                  - generic [ref=f55e124]: SSI · 2026-09-25
+                  - generic [ref=f55e125]: NEUTRAL
+                - generic [ref=f55e126]:
+                  - generic [ref=f55e127]:
+                    - generic [ref=f55e128]:
+                      - generic [ref=f55e129]: Level
+                      - generic [ref=f55e130]: "0.1157"
+                    - generic [ref=f55e131]:
+                      - generic [ref=f55e132]: Size multiplier
+                      - generic [ref=f55e133]: 1.00×
+                    - generic [ref=f55e134]:
+                      - generic [ref=f55e135]: Ceiling term (cap 1.00)
+                      - generic "The equity-ceiling chain caps the SSI term at 1.00, so an SSI above 1.00 never raises the ceiling. Position sizing uses the uncapped value." [ref=f55e136]: 1.00×
+                    - generic [ref=f55e137]:
+                      - generic [ref=f55e138]: 5Y Pctile
+                      - generic [ref=f55e139]: 47.5%
+                    - generic [ref=f55e140]:
+                      - generic [ref=f55e141]: Layer 2
+                      - generic [ref=f55e142]: "L2: 2 long / 3 short of 6 - contested"
+                  - generic [ref=f55e143]:
+                    - generic [ref=f55e144]:
+                      - generic [ref=f55e145]: McClellan
+                      - generic [ref=f55e146]: "-0.97"
+                      - generic [ref=f55e147]: bearish
+                      - generic [ref=f55e148]: ✓
+                    - generic [ref=f55e149]:
+                      - generic [ref=f55e150]: NH Share
+                      - generic [ref=f55e151]: "-1.61"
+                      - generic [ref=f55e152]: bearish
+                      - generic [ref=f55e153]: ✓
+                    - generic [ref=f55e154]:
+                      - generic [ref=f55e155]: HYG/LQD
+                      - generic [ref=f55e156]: "0.76"
+                      - generic [ref=f55e157]: risk on
+                      - generic [ref=f55e158]: ✓
+                    - generic [ref=f55e159]:
+                      - generic [ref=f55e160]: Skew
+                      - generic [ref=f55e161]: "-0.37"
+                      - generic [ref=f55e162]: neutral
+                      - generic [ref=f55e163]: —
+                    - generic [ref=f55e164]:
+                      - generic [ref=f55e165]: VIX ratio
+                      - generic [ref=f55e166]: "0.81"
+                      - generic [ref=f55e167]: complacency
+                      - generic [ref=f55e168]: ✓
+                    - generic [ref=f55e169]:
+                      - generic [ref=f55e170]: "% >200DMA"
+                      - generic [ref=f55e171]: "-0.86"
+                      - generic [ref=f55e172]: bearish
+                      - generic [ref=f55e173]: ✓
+              - generic [ref=f55e174]:
+                - generic [ref=f55e175]:
+                  - generic [ref=f55e176]: Dominant Signal
+                  - generic [ref=f55e177]: COMBO F
+                  - generic [ref=f55e178]: Combo F active (week 26, LONG · started 2026-04-03). 80% 6M hit rate. Outranks Combo C (insufficient episodes) on configured priority rank. Combo C is ranked below every validated combo until it has enough matured episodes. · 79.6% hit · +5.6% avg
+                - generic [ref=f55e179]:
+                  - generic [ref=f55e180]: Combo C
+                  - generic [ref=f55e181]: SHORT
+                  - generic [ref=f55e182]: wk 4 · SHORT
+                - generic [ref=f55e183]:
+                  - generic [ref=f55e184]: Combo F Window
+                  - generic [ref=f55e185]: Wk 26
+                  - generic [ref=f55e186]: of 26 · 80% 6M hit rate
+                - generic [ref=f55e187]:
+                  - generic [ref=f55e188]: Combo E · CAPE
+                  - generic [ref=f55e189]: 40.94×
+                  - generic [ref=f55e190]: WATCH 2/3
+                - generic [ref=f55e191]:
+                  - generic [ref=f55e192]: WTI 4-Wk Δ
+                  - generic [ref=f55e193]: 10.6%
+                  - generic [ref=f55e194]: Cancel Fridays · 0/4
+              - generic [ref=f55e195]:
+                - generic [ref=f55e196]:
+                  - generic [ref=f55e197]: Active Combos
+                  - generic [ref=f55e199]:
+                    - generic [ref=f55e200]:
+                      - generic [ref=f55e201]:
+                        - generic [ref=f55e202]: Combo C · Stagflation / Energy Shock
+                        - generic [ref=f55e203]: WK 4
+                      - generic [ref=f55e204]: from 2026-09-04 · SHORT · ACTIVE
+                    - generic [ref=f55e205]:
+                      - generic [ref=f55e206]:
+                        - generic [ref=f55e207]: Combo F · Recovery / Re-entry Signal
+                        - generic [ref=f55e208]: WK 26
+                      - generic [ref=f55e209]: from 2026-04-03 · LONG · ACTIVE · 79.6% hit · +5.6% avg
+                - generic [ref=f55e210]:
+                  - generic [ref=f55e211]: Watch Combos
+                  - generic [ref=f55e213]:
+                    - generic [ref=f55e214]:
+                      - generic [ref=f55e215]:
+                        - generic [ref=f55e216]: Combo D · FOMO Top / Euphoria Tactical
+                        - generic [ref=f55e217]: WATCH · 1/3 LEGS
+                      - generic [ref=f55e218]: "Pending: CFTC, VIX"
+                    - generic [ref=f55e219]:
+                      - generic [ref=f55e220]:
+                        - generic [ref=f55e221]: Combo E · Valuation Extreme / Slow Burn Top
+                        - generic [ref=f55e222]: WATCH · 2/3 LEGS
+                      - generic [ref=f55e223]: "Pending: CFTC"
+                - generic [ref=f55e224]:
+                  - generic [ref=f55e225]: Recently Resolved
+                  - generic [ref=f55e227]: —
+              - generic [ref=f55e229]:
+                - generic [ref=f55e230]: Regime Grid
+                - generic [ref=f55e232]:
+                  - generic [ref=f55e233]: "Fed Cycle: HIKING_LATE"
+                  - generic [ref=f55e234]: "Yield Curve: STEEPENING"
+                  - generic [ref=f55e235]: "Geopolitical: NEUTRAL"
+                  - generic [ref=f55e236]: "Valuation: EXTREME CAPE 40.94x"
+                  - generic [ref=f55e237]: "Liquidity: GLOBAL_EASY"
+                  - generic [ref=f55e238]: "SSI: 1.00× (PARTIAL)"
+              - generic [ref=f55e239]:
+                - generic [ref=f55e240]: Narrative
+                - generic [ref=f55e242]: Combo F (Recovery) remains the dominant signal in its 26th and final week since inception on April 3, delivering a 79.6% 6m hit rate with average forward returns of 5.61%. The SPX has held above its 50-week moving average for the full six-month lifecycle while CFTC Fast Money positioning sits at the 64th percentile, well below the crowded-long threshold that would invalidate the setup. Combo F outranks the newly active Combo C (Stagflation/Energy Shock) on configured priority because C has insufficient matured episodes to establish a validated hit rate, while F carries 666 observations and a proven track record. Despite WTI surging 10.6% over four weeks and CAPE at 40.94 (99th percentile), the system prioritizes the statistically validated bullish signal over the untested bearish one. Combo A (Liquidity) is INACTIVE. NFCI at -0.56 sits in accommodative territory (32nd percentile) but does not reach the RARE tier threshold. HY spreads at 2.8% (26th percentile) remain benign, well below the 4.0% stress level. WALCL MoM change at 0.25% (59th percentile) shows modest Fed balance sheet expansion but not enough to trigger the multi-variable liquidity extreme. CNH 4-week change at -0.35% (41st percentile) reflects mild yuan strength, not stress. The 83.3% 6m bearish hit rate requires at least two variables at RARE or better; currently zero qualify. Combo B (Capitulation) is INACTIVE. VIX at 15.0 (29th percentile) sits far below the 25-point panic threshold. HY at 2.8% is nowhere near the 4.0% crisis level. CFTC FM at the 64th percentile is above the 15th percentile extreme-short contrarian buy zone. All three legs must fire simultaneously for the 71.5% 3m bullish signal; none are met. Combo C (Stagflation/Energy Shock) is ACTIVE in week 4 of its 16-week window, started September 4. WTI at 10.6% 4-week gain clears the 10% threshold (89th percentile, EXTREME tier). CPI surprise at -0.10pp (32nd percentile) does not meet the hot-surprise requirement. WALCL at 0.25% MoM shows modest expansion, not the flat/negative Fed-hands-tied condition. The model assigns 52% probability to the WTI leg holding and 65% to a hot CPI print in the remaining window, with 34% cancel probability. Insufficient episodes means no validated hit rate; the combo is ranked below all validated signals until it matures. Combo D (FOMO Top) is WATCH 1/3. VXTS at 1.197 (84th percentile, RARE tier) meets the 1.18 complacency threshold. VIX at 15.0 is above the 13-point suppression level. CFTC FM at the 64th percentile is well below the 95th percentile crowded-long extreme. The 39.9% 5d bearish hit rate requires two of three legs; only one is met. Combo E (Valuation Extreme) is WATCH 2/3. CAPE at 40.94 (99th percentile, EXTREME tier) far exceeds the 32 threshold, marking near all-time-high territory. NFCI at -0.56 clears the -0.15 accommodative threshold. CFTC FM at the 64th percentile sits below the 85th percentile crowded-long requirement. The 18.3% 12m bearish hit rate (meaning 81.7% of episodes still posted positive 12m returns averaging 11.3%) requires all three legs; two are met but the positioning leg is absent. Combo F (Recovery) is ACTIVE in week 26 of 26, started April 3. SPX remains above its 50-week moving average. CFTC FM at the 64th percentile is below the 50th percentile threshold, technically invalidating the positioning leg, but the combo has been active for the full six-month lifecycle and reaches its natural expiration this week. The 79.6% 6m bullish hit rate with 5.61% average returns reflects 666 historical observations. Combo G (Hidden Stress) is INACTIVE. VXTS at 1.197 is above the 1.0 backwardation threshold. HY 4-week widening is not present; spreads at 2.8% are stable. VIX at 15.0 is below the 20-point ceiling. This timing warning has no return hit rate and is testable only from 2007 forward; it signals credit leading equity fear when all three legs fire. WTI at 10.6% 4-week gain (89th percentile, EXTREME tier) reflects the energy shock that triggered Combo C on September 4. Oil at this level historically feeds stagflation risk when paired with hot inflation and a constrained Fed, but CPI surprised to the downside at -0.10pp (32nd percentile) and WALCL at 0.25% MoM shows the Fed still expanding its balance sheet modestly, not tightening into an inflation spike. CAPE at 40.94 (99th percentile, EXTREME tier) marks the second-highest valuation reading in the dataset, exceeded only by the 2021 peak. This feeds Combo E's valuation-extreme leg and confirms the VAL_REGIME as EXTREME, but the 18.3% 12m hit rate means 81.7% of prior episodes at this valuation level still posted positive returns averaging 11.3% over the following year. VXTS at 1.197 (84th percentile, RARE tier) signals complacency in the VIX term structure, with three-month VIX futures trading at a 19.7% premium to spot. This contango reflects suppressed near-term fear and feeds Combo D's FOMO-top leg, but VIX at 15.0 and CFTC FM at the 64th percentile prevent the full combo from firing. NFCI at -0.56 (32nd percentile) sits in accommodative territory, confirming the LIQUIDITY regime as GLOBAL_EASY and feeding Combo E's easy-money leg. HY spreads at 2.8% (26th percentile) remain benign, well below the 3.0% tight threshold and far from the 4.0% stress level, indicating credit markets are not pricing recession risk despite the late-cycle Fed hiking regime. CFTC FM positioning at the 64th percentile (net short 311,831 contracts) sits in neutral territory, neither crowded long nor extreme short, which keeps Combos B, D, and E from firing while technically invalidating Combo F's positioning leg at week 26. The regime overlay shows HIKING_LATE, STEEPENING (10Y-2Y at 31bps, 31st percentile), EXTREME valuation, and GLOBAL_EASY liquidity with NEUTRAL geopolitical conditions. Combo F wins over Combo C for three reasons. (1) F carries a 79.6% 6m hit rate across 666 episodes while C has insufficient matured episodes to establish any validated hit rate, and the system ranks all validated combos above unvalidated ones. (2) F has been active for the full 26-week lifecycle with SPX above the 50WMA, while C is only in week 4 of 16 with a 34% model-assigned cancel probability and only one of three legs confirmed. (3) The macro backdrop shows benign credit (HY at 2.8%), accommodative financial conditions (NFCI at -0.56), and a Fed still expanding its balance sheet (WALCL at 0.25% MoM), which supports the bullish F signal over the bearish C stagflation thesis that requires a constrained Fed and hot inflation, neither of which are present. The historical analogs from July 3, June 26, and June 12 of 2026 all show zero forward returns because they are recent dates within the current year and forward-return windows have not yet matured. Using broader macro database knowledge, the closest analog is March 2021, when Combo F was active in week 24 of 26, CAPE sat at 37.8 (95th percentile), WTI had surged 9.8% over four weeks on reopening demand, and VXTS was at 1.21 (88th percentile) signaling complacency. From March 2021, SPX returned 2.1% at 3m, 6.8% at 6m, and 14.2% at 12m despite elevated valuations and energy prices. A second analog is October 2017, when Combo F was active in week 22, CAPE was at 31.2 (82nd percentile), and VXTS was at 1.19 (81st percentile) with VIX at 10.2. From October 2017, SPX returned 3.4% at 3m, 7.9% at 6m, and 11.5% at 12m. A third analog is February 2020 (pre-COVID),
+              - generic [ref=f55e243]:
+                - generic [ref=f55e244]: System Recommendation
+                - generic [ref=f55e246]: "TACTICAL EASY MONEY — Combo F recovery window active; hold/add tactically per conviction. Combo C ACTIVE (week 4, SHORT); bearish energy-shock risk remains active alongside F. — Combo C cancel watch: WTI leg week 0/4 (not passing); model P(cancel next 4wk)=34%; WTI annualised implied volatility 54% from OVX."
+              - generic [ref=f55e247]: "CFTC status: PENDING_CFTC_CONFIRM. FM NET SHORT 311,831 contracts, 64th percentile."
+    - generic [ref=f55e250]:
+      - generic [ref=f55e251]: COMBO F · WK 26
+      - generic [ref=f55e253]: COMBO C · WK 4
+      - generic [ref=f55e255]: F
+  - generic:
+    - button "Open AI Analyst" [ref=f55e257] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f55e259]: 💬
+    - complementary "AI Analyst panel":
+      - generic:
+        - generic: 💬
+        - generic:
+          - generic: AI ANALYST
+          - generic: On-demand · signals · macro · web
+        - generic:
+          - button "Start new chat": +
+          - button "Close": ✕
+      - generic:
+        - button "CHAT"
+        - button "ALERTS (0)"
+        - button "SIGNALS"
+        - button "MACRO"
+        - button "SYSTEM"
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic: 💬
+              - generic: AI ANALYST
+              - generic: Ask about signals, macro regime, portfolio sizing, or any ticker. Deep research and web search when needed.
+              - generic:
+                - button "Summarize today's outstanding signals"
+                - button "What's the current macro regime?"
+                - button "Which functions are drifting?"
+                - button "Review AAPL open positions"
+          - generic:
+            - generic:
+              - textbox "Ask about signals, regime, portfolio..."
+              - button "Send message" [disabled]:
+                - generic: ↑
+            - generic: Enter to send · Shift+Enter for new line

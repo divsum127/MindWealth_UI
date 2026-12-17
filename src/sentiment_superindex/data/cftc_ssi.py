@@ -7,8 +7,7 @@ from typing import Any
 import pandas as pd
 
 from src.macro_intelligence.data.cftc_pull import (
-    fetch_cftc_asset_manager_net,
-    fetch_cftc_fast_money_net,
+    fetch_cftc_net_oi,
     persist_cftc_snapshot,
 )
 from src.sentiment_superindex.data.cftc_patterns import evaluate_cftc_positioning
@@ -24,9 +23,14 @@ def _rolling_percentile_rank(series: pd.Series, window: int = 156) -> pd.Series:
 
 
 def rm_fm_divergence_series(window: int = 156) -> pd.Series:
-    """Real-Money percentile minus Fast-Money percentile (May 2026 SSI spec)."""
-    fm = fetch_cftc_fast_money_net()
-    rm = fetch_cftc_asset_manager_net()
+    """Real-Money percentile minus Fast-Money percentile (May 2026 SSI spec).
+
+    Each is the 156-week (3-year) rank of net / open interest, the same measure the CFTC card and
+    Macro show (Rohit 17 Dec 3d: "On the screen's own numbers I get 28 - 96 = -68 (3-year
+    net/OI)"). It ranked raw net contracts until 2026-12-17, which gave -48.7 on 8 Dec.
+    """
+    fm = fetch_cftc_net_oi()
+    rm = fetch_cftc_net_oi(asset_manager=True)
     if fm.empty or rm.empty:
         return pd.Series(dtype=float, name="rm_fm_div")
     aligned = pd.concat({"fm": fm, "rm": rm}, axis=1).dropna().sort_index()
@@ -42,10 +46,12 @@ def cftc_layer3_snapshot(as_of: str) -> dict[str, Any]:
     if not snap:
         return {}
     ts = pd.Timestamp(as_of)
-    divergence = rm_fm_divergence_series()
-    divergence_value = (
-        float(divergence.loc[:ts].iloc[-1]) if not divergence.loc[:ts].empty else None
-    )
+    # Released reports only: the divergence used to read the latest report DATE, so the 16 Dec row
+    # carried the 14 Dec positions (due 18 Dec) while every scored input used 8 Dec.
+    from src.macro_intelligence.data.cot_release import public_as_of
+
+    public = public_as_of(rm_fm_divergence_series(), ts)
+    divergence_value = float(public.iloc[-1]) if public is not None and not public.empty else None
     out = evaluate_cftc_positioning(
         snap.fm_pctile,
         snap.rm_pctile,

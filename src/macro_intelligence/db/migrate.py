@@ -31,6 +31,32 @@ CREATE TABLE IF NOT EXISTS emission_vectors (
     PRIMARY KEY (date, var_id)
 );
 CREATE INDEX IF NOT EXISTS idx_emission_vectors_date ON emission_vectors(date);
+-- Rohit 30 Nov 2026: G1/G2 lifecycle state per day + cards (engine/g_lifecycle.py), D fire log.
+CREATE TABLE IF NOT EXISTS g_signal_daily (
+    variant TEXT NOT NULL,
+    date TEXT NOT NULL,
+    state TEXT NOT NULL,
+    fired INTEGER NOT NULL,
+    event TEXT,
+    card_start TEXT,
+    updated_at TEXT DEFAULT (datetime('now')),
+    PRIMARY KEY (variant, date)
+);
+CREATE TABLE IF NOT EXISTS g_signal_cards (
+    variant TEXT NOT NULL,
+    first_trigger_date TEXT NOT NULL,
+    last_trigger_date TEXT,
+    trigger_spx_close REAL,
+    refire_count INTEGER,
+    confirmed_date TEXT,
+    resolved_date TEXT,
+    outcome TEXT,
+    max_fall_pct REAL,
+    card_json TEXT,
+    updated_at TEXT DEFAULT (datetime('now')),
+    PRIMARY KEY (variant, first_trigger_date)
+);
+CREATE TABLE IF NOT EXISTS card_fire_log (kind TEXT NOT NULL, date TEXT NOT NULL, PRIMARY KEY (kind, date));
 """
 
 

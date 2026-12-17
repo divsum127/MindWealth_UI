@@ -1,0 +1,280 @@
+{
+  "test_id": "10_layer2_sweep",
+  "rows": [
+    {
+      "min_votes": 0,
+      "n_long_with_gate": 467,
+      "metrics": {
+        "n_events": 467,
+        "1w": {
+          "n": 467,
+          "avg": 0.3268,
+          "median": 0.6576,
+          "win_pct": 59.1,
+          "worst": -17.9666,
+          "sharpe": 0.6257
+        },
+        "2w": {
+          "n": 467,
+          "avg": 0.6172,
+          "median": 1.1534,
+          "win_pct": 60.6,
+          "worst": -23.3863,
+          "sharpe": 0.621
+        },
+        "1m": {
+          "n": 467,
+          "avg": 1.7619,
+          "median": 2.1796,
+          "win_pct": 64.88,
+          "worst": -19.2715,
+          "sharpe": 0.9904
+        },
+        "3m": {
+          "n": 467,
+          "avg": 4.006,
+          "median": 3.9001,
+          "win_pct": 64.67,
+          "worst": -16.6619,
+          "sharpe": 0.9384
+        },
+        "6m": {
+          "n": 456,
+          "avg": 5.1122,
+          "median": 3.0053,
+          "win_pct": 63.82,
+          "worst": -22.1468,
+          "sharpe": 0.609
+        },
+        "12m": {
+          "n": 454,
+          "avg": 13.4125,
+          "median": 12.3088,
+          "win_pct": 75.33,
+          "worst": -17.4848,
+          "sharpe": 0.7703
+        }
+      }
+    },
+    {
+      "min_votes": 1,
+      "n_long_with_gate": 461,
+      "metrics": {
+        "n_events": 461,
+        "1w": {
+          "n": 461,
+          "avg": 0.3234,
+          "median": 0.6576,
+          "win_pct": 59.22,
+          "worst": -17.9666,
+          "sharpe": 0.6171
+        },
+        "2w": {
+          "n": 461,
+          "avg": 0.5914,
+          "median": 1.1045,
+          "win_pct": 60.09,
+          "worst": -23.3863,
+          "sharpe": 0.592
+        },
+        "1m": {
+          "n": 461,
+          "avg": 1.7221,
+          "median": 2.053,
+          "win_pct": 64.43,
+          "worst": -19.2715,
+          "sharpe": 0.9634
+        },
+        "3m": {
+          "n": 461,
+          "avg": 4.0343,
+          "median": 3.8629,
+          "win_pct": 64.64,
+          "worst": -16.6619,
+          "sharpe": 0.9408
+        },
+        "6m": {
+          "n": 450,
+          "avg": 5.1718,
+          "median": 2.9886,
+          "win_pct": 63.78,
+          "worst": -22.1468,
+          "sharpe": 0.6138
+        },
+        "12m": {
+          "n": 448,
+          "avg": 13.6137,
+          "median": 12.3464,
+          "win_pct": 75.89,
+          "worst": -17.4848,
+          "sharpe": 0.7822
+        }
+      }
+    },
+    {
+      "min_votes": 2,
+      "n_long_with_gate": 383,
+      "metrics": {
+        "n_events": 383,
+        "1w": {
+          "n": 383,
+          "avg": 0.2924,
+          "median": 0.6535,
+          "win_pct": 57.96,
+          "worst": -17.9666,
+          "sharpe": 0.5198
+        },
+        "2w": {
+          "n": 383,
+          "avg": 0.5583,
+          "median": 1.1067,
+          "win_pct": 59.27,
+          "worst": -23.3863,
+          "sharpe": 0.5211
+        },
+        "1m": {
+          "n": 383,
+          "avg": 1.7392,
+          "median": 2.3494,
+          "win_pct": 62.14,
+          "worst": -19.2715,
+          "sharpe": 0.9074
+        },
+        "3m": {
+          "n": 383,
+          "avg": 4.7049,
+          "median": 5.2167,
+          "win_pct": 63.97,
+          "worst": -16.6619,
+          "sharpe": 1.052
+        },
+        "6m": {
+          "n": 372,
+          "avg": 6.3141,
+          "median": 4.4585,
+          "win_pct": 65.59,
+          "worst": -21.2872,
+          "sharpe": 0.7143
+        },
+        "12m": {
+          "n": 370,
+          "avg": 16.4132,
+          "median": 15.3266,
+          "win_pct": 81.89,
+          "worst": -17.4848,
+          "sharpe": 0.9428
+        }
+      }
+    },
+    {
+      "min_votes": 3,
+      "n_long_with_gate": 199,
+      "metrics": {
+        "n_events": 199,
+        "1w": {
+          "n": 199,
+          "avg": 0.2906,
+          "median": 0.857,
+          "win_pct": 59.3,
+          "worst": -17.9666,
+          "sharpe": 0.441
+        },
+        "2w": {
+          "n": 199,
+          "avg": 0.6462,
+          "median": 1.8235,
+          "win_pct": 63.32,
+          "worst": -23.3863,
+          "sharpe": 0.4884
+        },
+        "1m": {
+          "n": 199,
+          "avg": 2.7036,
+          "median": 4.506,
+          "win_pct": 68.34,
+          "worst": -19.2715,
+          "sharpe": 1.2319
+        },
+        "3m": {
+          "n": 199,
+          "avg": 5.3877,
+          "median": 5.5392,
+          "win_pct": 63.82,
+          "worst": -16.6619,
+          "sharpe": 1.0691
+        },
+        "6m": {
+          "n": 195,
+          "avg": 8.5308,
+          "median": 7.3973,
+          "win_pct": 69.23,
+          "worst": -18.6567,
+          "sharpe": 0.8956
+        },
+        "12m": {
+          "n": 193,
+          "avg": 19.6546,
+          "median": 17.9559,
+          "win_pct": 86.01,
+          "worst": -12.4765,
+          "sharpe": 1.0798
+        }
+      }
+    },
+    {
+      "min_votes": 4,
+      "n_long_with_gate": 41,
+      "metrics": {
+        "n_events": 41,
+        "1w": {
+          "n": 41,
+          "avg": -1.1154,
+          "median": -1.9576,
+          "win_pct": 41.46,
+          "worst": -17.9666,
+          "sharpe": -1.0501
+        },
+        "2w": {
+          "n": 41,
+          "avg": 0.559,
+          "median": 3.3388,
+          "win_pct": 65.85,
+          "worst": -23.3863,
+          "sharpe": 0.2711
+        },
+        "1m": {
+          "n": 41,
+          "avg": 3.6944,
+          "median": 4.9812,
+          "win_pct": 63.41,
+          "worst": -19.2715,
+          "sharpe": 1.2075
+        },
+        "3m": {
+          "n": 41,
+          "avg": 14.09,
+          "median": 16.2408,
+          "win_pct": 90.24,
+          "worst": -12.3631,
+          "sharpe": 2.7278
+        },
+        "6m": {
+          "n": 40,
+          "avg": 19.8726,
+          "median": 24.0323,
+          "win_pct": 80.0,
+          "worst": -12.5688,
+          "sharpe": 1.8569
+        },
+        "12m": {
+          "n": 40,
+          "avg": 32.583,
+          "median": 34.2141,
+          "win_pct": 92.5,
+          "worst": -7.0891,
+          "sharpe": 1.4676
+        }
+      }
+    }
+  ]
+}

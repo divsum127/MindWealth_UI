@@ -1,0 +1,337 @@
+- generic [ref=f18e3]:
+  - generic [ref=f18e4]:
+    - generic [ref=f18e5]:
+      - link "MindWealth" [ref=f18e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f18e8]:
+          - generic [ref=f18e9]: M
+          - generic [ref=f18e12]: i
+          - generic [ref=f18e15]: "n"
+          - generic [ref=f18e18]: d
+          - generic [ref=f18e21]: W
+          - generic [ref=f18e24]: e
+          - generic [ref=f18e27]: a
+          - generic [ref=f18e30]: l
+          - generic [ref=f18e33]: t
+          - generic [ref=f18e36]: h
+      - generic [ref=f18e39]:
+        - link "DASHBOARD" [ref=f18e40] [cursor=pointer]:
+          - /url: /dashboard
+        - link "SIGNALS · 104" [ref=f18e41] [cursor=pointer]:
+          - /url: /signals
+        - link "MACRO · RUNIC" [ref=f18e42] [cursor=pointer]:
+          - /url: /macro
+        - link "SUPER SENTIMENT" [ref=f18e43] [cursor=pointer]:
+          - /url: /sentiment
+        - link "CONVICTION" [ref=f18e44] [cursor=pointer]:
+          - /url: /conviction
+        - link "PORTFOLIO" [ref=f18e45] [cursor=pointer]:
+          - /url: /portfolio
+        - link "OVERWATCH" [ref=f18e46] [cursor=pointer]:
+          - /url: /overwatch
+      - generic [ref=f18e47]:
+        - generic [ref=f18e48]: CONVICTION ENGINE
+        - button "Refresh engine data" [ref=f18e50] [cursor=pointer]
+        - generic [ref=f18e52]: Sep 24, 04:00 PM EDT
+        - button "admin Signed in" [ref=f18e54] [cursor=pointer]:
+          - generic [ref=f18e55]: admin
+          - generic "Signed in" [ref=f18e56]
+    - generic [ref=f18e59]:
+      - generic [ref=f18e61]: CONVICTION ENGINE v5
+      - generic [ref=f18e63]:
+        - text: MAR
+        - generic [ref=f18e64]: +1 · CANCEL
+      - generic [ref=f18e66]:
+        - text: ZM
+        - generic [ref=f18e67]: +6 · TACTICAL
+      - generic [ref=f18e69]:
+        - text: CVS
+        - generic [ref=f18e70]: +2 · REDUCED
+      - generic [ref=f18e71]: SOURCE conviction_store live · as of 2026-09-24
+    - generic [ref=f18e73]:
+      - generic [ref=f18e74]:
+        - generic [ref=f18e75]:
+          - generic [ref=f18e76]: Views
+          - button "Signal status & depth" [ref=f18e77] [cursor=pointer]
+          - generic [ref=f18e81]:
+            - button "BQ" [ref=f18e82] [cursor=pointer]
+            - button "FS" [ref=f18e83] [cursor=pointer]
+            - button "fd" [ref=f18e84] [cursor=pointer]
+          - button "New signals Claude report" [ref=f18e85] [cursor=pointer]:
+            - generic [ref=f18e87]:
+              - generic [ref=f18e88]: New signals
+              - generic [ref=f18e89]: Claude report
+          - button "Portfolio positions held + conviction" [ref=f18e90] [cursor=pointer]:
+            - generic [ref=f18e92]:
+              - generic [ref=f18e93]: Portfolio positions
+              - generic [ref=f18e94]: held + conviction
+          - button "Contradictions quant vs conviction" [ref=f18e95] [cursor=pointer]:
+            - generic [ref=f18e97]:
+              - generic [ref=f18e98]: Contradictions
+              - generic [ref=f18e99]: quant vs conviction
+          - button "Safeguards & audit live store verification" [ref=f18e100] [cursor=pointer]:
+            - generic [ref=f18e102]:
+              - generic [ref=f18e103]: Safeguards & audit
+              - generic [ref=f18e104]: live store verification
+        - generic [ref=f18e105]:
+          - generic [ref=f18e106]: Engine Layers
+          - button "BQ Score 15 dims 7 auto + 8 manual" [ref=f18e107] [cursor=pointer]:
+            - generic [ref=f18e109]:
+              - generic [ref=f18e110]: BQ Score15 dims
+              - generic [ref=f18e111]: 7 auto + 8 manual
+          - button "Valuation Tax sector-calibrated" [ref=f18e112] [cursor=pointer]:
+            - generic [ref=f18e114]:
+              - generic [ref=f18e115]: Valuation Tax
+              - generic [ref=f18e116]: sector-calibrated
+          - button "FS Cap graduated sizing" [ref=f18e117] [cursor=pointer]:
+            - generic [ref=f18e119]:
+              - generic [ref=f18e120]: FS Cap
+              - generic [ref=f18e121]: graduated sizing
+          - button "Fundamental Direction 5-vote FD" [ref=f18e122] [cursor=pointer]:
+            - generic [ref=f18e124]:
+              - generic [ref=f18e125]: Fundamental Direction
+              - generic [ref=f18e126]: 5-vote FD
+          - button "Yield Trap 2-condition hard gate" [ref=f18e127] [cursor=pointer]:
+            - generic [ref=f18e129]:
+              - generic [ref=f18e130]: Yield Trap
+              - generic [ref=f18e131]: 2-condition hard gate
+        - generic [ref=f18e132]:
+          - generic [ref=f18e133]: Sizing Output
+          - generic [ref=f18e134]: ≥+8 → MAX 100%≥+5 → TACTICAL 75% (fd+ 85% / fd− 60%)≥+2 → REDUCED 40% (fd+ 50% / fd− 25%)<+2 → CANCEL 0%fd_direction modulates size within tier
+      - main [ref=f18e135]:
+        - heading "Conviction Detail" [level=1] [ref=f18e136]
+        - generic [ref=f18e137]:
+          - generic [ref=f18e138]:
+            - strong [ref=f18e139]: 3 yield traps active
+            - generic [ref=f18e140]: PFE, T.TO, UPS
+            - generic [ref=f18e141]: Dividend yield exceeds threshold — BUY cancelled regardless of quant signal.
+          - generic [ref=f18e142]:
+            - generic [ref=f18e143]:
+              - generic [ref=f18e144]: Conviction breakdown
+              - generic [ref=f18e145]:
+                - generic [ref=f18e147]:
+                  - generic [ref=f18e148]: MAX (≥+8)
+                  - generic [ref=f18e149]: 0 · 0%
+                - generic [ref=f18e153]:
+                  - generic [ref=f18e154]: TACTICAL (≥+5)
+                  - generic [ref=f18e155]: 2 · 25%
+                - generic [ref=f18e159]:
+                  - generic [ref=f18e160]: REDUCED (≥+2)
+                  - generic [ref=f18e161]: 1 · 13%
+                - generic [ref=f18e165]:
+                  - generic [ref=f18e166]: CANCEL (<+2)
+                  - generic [ref=f18e167]: 5 · 63%
+            - generic [ref=f18e170]:
+              - generic [ref=f18e171]: Yield traps
+              - generic [ref=f18e172]: "3"
+              - generic [ref=f18e173]: PFE, T.TO, UPS — threshold breached
+            - generic [ref=f18e174]:
+              - generic [ref=f18e175]: Avg conviction
+              - generic [ref=f18e176]: "+2.6"
+              - generic [ref=f18e177]: "range: -12 to 12"
+            - generic [ref=f18e178]:
+              - generic [ref=f18e179]: Business types · 136 equities
+              - generic [ref=f18e180]:
+                - generic [ref=f18e181]:
+                  - generic [ref=f18e182]: high_margin_hardware
+                  - generic [ref=f18e184]: "4"
+                - generic [ref=f18e185]:
+                  - generic [ref=f18e186]: compounder
+                  - generic [ref=f18e188]: "66"
+                - generic [ref=f18e189]:
+                  - generic [ref=f18e190]: saas
+                  - generic [ref=f18e192]: "10"
+                - generic [ref=f18e193]:
+                  - generic [ref=f18e194]: cyclical
+                  - generic [ref=f18e196]: "17"
+                - generic [ref=f18e197]:
+                  - generic [ref=f18e198]: bank
+                  - generic [ref=f18e200]: "9"
+                - generic [ref=f18e201]:
+                  - generic [ref=f18e202]: income
+                  - generic [ref=f18e204]: "27"
+                - generic [ref=f18e205]:
+                  - generic [ref=f18e206]: unknown
+                  - generic [ref=f18e208]: "3"
+          - generic [ref=f18e213]:
+            - generic [ref=f18e214]: Click a row for BQ · FS · FD detail
+            - table [ref=f18e216]:
+              - rowgroup [ref=f18e217]:
+                - row [ref=f18e218]:
+                  - columnheader "Ticker" [ref=f18e219]
+                  - columnheader "Dir." [ref=f18e220]
+                  - columnheader "Function" [ref=f18e221]
+                  - columnheader "Signal date" [ref=f18e222]
+                  - columnheader "Conviction" [ref=f18e223]
+                  - columnheader "Verdict" [ref=f18e224]
+                  - columnheader "Size" [ref=f18e225]
+                  - columnheader "BQ" [ref=f18e226]
+                  - columnheader "FS class" [ref=f18e227]
+                  - columnheader "fd dir." [ref=f18e228]
+                  - columnheader "Yield trap" [ref=f18e229]
+                  - columnheader "Actions" [ref=f18e230]
+              - rowgroup [ref=f18e231]:
+                - row [ref=f18e232] [cursor=pointer]:
+                  - cell "MAR" [ref=f18e233]
+                  - cell "LONG" [ref=f18e235]
+                  - cell "TRENDPULSE" [ref=f18e236]
+                  - cell "2026-09-23" [ref=f18e237]
+                  - cell "+1" [ref=f18e238]
+                  - cell "CANCEL" [ref=f18e239]
+                  - cell "0%" [ref=f18e241]
+                  - cell "6" [ref=f18e242]
+                  - cell "moderate-high" [ref=f18e243]
+                  - cell "→ sta" [ref=f18e245]
+                  - cell "—" [ref=f18e246]
+                  - cell [ref=f18e247]:
+                    - generic [ref=f18e248]:
+                      - button "Open" [ref=f18e249]
+                      - button "Open full financial-strength view for MAR" [ref=f18e250]: FS →
+                - row [ref=f18e251] [cursor=pointer]:
+                  - cell "USCI" [ref=f18e252]
+                  - cell "LONG" [ref=f18e254]
+                  - cell "FRACTAL TRACK" [ref=f18e255]
+                  - cell "2026-09-23" [ref=f18e256]
+                  - cell "N/A" [ref=f18e257]
+                  - cell "N/A (ETF)" [ref=f18e258]
+                  - cell "—" [ref=f18e260]
+                  - cell "—" [ref=f18e261]
+                  - cell "moderate" [ref=f18e262]
+                  - cell "→ sta" [ref=f18e264]
+                  - cell "—" [ref=f18e265]
+                  - cell "non-equity" [ref=f18e266]
+                - row [ref=f18e267] [cursor=pointer]:
+                  - cell "ZM" [ref=f18e268]
+                  - cell "LONG" [ref=f18e270]
+                  - cell "FRACTAL TRACK" [ref=f18e271]
+                  - cell "2026-09-23" [ref=f18e272]
+                  - cell "+6" [ref=f18e273]
+                  - cell "TACTICAL" [ref=f18e274]
+                  - cell "75%" [ref=f18e276]
+                  - cell "11" [ref=f18e277]
+                  - cell "strong" [ref=f18e278]
+                  - cell "→ sta" [ref=f18e280]
+                  - cell "—" [ref=f18e281]
+                  - cell [ref=f18e282]:
+                    - generic [ref=f18e283]:
+                      - button "Open" [ref=f18e284]
+                      - button "Open full financial-strength view for ZM" [ref=f18e285]: FS →
+                - row [ref=f18e286] [cursor=pointer]:
+                  - cell "CVS" [ref=f18e287]
+                  - cell "LONG" [ref=f18e289]
+                  - cell "DELTADRIFT" [ref=f18e290]
+                  - cell "2026-09-23" [ref=f18e291]
+                  - cell "+2" [ref=f18e292]
+                  - cell "REDUCED" [ref=f18e293]
+                  - cell "40%" [ref=f18e295]
+                  - cell "2" [ref=f18e296]
+                  - cell "strong" [ref=f18e297]
+                  - cell "→ sta" [ref=f18e299]
+                  - cell "—" [ref=f18e300]
+                  - cell [ref=f18e301]:
+                    - generic [ref=f18e302]:
+                      - button "Open" [ref=f18e303]
+                      - button "Open full financial-strength view for CVS" [ref=f18e304]: FS →
+                - row [ref=f18e305] [cursor=pointer]:
+                  - cell "CSU.TO" [ref=f18e306]
+                  - cell "LONG" [ref=f18e308]
+                  - cell "DELTADRIFT" [ref=f18e309]
+                  - cell "2026-09-23" [ref=f18e310]
+                  - cell "+5" [ref=f18e311]
+                  - cell "TACTICAL" [ref=f18e312]
+                  - cell "75%" [ref=f18e314]
+                  - cell "10" [ref=f18e315]
+                  - cell "strong" [ref=f18e316]
+                  - cell "→ sta" [ref=f18e318]
+                  - cell "—" [ref=f18e319]
+                  - cell [ref=f18e320]:
+                    - generic [ref=f18e321]:
+                      - button "Open" [ref=f18e322]
+                      - button "Open full financial-strength view for CSU.TO" [ref=f18e323]: FS →
+                - row [ref=f18e324] [cursor=pointer]:
+                  - cell "CSCO" [ref=f18e325]
+                  - cell "SHORT" [ref=f18e327]
+                  - cell "FRACTAL TRACK" [ref=f18e328]
+                  - cell "2026-09-23" [ref=f18e329]
+                  - cell "0" [ref=f18e330]
+                  - cell "CANCEL" [ref=f18e331]
+                  - cell "0%" [ref=f18e333]
+                  - cell "5" [ref=f18e334]
+                  - cell "moderate" [ref=f18e335]
+                  - cell "→ sta" [ref=f18e337]
+                  - cell "—" [ref=f18e338]
+                  - cell [ref=f18e339]:
+                    - generic [ref=f18e340]:
+                      - button "Open" [ref=f18e341]
+                      - button "Open full financial-strength view for CSCO" [ref=f18e342]: FS →
+                - row [ref=f18e343] [cursor=pointer]:
+                  - cell "C6L.SI" [ref=f18e344]
+                  - cell "SHORT" [ref=f18e346]
+                  - cell "FRACTAL TRACK" [ref=f18e347]
+                  - cell "2026-09-23" [ref=f18e348]
+                  - cell "0" [ref=f18e349]
+                  - cell "CANCEL" [ref=f18e350]
+                  - cell "0%" [ref=f18e352]
+                  - cell "0" [ref=f18e353]
+                  - cell "moderate-high" [ref=f18e354]
+                  - cell "→ sta" [ref=f18e356]
+                  - cell "—" [ref=f18e357]
+                  - cell [ref=f18e358]:
+                    - generic [ref=f18e359]:
+                      - button "Open" [ref=f18e360]
+                      - button "Open full financial-strength view for C6L.SI" [ref=f18e361]: FS →
+                - row [ref=f18e362] [cursor=pointer]:
+                  - cell "CNU.NZ" [ref=f18e363]
+                  - cell "SHORT" [ref=f18e365]
+                  - cell "FRACTAL TRACK" [ref=f18e366]
+                  - cell "2026-09-23" [ref=f18e367]
+                  - cell "-5" [ref=f18e368]
+                  - cell "CANCEL" [ref=f18e369]
+                  - cell "0%" [ref=f18e371]
+                  - cell "0" [ref=f18e372]
+                  - cell "moderate-high" [ref=f18e373]
+                  - cell "→ sta" [ref=f18e375]
+                  - cell "—" [ref=f18e376]
+                  - cell [ref=f18e377]:
+                    - generic [ref=f18e378]:
+                      - button "Open" [ref=f18e379]
+                      - button "Open full financial-strength view for CNU.NZ" [ref=f18e380]: FS →
+    - generic [ref=f18e381]:
+      - generic [ref=f18e382]: YIELD TRAP · PFE, T.TO, UPS
+      - generic [ref=f18e384]: AVG CONVICTION · +2.6
+  - generic:
+    - button "Open AI Analyst" [ref=f18e386] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f18e388]: 💬
+    - complementary "AI Analyst panel":
+      - generic:
+        - generic: 💬
+        - generic:
+          - generic: AI ANALYST
+          - generic: On-demand · signals · macro · web
+        - generic:
+          - button "Start new chat": +
+          - button "Close": ✕
+      - generic:
+        - button "CHAT"
+        - button "ALERTS (0)"
+        - button "SIGNALS"
+        - button "MACRO"
+        - button "SYSTEM"
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic: 💬
+              - generic: AI ANALYST
+              - generic: Ask about signals, macro regime, portfolio sizing, or any ticker. Deep research and web search when needed.
+              - generic:
+                - button "Summarize today's outstanding signals"
+                - button "What's the current macro regime?"
+                - button "Which functions are drifting?"
+                - button "Review AAPL open positions"
+          - generic:
+            - generic:
+              - textbox "Ask about signals, regime, portfolio..."
+              - button "Send message" [disabled]:
+                - generic: ↑
+            - generic: Enter to send · Shift+Enter for new line

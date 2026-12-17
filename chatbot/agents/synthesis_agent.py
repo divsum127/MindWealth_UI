@@ -31,6 +31,20 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+
+def _data_as_of() -> Optional[str]:
+    """Last trading close held by the current data (YYYY-MM-DD), or None.
+
+    Not the fetch-run date: a Sunday run holds Friday's close.
+    """
+    try:
+        from chatbot.data_as_of import last_close_date
+
+        return last_close_date()
+    except Exception:  # noqa: BLE001 - header is advisory
+        return None
+
+
 logger = logging.getLogger(__name__)
 
 # Maximum characters of formatted web context to inject (keeps prompt bounded)
@@ -197,6 +211,7 @@ class SynthesisAgent:
                 pass
 
         lines.append(f"Fetched at: {now_iso} | Total rows: {total_rows}")
+        lines.append(f"=== DATA AS-OF === MindWealth prices and signals as of last close: {_data_as_of() or 'unknown'}")
         lines.append(
             "For **current MTM % and holding period**, treat the exported columns "
             "**\"Current Mark to Market and Holding Period\"** and "

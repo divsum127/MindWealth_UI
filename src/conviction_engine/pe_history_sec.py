@@ -68,6 +68,9 @@ DEFAULT_USER_AGENT = "MindWealth-ConvictionEngine/1.0 (contact: research@mindwea
 
 SEC_CACHE_DIR = CONVICTION_STORE_DIR / "pe_history_cache"
 SEC_CACHE_MAX_AGE_DAYS = 80  # ~quarterly refresh cadence, matches pe_history_fmp.py
+# Bumped when the bundle's meaning changes, so an older cached bundle is refetched rather
+# than reused. 2: EPS split-adjusted and dated by filing date (Rohit 14 Dec 2026, NVDA).
+SEC_BUNDLE_SCHEMA = 2
 SEC_TICKER_MAP_MAX_AGE_DAYS = 30  # SEC's bulk ticker->CIK file changes slowly
 
 # Diluted preferred (matches conventional trailing-P/E convention); fall back to basic
@@ -227,16 +230,17 @@ def _duration_days(fact: dict[str, Any]) -> int | None:
     return (end - start).days
 
 
-def _plug_quarterly_series(facts: list[dict[str, Any]]) -> dict[str, float]:
+def _plug_quarterly_series(facts: list[dict[str, Any]], *, with_filed: bool = False) -> dict[str, Any]:
     """Classify facts into discrete quarters (~80-100 day spans, direct from 10-Qs) and
     annual totals (~340-380 day spans, from 10-Ks), then reconstruct each fiscal year's
     Q4 as ``FY - (Q1+Q2+Q3)`` when exactly 3 quarters are found inside that FY's span.
     Years where fewer than 3 quarters are found are left with a gap (no Q4 plugged) —
-    safe: ``compute_pe_history``'s rolling-4-quarter TTM simply produces fewer usable
-    points for that stretch rather than a corrupted value. Returns {end_date: eps}.
+    safe: ``compute_pe_history``'s rolling-4-quarter TTM drops windows that span a gap.
+    Returns {end_date: eps}, or {end_date: (eps, filed)} with ``with_filed``; a plugged
+    Q4 carries the 10-K's filing date, since that is when it became knowable.
     """
-    quarters: list[tuple[str, float]] = []
-    annuals: list[tuple[str, str, float]] = []
+    quarters: list[tuple[str, float, str]] = []
+    annuals: list[tuple[str, str, float, str]] = []
     for fact in facts:
         days = _duration_days(fact)
         val = fact.get("val")
@@ -248,14 +252,15 @@ def _plug_quarterly_series(facts: list[dict[str, Any]]) -> dict[str, float]:
             val_f = float(val)
         except (TypeError, ValueError):
             continue
+        filed = str(fact.get("filed") or "")
         if _QUARTER_DAYS_RANGE[0] <= days <= _QUARTER_DAYS_RANGE[1]:
-            quarters.append((end, val_f))
+            quarters.append((end, val_f, filed))
         elif _ANNUAL_DAYS_RANGE[0] <= days <= _ANNUAL_DAYS_RANGE[1]:
-            annuals.append((start, end, val_f))
+            annuals.append((start, end, val_f, filed))
 
-    result: dict[str, float] = dict(quarters)
+    result: dict[str, Any] = {q_end: (q_val, q_filed) for q_end, q_val, q_filed in quarters}
 
-    for fy_start, fy_end, annual_val in annuals:
+    for fy_start, fy_end, annual_val, annual_filed in annuals:
         try:
             start_d = date.fromisoformat(fy_start)
             end_d = date.fromisoformat(fy_end)
@@ -263,19 +268,62 @@ def _plug_quarterly_series(facts: list[dict[str, Any]]) -> dict[str, float]:
             continue
         contained = [
             (qend, qval)
-            for qend, qval in quarters
+            for qend, qval, _ in quarters
             if qend != fy_end and start_d <= date.fromisoformat(qend) <= end_d
         ]
         if len(contained) == 3:
             q4_val = annual_val - sum(v for _, v in contained)
-            result[fy_end] = q4_val
+            result[fy_end] = (q4_val, annual_filed)
         # else: <3 found -> can't reliably plug Q4, leave a gap for this FY;
         #       4 found -> already fully tiled by discrete quarters, nothing to add.
 
-    return result
+    if with_filed:
+        return result
+    return {end: val for end, (val, _) in result.items()}
 
 
-def build_quarterly_eps_series(facts: list[dict[str, Any]], *, valid_forms: set[str] | None = None) -> pd.Series:
+# A fact first filed long after its period is a comparative restated in a later report
+# (2007 quarters first appear in 2009's XBRL). Its "known" date is then the usual filing
+# lag after the period, not the later filing.
+_MAX_FILING_LAG_DAYS = 120
+_DEFAULT_FILING_LAG_DAYS = 45
+
+
+def _adjust_for_splits(facts: list[dict[str, Any]], splits: pd.Series | None) -> list[dict[str, Any]]:
+    """Each fact's value on today's share basis: divided by the splits after its filing."""
+    if splits is None or len(splits) == 0:
+        return facts
+    from .pe_history_core import split_factor_after
+
+    adjusted = []
+    for fact in facts:
+        factor = split_factor_after(splits, fact.get("filed") or fact.get("end"))
+        adjusted.append({**fact, "val": float(fact["val"]) / factor} if factor != 1.0 else fact)
+    return adjusted
+
+
+def known_dates_for(quarter_map: dict[str, tuple[float, str]]) -> dict[str, pd.Timestamp]:
+    """{quarter_end: date its EPS became public} from the first filing that carried it."""
+    known: dict[str, pd.Timestamp] = {}
+    for end, (_, filed) in quarter_map.items():
+        end_ts = pd.Timestamp(end)
+        try:
+            filed_ts = pd.Timestamp(filed) if filed else None
+        except (TypeError, ValueError):
+            filed_ts = None
+        if filed_ts is None or not (pd.Timedelta(0) <= filed_ts - end_ts <= pd.Timedelta(days=_MAX_FILING_LAG_DAYS)):
+            filed_ts = end_ts + pd.Timedelta(days=_DEFAULT_FILING_LAG_DAYS)
+        known[end] = filed_ts
+    return known
+
+
+def build_quarterly_eps_series(
+    facts: list[dict[str, Any]],
+    *,
+    valid_forms: set[str] | None = None,
+    splits: pd.Series | None = None,
+    known_dates: dict[str, pd.Timestamp] | None = None,
+) -> pd.Series:
     """SEC XBRL facts (one company-concept's ``units[currency + '/shares']`` array) -> a
     quarterly EPS ``pd.Series`` indexed by quarter-end date, ready for
     ``compute_pe_history()``. Empty series when nothing usable is found.
@@ -289,16 +337,22 @@ def build_quarterly_eps_series(facts: list[dict[str, Any]], *, valid_forms: set[
         for f in facts
         if isinstance(f, dict) and str(f.get("form") or "").upper() in forms and f.get("val") is not None
     ]
-    deduped = _dedupe_first_filed(filtered)
-    quarter_map = _plug_quarterly_series(deduped)
+    # Split-adjust before the Q4 plug: FY minus Q1-Q3 is only valid when all four
+    # figures sit on one share basis, and a split between a 10-Q and the 10-K breaks it.
+    deduped = _adjust_for_splits(_dedupe_first_filed(filtered), splits)
+    quarter_map = _plug_quarterly_series(deduped, with_filed=True)
     if not quarter_map:
         return pd.Series(dtype=float)
+    if known_dates is not None:
+        known_dates.update(known_dates_for(quarter_map))
     dates = [pd.Timestamp(d) for d in quarter_map]
-    values = list(quarter_map.values())
+    values = [v for v, _ in quarter_map.values()]
     return pd.Series(values, index=pd.DatetimeIndex(dates)).sort_index()
 
 
-def _build_annual_only_eps_series(facts: list[dict[str, Any]], *, valid_forms: set[str]) -> pd.Series:
+def _build_annual_only_eps_series(
+    facts: list[dict[str, Any]], *, valid_forms: set[str], splits: pd.Series | None = None
+) -> pd.Series:
     """For filers with **no** quarter-duration facts at all (e.g. CNQ's IFRS EPS concept
     only ever carries annual 40-F totals, never a 6-K interim update) — build a plain
     annual series directly, skipping the Q4-plug machinery entirely since there are no
@@ -311,7 +365,7 @@ def _build_annual_only_eps_series(facts: list[dict[str, Any]], *, valid_forms: s
         for f in facts
         if isinstance(f, dict) and str(f.get("form") or "").upper() in valid_forms and f.get("val") is not None
     ]
-    deduped = _dedupe_first_filed(filtered)
+    deduped = _adjust_for_splits(_dedupe_first_filed(filtered), splits)
     annual_map: dict[str, float] = {}
     for fact in deduped:
         days = _duration_days(fact)
@@ -369,7 +423,7 @@ def _load_bundle_cache(ticker: str, cache_dir: Path) -> dict[str, Any] | None:
     if not isinstance(fetched_at, (int, float)):
         return None
     age_days = (time.time() - fetched_at) / 86400.0
-    if age_days > SEC_CACHE_MAX_AGE_DAYS:
+    if age_days > SEC_CACHE_MAX_AGE_DAYS or payload.get("schema") != SEC_BUNDLE_SCHEMA:
         return None
     bundle = payload.get("bundle")
     if not isinstance(bundle, dict) or not bundle.get("values"):
@@ -381,7 +435,7 @@ def _save_bundle_cache(ticker: str, bundle: dict[str, Any], cache_dir: Path) -> 
     try:
         cache_dir.mkdir(parents=True, exist_ok=True)
         _bundle_cache_path(ticker, cache_dir).write_text(
-            json.dumps({"fetched_at": time.time(), "bundle": bundle})
+            json.dumps({"fetched_at": time.time(), "schema": SEC_BUNDLE_SCHEMA, "bundle": bundle})
         )
     except Exception:
         logger.debug("pe_history_sec: failed to write cache for %s", ticker, exc_info=True)
@@ -393,6 +447,7 @@ def fetch_pe_history_sec(
     *,
     cache_dir: Path | None = None,
     cik: str | None = None,
+    splits: pd.Series | None = None,
 ) -> dict[str, Any] | None:
     """Fetch + reconstruct quarterly EPS from SEC EDGAR XBRL for a US ticker, then run
     it through the shared ``compute_pe_history()`` (same TTM/monthly-sampling logic as
@@ -413,7 +468,7 @@ def fetch_pe_history_sec(
         return None
 
     if ticker.upper() in FOREIGN_PRIVATE_ISSUER_ALIASES:
-        return _fetch_foreign_private_issuer(ticker, price_series, cache_dir=cache_dir, cik=cik)
+        return _fetch_foreign_private_issuer(ticker, price_series, cache_dir=cache_dir, cik=cik, splits=splits)
 
     if not is_us_ticker(ticker):
         return None
@@ -435,18 +490,21 @@ def fetch_pe_history_sec(
     if not facts:
         return None
 
-    quarterly_eps = build_quarterly_eps_series(facts)
+    known: dict[str, pd.Timestamp] = {}
+    quarterly_eps = build_quarterly_eps_series(facts, splits=splits, known_dates=known)
     if quarterly_eps.empty:
         return None
 
-    bundle = compute_pe_history(price_series, quarterly_eps)
+    bundle = compute_pe_history(price_series, quarterly_eps, known)
     if not bundle.get("values"):
         return None
 
     bundle["meta"]["source"] = "sec_edgar"
+    bundle["meta"]["split_adjusted"] = splits is not None
+    bundle["meta"]["eps_dated_by"] = "filing_date"
 
     if bundle["meta"].get("insufficient_20y"):
-        extended = _try_legacy_extension(ticker, resolved_cik, price_series, quarterly_eps, bundle)
+        extended = _try_legacy_extension(ticker, resolved_cik, price_series, quarterly_eps, bundle, known, splits)
         if extended is not None:
             bundle = extended
 
@@ -460,6 +518,7 @@ def _fetch_foreign_private_issuer(
     *,
     cache_dir: Path | None = None,
     cik: str | None = None,
+    splits: pd.Series | None = None,
 ) -> dict[str, Any] | None:
     """Handles the ``FOREIGN_PRIVATE_ISSUER_ALIASES`` allowlist path — resolves the CIK
     under the *aliased* SEC-registered ticker (e.g. ``"TD"`` for ``"TD.TO"``), fetches
@@ -489,20 +548,22 @@ def _fetch_foreign_private_issuer(
         return None
 
     if annual_only:
-        annual_eps = _build_annual_only_eps_series(facts, valid_forms=_FPI_VALID_FORMS)
+        annual_eps = _build_annual_only_eps_series(facts, valid_forms=_FPI_VALID_FORMS, splits=splits)
         if annual_eps.empty:
             return None
         bundle = compute_pe_history_with_legacy_annual(price_series, pd.Series(dtype=float), annual_eps)
     else:
-        quarterly_eps = build_quarterly_eps_series(facts, valid_forms=_FPI_VALID_FORMS)
+        known: dict[str, pd.Timestamp] = {}
+        quarterly_eps = build_quarterly_eps_series(facts, valid_forms=_FPI_VALID_FORMS, splits=splits, known_dates=known)
         if quarterly_eps.empty:
             return None
-        bundle = compute_pe_history(price_series, quarterly_eps)
+        bundle = compute_pe_history(price_series, quarterly_eps, known)
 
     if not bundle.get("values"):
         return None
 
     bundle["meta"]["source"] = "sec_edgar_40f"
+    bundle["meta"]["split_adjusted"] = splits is not None
     _save_bundle_cache(ticker, bundle, resolved_cache_dir)
     return bundle
 
@@ -513,6 +574,8 @@ def _try_legacy_extension(
     price_series: pd.Series,
     quarterly_eps: pd.Series,
     xbrl_bundle: dict[str, Any],
+    known_dates: dict[str, pd.Timestamp] | None = None,
+    splits: pd.Series | None = None,
 ) -> dict[str, Any] | None:
     """Only reached when the XBRL-only bundle is still ``insufficient_20y`` — attempts
     the pre-2009 EX-27 / Selected-Financial-Data extension (``pe_history_sec_legacy.py``).
@@ -523,13 +586,15 @@ def _try_legacy_extension(
     try:
         from .pe_history_sec_legacy import fetch_legacy_annual_eps
 
-        legacy_eps = fetch_legacy_annual_eps(ticker, cik, quarterly_eps.index.min())
+        legacy_eps = fetch_legacy_annual_eps(ticker, cik, quarterly_eps.index.min(), splits=splits)
         if legacy_eps.empty:
             return None
-        extended = compute_pe_history_with_legacy_annual(price_series, quarterly_eps, legacy_eps)
+        extended = compute_pe_history_with_legacy_annual(price_series, quarterly_eps, legacy_eps, known_dates)
         if not extended.get("values") or extended["meta"]["point_count"] <= xbrl_bundle["meta"]["point_count"]:
             return None
         extended["meta"]["source"] = "sec_edgar+legacy"
+        extended["meta"]["split_adjusted"] = splits is not None
+        extended["meta"]["eps_dated_by"] = "filing_date"
         return extended
     except Exception:
         logger.debug("pe_history_sec: legacy extension failed for %s", ticker, exc_info=True)

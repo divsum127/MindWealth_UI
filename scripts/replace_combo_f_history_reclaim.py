@@ -40,6 +40,9 @@ RULE_TAG = "reclaim_v2_2026-10-25"
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--add-missing", nargs=2, metavar=("START", "END"),
+                    help="only insert rule rows missing between two dates; delete nothing (Rohit 11 Dec "
+                         "point 10: the 17 Jul 2009 episode, a backfill gap)")
     args = ap.parse_args()
     con = sqlite3.connect(DB)
     con.row_factory = sqlite3.Row
@@ -56,6 +59,11 @@ def main() -> None:
     old = con.execute("SELECT COUNT(*) n, MIN(date) a, MAX(date) b FROM combo_fires WHERE runic_combo='F'").fetchone()
     print(f"stored F rows: {old['n']} ({old['a']} -> {old['b']})")
     print(f"reclaim-rule F rows: {len(rows)} in {len(starts)} episodes: {[s.date().isoformat() for s in starts]}")
+    if args.add_missing:
+        a, b = args.add_missing
+        have = {x[0] for x in con.execute("SELECT date FROM combo_fires WHERE runic_combo='F'")}
+        rows = [x for x in rows if a <= x["date"].strftime("%Y-%m-%d") <= b and x["date"].strftime("%Y-%m-%d") not in have]
+        print("rows to add:", [(x["date"].date().isoformat(), x["week"]) for x in rows])
     if not args.apply:
         print("DRY RUN - nothing written.")
         return
@@ -68,9 +76,11 @@ def main() -> None:
     spx = fetch_yahoo_close("^GSPC", "1990-01-01")
     sessions = _nyse_sessions()
     with con:
-        ids = [r[0] for r in con.execute("SELECT combo_id FROM combo_fires WHERE runic_combo='F'")]
-        con.executemany("DELETE FROM forward_returns WHERE combo_id=?", [(i,) for i in ids])
-        con.execute("DELETE FROM combo_fires WHERE runic_combo='F'")
+        ids = []
+        if not args.add_missing:
+            ids = [r[0] for r in con.execute("SELECT combo_id FROM combo_fires WHERE runic_combo='F'")]
+            con.executemany("DELETE FROM forward_returns WHERE combo_id=?", [(i,) for i in ids])
+            con.execute("DELETE FROM combo_fires WHERE runic_combo='F'")
         for r in rows:
             d = r["date"].strftime("%Y-%m-%d")
             try:

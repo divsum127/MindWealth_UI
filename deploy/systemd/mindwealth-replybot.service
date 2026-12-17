@@ -1,0 +1,25 @@
+# Private reply-status bot (Socket Mode, user token, no port). Install:
+#   sudo cp deploy/systemd/mindwealth-replybot.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now mindwealth-replybot
+# Run exactly ONE instance per Slack app: two Socket Mode connections split events.
+# DEV-ONLY: paths point at the git clone; switch to /home/ubuntu/uiv2/prod/MindWealth_UI at prod cutover.
+[Unit]
+Description=MindWealth private reply-status bot (user token, Socket Mode)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/uiv2/git/MindWealth_UI
+EnvironmentFile=-/home/ubuntu/uiv2/git/MindWealth_UI/.env
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/home/ubuntu/uiv2/git/MindWealth_UI/slackbot/.venv/bin/python -m slackbot.replies.run
+Restart=always
+RestartSec=5
+StartLimitIntervalSec=0
+Environment="REPLY_REGISTRY_DB=/home/ubuntu/.mw-replies/registry.db"
+
+[Install]
+WantedBy=multi-user.target

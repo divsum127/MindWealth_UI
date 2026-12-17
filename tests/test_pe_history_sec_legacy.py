@@ -307,9 +307,11 @@ class TestFetchLegacyAnnualEps:
                 series = fetch_legacy_annual_eps(
                     "MSFT", "0000789019", pd.Timestamp("2007-06-30"), cache_dir=Path(tmp)
                 )
-        assert series[pd.Timestamp("1997-06-30")] == 2.63
-        assert series[pd.Timestamp("2002-06-30")] == 1.41
-        assert series[pd.Timestamp("1998-06-30")] == 0.84  # from the bridge table
+        # Indexed by the date each figure became public: its own 10-K's filing date,
+        # or year end + 75 days for an older year only seen in a later bridge table.
+        assert series[pd.Timestamp("1997-09-29")] == 2.63
+        assert series[pd.Timestamp("2002-09-06")] == 1.41
+        assert series[pd.Timestamp("1998-09-13")] == 0.84  # from the bridge table
         assert series.index.max() < pd.Timestamp("2007-06-30")
 
     def test_respects_existing_earliest_date_cutoff(self):
@@ -398,8 +400,46 @@ class TestFetchLegacyAnnualEps:
                 series = fetch_legacy_annual_eps(
                     "MSFT", "0000789019", pd.Timestamp("2007-06-30"), cache_dir=Path(tmp)
                 )
-        assert series[pd.Timestamp("1997-06-30")] == 2.63
-        assert pd.Timestamp("1996-06-30") not in series.index
+        assert series[pd.Timestamp("1997-09-29")] == 2.63
+        assert len(series) == 1
+
+
+class TestNewestFirstTablesAndSplits:
+    """Rohit 14 Dec 2026: NVDA's P/E percentile read 93rd at a P/E of 16. Its legacy EPS
+    was read backwards (Item 6 lists the newest year first) and never split-adjusted."""
+
+    _NVDA_STYLE = (
+        "SELECTED FINANCIAL DATA Year Ended Jan 27, 2008 Jan 28, 2007 Jan 29, 2006 "
+        "Jan 30, 2005 Jan 25, 2004 Revenue $4,098 $3,069 $2,376 $2,010 $1,823 "
+        "Diluted net income per share $1.31 $0.76 $0.55 $0.17 $0.09"
+    )
+
+    def test_newest_first_table_is_not_reversed(self):
+        result = parse_selected_financial_data(self._NVDA_STYLE, date(2008, 1, 27))
+        assert result[date(2008, 1, 27)] == 1.31
+        assert result[date(2004, 1, 27)] == 0.09
+
+    def test_table_without_readable_year_header_is_skipped(self):
+        text = "SELECTED FINANCIAL DATA Revenue $1 $2 Diluted earnings per share 1.31 0.76 0.55"
+        assert parse_selected_financial_data(text, date(2008, 1, 27)) == {}
+
+    def test_points_are_divided_by_later_splits(self):
+        filings = [{"form": "10-K", "reportDate": "1997-06-30", "filingDate": "1997-09-29", "accessionNumber": "ACC-1997"}]
+        texts = {"ACC-1997": f"<TYPE>EX-27\n<SEQUENCE>2\n<TEXT>{_EX27_ARTICLE5}</TEXT>\n"}
+        splits = pd.Series([2.0, 1.5, 4.0], index=pd.DatetimeIndex(["1996-01-01", "1998-02-01", "2004-05-01"]))
+        with tempfile.TemporaryDirectory() as tmp:
+            with (
+                mock.patch("src.conviction_engine.pe_history_sec_legacy._list_all_10k_filings", return_value=filings),
+                mock.patch(
+                    "src.conviction_engine.pe_history_sec_legacy._fetch_submission_text",
+                    side_effect=lambda cik, acc: texts.get(acc),
+                ),
+            ):
+                series = fetch_legacy_annual_eps(
+                    "MSFT", "0000789019", pd.Timestamp("2007-06-30"), cache_dir=Path(tmp), splits=splits
+                )
+        # The 1996 split predates the filing and is already in the figure; 1.5 x 4 = 6 is not.
+        assert round(series[pd.Timestamp("1997-09-29")], 4) == round(2.63 / 6.0, 4)
 
 
 if __name__ == "__main__":

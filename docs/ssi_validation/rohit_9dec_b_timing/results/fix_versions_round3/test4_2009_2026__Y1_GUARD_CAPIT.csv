@@ -1,0 +1,13 @@
+first_fire,fire_days,guard,trend_down,entries,label,up3,r3,r12,dd3,invested,avg_vs_first
+2010-05-07,6,False,False,2010-05-07x1.00,LATE,True,1.0,20.6,-7.9,1.0,0.0
+2011-08-08,18,False,False,2011-08-08x1.00,TIMELY,True,11.9,25.2,-1.8,1.0,0.0
+2015-08-21,6,False,False,2015-08-21x1.00,EARLY,True,5.6,10.7,-5.2,1.0,0.0
+2016-02-11,1,True,True,,SKIPPED,,,,,,
+2018-12-20,6,False,False,2018-12-20x1.00,TIMELY,True,13.4,30.6,-4.7,1.0,0.0
+2020-02-27,82,False,False,2020-02-27x1.00,TOO EARLY,True,1.7,27.9,-24.9,1.0,0.0
+2020-09-03,21,False,False,2020-09-03x1.00,LATE,True,6.1,31.3,-6.3,1.0,0.0
+2022-03-07,6,False,False,2022-03-07x1.00,WRONG,False,-1.9,-5.0,-7.1,1.0,0.0
+2022-05-02,23,False,False,2022-05-02x1.00,WRONG,False,-1.5,-1.6,-11.8,1.0,0.0
+2022-09-23,21,True,True,,SKIPPED,,,,,,
+2025-04-03,12,False,False,2025-04-03x1.00,EARLY,True,15.4,22.6,-7.7,1.0,0.0
+2026-11-05,4,False,False,2026-11-05x1.00,not matured,,,,,,

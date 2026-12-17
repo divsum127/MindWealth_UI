@@ -15,6 +15,12 @@ from src.macro_intelligence.output.email_delivery import (
 from src.macro_intelligence.claude.nightly_briefing import _completed_briefing
 
 
+@pytest.fixture(autouse=True)
+def _smtp_is_mocked_here(monkeypatch):
+    """tests/conftest.py blocks real email; these tests replace smtplib themselves."""
+    monkeypatch.delenv("MINDWEALTH_SKIP_EMAIL", raising=False)
+
+
 def _artifacts(tmp_path: Path) -> tuple[Path, Path]:
     html_path = tmp_path / "runic_briefing_2026-10-07.html"
     pdf_path = tmp_path / "runic_briefing_2026-10-07.pdf"

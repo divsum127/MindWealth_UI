@@ -174,6 +174,10 @@ def _find_date_column(df: pd.DataFrame) -> Optional[str]:
     for col in df.columns:
         if col.lower() == "date":
             return col
+    # Most cache/US exports are written with the date as an unnamed index column
+    # (header ",Close,High,..."), which pandas reads as "Unnamed: 0".
+    if len(df.columns) and str(df.columns[0]).startswith("Unnamed"):
+        return df.columns[0]
     return None
 
 

@@ -1,0 +1,117 @@
+{
+ "live_with_cftc_2009-06": {
+  "episodes": 4,
+  "t1_matured": 4,
+  "t1_timely": 3,
+  "t1_rate": 0.75,
+  "t1_base": 0.141,
+  "t1_labels": {
+   "TIMELY": 3,
+   "LATE": 1
+  },
+  "g3_up": 4,
+  "g3_n": 4,
+  "g3_base": 0.754,
+  "t2_fire_days_local_bottom": [
+   54,
+   62
+  ],
+  "low_n": true
+ },
+ "live_no_cftc_2009-06": {
+  "episodes": 8,
+  "t1_matured": 8,
+  "t1_timely": 6,
+  "t1_rate": 0.75,
+  "t1_base": 0.141,
+  "t1_labels": {
+   "TIMELY": 6,
+   "TOO EARLY": 2
+  },
+  "g3_up": 7,
+  "g3_n": 8,
+  "g3_base": 0.754,
+  "t2_fire_days_local_bottom": [
+   145,
+   178
+  ],
+  "low_n": false
+ },
+ "live_no_cftc_1997": {
+  "episodes": 20,
+  "t1_matured": 20,
+  "t1_timely": 7,
+  "t1_rate": 0.35,
+  "t1_base": 0.141,
+  "t1_labels": {
+   "TOO EARLY": 13,
+   "TIMELY": 7
+  },
+  "g3_up": 12,
+  "g3_n": 20,
+  "g3_base": 0.682,
+  "t2_fire_days_local_bottom": [
+   376,
+   723
+  ],
+  "low_n": false
+ },
+ "stated_with_cftc_2009-06": {
+  "episodes": 7,
+  "t1_matured": 7,
+  "t1_timely": 3,
+  "t1_rate": 0.429,
+  "t1_base": 0.141,
+  "t1_labels": {
+   "TIMELY": 3,
+   "TOO EARLY": 2,
+   "LATE": 2
+  },
+  "g3_up": 7,
+  "g3_n": 7,
+  "g3_base": 0.754,
+  "t2_fire_days_local_bottom": [
+   57,
+   65
+  ],
+  "low_n": true
+ },
+ "stated_no_cftc_2009-06": {
+  "episodes": 12,
+  "t1_matured": 11,
+  "t1_timely": 4,
+  "t1_rate": 0.364,
+  "t1_base": 0.141,
+  "t1_labels": {
+   "TOO EARLY": 7,
+   "TIMELY": 4
+  },
+  "g3_up": 9,
+  "g3_n": 11,
+  "g3_base": 0.754,
+  "t2_fire_days_local_bottom": [
+   144,
+   202
+  ],
+  "low_n": false
+ },
+ "stated_no_cftc_1997": {
+  "episodes": 27,
+  "t1_matured": 26,
+  "t1_timely": 8,
+  "t1_rate": 0.308,
+  "t1_base": 0.141,
+  "t1_labels": {
+   "TOO EARLY": 18,
+   "TIMELY": 8
+  },
+  "g3_up": 18,
+  "g3_n": 26,
+  "g3_base": 0.682,
+  "t2_fire_days_local_bottom": [
+   374,
+   719
+  ],
+  "low_n": false
+ }
+}

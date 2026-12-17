@@ -1,0 +1,256 @@
+- generic [ref=f9e3]:
+  - generic [ref=f9e4]:
+    - generic [ref=f9e5]:
+      - link "MindWealth" [ref=f9e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f9e8]:
+          - generic [ref=f9e9]: M
+          - generic [ref=f9e12]: i
+          - generic [ref=f9e15]: "n"
+          - generic [ref=f9e18]: d
+          - generic [ref=f9e21]: W
+          - generic [ref=f9e24]: e
+          - generic [ref=f9e27]: a
+          - generic [ref=f9e30]: l
+          - generic [ref=f9e33]: t
+          - generic [ref=f9e36]: h
+      - generic [ref=f9e39]:
+        - link "DASHBOARD" [ref=f9e40] [cursor=pointer]:
+          - /url: /dashboard
+        - link "SIGNALS · 104" [ref=f9e41] [cursor=pointer]:
+          - /url: /signals
+        - link "MACRO · RUNIC" [ref=f9e42] [cursor=pointer]:
+          - /url: /macro
+        - link "SUPER SENTIMENT" [ref=f9e43] [cursor=pointer]:
+          - /url: /sentiment
+        - link "CONVICTION" [ref=f9e44] [cursor=pointer]:
+          - /url: /conviction
+        - link "PORTFOLIO" [ref=f9e45] [cursor=pointer]:
+          - /url: /portfolio
+        - link "OVERWATCH" [ref=f9e46] [cursor=pointer]:
+          - /url: /overwatch
+      - generic [ref=f9e47]:
+        - generic [ref=f9e48]: F WK26 · C WK4
+        - button "Refresh engine data" [ref=f9e50] [cursor=pointer]
+        - generic [ref=f9e52]: Sep 24, 04:00 PM EDT
+        - button "admin Signed in" [ref=f9e54] [cursor=pointer]:
+          - generic [ref=f9e55]: admin
+          - generic "Signed in" [ref=f9e56]
+    - generic [ref=f9e59]:
+      - generic [ref=f9e61]: TAC EASY MONEY
+      - generic [ref=f9e62]:
+        - generic [ref=f9e64]:
+          - text: DOMINANT
+          - generic [ref=f9e65]: F
+        - generic [ref=f9e67]:
+          - text: ACTIVE
+          - generic [ref=f9e68]: F wk26 LON · C wk4 SHO
+        - generic [ref=f9e70]:
+          - text: WATCH
+          - generic [ref=f9e71]: D 1/3 · E 2/3
+        - generic [ref=f9e73]:
+          - text: C CANCEL
+          - generic [ref=f9e74]: 0/4
+        - generic [ref=f9e76]:
+          - text: CFTC
+          - generic [ref=f9e77]: PENDING CFTC
+        - generic [ref=f9e79]:
+          - text: WTI 4W
+          - generic [ref=f9e80]: +10.6%
+    - generic [ref=f9e81]:
+      - generic [ref=f9e82]:
+        - generic [ref=f9e83]:
+          - generic [ref=f9e84]: Active Combos
+          - button "Combo C Stagflation / Energy Shock wk 4 SHORT" [ref=f9e85] [cursor=pointer]:
+            - generic [ref=f9e87]:
+              - generic [ref=f9e88]: Combo CStagflation / Energy Shock
+              - generic [ref=f9e89]: wk 4 SHORT
+          - button "Combo F Recovery / Re-entry Signal wk 26 LONG" [ref=f9e90] [cursor=pointer]:
+            - generic [ref=f9e92]:
+              - generic [ref=f9e93]: Combo FRecovery / Re-entry Signal
+              - generic [ref=f9e94]: wk 26 LONG
+        - generic [ref=f9e95]: Watch
+        - generic [ref=f9e97]: Recently Resolved
+      - main [ref=f9e99]:
+        - heading "Macro · Runic" [level=1] [ref=f9e100]
+        - generic [ref=f9e101]:
+          - generic [ref=f9e103]:
+            - button "OVERVIEW" [ref=f9e104] [cursor=pointer]
+            - button "12 VARIABLES" [ref=f9e105] [cursor=pointer]
+            - button "7 NAMED COMBOS" [active] [ref=f9e106] [cursor=pointer]
+            - button "COMBO TRACKER" [ref=f9e107] [cursor=pointer]
+            - button "ANALOG TABLES" [ref=f9e108] [cursor=pointer]
+            - button "NIGHTLY BRIEF" [ref=f9e109] [cursor=pointer]
+          - generic "Macro analytical content, vertically scrollable" [ref=f9e110]:
+            - generic [ref=f9e260]:
+              - generic [ref=f9e261]:
+                - generic [ref=f9e262]: DOMINANCE PRIORITY
+                - generic [ref=f9e263]:
+                  - 'generic "Combo B: rank 100, 193 matured episodes" [ref=f9e264]': B
+                  - generic [ref=f9e265]: ›
+                  - 'generic "Combo F: rank 80, 666 matured episodes" [ref=f9e266]': F
+                  - generic [ref=f9e267]: ›
+                  - 'generic "Combo E: rank 70, 496 matured episodes" [ref=f9e268]': E
+                  - generic [ref=f9e269]: ›
+                  - 'generic "Combo D: rank 60, 348 matured episodes" [ref=f9e270]': D
+                  - generic [ref=f9e271]: ›
+                  - 'generic "Combo A: rank 40, 174 matured episodes" [ref=f9e272]': A
+                  - generic [ref=f9e273]: ›
+                  - 'generic "Combo C: rank 90, 3 matured episodes — demoted below validated combos" [ref=f9e274]':
+                    - text: C
+                    - superscript [ref=f9e275]: "*"
+                  - generic [ref=f9e276]: ›
+                  - 'generic "Combo G: rank 50, no matured episodes — demoted below validated combos" [ref=f9e277]':
+                    - text: G
+                    - superscript [ref=f9e278]: "*"
+                - generic [ref=f9e279]: "* C, G ranked below every validated combo until 5 matured episodes"
+              - generic [ref=f9e280]:
+                - generic [ref=f9e281]:
+                  - generic [ref=f9e282]: A
+                  - generic [ref=f9e283]:
+                    - generic [ref=f9e284]:
+                      - generic [ref=f9e285]: Global Liquidity / FCI Regime
+                      - generic [ref=f9e286]: INACTIVE
+                      - generic [ref=f9e287]: BRAVE OR FEARFUL
+                      - generic [ref=f9e288]: 83.3% (6M)
+                    - generic [ref=f9e289]: NFCI + HY direction + WALCL + CNH · ≥2 of 4 required simultaneously. BRAVE +12% avg / FEARFUL −8% avg SPX 3–6m.
+                    - generic [ref=f9e290]:
+                      - generic [ref=f9e291]: NFCI
+                      - generic [ref=f9e292]: HY
+                      - generic [ref=f9e293]: WALCL
+                      - generic [ref=f9e294]: CNH
+                - generic [ref=f9e295]: Avg return +6.7% (6M)
+              - generic [ref=f9e296]:
+                - generic [ref=f9e297]:
+                  - generic [ref=f9e298]: B
+                  - generic [ref=f9e299]:
+                    - generic [ref=f9e300]:
+                      - generic [ref=f9e301]: Maximum Capitulation / Blood in Streets
+                      - generic [ref=f9e302]: INACTIVE
+                      - generic [ref=f9e303]: BULLISH CONTRARIAN
+                      - generic [ref=f9e304]: 71.5% (3M)
+                    - generic [ref=f9e305]: VIX >25 AND >80th pctile AND HY >400bps AND CFTC <15th pctile. All 3 required. 87.5% hit rate. +14% avg SPX 3m.
+                    - generic [ref=f9e306]:
+                      - generic [ref=f9e307]: VIX
+                      - generic [ref=f9e308]: HY
+                      - generic [ref=f9e309]: CFTC
+                - generic [ref=f9e310]: Avg return +4.1% (3M)
+              - generic [ref=f9e311]:
+                - generic [ref=f9e312]:
+                  - generic [ref=f9e313]: C
+                  - generic [ref=f9e314]:
+                    - generic [ref=f9e315]:
+                      - generic [ref=f9e316]: Stagflation / Energy Shock
+                      - generic [ref=f9e317]: ACTIVE
+                      - generic [ref=f9e318]: BEARISH
+                      - generic [ref=f9e319]: insufficient episodes
+                    - generic [ref=f9e320]: wk 4 SHORT
+                    - generic [ref=f9e321]: "WTI >+10% rolling 28-day AND CPI not hot AND WALCL flat. Primary evidence: 6M, n=3; insufficient history (minimum n=5). No validated hit-rate claim."
+                    - generic [ref=f9e322]:
+                      - generic [ref=f9e323]: WTI
+                      - generic [ref=f9e324]: CPI
+                      - generic [ref=f9e325]: WALCL
+                  - generic [ref=f9e326]: WK 4 SHORT from 2026-09-04
+                - generic [ref=f9e327]: Avg return —
+              - generic [ref=f9e328]:
+                - generic [ref=f9e329]:
+                  - generic [ref=f9e330]: D
+                  - generic [ref=f9e331]:
+                    - generic [ref=f9e332]:
+                      - generic [ref=f9e333]: FOMO Top / Euphoria Tactical
+                      - generic [ref=f9e334]: WATCH 1/3
+                      - generic [ref=f9e335]: BEARISH TACTICAL
+                      - generic [ref=f9e336]: 39.9% (5D)
+                    - generic [ref=f9e337]: 1/3 legs (VXTS) · not met VIX, CFTC
+                    - generic [ref=f9e338]: VXTS≥1.18 AND CFTC≥95th pctile AND VIX≤13. 2 of 3 required. ~56.5% bear @1W (n=46 production score).
+                    - generic [ref=f9e339]:
+                      - generic [ref=f9e340]: VXTS
+                      - generic [ref=f9e341]: CFTC
+                      - generic [ref=f9e342]: VIX
+                - generic [ref=f9e343]: Avg return +0.1% (5D)
+              - generic [ref=f9e344]:
+                - generic [ref=f9e345]:
+                  - generic [ref=f9e346]: E
+                  - generic [ref=f9e347]:
+                    - generic [ref=f9e348]:
+                      - generic [ref=f9e349]: Valuation Extreme / Slow Burn Top
+                      - generic [ref=f9e350]: WATCH 2/3
+                      - generic [ref=f9e351]: BEARISH STRUCTURAL
+                      - generic [ref=f9e352]: 18.3% (12M)
+                    - generic [ref=f9e353]: 2/3 legs (CAPE, NFCI) · not met CFTC
+                    - generic [ref=f9e354]: CAPE≥32 AND NFCI≤−0.15 AND CFTC≥85th pctile. 3 of 3 required. CFTC escalation alert when FM pctile rises ≥5 pts over ~4 weeks. Structural slow-burn bear (12m primary).
+                    - generic [ref=f9e355]:
+                      - generic [ref=f9e356]: CAPE
+                      - generic [ref=f9e357]: NFCI
+                      - generic [ref=f9e358]: CFTC
+                - generic [ref=f9e359]: Avg return +11.3% (12M)
+              - generic [ref=f9e360]:
+                - generic [ref=f9e361]:
+                  - generic [ref=f9e362]: F
+                  - generic [ref=f9e363]:
+                    - generic [ref=f9e364]:
+                      - generic [ref=f9e365]: Recovery / Re-entry Signal
+                      - generic [ref=f9e366]: ACTIVE
+                      - generic [ref=f9e367]: BULLISH
+                      - generic [ref=f9e368]: 79.6% (6M)
+                    - generic [ref=f9e369]: wk 26 LONG
+                    - generic [ref=f9e370]: SPX reclaims 50-Week MA with ≥+3% weekly WHILE CFTC ≤50th pctile. Requires prior sustained break. 78% hit rate. +9.5% avg SPX 6m.
+                    - generic [ref=f9e371]:
+                      - generic [ref=f9e372]: SPX50WMA
+                      - generic [ref=f9e373]: CFTC
+                      - generic [ref=f9e374]: PRIOR_BREAK
+                  - generic [ref=f9e375]: WK 26 LONG from 2026-04-03
+                - generic [ref=f9e376]: Avg return +5.6% (6M) · Avg +5.6%
+              - generic [ref=f9e378]:
+                - generic [ref=f9e379]: G
+                - generic [ref=f9e380]:
+                  - generic [ref=f9e381]:
+                    - generic [ref=f9e382]: Hidden Stress / Credit-Vol Divergence
+                    - generic [ref=f9e383]: INACTIVE
+                    - generic [ref=f9e384]: WARNING LEADING
+                    - generic [ref=f9e385]: N/A
+                  - generic [ref=f9e386]: VXTS <1.0 (backwardation) AND HY widening >+30bps in 4wks WHILE VIX <20. Leads vol spike 3–6 weeks. ~75% hit rate. Watch for G→B cascade.
+                  - generic [ref=f9e387]:
+                    - generic [ref=f9e388]: VXTS
+                    - generic [ref=f9e389]: HY
+                    - generic [ref=f9e390]: VIX
+    - generic [ref=f9e250]:
+      - generic [ref=f9e251]: COMBO F · WK 26
+      - generic [ref=f9e253]: COMBO C · WK 4
+      - generic [ref=f9e255]: F
+  - generic:
+    - button "Open AI Analyst" [ref=f9e257] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f9e259]: 💬
+    - complementary "AI Analyst panel":
+      - generic:
+        - generic: 💬
+        - generic:
+          - generic: AI ANALYST
+          - generic: On-demand · signals · macro · web
+        - generic:
+          - button "Start new chat": +
+          - button "Close": ✕
+      - generic:
+        - button "CHAT"
+        - button "ALERTS (433)"
+        - button "SIGNALS"
+        - button "MACRO"
+        - button "SYSTEM"
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic: 💬
+              - generic: AI ANALYST
+              - generic: Ask about signals, macro regime, portfolio sizing, or any ticker. Deep research and web search when needed.
+              - generic:
+                - button "Summarize today's outstanding signals"
+                - button "What's the current macro regime?"
+                - button "Which functions are drifting?"
+                - button "Review AAPL open positions"
+          - generic:
+            - generic:
+              - textbox "Ask about signals, regime, portfolio..."
+              - button "Send message" [disabled]:
+                - generic: ↑
+            - generic: Enter to send · Shift+Enter for new line

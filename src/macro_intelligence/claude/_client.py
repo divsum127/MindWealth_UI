@@ -11,7 +11,7 @@ from src.macro_intelligence.config import load_config
 
 def _model() -> str:
     cfg = load_config()
-    return os.environ.get("MACRO_CLAUDE_MODEL", cfg.get("claude", {}).get("model", "claude-sonnet-4-5-20250929"))
+    return os.environ.get("MACRO_CLAUDE_MODEL", cfg.get("claude", {}).get("model", "claude-sonnet-5-5"))
 
 
 def parse_json_text(text: str) -> dict[str, Any]:
@@ -30,7 +30,7 @@ def call_claude(system: str, user: str, max_tokens: int = 400, temperature: floa
     response = client.messages.create(
         model=_model(),
         max_tokens=max_tokens,
-        temperature=temperature,
+        extra_body={"thinking": {"type": "between_tools"}},  # sdk 0.43 has no thinking kwarg
         system=system,
         messages=[{"role": "user", "content": user}],
     )

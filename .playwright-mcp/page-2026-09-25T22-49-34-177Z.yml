@@ -1,0 +1,1412 @@
+- generic [ref=f53e3]:
+  - generic [ref=f53e4]:
+    - generic [ref=f53e5]:
+      - link "MindWealth" [ref=f53e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f53e8]:
+          - generic [ref=f53e9]: M
+          - generic [ref=f53e12]: i
+          - generic [ref=f53e15]: "n"
+          - generic [ref=f53e18]: d
+          - generic [ref=f53e21]: W
+          - generic [ref=f53e24]: e
+          - generic [ref=f53e27]: a
+          - generic [ref=f53e30]: l
+          - generic [ref=f53e33]: t
+          - generic [ref=f53e36]: h
+      - generic [ref=f53e39]:
+        - link "DASHBOARD" [ref=f53e40] [cursor=pointer]:
+          - /url: /dashboard
+        - link "SIGNALS · 104" [ref=f53e41] [cursor=pointer]:
+          - /url: /signals
+        - link "MACRO · RUNIC" [ref=f53e42] [cursor=pointer]:
+          - /url: /macro
+        - link "SUPER SENTIMENT" [ref=f53e43] [cursor=pointer]:
+          - /url: /sentiment
+        - link "CONVICTION" [ref=f53e44] [cursor=pointer]:
+          - /url: /conviction
+        - link "PORTFOLIO" [ref=f53e45] [cursor=pointer]:
+          - /url: /portfolio
+        - link "OVERWATCH" [ref=f53e46] [cursor=pointer]:
+          - /url: /overwatch
+      - generic [ref=f53e47]:
+        - generic [ref=f53e48]: 104 ACTIVE
+        - button "Refresh engine data" [ref=f53e50] [cursor=pointer]
+        - generic [ref=f53e52]: Sep 24, 04:00 PM EDT
+        - button "admin Signed in" [ref=f53e54] [cursor=pointer]:
+          - generic [ref=f53e55]: admin
+          - generic "Signed in" [ref=f53e56]
+    - generic [ref=f53e59]:
+      - generic [ref=f53e61]: SIGNALS
+      - generic [ref=f53e63]:
+        - text: SENTIMENT
+        - generic [ref=f53e64]: "+0.116 · SSI 48th pctile 5y · L2: 2 long / 3 short of 6 - contested · 1× size"
+      - generic [ref=f53e66]:
+        - text: OUTSTANDING
+        - generic [ref=f53e67]: "104"
+      - generic [ref=f53e69]:
+        - text: NEW
+        - generic [ref=f53e70]: "7"
+      - generic [ref=f53e72]:
+        - generic [ref=f53e73]: Interval
+        - combobox "Interval" [ref=f53e74] [cursor=pointer]:
+          - option "All intervals" [selected]
+          - option "Daily"
+          - option "Weekly"
+          - option "Yearly"
+    - generic [ref=f53e75]:
+      - generic [ref=f53e76]:
+        - generic [ref=f53e77]:
+          - generic [ref=f53e78]: Signals
+          - button [ref=f53e79] [cursor=pointer]:
+            - generic [ref=f53e81]: Outstanding104
+          - button [ref=f53e83] [cursor=pointer]:
+            - generic [ref=f53e85]: New Entries7
+          - button [ref=f53e87] [cursor=pointer]:
+            - generic [ref=f53e89]: Claude Shortlisted85
+          - button "New Exits" [ref=f53e91] [cursor=pointer]
+          - button "All Signal Report" [ref=f53e95] [cursor=pointer]
+          - button "SBI — Breadth" [ref=f53e99] [cursor=pointer]
+          - button "Horizontal & New High" [ref=f53e103] [cursor=pointer]
+          - button "Combined Performance" [ref=f53e107] [cursor=pointer]
+        - generic [ref=f53e111]:
+          - generic [ref=f53e112]: Filter · Functions
+          - button "Fractal Track" [ref=f53e113] [cursor=pointer]
+          - button "TrendPulse" [ref=f53e117] [cursor=pointer]
+          - button "DeltaDrift" [ref=f53e121] [cursor=pointer]
+          - button "Band Matrix" [ref=f53e125] [cursor=pointer]
+          - button "SigmaShell" [ref=f53e129] [cursor=pointer]
+          - button "PulseGauge" [ref=f53e133] [cursor=pointer]
+          - button "Altitude Alpha" [ref=f53e137] [cursor=pointer]
+          - button "Oscillator Delta" [ref=f53e141] [cursor=pointer]
+          - button "Baseline Divergence" [ref=f53e145] [cursor=pointer]
+          - button "SBI" [ref=f53e149] [cursor=pointer]
+          - generic [ref=f53e153]:
+            - generic [ref=f53e154]: Display
+            - combobox "Display" [ref=f53e155] [cursor=pointer]:
+              - option "Tables" [selected]
+              - option "Surface"
+              - option "Ranked Cards Only"
+      - main [ref=f53e156]:
+        - heading "Signals" [level=1] [ref=f53e157]
+        - generic [ref=f53e158]:
+          - generic [ref=f53e159]:
+            - generic [ref=f53e160]:
+              - generic: LONG
+              - generic: "96"
+              - generic: 89%
+            - generic [ref=f53e161]:
+              - generic: SHORT
+              - generic: "8"
+              - generic: 8 active shorts
+            - generic [ref=f53e162]:
+              - generic: NEW TODAY
+              - generic: "7"
+              - generic: 3L 4S
+            - generic [ref=f53e163]:
+              - generic: CLAUDE SHORTLISTED
+              - generic: "85"
+              - generic: live
+          - generic [ref=f53e164]:
+            - generic [ref=f53e165]: Outstanding Signals
+            - table [ref=f53e169]:
+              - rowgroup [ref=f53e170]:
+                - row [ref=f53e171]:
+                  - columnheader "Ticker" [ref=f53e172]
+                  - columnheader "Function" [ref=f53e173]
+                  - columnheader "Interval" [ref=f53e174]
+                  - columnheader "Dir" [ref=f53e175]
+                  - columnheader "BT WR" [ref=f53e176]
+                  - columnheader "FWD WR" [ref=f53e177]
+                  - columnheader "Signal Date" [ref=f53e178]
+                  - columnheader "Sentiment Score" [ref=f53e179]
+                  - columnheader "Cross-Function Exit" [ref=f53e180]
+                  - columnheader "Status" [ref=f53e181]
+              - rowgroup [ref=f53e182]:
+                - row [ref=f53e183] [cursor=pointer]:
+                  - cell [ref=f53e184]:
+                    - button "XLE" [ref=f53e186]
+                  - cell "FRACTAL TRACK" [ref=f53e187]
+                  - cell "Daily" [ref=f53e188]
+                  - cell "LONG" [ref=f53e189]
+                  - cell "95.0%" [ref=f53e190]
+                  - cell "65.5%" [ref=f53e191]
+                  - cell "Sep 24" [ref=f53e192]
+                  - cell "neutral" [ref=f53e193]
+                  - cell "—" [ref=f53e194]
+                  - cell "✓ active" [ref=f53e195]
+                - row [ref=f53e196] [cursor=pointer]:
+                  - cell [ref=f53e197]:
+                    - button "GNE.NZ" [ref=f53e199]
+                  - cell "DELTADRIFT" [ref=f53e200]
+                  - cell "Daily" [ref=f53e201]
+                  - cell "LONG" [ref=f53e202]
+                  - cell "88.2%" [ref=f53e203]
+                  - cell "75.7%" [ref=f53e204]
+                  - cell "Sep 24" [ref=f53e205]
+                  - cell "neutral" [ref=f53e206]
+                  - cell "—" [ref=f53e207]
+                  - cell "✓ active" [ref=f53e208]
+                - row [ref=f53e209] [cursor=pointer]:
+                  - cell [ref=f53e210]:
+                    - button "PLTR" [ref=f53e212]
+                  - cell "TRENDPULSE" [ref=f53e213]
+                  - cell "Daily" [ref=f53e214]
+                  - cell "LONG" [ref=f53e215]
+                  - cell "100.0%" [ref=f53e216]
+                  - cell "78.9%" [ref=f53e217]
+                  - cell "Sep 24" [ref=f53e218]
+                  - cell "neutral" [ref=f53e219]
+                  - cell "—" [ref=f53e220]
+                  - cell "✓ active" [ref=f53e221]
+                - row [ref=f53e222] [cursor=pointer]:
+                  - cell [ref=f53e223]:
+                    - button "MAR" [ref=f53e225]
+                  - cell "TRENDPULSE" [ref=f53e226]
+                  - cell "Daily" [ref=f53e227]
+                  - cell "LONG" [ref=f53e228]
+                  - cell "100.0%" [ref=f53e229]
+                  - cell "78.9%" [ref=f53e230]
+                  - cell "Sep 23" [ref=f53e231]
+                  - cell "neutral" [ref=f53e232]
+                  - cell "$348.06 via DELTADRIFT (2026-09-22)" [ref=f53e233]
+                  - cell "✓ active" [ref=f53e234]
+                - row [ref=f53e235] [cursor=pointer]:
+                  - cell [ref=f53e236]:
+                    - button "ZM" [ref=f53e238]
+                  - cell "FRACTAL TRACK" [ref=f53e239]
+                  - cell "Daily" [ref=f53e240]
+                  - cell "LONG" [ref=f53e241]
+                  - cell "92.3%" [ref=f53e242]
+                  - cell "65.5%" [ref=f53e243]
+                  - cell "Sep 23" [ref=f53e244]
+                  - cell "neutral" [ref=f53e245]
+                  - cell "—" [ref=f53e246]
+                  - cell "✓ active" [ref=f53e247]
+                - row [ref=f53e248] [cursor=pointer]:
+                  - cell [ref=f53e249]:
+                    - button "CVS" [ref=f53e251]
+                  - cell "DELTADRIFT" [ref=f53e252]
+                  - cell "Daily" [ref=f53e253]
+                  - cell "LONG" [ref=f53e254]
+                  - cell "80.0%" [ref=f53e255]
+                  - cell "75.7%" [ref=f53e256]
+                  - cell "Sep 23" [ref=f53e257]
+                  - cell "neutral" [ref=f53e258]
+                  - cell "$87.60 via OSCILLATOR DELTA (2026-09-21)" [ref=f53e259]
+                  - cell "✓ active" [ref=f53e260]
+                - row [ref=f53e261] [cursor=pointer]:
+                  - cell [ref=f53e262]:
+                    - button "CSU.TO" [ref=f53e264]
+                  - cell "DELTADRIFT" [ref=f53e265]
+                  - cell "Daily" [ref=f53e266]
+                  - cell "LONG" [ref=f53e267]
+                  - cell "80.0%" [ref=f53e268]
+                  - cell "75.7%" [ref=f53e269]
+                  - cell "Sep 23" [ref=f53e270]
+                  - cell "neutral" [ref=f53e271]
+                  - cell "—" [ref=f53e272]
+                  - cell "✓ active" [ref=f53e273]
+                - row [ref=f53e274] [cursor=pointer]:
+                  - cell [ref=f53e275]:
+                    - button "META" [ref=f53e277]
+                  - cell "TRENDPULSE" [ref=f53e278]
+                  - cell "Daily" [ref=f53e279]
+                  - cell "LONG" [ref=f53e280]
+                  - cell "93.3%" [ref=f53e281]
+                  - cell "78.9%" [ref=f53e282]
+                  - cell "Sep 22" [ref=f53e283]
+                  - cell "neutral" [ref=f53e284]
+                  - cell "—" [ref=f53e285]
+                  - cell "✓ active" [ref=f53e286]
+                - row [ref=f53e287] [cursor=pointer]:
+                  - cell [ref=f53e288]:
+                    - button "ASHR" [ref=f53e290]
+                  - cell "TRENDPULSE" [ref=f53e291]
+                  - cell "Daily" [ref=f53e292]
+                  - cell "LONG" [ref=f53e293]
+                  - cell "70.6%" [ref=f53e294]
+                  - cell "78.9%" [ref=f53e295]
+                  - cell "Sep 22" [ref=f53e296]
+                  - cell "neutral" [ref=f53e297]
+                  - cell "—" [ref=f53e298]
+                  - cell "✓ active" [ref=f53e299]
+                - row [ref=f53e300] [cursor=pointer]:
+                  - cell [ref=f53e301]:
+                    - button "URNM" [ref=f53e303]
+                  - cell "TRENDPULSE" [ref=f53e304]
+                  - cell "Daily" [ref=f53e305]
+                  - cell "LONG" [ref=f53e306]
+                  - cell "92.0%" [ref=f53e307]
+                  - cell "78.9%" [ref=f53e308]
+                  - cell "Sep 22" [ref=f53e309]
+                  - cell "neutral" [ref=f53e310]
+                  - cell "$52.79 via DELTADRIFT (2026-09-22)" [ref=f53e311]
+                  - cell "✓ active" [ref=f53e312]
+                - row [ref=f53e313] [cursor=pointer]:
+                  - cell [ref=f53e314]:
+                    - button "TCEHY" [ref=f53e316]
+                  - cell "TRENDPULSE" [ref=f53e317]
+                  - cell "Daily" [ref=f53e318]
+                  - cell "LONG" [ref=f53e319]
+                  - cell "100.0%" [ref=f53e320]
+                  - cell "78.9%" [ref=f53e321]
+                  - cell "Sep 22" [ref=f53e322]
+                  - cell "neutral" [ref=f53e323]
+                  - cell "—" [ref=f53e324]
+                  - cell "✓ active" [ref=f53e325]
+                - row [ref=f53e326] [cursor=pointer]:
+                  - cell [ref=f53e327]:
+                    - button "0700.HK" [ref=f53e329]
+                  - cell "TRENDPULSE" [ref=f53e330]
+                  - cell "Daily" [ref=f53e331]
+                  - cell "LONG" [ref=f53e332]
+                  - cell "100.0%" [ref=f53e333]
+                  - cell "78.9%" [ref=f53e334]
+                  - cell "Sep 22" [ref=f53e335]
+                  - cell "neutral" [ref=f53e336]
+                  - cell "—" [ref=f53e337]
+                  - cell "✓ active" [ref=f53e338]
+                - row [ref=f53e339] [cursor=pointer]:
+                  - cell [ref=f53e340]:
+                    - button "XLY" [ref=f53e342]
+                  - cell "OSCILLATOR DELTA" [ref=f53e343]
+                  - cell "Daily" [ref=f53e344]
+                  - cell "LONG" [ref=f53e345]
+                  - cell "87.0%" [ref=f53e346]
+                  - cell "80.3%" [ref=f53e347]
+                  - cell "Sep 22" [ref=f53e348]
+                  - cell "neutral" [ref=f53e349]
+                  - cell "—" [ref=f53e350]
+                  - cell "✓ active" [ref=f53e351]
+                - row [ref=f53e352] [cursor=pointer]:
+                  - cell [ref=f53e353]:
+                    - button "MCD" [ref=f53e355]
+                  - cell "OSCILLATOR DELTA" [ref=f53e356]
+                  - cell "Daily" [ref=f53e357]
+                  - cell "LONG" [ref=f53e358]
+                  - cell "83.3%" [ref=f53e359]
+                  - cell "80.3%" [ref=f53e360]
+                  - cell "Sep 22" [ref=f53e361]
+                  - cell "neutral" [ref=f53e362]
+                  - cell "$248.24 via DELTADRIFT (2026-09-20)" [ref=f53e363]
+                  - cell "✓ active" [ref=f53e364]
+                - row [ref=f53e365] [cursor=pointer]:
+                  - cell [ref=f53e366]:
+                    - button "^STI" [ref=f53e368]
+                  - cell "FRACTAL TRACK" [ref=f53e369]
+                  - cell "Daily" [ref=f53e370]
+                  - cell "LONG" [ref=f53e371]
+                  - cell "100.0%" [ref=f53e372]
+                  - cell "65.5%" [ref=f53e373]
+                  - cell "Sep 22" [ref=f53e374]
+                  - cell "neutral" [ref=f53e375]
+                  - cell "—" [ref=f53e376]
+                  - cell "✓ active" [ref=f53e377]
+                - row [ref=f53e378] [cursor=pointer]:
+                  - cell [ref=f53e379]:
+                    - button "AMZN" [ref=f53e381]
+                  - cell "TRENDPULSE" [ref=f53e382]
+                  - cell "Daily" [ref=f53e383]
+                  - cell "LONG" [ref=f53e384]
+                  - cell "100.0%" [ref=f53e385]
+                  - cell "78.9%" [ref=f53e386]
+                  - cell "Sep 21" [ref=f53e387]
+                  - cell "neutral" [ref=f53e388]
+                  - cell "—" [ref=f53e389]
+                  - cell "✓ active" [ref=f53e390]
+                - row [ref=f53e391] [cursor=pointer]:
+                  - cell [ref=f53e392]:
+                    - button "HDFCBANK.NS" [ref=f53e396]
+                  - cell "TRENDPULSE" [ref=f53e397]
+                  - cell "Daily" [ref=f53e398]
+                  - cell "LONG" [ref=f53e399]
+                  - cell "100.0%" [ref=f53e400]
+                  - cell "78.9%" [ref=f53e401]
+                  - cell "Sep 21" [ref=f53e402]
+                  - cell "neutral" [ref=f53e403]
+                  - cell "—" [ref=f53e404]
+                  - cell "⚠ drifted FWD" [ref=f53e405]
+                - row [ref=f53e406] [cursor=pointer]:
+                  - cell [ref=f53e407]:
+                    - button "SOXX" [ref=f53e409]
+                  - cell "TRENDPULSE" [ref=f53e410]
+                  - cell "Daily" [ref=f53e411]
+                  - cell "LONG" [ref=f53e412]
+                  - cell "89.3%" [ref=f53e413]
+                  - cell "78.9%" [ref=f53e414]
+                  - cell "Sep 21" [ref=f53e415]
+                  - cell "neutral" [ref=f53e416]
+                  - cell "—" [ref=f53e417]
+                  - cell "✓ active" [ref=f53e418]
+                - row [ref=f53e419] [cursor=pointer]:
+                  - cell [ref=f53e420]:
+                    - button "NA.TO" [ref=f53e422]
+                  - cell "TRENDPULSE" [ref=f53e423]
+                  - cell "Daily" [ref=f53e424]
+                  - cell "LONG" [ref=f53e425]
+                  - cell "77.3%" [ref=f53e426]
+                  - cell "78.9%" [ref=f53e427]
+                  - cell "Sep 21" [ref=f53e428]
+                  - cell "neutral" [ref=f53e429]
+                  - cell "—" [ref=f53e430]
+                  - cell "✓ active" [ref=f53e431]
+                - row [ref=f53e432] [cursor=pointer]:
+                  - cell [ref=f53e433]:
+                    - button "GLXY" [ref=f53e435]
+                  - cell "TRENDPULSE" [ref=f53e436]
+                  - cell "Daily" [ref=f53e437]
+                  - cell "LONG" [ref=f53e438]
+                  - cell "100.0%" [ref=f53e439]
+                  - cell "78.9%" [ref=f53e440]
+                  - cell "Sep 21" [ref=f53e441]
+                  - cell "neutral" [ref=f53e442]
+                  - cell "—" [ref=f53e443]
+                  - cell "✓ active" [ref=f53e444]
+                - row [ref=f53e445] [cursor=pointer]:
+                  - cell [ref=f53e446]:
+                    - button "INDY" [ref=f53e448]
+                  - cell "OSCILLATOR DELTA" [ref=f53e449]
+                  - cell "Daily" [ref=f53e450]
+                  - cell "LONG" [ref=f53e451]
+                  - cell "90.0%" [ref=f53e452]
+                  - cell "80.3%" [ref=f53e453]
+                  - cell "Sep 21" [ref=f53e454]
+                  - cell "neutral" [ref=f53e455]
+                  - cell "—" [ref=f53e456]
+                  - cell "✓ active" [ref=f53e457]
+                - row [ref=f53e458] [cursor=pointer]:
+                  - cell [ref=f53e459]:
+                    - button "^DJI" [ref=f53e461]
+                  - cell "OSCILLATOR DELTA" [ref=f53e462]
+                  - cell "Daily" [ref=f53e463]
+                  - cell "LONG" [ref=f53e464]
+                  - cell "90.9%" [ref=f53e465]
+                  - cell "80.3%" [ref=f53e466]
+                  - cell "Sep 21" [ref=f53e467]
+                  - cell "neutral" [ref=f53e468]
+                  - cell "—" [ref=f53e469]
+                  - cell "✓ active" [ref=f53e470]
+                - row [ref=f53e471] [cursor=pointer]:
+                  - cell [ref=f53e472]:
+                    - button "DIA" [ref=f53e474]
+                  - cell "OSCILLATOR DELTA" [ref=f53e475]
+                  - cell "Daily" [ref=f53e476]
+                  - cell "LONG" [ref=f53e477]
+                  - cell "90.9%" [ref=f53e478]
+                  - cell "80.3%" [ref=f53e479]
+                  - cell "Sep 21" [ref=f53e480]
+                  - cell "neutral" [ref=f53e481]
+                  - cell "$512.68 via TRENDPULSE (2026-09-24)" [ref=f53e482]
+                  - cell "✓ active" [ref=f53e483]
+                - row [ref=f53e484] [cursor=pointer]:
+                  - cell [ref=f53e485]:
+                    - button "INDA" [ref=f53e487]
+                  - cell "OSCILLATOR DELTA" [ref=f53e488]
+                  - cell "Daily" [ref=f53e489]
+                  - cell "LONG" [ref=f53e490]
+                  - cell "94.1%" [ref=f53e491]
+                  - cell "80.3%" [ref=f53e492]
+                  - cell "Sep 21" [ref=f53e493]
+                  - cell "neutral" [ref=f53e494]
+                  - cell "—" [ref=f53e495]
+                  - cell "✓ active" [ref=f53e496]
+                - row [ref=f53e497] [cursor=pointer]:
+                  - cell [ref=f53e498]:
+                    - button "MEL.NZ" [ref=f53e500]
+                  - cell "OSCILLATOR DELTA" [ref=f53e501]
+                  - cell "Daily" [ref=f53e502]
+                  - cell "LONG" [ref=f53e503]
+                  - cell "90.5%" [ref=f53e504]
+                  - cell "80.3%" [ref=f53e505]
+                  - cell "Sep 21" [ref=f53e506]
+                  - cell "neutral" [ref=f53e507]
+                  - cell "—" [ref=f53e508]
+                  - cell "✓ active" [ref=f53e509]
+                - row [ref=f53e510] [cursor=pointer]:
+                  - cell [ref=f53e511]:
+                    - button "SJ.TO" [ref=f53e513]
+                  - cell "OSCILLATOR DELTA" [ref=f53e514]
+                  - cell "Daily" [ref=f53e515]
+                  - cell "LONG" [ref=f53e516]
+                  - cell "83.3%" [ref=f53e517]
+                  - cell "80.3%" [ref=f53e518]
+                  - cell "Sep 21" [ref=f53e519]
+                  - cell "neutral" [ref=f53e520]
+                  - cell "—" [ref=f53e521]
+                  - cell "✓ active" [ref=f53e522]
+                - row [ref=f53e523] [cursor=pointer]:
+                  - cell [ref=f53e524]:
+                    - button "NAUKRI.NS" [ref=f53e526]
+                  - cell "OSCILLATOR DELTA" [ref=f53e527]
+                  - cell "Daily" [ref=f53e528]
+                  - cell "LONG" [ref=f53e529]
+                  - cell "82.3%" [ref=f53e530]
+                  - cell "80.3%" [ref=f53e531]
+                  - cell "Sep 21" [ref=f53e532]
+                  - cell "neutral" [ref=f53e533]
+                  - cell "$1251.20 via TRENDPULSE (2026-09-20)" [ref=f53e534]
+                  - cell "✓ active" [ref=f53e535]
+                - row [ref=f53e536] [cursor=pointer]:
+                  - cell [ref=f53e537]:
+                    - button "EURUSD=X" [ref=f53e539]
+                  - cell "FRACTAL TRACK" [ref=f53e540]
+                  - cell "Daily" [ref=f53e541]
+                  - cell "LONG" [ref=f53e542]
+                  - cell "85.7%" [ref=f53e543]
+                  - cell "65.5%" [ref=f53e544]
+                  - cell "Sep 21" [ref=f53e545]
+                  - cell "neutral" [ref=f53e546]
+                  - cell "—" [ref=f53e547]
+                  - cell "✓ active" [ref=f53e548]
+                - row [ref=f53e549] [cursor=pointer]:
+                  - cell [ref=f53e550]:
+                    - button "NZDCAD=X" [ref=f53e552]
+                  - cell "FRACTAL TRACK" [ref=f53e553]
+                  - cell "Daily" [ref=f53e554]
+                  - cell "LONG" [ref=f53e555]
+                  - cell "83.3%" [ref=f53e556]
+                  - cell "65.5%" [ref=f53e557]
+                  - cell "Sep 21" [ref=f53e558]
+                  - cell "neutral" [ref=f53e559]
+                  - cell "—" [ref=f53e560]
+                  - cell "✓ active" [ref=f53e561]
+                - row [ref=f53e562] [cursor=pointer]:
+                  - cell [ref=f53e563]:
+                    - button "ATD.TO" [ref=f53e565]
+                  - cell "DELTADRIFT" [ref=f53e566]
+                  - cell "Daily" [ref=f53e567]
+                  - cell "LONG" [ref=f53e568]
+                  - cell "90.9%" [ref=f53e569]
+                  - cell "75.7%" [ref=f53e570]
+                  - cell "Sep 21" [ref=f53e571]
+                  - cell "neutral" [ref=f53e572]
+                  - cell "—" [ref=f53e573]
+                  - cell "✓ active" [ref=f53e574]
+                - row [ref=f53e575] [cursor=pointer]:
+                  - cell [ref=f53e576]:
+                    - button "WCN.TO" [ref=f53e578]
+                  - cell "DELTADRIFT" [ref=f53e579]
+                  - cell "Daily" [ref=f53e580]
+                  - cell "LONG" [ref=f53e581]
+                  - cell "80.0%" [ref=f53e582]
+                  - cell "75.7%" [ref=f53e583]
+                  - cell "Sep 21" [ref=f53e584]
+                  - cell "neutral" [ref=f53e585]
+                  - cell "—" [ref=f53e586]
+                  - cell "✓ active" [ref=f53e587]
+                - row [ref=f53e588] [cursor=pointer]:
+                  - cell [ref=f53e589]:
+                    - button "ZM" [ref=f53e591]
+                  - cell "DELTADRIFT" [ref=f53e592]
+                  - cell "Daily" [ref=f53e593]
+                  - cell "LONG" [ref=f53e594]
+                  - cell "73.3%" [ref=f53e595]
+                  - cell "75.7%" [ref=f53e596]
+                  - cell "Sep 21" [ref=f53e597]
+                  - cell "neutral" [ref=f53e598]
+                  - cell "—" [ref=f53e599]
+                  - cell "✓ active" [ref=f53e600]
+                - row [ref=f53e601] [cursor=pointer]:
+                  - cell [ref=f53e602]:
+                    - button "^TNX" [ref=f53e604]
+                  - cell "TRENDPULSE" [ref=f53e605]
+                  - cell "Weekly" [ref=f53e606]
+                  - cell "LONG" [ref=f53e607]
+                  - cell "88.9%" [ref=f53e608]
+                  - cell "76.1%" [ref=f53e609]
+                  - cell "Sep 20" [ref=f53e610]
+                  - cell "neutral" [ref=f53e611]
+                  - cell "—" [ref=f53e612]
+                  - cell "✓ active" [ref=f53e613]
+                - row [ref=f53e614] [cursor=pointer]:
+                  - cell [ref=f53e615]:
+                    - button "MCY.NZ" [ref=f53e617]
+                  - cell "TRENDPULSE" [ref=f53e618]
+                  - cell "Weekly" [ref=f53e619]
+                  - cell "LONG" [ref=f53e620]
+                  - cell "100.0%" [ref=f53e621]
+                  - cell "76.1%" [ref=f53e622]
+                  - cell "Sep 20" [ref=f53e623]
+                  - cell "neutral" [ref=f53e624]
+                  - cell "—" [ref=f53e625]
+                  - cell "✓ active" [ref=f53e626]
+                - row [ref=f53e627] [cursor=pointer]:
+                  - cell [ref=f53e628]:
+                    - button "WFG.TO" [ref=f53e630]
+                  - cell "TRENDPULSE" [ref=f53e631]
+                  - cell "Weekly" [ref=f53e632]
+                  - cell "LONG" [ref=f53e633]
+                  - cell "88.0%" [ref=f53e634]
+                  - cell "76.1%" [ref=f53e635]
+                  - cell "Sep 20" [ref=f53e636]
+                  - cell "neutral" [ref=f53e637]
+                  - cell "—" [ref=f53e638]
+                  - cell "✓ active" [ref=f53e639]
+                - row [ref=f53e640] [cursor=pointer]:
+                  - cell [ref=f53e641]:
+                    - button "BDGI.TO" [ref=f53e643]
+                  - cell "FRACTAL TRACK" [ref=f53e644]
+                  - cell "Weekly" [ref=f53e645]
+                  - cell "LONG" [ref=f53e646]
+                  - cell "87.5%" [ref=f53e647]
+                  - cell "61.6%" [ref=f53e648]
+                  - cell "Sep 20" [ref=f53e649]
+                  - cell "neutral" [ref=f53e650]
+                  - cell "$91.77 via TRENDPULSE (2026-09-24)" [ref=f53e651]
+                  - cell "✓ active" [ref=f53e652]
+                - row [ref=f53e653] [cursor=pointer]:
+                  - cell [ref=f53e654]:
+                    - button "BBD-B.TO" [ref=f53e656]
+                  - cell "FRACTAL TRACK" [ref=f53e657]
+                  - cell "Weekly" [ref=f53e658]
+                  - cell "LONG" [ref=f53e659]
+                  - cell "92.9%" [ref=f53e660]
+                  - cell "61.6%" [ref=f53e661]
+                  - cell "Sep 20" [ref=f53e662]
+                  - cell "neutral" [ref=f53e663]
+                  - cell "—" [ref=f53e664]
+                  - cell "✓ active" [ref=f53e665]
+                - row [ref=f53e666] [cursor=pointer]:
+                  - cell [ref=f53e667]:
+                    - button "C6L.SI" [ref=f53e669]
+                  - cell "DELTADRIFT" [ref=f53e670]
+                  - cell "Weekly" [ref=f53e671]
+                  - cell "LONG" [ref=f53e672]
+                  - cell "83.3%" [ref=f53e673]
+                  - cell "85.9%" [ref=f53e674]
+                  - cell "Sep 20" [ref=f53e675]
+                  - cell "neutral" [ref=f53e676]
+                  - cell "—" [ref=f53e677]
+                  - cell "✓ active" [ref=f53e678]
+                - row [ref=f53e679] [cursor=pointer]:
+                  - cell [ref=f53e680]:
+                    - button "CEN.NZ" [ref=f53e682]
+                  - cell "DELTADRIFT" [ref=f53e683]
+                  - cell "Weekly" [ref=f53e684]
+                  - cell "LONG" [ref=f53e685]
+                  - cell "85.7%" [ref=f53e686]
+                  - cell "85.9%" [ref=f53e687]
+                  - cell "Sep 20" [ref=f53e688]
+                  - cell "neutral" [ref=f53e689]
+                  - cell "$8.65 via TRENDPULSE (2026-09-24)" [ref=f53e690]
+                  - cell "✓ active" [ref=f53e691]
+                - row [ref=f53e692] [cursor=pointer]:
+                  - cell [ref=f53e693]:
+                    - button "SJ.TO" [ref=f53e695]
+                  - cell "DELTADRIFT" [ref=f53e696]
+                  - cell "Weekly" [ref=f53e697]
+                  - cell "LONG" [ref=f53e698]
+                  - cell "75.0%" [ref=f53e699]
+                  - cell "85.9%" [ref=f53e700]
+                  - cell "Sep 20" [ref=f53e701]
+                  - cell "neutral" [ref=f53e702]
+                  - cell "—" [ref=f53e703]
+                  - cell "✓ active" [ref=f53e704]
+                - row [ref=f53e705] [cursor=pointer]:
+                  - cell [ref=f53e706]:
+                    - button "NVDA" [ref=f53e708]
+                  - cell "BASELINEDIVERGENCE" [ref=f53e709]
+                  - cell "Weekly" [ref=f53e710]
+                  - cell "LONG" [ref=f53e711]
+                  - cell "87.4%" [ref=f53e712]
+                  - cell "66.0%" [ref=f53e713]
+                  - cell "Sep 20" [ref=f53e714]
+                  - cell "neutral" [ref=f53e715]
+                  - cell "—" [ref=f53e716]
+                  - cell "✓ active" [ref=f53e717]
+                - row [ref=f53e718] [cursor=pointer]:
+                  - cell [ref=f53e719]:
+                    - button "HDFCBANK.NS" [ref=f53e721]
+                  - cell "BASELINEDIVERGENCE" [ref=f53e722]
+                  - cell "Weekly" [ref=f53e723]
+                  - cell "LONG" [ref=f53e724]
+                  - cell "88.9%" [ref=f53e725]
+                  - cell "66.0%" [ref=f53e726]
+                  - cell "Sep 20" [ref=f53e727]
+                  - cell "neutral" [ref=f53e728]
+                  - cell "—" [ref=f53e729]
+                  - cell "✓ active" [ref=f53e730]
+                - row [ref=f53e731] [cursor=pointer]:
+                  - cell [ref=f53e732]:
+                    - button "BTC-USD" [ref=f53e734]
+                  - cell "OSCILLATOR DELTA" [ref=f53e735]
+                  - cell "Daily" [ref=f53e736]
+                  - cell "LONG" [ref=f53e737]
+                  - cell "84.8%" [ref=f53e738]
+                  - cell "80.3%" [ref=f53e739]
+                  - cell "Sep 19" [ref=f53e740]
+                  - cell "neutral" [ref=f53e741]
+                  - 'cell "1 open holder: TRENDPULSE +7.31% MTM" [ref=f53e742]'
+                  - cell "✓ active" [ref=f53e743]
+                - row [ref=f53e744] [cursor=pointer]:
+                  - cell [ref=f53e745]:
+                    - button "ARM" [ref=f53e747]
+                  - cell "TRENDPULSE" [ref=f53e748]
+                  - cell "Daily" [ref=f53e749]
+                  - cell "LONG" [ref=f53e750]
+                  - cell "87.5%" [ref=f53e751]
+                  - cell "78.9%" [ref=f53e752]
+                  - cell "Sep 18" [ref=f53e753]
+                  - cell "neutral" [ref=f53e754]
+                  - cell "—" [ref=f53e755]
+                  - cell "✓ active" [ref=f53e756]
+                - row [ref=f53e757] [cursor=pointer]:
+                  - cell [ref=f53e758]:
+                    - button "MU" [ref=f53e760]
+                  - cell "TRENDPULSE" [ref=f53e761]
+                  - cell "Daily" [ref=f53e762]
+                  - cell "LONG" [ref=f53e763]
+                  - cell "80.8%" [ref=f53e764]
+                  - cell "78.9%" [ref=f53e765]
+                  - cell "Sep 18" [ref=f53e766]
+                  - cell "neutral" [ref=f53e767]
+                  - cell "—" [ref=f53e768]
+                  - cell "✓ active" [ref=f53e769]
+                - row [ref=f53e770] [cursor=pointer]:
+                  - cell [ref=f53e771]:
+                    - button "NVO" [ref=f53e773]
+                  - cell "OSCILLATOR DELTA" [ref=f53e774]
+                  - cell "Daily" [ref=f53e775]
+                  - cell "LONG" [ref=f53e776]
+                  - cell "81.8%" [ref=f53e777]
+                  - cell "80.3%" [ref=f53e778]
+                  - cell "Sep 18" [ref=f53e779]
+                  - cell "neutral" [ref=f53e780]
+                  - cell "—" [ref=f53e781]
+                  - cell "✓ active" [ref=f53e782]
+                - row [ref=f53e783] [cursor=pointer]:
+                  - cell [ref=f53e784]:
+                    - button "BPCL.NS" [ref=f53e786]
+                  - cell "TRENDPULSE" [ref=f53e787]
+                  - cell "Daily" [ref=f53e788]
+                  - cell "LONG" [ref=f53e789]
+                  - cell "89.5%" [ref=f53e790]
+                  - cell "78.9%" [ref=f53e791]
+                  - cell "Sep 17" [ref=f53e792]
+                  - cell "neutral" [ref=f53e793]
+                  - 'cell "1 open holder: FRACTAL TRACK +0.0% MTM" [ref=f53e794]'
+                  - cell "✓ active" [ref=f53e795]
+                - row [ref=f53e796] [cursor=pointer]:
+                  - cell [ref=f53e797]:
+                    - button "URNM" [ref=f53e799]
+                  - cell "DELTADRIFT" [ref=f53e800]
+                  - cell "Daily" [ref=f53e801]
+                  - cell "LONG" [ref=f53e802]
+                  - cell "84.6%" [ref=f53e803]
+                  - cell "75.7%" [ref=f53e804]
+                  - cell "Sep 16" [ref=f53e805]
+                  - cell "neutral" [ref=f53e806]
+                  - 'cell "1 open holder: TRENDPULSE +6.93% MTM" [ref=f53e807]'
+                  - cell "✓ active" [ref=f53e808]
+                - row [ref=f53e809] [cursor=pointer]:
+                  - cell [ref=f53e810]:
+                    - button "META" [ref=f53e812]
+                  - cell "TRENDPULSE" [ref=f53e813]
+                  - cell "Daily" [ref=f53e814]
+                  - cell "LONG" [ref=f53e815]
+                  - cell "93.3%" [ref=f53e816]
+                  - cell "78.9%" [ref=f53e817]
+                  - cell "Sep 15" [ref=f53e818]
+                  - cell "neutral" [ref=f53e819]
+                  - cell "—" [ref=f53e820]
+                  - cell "✓ active" [ref=f53e821]
+                - row [ref=f53e822] [cursor=pointer]:
+                  - cell [ref=f53e823]:
+                    - button "IHI" [ref=f53e825]
+                  - cell "DELTADRIFT" [ref=f53e826]
+                  - cell "Daily" [ref=f53e827]
+                  - cell "LONG" [ref=f53e828]
+                  - cell "73.7%" [ref=f53e829]
+                  - cell "75.7%" [ref=f53e830]
+                  - cell "Sep 11" [ref=f53e831]
+                  - cell "neutral" [ref=f53e832]
+                  - cell "—" [ref=f53e833]
+                  - cell "✓ active" [ref=f53e834]
+                - row [ref=f53e835] [cursor=pointer]:
+                  - cell [ref=f53e836]:
+                    - button "AMD" [ref=f53e838]
+                  - cell "TRENDPULSE" [ref=f53e839]
+                  - cell "Daily" [ref=f53e840]
+                  - cell "LONG" [ref=f53e841]
+                  - cell "81.8%" [ref=f53e842]
+                  - cell "78.9%" [ref=f53e843]
+                  - cell "Sep 9" [ref=f53e844]
+                  - cell "neutral" [ref=f53e845]
+                  - cell "—" [ref=f53e846]
+                  - cell "✓ active" [ref=f53e847]
+                - row [ref=f53e848] [cursor=pointer]:
+                  - cell [ref=f53e849]:
+                    - button "GBPSGD=X" [ref=f53e851]
+                  - cell "DELTADRIFT" [ref=f53e852]
+                  - cell "Daily" [ref=f53e853]
+                  - cell "LONG" [ref=f53e854]
+                  - cell "73.3%" [ref=f53e855]
+                  - cell "75.7%" [ref=f53e856]
+                  - cell "Sep 7" [ref=f53e857]
+                  - cell "neutral" [ref=f53e858]
+                  - cell "—" [ref=f53e859]
+                  - cell "✓ active" [ref=f53e860]
+                - row [ref=f53e861] [cursor=pointer]:
+                  - cell [ref=f53e862]:
+                    - button "JETS" [ref=f53e864]
+                  - cell "OSCILLATOR DELTA" [ref=f53e865]
+                  - cell "Daily" [ref=f53e866]
+                  - cell "LONG" [ref=f53e867]
+                  - cell "80.0%" [ref=f53e868]
+                  - cell "80.3%" [ref=f53e869]
+                  - cell "Sep 3" [ref=f53e870]
+                  - cell "neutral" [ref=f53e871]
+                  - cell "—" [ref=f53e872]
+                  - cell "✓ active" [ref=f53e873]
+                - row [ref=f53e874] [cursor=pointer]:
+                  - cell [ref=f53e875]:
+                    - button "MAR" [ref=f53e877]
+                  - cell "DELTADRIFT" [ref=f53e878]
+                  - cell "Daily" [ref=f53e879]
+                  - cell "LONG" [ref=f53e880]
+                  - cell "83.3%" [ref=f53e881]
+                  - cell "75.7%" [ref=f53e882]
+                  - cell "Sep 3" [ref=f53e883]
+                  - cell "neutral" [ref=f53e884]
+                  - 'cell "2 open holders: FRACTAL TRACK +0.0% MTM, TRENDPULSE +0.04% MTM" [ref=f53e885]'
+                  - cell "✓ active" [ref=f53e886]
+                - row [ref=f53e887] [cursor=pointer]:
+                  - cell [ref=f53e888]:
+                    - button "EBO.NZ" [ref=f53e890]
+                  - cell "DELTADRIFT" [ref=f53e891]
+                  - cell "Daily" [ref=f53e892]
+                  - cell "LONG" [ref=f53e893]
+                  - cell "70.0%" [ref=f53e894]
+                  - cell "75.7%" [ref=f53e895]
+                  - cell "Sep 2" [ref=f53e896]
+                  - cell "neutral" [ref=f53e897]
+                  - 'cell "2 open holders: FRACTAL TRACK +3.08% MTM, TRENDPULSE +53.09% MTM" [ref=f53e898]'
+                  - cell "✓ active" [ref=f53e899]
+                - row [ref=f53e900] [cursor=pointer]:
+                  - cell [ref=f53e901]:
+                    - button "CVS" [ref=f53e903]
+                  - cell "OSCILLATOR DELTA" [ref=f53e904]
+                  - cell "Daily" [ref=f53e905]
+                  - cell "LONG" [ref=f53e906]
+                  - cell "80.0%" [ref=f53e907]
+                  - cell "80.3%" [ref=f53e908]
+                  - cell "Sep 1" [ref=f53e909]
+                  - cell "neutral" [ref=f53e910]
+                  - 'cell "1 open holder: DELTADRIFT +0.94% MTM" [ref=f53e911]'
+                  - cell "✓ active" [ref=f53e912]
+                - row [ref=f53e913] [cursor=pointer]:
+                  - cell [ref=f53e914]:
+                    - button "PG" [ref=f53e916]
+                  - cell "TRENDPULSE" [ref=f53e917]
+                  - cell "Daily" [ref=f53e918]
+                  - cell "LONG" [ref=f53e919]
+                  - cell "70.8%" [ref=f53e920]
+                  - cell "78.9%" [ref=f53e921]
+                  - cell "Aug 31" [ref=f53e922]
+                  - cell "neutral" [ref=f53e923]
+                  - 'cell "2 open holders: FRACTAL TRACK +0.9% MTM, PULSEGAUGE +0.02% MTM" [ref=f53e924]'
+                  - cell "✓ active" [ref=f53e925]
+                - row [ref=f53e926] [cursor=pointer]:
+                  - cell [ref=f53e927]:
+                    - button "DOL.TO" [ref=f53e929]
+                  - cell "DELTADRIFT" [ref=f53e930]
+                  - cell "Daily" [ref=f53e931]
+                  - cell "LONG" [ref=f53e932]
+                  - cell "85.7%" [ref=f53e933]
+                  - cell "75.7%" [ref=f53e934]
+                  - cell "Aug 31" [ref=f53e935]
+                  - cell "neutral" [ref=f53e936]
+                  - cell "—" [ref=f53e937]
+                  - cell "✓ active" [ref=f53e938]
+                - row [ref=f53e939] [cursor=pointer]:
+                  - cell [ref=f53e940]:
+                    - button "ARM" [ref=f53e942]
+                  - cell "TRENDPULSE" [ref=f53e943]
+                  - cell "Daily" [ref=f53e944]
+                  - cell "LONG" [ref=f53e945]
+                  - cell "87.5%" [ref=f53e946]
+                  - cell "78.9%" [ref=f53e947]
+                  - cell "Aug 27" [ref=f53e948]
+                  - cell "neutral" [ref=f53e949]
+                  - cell "—" [ref=f53e950]
+                  - cell "✓ active" [ref=f53e951]
+                - row [ref=f53e952] [cursor=pointer]:
+                  - cell [ref=f53e953]:
+                    - button "CNU.NZ" [ref=f53e955]
+                  - cell "DELTADRIFT" [ref=f53e956]
+                  - cell "Daily" [ref=f53e957]
+                  - cell "LONG" [ref=f53e958]
+                  - cell "86.7%" [ref=f53e959]
+                  - cell "75.7%" [ref=f53e960]
+                  - cell "Aug 27" [ref=f53e961]
+                  - cell "neutral" [ref=f53e962]
+                  - 'cell "2 open holders: FRACTAL TRACK +11.0% MTM, PULSEGAUGE +10.04% MTM" [ref=f53e963]'
+                  - cell "✓ active" [ref=f53e964]
+                - row [ref=f53e965] [cursor=pointer]:
+                  - cell [ref=f53e966]:
+                    - button "WMT" [ref=f53e970]
+                  - cell "DELTADRIFT" [ref=f53e971]
+                  - cell "Daily" [ref=f53e972]
+                  - cell "LONG" [ref=f53e973]
+                  - cell "88.9%" [ref=f53e974]
+                  - cell "75.7%" [ref=f53e975]
+                  - cell "Aug 25" [ref=f53e976]
+                  - cell "neutral" [ref=f53e977]
+                  - cell "—" [ref=f53e978]
+                  - cell "⚠ drifted FWD" [ref=f53e979]
+                - row [ref=f53e980] [cursor=pointer]:
+                  - cell [ref=f53e981]:
+                    - button "FBU.NZ" [ref=f53e983]
+                  - cell "FRACTAL TRACK" [ref=f53e984]
+                  - cell "Weekly" [ref=f53e985]
+                  - cell "LONG" [ref=f53e986]
+                  - cell "100.0%" [ref=f53e987]
+                  - cell "61.6%" [ref=f53e988]
+                  - cell "Aug 23" [ref=f53e989]
+                  - cell "neutral" [ref=f53e990]
+                  - 'cell "1 open holder: TRENDPULSE +9.8% MTM" [ref=f53e991]'
+                  - cell "✓ active" [ref=f53e992]
+                - row [ref=f53e993] [cursor=pointer]:
+                  - cell [ref=f53e994]:
+                    - button "005930.KS" [ref=f53e996]
+                  - cell "DELTADRIFT" [ref=f53e997]
+                  - cell "Daily" [ref=f53e998]
+                  - cell "LONG" [ref=f53e999]
+                  - cell "75.0%" [ref=f53e1000]
+                  - cell "75.7%" [ref=f53e1001]
+                  - cell "Jul 14" [ref=f53e1002]
+                  - cell "neutral" [ref=f53e1003]
+                  - cell "—" [ref=f53e1004]
+                  - cell "✓ active" [ref=f53e1005]
+                - row [ref=f53e1006] [cursor=pointer]:
+                  - cell [ref=f53e1007]:
+                    - button "META" [ref=f53e1009]
+                  - cell "TRENDPULSE" [ref=f53e1010]
+                  - cell "Daily" [ref=f53e1011]
+                  - cell "LONG" [ref=f53e1012]
+                  - cell "93.3%" [ref=f53e1013]
+                  - cell "78.9%" [ref=f53e1014]
+                  - cell "Jul 10" [ref=f53e1015]
+                  - cell "neutral" [ref=f53e1016]
+                  - cell "—" [ref=f53e1017]
+                  - cell "✓ active" [ref=f53e1018]
+                - row [ref=f53e1019] [cursor=pointer]:
+                  - cell [ref=f53e1020]:
+                    - button "BRK-B" [ref=f53e1022]
+                  - cell "TRENDPULSE" [ref=f53e1023]
+                  - cell "Weekly" [ref=f53e1024]
+                  - cell "LONG" [ref=f53e1025]
+                  - cell "95.8%" [ref=f53e1026]
+                  - cell "76.1%" [ref=f53e1027]
+                  - cell "Jun 28" [ref=f53e1028]
+                  - cell "neutral" [ref=f53e1029]
+                  - 'cell "1 open holder: FRACTAL TRACK +0.17% MTM" [ref=f53e1030]'
+                  - cell "✓ active" [ref=f53e1031]
+                - row [ref=f53e1032] [cursor=pointer]:
+                  - cell [ref=f53e1033]:
+                    - button "BNS.TO" [ref=f53e1035]
+                  - cell "TRENDPULSE" [ref=f53e1036]
+                  - cell "Weekly" [ref=f53e1037]
+                  - cell "LONG" [ref=f53e1038]
+                  - cell "95.8%" [ref=f53e1039]
+                  - cell "76.1%" [ref=f53e1040]
+                  - cell "Jun 21" [ref=f53e1041]
+                  - cell "neutral" [ref=f53e1042]
+                  - cell "—" [ref=f53e1043]
+                  - cell "✓ active" [ref=f53e1044]
+                - row [ref=f53e1045] [cursor=pointer]:
+                  - cell [ref=f53e1046]:
+                    - button "XLF" [ref=f53e1048]
+                  - cell "FRACTAL TRACK" [ref=f53e1049]
+                  - cell "Weekly" [ref=f53e1050]
+                  - cell "LONG" [ref=f53e1051]
+                  - cell "100.0%" [ref=f53e1052]
+                  - cell "61.6%" [ref=f53e1053]
+                  - cell "Jun 21" [ref=f53e1054]
+                  - cell "neutral" [ref=f53e1055]
+                  - cell "—" [ref=f53e1056]
+                  - cell "✓ active" [ref=f53e1057]
+                - row [ref=f53e1058] [cursor=pointer]:
+                  - cell [ref=f53e1059]:
+                    - button "GILD" [ref=f53e1061]
+                  - cell "PULSEGAUGE" [ref=f53e1062]
+                  - cell "Weekly" [ref=f53e1063]
+                  - cell "LONG" [ref=f53e1064]
+                  - cell "85.7%" [ref=f53e1065]
+                  - cell "68.7%" [ref=f53e1066]
+                  - cell "Apr 23" [ref=f53e1067]
+                  - cell "neutral" [ref=f53e1068]
+                  - cell "—" [ref=f53e1069]
+                  - cell "✓ active" [ref=f53e1070]
+                - row [ref=f53e1071] [cursor=pointer]:
+                  - cell [ref=f53e1072]:
+                    - button "PPL.TO" [ref=f53e1074]
+                  - cell "TRENDPULSE" [ref=f53e1075]
+                  - cell "Monthly" [ref=f53e1076]
+                  - cell "LONG" [ref=f53e1077]
+                  - cell "100.0%" [ref=f53e1078]
+                  - cell "74.4%" [ref=f53e1079]
+                  - cell "Mar 31" [ref=f53e1080]
+                  - cell "neutral" [ref=f53e1081]
+                  - cell "—" [ref=f53e1082]
+                  - cell "✓ active" [ref=f53e1083]
+                - row [ref=f53e1084] [cursor=pointer]:
+                  - cell [ref=f53e1085]:
+                    - button "WIPRO.NS" [ref=f53e1087]
+                  - cell "DELTADRIFT" [ref=f53e1088]
+                  - cell "Weekly" [ref=f53e1089]
+                  - cell "LONG" [ref=f53e1090]
+                  - cell "87.5%" [ref=f53e1091]
+                  - cell "85.9%" [ref=f53e1092]
+                  - cell "Mar 8" [ref=f53e1093]
+                  - cell "neutral" [ref=f53e1094]
+                  - cell "—" [ref=f53e1095]
+                  - cell "✓ active" [ref=f53e1096]
+                - row [ref=f53e1097] [cursor=pointer]:
+                  - cell [ref=f53e1098]:
+                    - button "DIA" [ref=f53e1100]
+                  - cell "TRENDPULSE" [ref=f53e1101]
+                  - cell "Monthly" [ref=f53e1102]
+                  - cell "LONG" [ref=f53e1103]
+                  - cell "84.2%" [ref=f53e1104]
+                  - cell "74.4%" [ref=f53e1105]
+                  - cell "Feb 28" [ref=f53e1106]
+                  - cell "neutral" [ref=f53e1107]
+                  - 'cell "3 open holders: FRACTAL TRACK +3.93% MTM, DELTADRIFT +1.09% MTM, OSCILLATOR DELTA +1.37% MTM" [ref=f53e1108]'
+                  - cell "✓ active" [ref=f53e1109]
+                - row [ref=f53e1110] [cursor=pointer]:
+                  - cell [ref=f53e1111]:
+                    - button "BDGI.TO" [ref=f53e1113]
+                  - cell "TRENDPULSE" [ref=f53e1114]
+                  - cell "Monthly" [ref=f53e1115]
+                  - cell "LONG" [ref=f53e1116]
+                  - cell "94.7%" [ref=f53e1117]
+                  - cell "74.4%" [ref=f53e1118]
+                  - cell "Oct 31" [ref=f53e1119]
+                  - cell "neutral" [ref=f53e1120]
+                  - 'cell "1 open holder: FRACTAL TRACK +6.29% MTM" [ref=f53e1121]'
+                  - cell "✓ active" [ref=f53e1122]
+                - row [ref=f53e1123] [cursor=pointer]:
+                  - cell [ref=f53e1124]:
+                    - button "IEI" [ref=f53e1126]
+                  - cell "PULSEGAUGE" [ref=f53e1127]
+                  - cell "Weekly" [ref=f53e1128]
+                  - cell "LONG" [ref=f53e1129]
+                  - cell "88.2%" [ref=f53e1130]
+                  - cell "68.7%" [ref=f53e1131]
+                  - cell "Oct 9" [ref=f53e1132]
+                  - cell "neutral" [ref=f53e1133]
+                  - cell "—" [ref=f53e1134]
+                  - cell "✓ active" [ref=f53e1135]
+                - row [ref=f53e1136] [cursor=pointer]:
+                  - cell [ref=f53e1137]:
+                    - button "MA" [ref=f53e1139]
+                  - cell "TRENDPULSE" [ref=f53e1140]
+                  - cell "Weekly" [ref=f53e1141]
+                  - cell "LONG" [ref=f53e1142]
+                  - cell "84.0%" [ref=f53e1143]
+                  - cell "76.1%" [ref=f53e1144]
+                  - cell "Jun 8" [ref=f53e1145]
+                  - cell "neutral" [ref=f53e1146]
+                  - cell "—" [ref=f53e1147]
+                  - cell "✓ active" [ref=f53e1148]
+                - row [ref=f53e1149] [cursor=pointer]:
+                  - cell [ref=f53e1150]:
+                    - button "VEEV" [ref=f53e1152]
+                  - cell "TRENDPULSE" [ref=f53e1153]
+                  - cell "Weekly" [ref=f53e1154]
+                  - cell "LONG" [ref=f53e1155]
+                  - cell "100.0%" [ref=f53e1156]
+                  - cell "76.1%" [ref=f53e1157]
+                  - cell "Jun 8" [ref=f53e1158]
+                  - cell "neutral" [ref=f53e1159]
+                  - cell "—" [ref=f53e1160]
+                  - cell "✓ active" [ref=f53e1161]
+                - row [ref=f53e1162] [cursor=pointer]:
+                  - cell [ref=f53e1163]:
+                    - button "KXS.TO" [ref=f53e1165]
+                  - cell "TRENDPULSE" [ref=f53e1166]
+                  - cell "Weekly" [ref=f53e1167]
+                  - cell "LONG" [ref=f53e1168]
+                  - cell "92.3%" [ref=f53e1169]
+                  - cell "76.1%" [ref=f53e1170]
+                  - cell "May 18" [ref=f53e1171]
+                  - cell "neutral" [ref=f53e1172]
+                  - cell "—" [ref=f53e1173]
+                  - cell "✓ active" [ref=f53e1174]
+                - row [ref=f53e1175] [cursor=pointer]:
+                  - cell [ref=f53e1176]:
+                    - button "CEN.NZ" [ref=f53e1178]
+                  - cell "TRENDPULSE" [ref=f53e1179]
+                  - cell "Monthly" [ref=f53e1180]
+                  - cell "LONG" [ref=f53e1181]
+                  - cell "84.6%" [ref=f53e1182]
+                  - cell "74.4%" [ref=f53e1183]
+                  - cell "Mar 31" [ref=f53e1184]
+                  - cell "neutral" [ref=f53e1185]
+                  - 'cell "4 open holders: FRACTAL TRACK +4.95% MTM, DELTADRIFT +0.23% MTM, OSCILLATOR DELTA +2.81% MTM, PULSEGAUGE +6.28% MTM" [ref=f53e1186]'
+                  - cell "✓ active" [ref=f53e1187]
+                - row [ref=f53e1188] [cursor=pointer]:
+                  - cell [ref=f53e1189]:
+                    - button "HDFCBANK.NS" [ref=f53e1191]
+                  - cell "FRACTAL TRACK" [ref=f53e1192]
+                  - cell "Weekly" [ref=f53e1193]
+                  - cell "LONG" [ref=f53e1194]
+                  - cell "81.0%" [ref=f53e1195]
+                  - cell "61.6%" [ref=f53e1196]
+                  - cell "Sep 24" [ref=f53e1197]
+                  - cell "neutral" [ref=f53e1198]
+                  - cell "—" [ref=f53e1199]
+                  - cell "✓ active" [ref=f53e1200]
+                - row [ref=f53e1201] [cursor=pointer]:
+                  - cell [ref=f53e1202]:
+                    - button "JPY=X" [ref=f53e1204]
+                  - cell "FRACTAL TRACK" [ref=f53e1205]
+                  - cell "Weekly" [ref=f53e1206]
+                  - cell "LONG" [ref=f53e1207]
+                  - cell "90.9%" [ref=f53e1208]
+                  - cell "61.6%" [ref=f53e1209]
+                  - cell "Sep 24" [ref=f53e1210]
+                  - cell "neutral" [ref=f53e1211]
+                  - cell "—" [ref=f53e1212]
+                  - cell "✓ active" [ref=f53e1213]
+                - row [ref=f53e1214] [cursor=pointer]:
+                  - cell [ref=f53e1215]:
+                    - button "BPCL.NS" [ref=f53e1217]
+                  - cell "FRACTAL TRACK" [ref=f53e1218]
+                  - cell "Weekly" [ref=f53e1219]
+                  - cell "LONG" [ref=f53e1220]
+                  - cell "100.0%" [ref=f53e1221]
+                  - cell "61.6%" [ref=f53e1222]
+                  - cell "Sep 24" [ref=f53e1223]
+                  - cell "neutral" [ref=f53e1224]
+                  - cell "$315.75 via TRENDPULSE (2026-09-23)" [ref=f53e1225]
+                  - cell "✓ active" [ref=f53e1226]
+                - row [ref=f53e1227] [cursor=pointer]:
+                  - cell [ref=f53e1228]:
+                    - button "MAR" [ref=f53e1230]
+                  - cell "FRACTAL TRACK" [ref=f53e1231]
+                  - cell "Weekly" [ref=f53e1232]
+                  - cell "LONG" [ref=f53e1233]
+                  - cell "100.0%" [ref=f53e1234]
+                  - cell "61.6%" [ref=f53e1235]
+                  - cell "Sep 24" [ref=f53e1236]
+                  - cell "neutral" [ref=f53e1237]
+                  - cell "$348.06 via DELTADRIFT (2026-09-22)" [ref=f53e1238]
+                  - cell "✓ active" [ref=f53e1239]
+                - row [ref=f53e1240] [cursor=pointer]:
+                  - cell [ref=f53e1241]:
+                    - button "SJ.TO" [ref=f53e1243]
+                  - cell "FRACTAL TRACK" [ref=f53e1244]
+                  - cell "Weekly" [ref=f53e1245]
+                  - cell "LONG" [ref=f53e1246]
+                  - cell "100.0%" [ref=f53e1247]
+                  - cell "61.6%" [ref=f53e1248]
+                  - cell "Sep 24" [ref=f53e1249]
+                  - cell "neutral" [ref=f53e1250]
+                  - cell "—" [ref=f53e1251]
+                  - cell "✓ active" [ref=f53e1252]
+                - row [ref=f53e1253] [cursor=pointer]:
+                  - cell [ref=f53e1254]:
+                    - button "FRW.NZ" [ref=f53e1256]
+                  - cell "DELTADRIFT" [ref=f53e1257]
+                  - cell "Weekly" [ref=f53e1258]
+                  - cell "LONG" [ref=f53e1259]
+                  - cell "80.0%" [ref=f53e1260]
+                  - cell "85.9%" [ref=f53e1261]
+                  - cell "Sep 24" [ref=f53e1262]
+                  - cell "neutral" [ref=f53e1263]
+                  - cell "—" [ref=f53e1264]
+                  - cell "✓ active" [ref=f53e1265]
+                - row [ref=f53e1266] [cursor=pointer]:
+                  - cell [ref=f53e1267]:
+                    - button "META" [ref=f53e1269]
+                  - cell "TRENDPULSE" [ref=f53e1270]
+                  - cell "Weekly" [ref=f53e1271]
+                  - cell "LONG" [ref=f53e1272]
+                  - cell "100.0%" [ref=f53e1273]
+                  - cell "76.1%" [ref=f53e1274]
+                  - cell "Sep 24" [ref=f53e1275]
+                  - cell "neutral" [ref=f53e1276]
+                  - cell "—" [ref=f53e1277]
+                  - cell "✓ active" [ref=f53e1278]
+                - row [ref=f53e1279] [cursor=pointer]:
+                  - cell [ref=f53e1280]:
+                    - button "^TNX" [ref=f53e1282]
+                  - cell "TRENDPULSE" [ref=f53e1283]
+                  - cell "Weekly" [ref=f53e1284]
+                  - cell "LONG" [ref=f53e1285]
+                  - cell "88.9%" [ref=f53e1286]
+                  - cell "76.1%" [ref=f53e1287]
+                  - cell "Sep 24" [ref=f53e1288]
+                  - cell "neutral" [ref=f53e1289]
+                  - cell "—" [ref=f53e1290]
+                  - cell "✓ active" [ref=f53e1291]
+                - row [ref=f53e1292] [cursor=pointer]:
+                  - cell [ref=f53e1293]:
+                    - button "QQQ" [ref=f53e1295]
+                  - cell "TRENDPULSE" [ref=f53e1296]
+                  - cell "Weekly" [ref=f53e1297]
+                  - cell "LONG" [ref=f53e1298]
+                  - cell "88.9%" [ref=f53e1299]
+                  - cell "76.1%" [ref=f53e1300]
+                  - cell "Sep 24" [ref=f53e1301]
+                  - cell "neutral" [ref=f53e1302]
+                  - cell "—" [ref=f53e1303]
+                  - cell "✓ active" [ref=f53e1304]
+                - row [ref=f53e1305] [cursor=pointer]:
+                  - cell [ref=f53e1306]:
+                    - button "SOXX" [ref=f53e1308]
+                  - cell "TRENDPULSE" [ref=f53e1309]
+                  - cell "Weekly" [ref=f53e1310]
+                  - cell "LONG" [ref=f53e1311]
+                  - cell "95.5%" [ref=f53e1312]
+                  - cell "76.1%" [ref=f53e1313]
+                  - cell "Sep 24" [ref=f53e1314]
+                  - cell "neutral" [ref=f53e1315]
+                  - cell "—" [ref=f53e1316]
+                  - cell "✓ active" [ref=f53e1317]
+                - row [ref=f53e1318] [cursor=pointer]:
+                  - cell [ref=f53e1319]:
+                    - button "^NDX" [ref=f53e1321]
+                  - cell "TRENDPULSE" [ref=f53e1322]
+                  - cell "Weekly" [ref=f53e1323]
+                  - cell "LONG" [ref=f53e1324]
+                  - cell "95.0%" [ref=f53e1325]
+                  - cell "76.1%" [ref=f53e1326]
+                  - cell "Sep 24" [ref=f53e1327]
+                  - cell "neutral" [ref=f53e1328]
+                  - cell "—" [ref=f53e1329]
+                  - cell "✓ active" [ref=f53e1330]
+                - row [ref=f53e1331] [cursor=pointer]:
+                  - cell [ref=f53e1332]:
+                    - button "VGT" [ref=f53e1334]
+                  - cell "TRENDPULSE" [ref=f53e1335]
+                  - cell "Weekly" [ref=f53e1336]
+                  - cell "LONG" [ref=f53e1337]
+                  - cell "100.0%" [ref=f53e1338]
+                  - cell "76.1%" [ref=f53e1339]
+                  - cell "Sep 24" [ref=f53e1340]
+                  - cell "neutral" [ref=f53e1341]
+                  - cell "—" [ref=f53e1342]
+                  - cell "✓ active" [ref=f53e1343]
+                - row [ref=f53e1344] [cursor=pointer]:
+                  - cell [ref=f53e1345]:
+                    - button "FPH.NZ" [ref=f53e1347]
+                  - cell "TRENDPULSE" [ref=f53e1348]
+                  - cell "Weekly" [ref=f53e1349]
+                  - cell "LONG" [ref=f53e1350]
+                  - cell "100.0%" [ref=f53e1351]
+                  - cell "76.1%" [ref=f53e1352]
+                  - cell "Sep 24" [ref=f53e1353]
+                  - cell "neutral" [ref=f53e1354]
+                  - cell "—" [ref=f53e1355]
+                  - cell "✓ active" [ref=f53e1356]
+                - row [ref=f53e1357] [cursor=pointer]:
+                  - cell [ref=f53e1358]:
+                    - button "FPH.NZ" [ref=f53e1360]
+                  - cell "TRENDPULSE" [ref=f53e1361]
+                  - cell "Monthly" [ref=f53e1362]
+                  - cell "LONG" [ref=f53e1363]
+                  - cell "100.0%" [ref=f53e1364]
+                  - cell "74.4%" [ref=f53e1365]
+                  - cell "Sep 24" [ref=f53e1366]
+                  - cell "neutral" [ref=f53e1367]
+                  - cell "—" [ref=f53e1368]
+                  - cell "✓ active" [ref=f53e1369]
+                - row [ref=f53e1370] [cursor=pointer]:
+                  - cell [ref=f53e1371]:
+                    - button "WFG.TO" [ref=f53e1373]
+                  - cell "TRENDPULSE" [ref=f53e1374]
+                  - cell "Monthly" [ref=f53e1375]
+                  - cell "LONG" [ref=f53e1376]
+                  - cell "100.0%" [ref=f53e1377]
+                  - cell "74.4%" [ref=f53e1378]
+                  - cell "Sep 24" [ref=f53e1379]
+                  - cell "neutral" [ref=f53e1380]
+                  - cell "—" [ref=f53e1381]
+                  - cell "✓ active" [ref=f53e1382]
+                - row [ref=f53e1383] [cursor=pointer]:
+                  - cell [ref=f53e1384]:
+                    - button "HDFCBANK.NS" [ref=f53e1386]
+                  - cell "BASELINEDIVERGENCE" [ref=f53e1387]
+                  - cell "Weekly" [ref=f53e1388]
+                  - cell "LONG" [ref=f53e1389]
+                  - cell "88.9%" [ref=f53e1390]
+                  - cell "66.0%" [ref=f53e1391]
+                  - cell "Sep 24" [ref=f53e1392]
+                  - cell "neutral" [ref=f53e1393]
+                  - cell "—" [ref=f53e1394]
+                  - cell "✓ active" [ref=f53e1395]
+                - row [ref=f53e1396] [cursor=pointer]:
+                  - cell [ref=f53e1397]:
+                    - button "^GSPC" [ref=f53e1399]
+                  - cell "BASELINEDIVERGENCE" [ref=f53e1400]
+                  - cell "Weekly" [ref=f53e1401]
+                  - cell "LONG" [ref=f53e1402]
+                  - cell "83.1%" [ref=f53e1403]
+                  - cell "66.0%" [ref=f53e1404]
+                  - cell "Sep 24" [ref=f53e1405]
+                  - cell "neutral" [ref=f53e1406]
+                  - cell "—" [ref=f53e1407]
+                  - cell "✓ active" [ref=f53e1408]
+                - row [ref=f53e1409] [cursor=pointer]:
+                  - cell [ref=f53e1410]:
+                    - button "BEL.NS" [ref=f53e1412]
+                  - cell "BASELINEDIVERGENCE" [ref=f53e1413]
+                  - cell "Weekly" [ref=f53e1414]
+                  - cell "LONG" [ref=f53e1415]
+                  - cell "81.1%" [ref=f53e1416]
+                  - cell "66.0%" [ref=f53e1417]
+                  - cell "Sep 24" [ref=f53e1418]
+                  - cell "neutral" [ref=f53e1419]
+                  - cell "—" [ref=f53e1420]
+                  - cell "✓ active" [ref=f53e1421]
+                - row [ref=f53e1422] [cursor=pointer]:
+                  - cell [ref=f53e1423]:
+                    - button "MAZDOCK.NS" [ref=f53e1425]
+                  - cell "BASELINEDIVERGENCE" [ref=f53e1426]
+                  - cell "Weekly" [ref=f53e1427]
+                  - cell "LONG" [ref=f53e1428]
+                  - cell "80.3%" [ref=f53e1429]
+                  - cell "66.0%" [ref=f53e1430]
+                  - cell "Sep 24" [ref=f53e1431]
+                  - cell "neutral" [ref=f53e1432]
+                  - cell "—" [ref=f53e1433]
+                  - cell "✓ active" [ref=f53e1434]
+                - row [ref=f53e1435] [cursor=pointer]:
+                  - cell [ref=f53e1436]:
+                    - button "CSCO" [ref=f53e1438]
+                  - cell "FRACTAL TRACK" [ref=f53e1439]
+                  - cell "Quarterly" [ref=f53e1440]
+                  - cell "SHORT" [ref=f53e1441]
+                  - cell "85.7%" [ref=f53e1442]
+                  - cell "70.0%" [ref=f53e1443]
+                  - cell "Sep 24" [ref=f53e1444]
+                  - cell "neutral" [ref=f53e1445]
+                  - cell "—" [ref=f53e1446]
+                  - cell "✓ active" [ref=f53e1447]
+                - row [ref=f53e1448] [cursor=pointer]:
+                  - cell [ref=f53e1449]:
+                    - button "C6L.SI" [ref=f53e1451]
+                  - cell "FRACTAL TRACK" [ref=f53e1452]
+                  - cell "Monthly" [ref=f53e1453]
+                  - cell "SHORT" [ref=f53e1454]
+                  - cell "86.7%" [ref=f53e1455]
+                  - cell "64.7%" [ref=f53e1456]
+                  - cell "Sep 24" [ref=f53e1457]
+                  - cell "neutral" [ref=f53e1458]
+                  - cell "—" [ref=f53e1459]
+                  - cell "✓ active" [ref=f53e1460]
+                - row [ref=f53e1461] [cursor=pointer]:
+                  - cell [ref=f53e1462]:
+                    - button "CSCO" [ref=f53e1464]
+                  - cell "FRACTAL TRACK" [ref=f53e1465]
+                  - cell "Monthly" [ref=f53e1466]
+                  - cell "SHORT" [ref=f53e1467]
+                  - cell "86.7%" [ref=f53e1468]
+                  - cell "64.7%" [ref=f53e1469]
+                  - cell "Sep 24" [ref=f53e1470]
+                  - cell "neutral" [ref=f53e1471]
+                  - cell "—" [ref=f53e1472]
+                  - cell "✓ active" [ref=f53e1473]
+                - row [ref=f53e1474] [cursor=pointer]:
+                  - cell [ref=f53e1475]:
+                    - button "CNU.NZ" [ref=f53e1477]
+                  - cell "FRACTAL TRACK" [ref=f53e1478]
+                  - cell "Monthly" [ref=f53e1479]
+                  - cell "SHORT" [ref=f53e1480]
+                  - cell "85.7%" [ref=f53e1481]
+                  - cell "64.7%" [ref=f53e1482]
+                  - cell "Sep 24" [ref=f53e1483]
+                  - cell "neutral" [ref=f53e1484]
+                  - cell "—" [ref=f53e1485]
+                  - cell "✓ active" [ref=f53e1486]
+                - row [ref=f53e1487] [cursor=pointer]:
+                  - cell [ref=f53e1488]:
+                    - button "CNU.NZ" [ref=f53e1490]
+                  - cell "FRACTAL TRACK" [ref=f53e1491]
+                  - cell "Monthly" [ref=f53e1492]
+                  - cell "SHORT" [ref=f53e1493]
+                  - cell "85.7%" [ref=f53e1494]
+                  - cell "64.7%" [ref=f53e1495]
+                  - cell "Aug 31" [ref=f53e1496]
+                  - cell "neutral" [ref=f53e1497]
+                  - cell "—" [ref=f53e1498]
+                  - cell "✓ active" [ref=f53e1499]
+                - row [ref=f53e1500] [cursor=pointer]:
+                  - cell [ref=f53e1501]:
+                    - button "GDX" [ref=f53e1503]
+                  - cell "FRACTAL TRACK" [ref=f53e1504]
+                  - cell "Quarterly" [ref=f53e1505]
+                  - cell "SHORT" [ref=f53e1506]
+                  - cell "100.0%" [ref=f53e1507]
+                  - cell "70.0%" [ref=f53e1508]
+                  - cell "Jun 30" [ref=f53e1509]
+                  - cell "neutral" [ref=f53e1510]
+                  - cell "—" [ref=f53e1511]
+                  - cell "✓ active" [ref=f53e1512]
+                - row [ref=f53e1513] [cursor=pointer]:
+                  - cell [ref=f53e1514]:
+                    - button "AMD" [ref=f53e1516]
+                  - cell "DELTADRIFT" [ref=f53e1517]
+                  - cell "Weekly" [ref=f53e1518]
+                  - cell "SHORT" [ref=f53e1519]
+                  - cell "87.5%" [ref=f53e1520]
+                  - cell "69.0%" [ref=f53e1521]
+                  - cell "May 24" [ref=f53e1522]
+                  - cell "neutral" [ref=f53e1523]
+                  - cell "—" [ref=f53e1524]
+                  - cell "✓ active" [ref=f53e1525]
+                - row [ref=f53e1526] [cursor=pointer]:
+                  - cell [ref=f53e1527]:
+                    - button "HDB" [ref=f53e1529]
+                  - cell "FRACTAL TRACK" [ref=f53e1530]
+                  - cell "Quarterly" [ref=f53e1531]
+                  - cell "SHORT" [ref=f53e1532]
+                  - cell "87.5%" [ref=f53e1533]
+                  - cell "70.0%" [ref=f53e1534]
+                  - cell "Mar 31" [ref=f53e1535]
+                  - cell "neutral" [ref=f53e1536]
+                  - cell "—" [ref=f53e1537]
+                  - cell "✓ active" [ref=f53e1538]
+    - generic [ref=f53e1539]:
+      - generic [ref=f53e1540]: 104 OUTSTANDING
+      - generic [ref=f53e1542]: 7 NEW
+  - generic:
+    - button "Open AI Analyst" [ref=f53e1544] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f53e1546]: 💬
+    - complementary "AI Analyst panel":
+      - generic:
+        - generic: 💬
+        - generic:
+          - generic: AI ANALYST
+          - generic: On-demand · signals · macro · web
+        - generic:
+          - button "Start new chat": +
+          - button "Close": ✕
+      - generic:
+        - button "CHAT"
+        - button "ALERTS (0)"
+        - button "SIGNALS"
+        - button "MACRO"
+        - button "SYSTEM"
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic: 💬
+              - generic: AI ANALYST
+              - generic: Ask about signals, macro regime, portfolio sizing, or any ticker. Deep research and web search when needed.
+              - generic:
+                - button "Summarize today's outstanding signals"
+                - button "What's the current macro regime?"
+                - button "Which functions are drifting?"
+                - button "Review AAPL open positions"
+          - generic:
+            - generic:
+              - textbox "Ask about signals, regime, portfolio..."
+              - button "Send message" [disabled]:
+                - generic: ↑
+            - generic: Enter to send · Shift+Enter for new line

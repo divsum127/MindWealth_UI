@@ -160,11 +160,70 @@ def tier_basis(var_id: str, var_cfg: dict[str, Any]) -> str | None:
         return (f"absolute level AND percentile: RARE ≥{r.get('abs_level'):g} and ≥{r.get('high_pctile'):g}th pctile, "
                 f"EXTREME ≥{e.get('abs_level'):g} and ≥{e.get('high_pctile'):g}th; or a one-day spike")
     if var_id == "NFCI":
-        return "percentile: RARE ≥80th or ≤20th, EXTREME ≥95th or ≤5th (rank within full history)"
+        return (f"full-history percentile since 1973, plus 4-week speed on the tight side: "
+                f"TIGHT RARE ≥{r.get('high_pctile', 85):g}th or 4-wk change ≥+{r.get('tight_4wk_change', 0.075):g}, "
+                f"EXTREME ≥{e.get('high_pctile', 95):g}th or ≥+{e.get('tight_4wk_change', 0.15):g}; "
+                f"EASY RARE ≤{r.get('low_pctile', 15):g}th, EXTREME ≤{e.get('low_pctile', 5):g}th (display only, not validated)")
+    if var_id == "USD":
+        return (f"full-history percentile since 2006: RARE ≤{r.get('low_pctile', 15):g}th or ≥{r.get('high_pctile', 85):g}th, "
+                f"EXTREME ≤{e.get('low_pctile', 5):g}th or ≥{e.get('high_pctile', 95):g}th; display only, not in any combo")
     if var_id == "CFTC":
         return (f"percentile: RARE ≤{r.get('low_pctile'):g}th or ≥{r.get('high_pctile'):g}th, "
                 f"EXTREME ≤{e.get('low_pctile'):g}th or ≥{e.get('high_pctile'):g}th (rolling 3y)")
     return None
+
+
+def nfci_tier(
+    var_cfg: dict[str, Any], pctile: float | None, change_4wk: float | None
+) -> tuple[SignalTier, str | None]:
+    """NFCI tier (Rohit 30 Nov decision 1; file 09 section 4).
+
+    TIGHT = full pctile >= high OR 4-week change >= +x (speed); EASY = full pctile <= low (level only).
+    Compared on unrounded values. Returns direction "UP" for TIGHT, "DOWN" for EASY.
+    """
+    r, e = var_cfg.get("rare", {}) or {}, var_cfg.get("extreme", {}) or {}
+    d4 = None if change_4wk is None or change_4wk != change_4wk else float(change_4wk)
+    p = None if pctile is None or pctile != pctile else float(pctile)
+
+    def tight(cfg: dict[str, Any], hi: float, chg: float) -> bool:
+        return (p is not None and p >= float(cfg.get("high_pctile", hi))) or (
+            d4 is not None and d4 >= float(cfg.get("tight_4wk_change", chg))
+        )
+
+    if tight(e, 95, 0.15):
+        return SignalTier.EXTREME, "UP"
+    if tight(r, 85, 0.075):
+        return SignalTier.RARE, "UP"
+    if p is not None and p <= float(e.get("low_pctile", 5)):
+        return SignalTier.EXTREME, "DOWN"
+    if p is not None and p <= float(r.get("low_pctile", 15)):
+        return SignalTier.RARE, "DOWN"
+    return SignalTier.NORMAL, None
+
+
+def nfci_is_tight(var_cfg: dict[str, Any], pctile: float | None, change_4wk: float | None) -> bool:
+    """True when NFCI is TIGHT RARE or TIGHT EXTREME (E's leg is "NFCI not tight")."""
+    tier, direction = nfci_tier(var_cfg, pctile, change_4wk)
+    return tier in (SignalTier.RARE, SignalTier.EXTREME) and direction == "UP"
+
+
+_DIRECTION_LABELS = {
+    # Rohit 30 Nov check 1: UP/DOWN read like a market call. Labels describe the reading only.
+    "VXTS": {"UP": "STEEP", "DOWN": "INVERTED"},
+    "NFCI": {"UP": "TIGHT", "DOWN": "EASY"},
+    "CURVE": {"UP": "STEEP", "DOWN": "INVERTED"},
+}
+
+
+def direction_label(var_id: str, direction: str | None) -> str | None:
+    """HIGH/LOW wording for a tier direction (VXTS STEEP/INVERTED, NFCI TIGHT/EASY); never UP/DOWN."""
+    if not direction:
+        return None
+    d = str(direction).upper()
+    special = _DIRECTION_LABELS.get(str(var_id).upper(), {})
+    if d in special:
+        return special[d]
+    return {"UP": "HIGH", "DOWN": "LOW"}.get(d, d)
 
 
 def distance_to_next_gate(
@@ -243,10 +302,10 @@ def evaluate_variable_tier(
         return None
 
     if var_id == "VIX":
+        # The higher band of the two rules wins. Checking the level first made 5 Nov 2026 (+44% on the
+        # day) EXTREME at 23.89 but only RARE once VIX passed 25.
         if raw >= extreme.get("abs_level", 35) and pctile and pctile >= extreme.get("high_pctile", 95):
             return SignalTier.EXTREME, "UP"
-        if raw >= rare.get("abs_level", 25) and pctile and pctile >= rare.get("high_pctile", 80):
-            return SignalTier.RARE, "UP"
         # T-03 fix (2026-06-06 audit): escalate on single-day spike magnitude alone, regardless
         # of absolute level/percentile — e.g. a 40% one-day jump (15.40 -> 21.51) is historically
         # significant stress even though 21.51 sits below the RARE abs_level (25.0).
@@ -256,6 +315,8 @@ def evaluate_variable_tier(
                 return SignalTier.EXTREME, "UP"
             if day_chg >= rare.get("single_day_pct_change", 0.25):
                 return SignalTier.RARE, "UP"
+        if raw >= rare.get("abs_level", 25) and pctile and pctile >= rare.get("high_pctile", 80):
+            return SignalTier.RARE, "UP"
         return SignalTier.NORMAL, None
 
     if var_id == "HY":
@@ -309,6 +370,15 @@ def evaluate_variable_tier(
                 return SignalTier.RARE, "DOWN" if pctile <= 50 else "UP"
         return SignalTier.NORMAL, None
 
+    if var_id == "USD":
+        # Rohit 17 Dec item 8: <=5th EXTREME LOW, <=15th RARE LOW, >=85th RARE HIGH, >=95th EXTREME HIGH.
+        if pctile is not None:
+            if pctile <= extreme.get("low_pctile", 5) or pctile >= extreme.get("high_pctile", 95):
+                return SignalTier.EXTREME, "DOWN" if pctile <= 50 else "UP"
+            if pctile <= rare.get("low_pctile", 15) or pctile >= rare.get("high_pctile", 85):
+                return SignalTier.RARE, "DOWN" if pctile <= 50 else "UP"
+        return SignalTier.NORMAL, None
+
     if var_id in ("WTI", "CNH", "GSR", "WALCL"):
         thresh_r = rare.get("pct_4wk") or rare.get("mom_pct", 0)
         thresh_e = extreme.get("pct_4wk") or extreme.get("mom_pct", 0)
@@ -319,15 +389,7 @@ def evaluate_variable_tier(
         return SignalTier.NORMAL, None
 
     if var_id == "NFCI":
-        if pctile and pctile >= 95:
-            return SignalTier.EXTREME, "UP"
-        if pctile and pctile >= 80:
-            return SignalTier.RARE, "UP"
-        if pctile and pctile <= 5:
-            return SignalTier.EXTREME, "DOWN"
-        if pctile and pctile <= 20:
-            return SignalTier.RARE, "DOWN"
-        return SignalTier.NORMAL, None
+        return nfci_tier(var_cfg, pctile, meta.get("change_4wk"))
 
     if var_id == "CPI":
         if abs(raw) >= extreme.get("surprise_pp", 0.4):

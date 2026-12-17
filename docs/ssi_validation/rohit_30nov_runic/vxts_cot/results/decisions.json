@@ -1,0 +1,154 @@
+{
+  "vxts_card": {
+    "inverted_rare": 0.95,
+    "inverted_extreme": 0.85,
+    "steep_rare": 1.1,
+    "steep_extreme": 1.2,
+    "steep_label": "context, no edge",
+    "inverted_text": "VXTS <= 0.85 (EXTREME, inverted): short-term pain, no 3M rebound edge. Provisional (8 episodes, 50% SPX lower at 1M vs 35% base, p=0.29; 3M up 75% vs 72% base). VXTS <= 0.95 (RARE, inverted): context, no edge (29 episodes, 29% lower at 1M vs 35% base).",
+    "inverted_rare_label": "context, no edge",
+    "inverted_extreme_label": "provisional: short-term pain (SPX down at 1M)",
+    "inverted_extreme_stats": {
+      "episodes": 8,
+      "measure": "SPX down at 1M",
+      "hits": 4,
+      "hit_rate": 0.5,
+      "base_rate": 0.3469,
+      "edge_pp": 15.3,
+      "p_value": 0.287,
+      "sample_start": "2007-01-03",
+      "sample_end": "2026-11-02",
+      "provisional_text": "Provisional (8 episodes, 50% vs 35% base)"
+    },
+    "steep_full_history_p85": 1.2055,
+    "steep_full_history_p95": 1.2541,
+    "passes": [
+      {
+        "gate": "<= 0.85",
+        "measure": "spx_down_1M",
+        "episodes": 8,
+        "hits": 4,
+        "n_graded": 8,
+        "hit_rate": 0.5,
+        "base_rate": 0.3469,
+        "edge_pp": 15.3,
+        "p_value": 0.287,
+        "passes_8": true,
+        "passes_3_lown": true,
+        "tested_level": true
+      },
+      {
+        "gate": ">= 1.20 (current EXTREME)",
+        "measure": "spx_down_1M",
+        "episodes": 35,
+        "hits": 16,
+        "n_graded": 35,
+        "hit_rate": 0.4571,
+        "base_rate": 0.3469,
+        "edge_pp": 11.0,
+        "p_value": 0.1176,
+        "passes_8": true,
+        "passes_3_lown": true,
+        "tested_level": false
+      }
+    ],
+    "outcome": "Inverted: only <= 0.85 clears the bar (SPX down at 1M, 8 episodes, +15.3pp) under both the 8-episode and the 3-episode LOW-N reading; it is already the EXTREME level, so the levels stay 0.95 / 0.85 and 0.85 gets the short-term-pain text. <= 1.00 / 0.95 / 0.90 fail. Steep: p85 (1.206) and p95 (1.254) fail both measures, so 1.10 / 1.20 stay as colour only, labelled 'context, no edge'.",
+    "readings_agree_8_vs_3": true
+  },
+  "cot_rule": {
+    "already_live": false,
+    "live_behaviour": "Engine keys CFTC by position (Tuesday) date and reads s.loc[:as_of] with no release-date filter (pull_all.py:169-173, :183 -> _cftc_net_oi_meta :215-221; cftc_pull.persist_cftc_snapshot :843-853). The live nightly is right on normal Fridays only because the ZIP does not yet hold an unreleased report; it is wrong on market-holiday Fridays when CFTC still publishes (Good Friday, e.g. 3 Apr 2026) and in every backfill/replay, which is how all past fires were written. 159 stored daily_readings CFTC rows (77 of them Fridays in holiday-delayed weeks) read a report not yet public.",
+    "code_change": "(1) src/macro_intelligence/data/cftc_pull.py: add cftc_release_date(position_date) = the Friday of the position week, moved to the next business day when a federal holiday falls Wed-Fri of that week (USFederalHolidayCalendar; matches all 52 published 2026 dates), plus an optional override table for shutdown catch-up dates; and cftc_public_series(series, as_of) = series restricted to reports with release_date <= last NYSE session on/before as_of (release 15:30 ET precedes the 16:00 close, so same-day counts). (2) src/macro_intelligence/data/pull_all.py:166-173 in _reading_for_var: for vid == 'CFTC' set s = cftc_public_series(s, as_of_ts) before hist/compute_unconditional_pctile; :183 pass cftc_public_series(series.get('_CFTC_NET_OI'), as_of_ts) into _cftc_net_oi_meta (which ranks at :220-221). (3) cftc_pull.py:843-853 persist_cftc_snapshot: apply the same filter to fm, rm, fm_ratio, rm_ratio. (4) source_freshness.py:50-60 expected_latest_cftc_tuesday and :63 cot_release_schedule: use cftc_release_date instead of Tue+3 so holiday weeks are not flagged stale and the card shows the true release date. (5) Re-run the CFTC daily_readings rebuild for the 159 dates in results/decision6_daily_readings_lookahead_dates.csv, then scripts/replay_cftc_combo_fires.py over those dates (B/D/E/F), and backfill forward_returns. No change needed in combo_detector.py: it reads the stored reading.",
+    "f_fires_added": [
+      "2026-04-03 (episode first fire; weekly ACTIVE rows 2026-04-03..2026-09-25, 26 weeks) -- caused by the rule",
+      "2009-07-17 (episode; rows 2009-07-17..2010-01-08) -- NOT caused by the rule: the current read rule also fires it (CFTC 47.1, stored daily_readings agrees) but the stored combo_fires F history starts 2010-07-23"
+    ],
+    "f_fires_removed": [],
+    "f_reclaim_weeks_where_report_changes": [
+      "2012-11-23 (76.4 -> 89.7, no fire either way)",
+      "2020-07-03 (1.3 -> 0.6, fires either way, same episode as 2020-05-29)",
+      "2026-04-03 (89.2 -> 30.1, FIRES under rule)",
+      "2026-11-27 (95.5 -> 94.9, no fire either way)"
+    ],
+    "april_2026_returns": true,
+    "f_hit_rate_new": {
+      "measure": "SPX up at 6M (CONFIG combo_hit_rates.F primary spx_6m)",
+      "episodes": 9,
+      "hits": 8,
+      "hit_rate": 0.8889,
+      "base_rate": 0.7904,
+      "edge_pp": 9.9,
+      "p_value": 0.4077,
+      "sample_start": "2009-07-17",
+      "sample_end": "2026-04-03",
+      "avg_return": 12.65,
+      "low_n": false,
+      "provisional_text": "Provisional (9 episodes, 89% vs 79% base)",
+      "secondary_3m": {
+        "n_graded": 9,
+        "hits": 8,
+        "hit_rate": 0.8889,
+        "base_rate": 0.7514,
+        "edge_pp": 13.7,
+        "p_value": 0.3038,
+        "avg_return": 8.09,
+        "sample": [
+          "2009-07-17",
+          "2026-04-03"
+        ],
+        "low_n": false
+      },
+      "from_2010_like_stored": {
+        "n_graded": 8,
+        "hits": 7,
+        "hit_rate": 0.875,
+        "base_rate": 0.8,
+        "edge_pp": 7.5,
+        "p_value": 0.5033,
+        "avg_return": 11.63,
+        "sample": [
+          "2010-07-23",
+          "2026-04-03"
+        ],
+        "low_n": false
+      }
+    },
+    "f_hit_rate_old_stored": {
+      "n_graded": 7,
+      "hits": 6,
+      "hit_rate": 0.8571,
+      "base_rate": 0.7853,
+      "edge_pp": 7.2,
+      "p_value": 0.5367,
+      "avg_return": 10.82,
+      "sample": [
+        "2010-07-23",
+        "2023-11-03"
+      ],
+      "low_n": true
+    },
+    "f_hit_rate_current_rule_replay": {
+      "n_graded": 8,
+      "hits": 7,
+      "hit_rate": 0.875,
+      "base_rate": 0.7751,
+      "edge_pp": 10.0,
+      "p_value": 0.4327,
+      "avg_return": 12.07,
+      "sample": [
+        "2009-07-17",
+        "2023-11-03"
+      ],
+      "low_n": false
+    }
+  },
+  "conflicts": [
+    "VXTS <= 0.85 passes on a knife edge: exactly 8 graded episodes, p=0.29; <= 0.81-0.83 give +2.8pp and <= 0.87 +5.3pp (results/test6_neighbour_grid.csv). One episode changes the verdict. Rule followed as written; flag as provisional.",
+    "Steep: the current 1.20 reference clears (+11.0pp, 35 episodes, p=0.12) but the tested full-history p85 (1.206) misses by 0.6pp (+9.4pp) and 1.21/1.22 give +8.6/-10.7pp. Not robust; Rohit's rule tests only p85/p95, so 1.10/1.20 stay colour only 'context, no edge'.",
+    "8-episode (30 Nov) vs >=3 LOW-N (7 Nov): the two readings agree for every VXTS level tested, so no question for Rohit from test 6.",
+    "F 6M edge under the rule is +9.9pp (89% vs 79% base, p=0.41), +7.5pp if counted from the stored table's 2010 start; 3M is +13.7pp. No adoption bar applies to decision 6, but F stays provisional.",
+    "Stored combo_fires F history is missing the 2009-07-17 episode although the engine's own stored CFTC reading (47.1) passes; it is a backfill gap, not the release rule. E1's replay should add it or state the sample start.",
+    "Release model does not encode shutdown catch-up dates (Oct 2013, Dec 2018-Jan 2019, Oct-Nov 2025) or ad-hoc executive-order closures; no F reclaim week falls in a shutdown window, but B/D/E daily rows there may need the override table.",
+    "Current state: 27 Nov 2026 was an F reclaim week (+5.6%) but the public CFTC rank is 94.9 (> 50), so F does not fire now under either rule."
+  ]
+}

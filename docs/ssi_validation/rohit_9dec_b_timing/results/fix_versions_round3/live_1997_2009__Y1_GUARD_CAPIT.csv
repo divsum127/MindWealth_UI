@@ -1,0 +1,13 @@
+first_fire,fire_days,guard,trend_down,entries,label,up3,r3,r12,dd3,invested,avg_vs_first
+1998-08-21,100,False,False,1998-08-21x1.00,TOO EARLY,True,6.6,25.8,-11.5,1.0,0.0
+1999-09-24,1,False,False,1999-09-24x1.00,TIMELY,True,14.2,13.4,-2.3,1.0,0.0
+2000-04-05,12,False,False,2000-04-05x1.00,WRONG,False,-2.1,-22.6,-8.8,1.0,0.0
+2000-10-12,23,True,False,,SKIPPED,,,,,,
+2001-02-28,26,True,True,,SKIPPED,,,,,,
+2001-09-06,42,True,True,2001-09-17x1.00,WRONG,True,8.1,-15.9,-7.0,1.0,0.0
+2002-06-25,101,True,True,2002-07-15x1.00,TOO EARLY,False,-9.0,9.0,-15.4,1.0,0.0
+2007-08-03,16,False,False,2007-08-03x1.00,WRONG,True,5.3,-12.8,-1.8,1.0,0.0
+2007-11-07,12,True,False,,SKIPPED,,,,,,
+2008-01-08,42,True,False,,SKIPPED,,,,,,
+2008-07-02,9,True,True,,SKIPPED,,,,,,
+2008-09-09,161,True,True,2008-09-17x1.00,WRONG,False,-21.0,-7.9,-34.9,1.0,0.0

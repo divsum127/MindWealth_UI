@@ -448,6 +448,7 @@ def convert_signal_file_to_data_structure(
     created_functions = set()
     signals_with_exit = 0
     signals_no_exit = 0
+    pending_rows: Dict[str, list] = {}
     
     # Handle different column structures for signal vs portfolio_target_achieved
     if signal_type == "portfolio_target_achieved":
@@ -630,13 +631,17 @@ def convert_signal_file_to_data_structure(
         created_symbols.add(symbol)
         created_functions.add(function_name)
         
-        # ONLY append to consolidated CSV (no individual files)
+        # Collected here and written once per consolidated file after the loop
+        pending_rows.setdefault(row_signal_type, []).append(row.copy())
+        processed += 1
+
+    for pending_type, pending in pending_rows.items():
         try:
-            append_to_consolidated_csv(row, row_signal_type, output_base_dir)
-            processed += 1
+            upsert_rows_to_consolidated_csv(pending, pending_type, output_base_dir)
         except Exception as e:
-            print(f"  ⚠ Error appending to consolidated CSV: {e}")
-            skipped += 1
+            print(f"  ⚠ Error updating consolidated {pending_type}.csv: {e}")
+            processed -= len(pending)
+            skipped += len(pending)
     
     print("\n" + "-"*80)
     print("CONVERSION SUMMARY")
@@ -717,6 +722,70 @@ def parse_current_price_column(value):
         return None, None, None
 
 
+def _normalize_open_price(value) -> str:
+    """Signal Open Price as a key: the converter writes "83.8100", pandas reads it
+    back as 83.81, so raw strings never matched and every run appended a duplicate."""
+    try:
+        f = float(value)
+    except (TypeError, ValueError):
+        return str(value or "").strip()
+    if f != f:  # NaN
+        return ""
+    return f"{f:.4f}"
+
+
+def _consolidated_dedup_key(row_data, sig_type):
+    """Extract deduplication key columns based on signal type"""
+    signal_col = row_data.get("Symbol, Signal, Signal Date/Price[$]", "")
+    interval_col = row_data.get("Interval, Confirmation Status", "")
+    
+    if sig_type == "entry":
+        # Key: Function + Symbol + Signal Type + Interval + Signal Open Price
+        function = str(row_data.get("Function", "")).strip()
+        match_signal = re.search(r'^([^,]+),\s*([^,]+),', str(signal_col))
+        match_interval = re.search(r'^([^,]+)', str(interval_col))
+        symbol = match_signal.group(1).strip() if match_signal else ""
+        signal_type_val = match_signal.group(2).strip() if match_signal else ""
+        interval = match_interval.group(1).strip() if match_interval else ""
+        signal_open_price = _normalize_open_price(row_data.get("Signal Open Price", ""))
+        return (function, symbol, signal_type_val, interval, signal_open_price)
+        
+    elif sig_type == "exit":
+        # Key: Function + Symbol + Signal Type + Interval + Signal Date + Signal Open Price
+        function = str(row_data.get("Function", "")).strip()
+        match_signal = re.search(r'^([^,]+),\s*([^,]+),\s*(\d{4}-\d{2}-\d{2})', str(signal_col))
+        match_interval = re.search(r'^([^,]+)', str(interval_col))
+        symbol = match_signal.group(1).strip() if match_signal else ""
+        signal_type_val = match_signal.group(2).strip() if match_signal else ""
+        signal_date = match_signal.group(3).strip() if match_signal else ""
+        interval = match_interval.group(1).strip() if match_interval else ""
+        signal_open_price = _normalize_open_price(row_data.get("Signal Open Price", ""))
+        return (function, symbol, signal_type_val, interval, signal_date, signal_open_price)
+        
+    elif sig_type == "portfolio_target_achieved":
+        # Key: Function + Symbol + Signal Type + Interval + Signal Open Price
+        function = str(row_data.get("Function", "")).strip()
+        match_signal = re.search(r'^([^,]+),\s*([^,]+),', str(signal_col))
+        match_interval = re.search(r'^([^,]+)', str(interval_col))
+        symbol = match_signal.group(1).strip() if match_signal else ""
+        signal_type_val = match_signal.group(2).strip() if match_signal else ""
+        interval = match_interval.group(1).strip() if match_interval else ""
+        signal_open_price = _normalize_open_price(row_data.get("Signal Open Price", ""))
+        return (function, symbol, signal_type_val, interval, signal_open_price)
+
+    elif sig_type == "breadth":
+        # Key: Function + Date
+        function = str(row_data.get("Function", "")).strip()
+        date_col = row_data.get("Date", "")
+        match = re.search(r'(\d{4}-\d{2}-\d{2})', str(date_col))
+        date_val = match.group(1) if match else ""
+        return (function, date_val)
+
+    return None
+
+# Get dedup key for new row
+
+
 def append_to_consolidated_csv(row, signal_type, data_base_dir=None):
     """
     Update or insert signal row in consolidated CSV file.
@@ -752,56 +821,8 @@ def append_to_consolidated_csv(row, signal_type, data_base_dir=None):
         new_row_df = normalize_today_price_columns(new_row_df)
         
         # Helper: Extract dedup key based on signal type
-        def get_dedup_key(row_data, sig_type):
-            """Extract deduplication key columns based on signal type"""
-            signal_col = row_data.get("Symbol, Signal, Signal Date/Price[$]", "")
-            interval_col = row_data.get("Interval, Confirmation Status", "")
-            
-            if sig_type == "entry":
-                # Key: Function + Symbol + Signal Type + Interval + Signal Open Price
-                function = str(row_data.get("Function", "")).strip()
-                match_signal = re.search(r'^([^,]+),\s*([^,]+),', str(signal_col))
-                match_interval = re.search(r'^([^,]+)', str(interval_col))
-                symbol = match_signal.group(1).strip() if match_signal else ""
-                signal_type_val = match_signal.group(2).strip() if match_signal else ""
-                interval = match_interval.group(1).strip() if match_interval else ""
-                signal_open_price = str(row_data.get("Signal Open Price", "")).strip()
-                return (function, symbol, signal_type_val, interval, signal_open_price)
-                
-            elif sig_type == "exit":
-                # Key: Function + Symbol + Signal Type + Interval + Signal Date + Signal Open Price
-                function = str(row_data.get("Function", "")).strip()
-                match_signal = re.search(r'^([^,]+),\s*([^,]+),\s*(\d{4}-\d{2}-\d{2})', str(signal_col))
-                match_interval = re.search(r'^([^,]+)', str(interval_col))
-                symbol = match_signal.group(1).strip() if match_signal else ""
-                signal_type_val = match_signal.group(2).strip() if match_signal else ""
-                signal_date = match_signal.group(3).strip() if match_signal else ""
-                interval = match_interval.group(1).strip() if match_interval else ""
-                signal_open_price = str(row_data.get("Signal Open Price", "")).strip()
-                return (function, symbol, signal_type_val, interval, signal_date, signal_open_price)
-                
-            elif sig_type == "portfolio_target_achieved":
-                # Key: Function + Symbol + Signal Type + Interval + Signal Open Price
-                function = str(row_data.get("Function", "")).strip()
-                match_signal = re.search(r'^([^,]+),\s*([^,]+),', str(signal_col))
-                match_interval = re.search(r'^([^,]+)', str(interval_col))
-                symbol = match_signal.group(1).strip() if match_signal else ""
-                signal_type_val = match_signal.group(2).strip() if match_signal else ""
-                interval = match_interval.group(1).strip() if match_interval else ""
-                signal_open_price = str(row_data.get("Signal Open Price", "")).strip()
-                return (function, symbol, signal_type_val, interval, signal_open_price)
+        get_dedup_key = _consolidated_dedup_key
 
-            elif sig_type == "breadth":
-                # Key: Function + Date
-                function = str(row_data.get("Function", "")).strip()
-                date_col = row_data.get("Date", "")
-                match = re.search(r'(\d{4}-\d{2}-\d{2})', str(date_col))
-                date_val = match.group(1) if match else ""
-                return (function, date_val)
-
-            return None
-        
-        # Get dedup key for new row
         new_key = get_dedup_key(row, signal_type)
         
         # Read existing CSV if it exists (optional shared lock)
@@ -853,6 +874,47 @@ def append_to_consolidated_csv(row, signal_type, data_base_dir=None):
         import traceback
         print(f"  ⚠ Error updating consolidated CSV {csv_path}: {e}")
         print(f"  ⚠ Traceback: {traceback.format_exc()}")
+
+
+def upsert_rows_to_consolidated_csv(rows, signal_type, data_base_dir=None):
+    """Batch form of :func:`append_to_consolidated_csv`: one read, one write.
+
+    The per-row version re-read and rewrote the whole consolidated file for every
+    report row (54 MB entry.csv, ~400 rows a night, four clones), which kept the
+    nightly run going for hours. Same semantics: a new row replaces every existing
+    row with its dedup key and lands at the end of the file; within the batch the
+    last row for a key wins.
+    """
+    if not rows:
+        return 0
+    if data_base_dir is None:
+        data_base_dir = str(CHATBOT_DATA_DIR)
+    csv_path = Path(data_base_dir) / f"{signal_type}.csv"
+
+    new_df = normalize_today_price_columns(pd.DataFrame(rows).reset_index(drop=True))
+    new_keys = [_consolidated_dedup_key(r, signal_type) for _, r in new_df.iterrows()]
+    new_df = new_df.assign(_key=new_keys).drop_duplicates(subset=["_key"], keep="last")
+    replaced = set(new_df["_key"])
+    new_df = new_df.drop(columns=["_key"])
+
+    if csv_path.exists():
+        existing_df = normalize_today_price_columns(read_csv_optional_locked(csv_path))
+        if existing_df is not None and not existing_df.empty:
+            keep = [
+                _consolidated_dedup_key(r, signal_type) not in replaced
+                for _, r in existing_df.iterrows()
+            ]
+            combined_df = pd.concat([existing_df[keep], new_df], ignore_index=True)
+        else:
+            combined_df = new_df
+    else:
+        combined_df = new_df
+
+    combined_df = normalize_today_price_columns(combined_df)
+    if TODAY_PRICE_COLUMN_LEGACY in combined_df.columns:
+        combined_df = combined_df.drop(columns=[TODAY_PRICE_COLUMN_LEGACY])
+    write_dataframe_csv_atomic_guarded(combined_df, csv_path)
+    return len(new_df)
 
 
 def update_current_prices_in_data_files(data_base_dir=None, stock_data_dir=None):

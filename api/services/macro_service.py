@@ -26,6 +26,10 @@ def _load_runic() -> dict[str, Any]:
         _enrich_variable_display(data)
     except Exception:  # display enrichment must never take the page down
         pass
+    try:
+        _ensure_direction_labels(data)
+    except Exception:
+        pass
     return data
 
 
@@ -258,6 +262,17 @@ def _enrich_variable_display(data: dict[str, Any]) -> None:
                 disp = f"4-week change {cur:+.1f}% ({word})"
             elif var == "CAPE":
                 disp = f"{cur:.2f}x"
+            elif var == "USD":
+                # Rohit 17 Dec item 8: level, full-history percentile, 4-week change.
+                disp = f"{cur:.2f} (Fed broad dollar index)"
+                if row.get("change_4wk_pct") is not None:
+                    pct4 = float(row["change_4wk_pct"])
+                    word = "dollar stronger" if pct4 > 0 else "dollar weaker"
+                    frm = row.get("change_4wk_from")
+                    change = f"4-week change {pct4:+.2f}% ({word}"
+                    if frm is not None and row.get("change_4wk_from_date"):
+                        change += f", from {float(frm):.2f} on {_fmt_day(row['change_4wk_from_date'])}"
+                    change += ")"
             else:
                 disp = f"{cur}"
             row["current_display"] = disp
@@ -292,6 +307,15 @@ def _enrich_variable_display(data: dict[str, Any]) -> None:
                 row["as_of"], row["as_of_basis"] = first, f"{_WEEKLY_OR_SLOWER[var]} series, value in store since"
             else:
                 row["as_of"], row["as_of_basis"] = report_date, "daily close"
+            # Rohit 17 Dec item 7: observed / published / picked-up dates and the gaps, every row.
+            try:
+                from src.macro_intelligence.data.release_dates import row_dates
+
+                dates = row_dates(row, report_date, conn, cpi_print=cpi_print)
+                if dates:
+                    row["dates"] = dates
+            except Exception:
+                pass
 
 
 def _apply_cftc_schedule(data: dict[str, Any]) -> None:
@@ -323,7 +347,7 @@ def _apply_cftc_schedule(data: dict[str, Any]) -> None:
         data["cftc_signal_status"] = {
             "tier": row.get("tier"),
             "fm_pctile": round(float(pct), 1) if pct is not None else None,
-            "label": f"FM {float(pct):.0f}th pctile · {row.get('tier')}" if pct is not None else None,
+            "label": f"FM {float(pct):.1f}th pctile · {row.get('tier')}" if pct is not None else None,
         }
 
 
@@ -510,7 +534,7 @@ def _db_latest_cpi_print() -> dict[str, Any] | None:
         today = _today_et()
         with get_connection() as conn:
             rows = conn.execute(
-                """SELECT release_date, actual, consensus, surprise_pp
+                """SELECT release_date, actual, consensus, surprise_pp, source, created_at
                    FROM pending_releases
                    WHERE release_type='CPI' AND actual IS NOT NULL
                      AND release_date <= ?
@@ -534,6 +558,8 @@ def _db_latest_cpi_print() -> dict[str, Any] | None:
                 "consensus": consensus,
                 "surprise_pp": values["surprise_pp"],
                 "not_hot": actual <= consensus,
+                "consensus_source": row["source"],
+                "consensus_entered_at": row["created_at"],
             }
         return None
     except Exception:
@@ -830,28 +856,27 @@ _COMBO_STATIC: dict[str, dict[str, Any]] = {
         ),
     },
     "D": {
-        "name": "FOMO Top / Euphoria Tactical",
-        "direction": "BEARISH TACTICAL",
-        "horizon": "1W primary (also 2W)",
+        "name": "Complacency at the highs (dip warning)",
+        "direction": "DIP WARNING",
+        "horizon": "1M",
         "legs_required": 2,
         "total_legs": 3,
         "variables": ["VXTS", "CFTC", "VIX"],
         "description": (
-            "VXTS≥1.18 AND CFTC≥95th pctile AND VIX≤13. "
-            "2 of 3 required."
+            "2 of 3 from VXTS≥1.18, CFTC≥95th pctile (Fast Money least short in 3 years) and VIX≤15, with SPX "
+            "within 2% of its 52-week high. Warns of a dip within 1 month, not a top."
         ),
     },
     "E": {
         "name": "Valuation Extreme / Slow Burn Top",
         "direction": "BEARISH STRUCTURAL",
         "horizon": "6–18m",
-        "legs_required": 3,
-        "total_legs": 3,
-        "variables": ["CAPE", "NFCI", "CFTC"],
+        "legs_required": 2,
+        "total_legs": 2,
+        "variables": ["CAPE", "NFCI"],
         "description": (
-            "CAPE≥32 AND NFCI≤−0.15 AND CFTC≥85th pctile. "
-            "3 of 3 required. CFTC escalation alert when FM pctile rises ≥5 pts over ~4 weeks. "
-            "Structural slow-burn bear (12m primary)."
+            "CAPE≥32 AND NFCI not tight, 2 of 2. CFTC≥85th pctile (Fast Money least short in 3 years) is a side "
+            "flag. On screen with its record; it does not move the posture until it shows an edge (12m primary)."
         ),
     },
     "F": {
@@ -877,12 +902,293 @@ _COMBO_STATIC: dict[str, dict[str, Any]] = {
         "variables": ["VXTS", "HY", "VIX"],
         "description": (
             "VXTS <1.0 (backwardation) AND HY widening >+30bps in 4wks WHILE VIX <20. "
-            "Timing warning, no return hit rate. Provisional: 3 Friday fires since 2007 (16 Mar 2007, "
+            "Timing warning, no return hit rate. Few episodes (3), not yet judged: 3 Friday fires since 2007 (16 Mar 2007, "
             "1 Aug 2014, 31 Jan 2020); only the 2020 fire was followed by a volatility spike within "
             "6 weeks. Watch for G→B cascade."
         ),
     },
 }
+
+
+def _apply_b_cftc_mode() -> None:
+    """Rohit 13 Dec point 2: with named_combos.B.cftc_mode = flag, B is VIX + HY (2 of 2)."""
+    try:
+        from src.macro_intelligence.config import load_config
+
+        b = load_config().get("named_combos", {}).get("B", {}) or {}
+    except Exception:  # noqa: BLE001 - static text only; keep the gate wording on any config error
+        return
+    if str(b.get("cftc_mode", "gate")) != "flag":
+        return
+    _COMBO_STATIC["B"].update(
+        legs_required=2,
+        total_legs=2,
+        variables=["VIX", "HY"],
+        description=(
+            f"VIX >= {b.get('vix_min', 25)} AND >= 80th pctile AND HY >= {b.get('hy_bps_min', 400)}bps "
+            "AND >= 80th pctile. Both required. CFTC <= "
+            f"{b.get('cftc_max_pctile', 15)}th is shown as a side flag, not a gate."
+        ),
+    )
+
+
+_apply_b_cftc_mode()
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Rohit 30 Nov 2026: G1 / G2 lifecycle, D-confirmed, per-card stats, CFTC card, site banner,
+# intraday flash. E1 writes the fields into runic_output.json; every read here is defensive so a
+# snapshot written before that work simply omits them.
+# ─────────────────────────────────────────────────────────────────────────────
+
+_COMBO_STATIC_30NOV: dict[str, dict[str, Any]] = {
+    "D_CONF": {
+        "name": "D-confirmed (dip warning, all three legs)",
+        "direction": "DIP WARNING",
+        "horizon": "1M",
+        "legs_required": 3,
+        "total_legs": 3,
+        "variables": ["VXTS", "CFTC", "VIX"],
+        "description": (
+            "All three at once: VXTS >= 1.10, CFTC >= 95th (Fast Money least short in 3 years), VIX <= 18. "
+            "Warns of a dip within 1 month, not a top."
+        ),
+    },
+    "G1": {
+        "name": "Fast credit jump",
+        "direction": "DIP WARNING",
+        "horizon": "up to 12M (state lifecycle 3M)",
+        "legs_required": 3,
+        "total_legs": 3,
+        "variables": ["VXTS", "HY", "VIX"],
+        "description": "VXTS < 1.00, HY 4w >= +30bps, VIX <= 20. A dip warning, not a short call.",
+    },
+    "G2": {
+        "name": "Slow credit deterioration",
+        "direction": "DIP WARNING",
+        "horizon": "6M",
+        "legs_required": 3,
+        "total_legs": 3,
+        "variables": ["VXTS", "HY", "VIX"],
+        "description": "VXTS < 1.05, HY 13w >= +40bps, VIX <= 20. A dip warning, not a short call.",
+    },
+}
+
+RUNIC_30NOV_FIELDS = ("g_signals", "g_lifecycle_params", "site_banner", "combo_cards", "cftc_card")
+G_LIVE_STATES = ("ACTIVE", "CONFIRMED")
+
+
+def runic_30nov_extras(data: dict[str, Any]) -> dict[str, Any]:
+    """The 30 Nov fields present in the snapshot (missing ones are omitted, never invented)."""
+    return {k: data[k] for k in RUNIC_30NOV_FIELDS if data.get(k) is not None}
+
+
+def _g_signals(data: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    g = data.get("g_signals")
+    return {k: v for k, v in g.items() if isinstance(v, dict)} if isinstance(g, dict) else {}
+
+
+def _combo_letters(data: dict[str, Any]) -> list[str]:
+    """A–G, plus D_CONF and G1/G2 once the engine publishes them (G1/G2 replace legacy G)."""
+    rows = {
+        str(r.get("combo")) for r in (data.get("combo_status_rows") or []) if isinstance(r, dict)
+    } | {str(c.get("combo")) for c in (data.get("active_combos") or []) if isinstance(c, dict)}
+    cards = data.get("combo_cards") if isinstance(data.get("combo_cards"), dict) else {}
+    g = _g_signals(data)
+    letters = ["A", "B", "C", "D"]
+    if "D_CONF" in rows or "D_CONF" in cards:
+        letters.append("D_CONF")
+    letters += ["E", "F"]
+    if g or "G1" in rows or "G2" in rows:
+        letters += [v for v in ("G1", "G2") if v in g or v in rows or v in cards] or ["G1", "G2"]
+    else:
+        letters.append("G")
+    return letters
+
+
+def g_chips(data: dict[str, Any]) -> list[dict[str, Any]]:
+    """Overview chips: one per G variant while ACTIVE or CONFIRMED (Rohit: 'while live')."""
+    chips = []
+    for variant, g in _g_signals(data).items():
+        state = str(g.get("state") or "").upper()
+        if state not in G_LIVE_STATES:
+            continue
+        chips.append({
+            "variant": variant,
+            "name": g.get("name"),
+            "state": state,
+            "label": g.get("label"),
+            "context_only": bool(g.get("context_only", "context only" in str(g.get("label") or "").lower())),
+            "state_label": g.get("state_label"),
+            "state_display": g.get("state_display"),
+            "message": g.get("message"),
+            "on_screen_until": g.get("on_screen_until"),
+            "first_trigger_date": g.get("first_trigger_date"),
+            "days_since_trigger": g.get("days_since_trigger"),
+            "spx_vs_trigger_pct": g.get("spx_vs_trigger_pct"),
+            "refire_count": g.get("refire_count"),
+            "expiry_date": g.get("expiry_date"),
+            "wording": g.get("wording"),
+            "link": "/macro",
+        })
+    return chips
+
+
+def _ensure_direction_labels(data: dict[str, Any]) -> None:
+    """``direction_label`` HIGH/LOW (VXTS STEEP/INVERTED, NFCI TIGHT/EASY) when the engine did not write it.
+
+    Rohit 30 Nov check 1: UP/DOWN read like a market call. The engine (E1) writes the field; this
+    only fills older snapshots, from the reading itself, for RARE/EXTREME rows.
+    """
+    for row in data.get("variables_dashboard") or []:
+        if not isinstance(row, dict) or row.get("direction_label"):
+            continue
+        tier = str(row.get("tier") or "").upper()
+        if tier not in ("RARE", "EXTREME"):
+            continue
+        var = str(row.get("variable") or "").upper()
+        try:
+            if var == "VXTS" and row.get("current") is not None:
+                row["direction_label"] = "INVERTED" if float(row["current"]) < 1.0 else "STEEP"
+                continue
+            pct = row.get("pctile_3yr")
+            if pct is None:
+                continue
+            high = float(pct) >= 50
+        except (TypeError, ValueError):
+            continue
+        if var == "NFCI":
+            row["direction_label"] = "TIGHT" if high else "EASY"
+        else:
+            row["direction_label"] = "HIGH" if high else "LOW"
+
+
+def _legs_touched_today() -> dict[str, list[dict[str, Any]]]:
+    """{combo: [{leg, gate, first_at, first_value, text}]} from the 15-minute scan (Rohit 11 Dec point 7).
+
+    Intraday touches only: combos are still decided on the close. {} when the scan has not run.
+    """
+    try:
+        from api.services.macro_intraday_scan import legs_touched_today
+
+        return legs_touched_today() or {}
+    except Exception:
+        return {}
+
+
+def _extended_combo_entry(
+    letter: str, data: dict[str, Any], touched: dict[str, list[dict[str, Any]]] | None = None
+) -> dict[str, Any]:
+    """A /macro/combos entry for D_CONF / G1 / G2 from the engine's own status, card and G block."""
+    static = _COMBO_STATIC_30NOV.get(letter, {})
+    status_row = next(
+        (r for r in (data.get("combo_status_rows") or []) if isinstance(r, dict) and r.get("combo") == letter),
+        None,
+    ) or {}
+    active = next(
+        (c for c in (data.get("active_combos") or []) if isinstance(c, dict) and c.get("combo") == letter),
+        None,
+    )
+    watch_map = _watch_combo_map(data.get("watch_combos") or [])
+    g = _g_signals(data).get(letter)
+    card = (data.get("combo_cards") or {}).get(letter) if isinstance(data.get("combo_cards"), dict) else None
+    status = (
+        (str(g.get("state")) if g else None)
+        or (active or {}).get("status")
+        or status_row.get("status")
+        or ("WATCH" if letter in watch_map else "INACTIVE")
+    )
+    entry = {
+        "combo": letter,
+        "name": (g or {}).get("name") or status_row.get("name") or static.get("name"),
+        "direction": static.get("direction"),
+        "horizon": (card or {}).get("horizon") or static.get("horizon"),
+        "legs_required": static.get("legs_required"),
+        "total_legs": static.get("total_legs"),
+        "variables": static.get("variables", []),
+        "description": (g or {}).get("wording") or static.get("description"),
+        "evidence": None,
+        "status": status,
+        "is_active": bool(active) or (str(status).upper() in G_LIVE_STATES if g else False),
+        "is_watch": letter in watch_map,
+        "duration_weeks": (active or {}).get("duration_weeks"),
+        "duration_bucket": (active or {}).get("duration_bucket"),
+        "confirmed_legs": (active or {}).get("confirmed_legs") or status_row.get("confirmed_legs") or (
+            [leg.get("leg") for leg in (g or {}).get("legs") or [] if isinstance(leg, dict) and leg.get("met")]
+        ),
+        "legs_confirmed": status_row.get("legs_confirmed"),
+        "pending_data": [],
+        "unmet_legs": status_row.get("unmet_legs") or [],
+        "episode_start": (active or {}).get("episode_start") or (g or {}).get("first_trigger_date"),
+        "hit_rate_primary": (card or {}).get("hit_rate"),
+        "avg_return_primary": None,
+        "base_rate": None,
+        "incident_table": None,
+        "combo_status_row": status_row or None,
+        "combo_card": card,
+        "legs_touched_today": (_legs_touched_today() if touched is None else touched).get(letter, []),
+    }
+    if g:
+        entry["g_signal"] = g
+    return entry
+
+
+def get_site_banner() -> dict[str, Any]:
+    """Site-wide banner (all pages): the engine's event-day banner + today's intraday flash.
+
+    The engine shows ``site_banner`` only on the day of a fire, re-fire or state change (Rohit:
+    "Not every day, to avoid alert fatigue"); this passes it through unchanged. The intraday flash
+    comes from the scan state file, so this endpoint never calls Yahoo.
+    """
+    try:
+        data = _load_runic()
+    except FileNotFoundError:
+        data = {}
+    banner = data.get("site_banner") if isinstance(data.get("site_banner"), dict) else None
+    try:
+        from api.services.macro_intraday_scan import todays_flash
+
+        flash = todays_flash()
+    except Exception:
+        flash = None
+    items = list((banner or {}).get("items") or []) if (banner or {}).get("show") else []
+    if flash:
+        items.append({"text": f"Intraday flash: {flash.get('reason')}", "link": "/macro", "kind": "INTRADAY_FLASH",
+                      "event": "FLASH"})
+    return {
+        "date": (banner or {}).get("date") or data.get("date"),
+        "show": bool(items),
+        "items": items,
+        "site_banner": banner,
+        "intraday_flash": flash,
+        "g_chips": g_chips(data),
+    }
+
+
+def get_intraday_vol(force: bool = False) -> dict[str, Any]:
+    """VIX and VXTS: last close beside intraday, each with its time, and the more extreme flagged."""
+    from api.services.macro_intraday_scan import get_intraday_snapshot
+
+    snap = dict(get_intraday_snapshot(force=force))
+    snap["note"] = (
+        "Intraday from Yahoo 5-minute bars (VXTS = ^VIX3M / ^VIX per bar). The nightly Runic "
+        "reading stays the close. VIX: higher is more extreme. VXTS: lower (inverted side) is more extreme."
+    )
+    return snap
+
+
+def get_macro_watch() -> dict[str, Any]:
+    """Live / on-watch signals with since and until dates (the block the reports carry)."""
+    from api.services.macro_watch import build_macro_watch
+
+    data = _load_runic()
+    try:
+        from api.services.macro_intraday_scan import todays_flash
+
+        flash = todays_flash()
+    except Exception:
+        flash = None
+    return build_macro_watch(data, flash=flash)
 
 
 def _combo_evidence(stats: dict[str, Any]) -> dict[str, Any]:
@@ -957,11 +1263,40 @@ def _combo_evidence(stats: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _evidence_from_card(evidence: dict[str, Any] | None, card: dict[str, Any] | None) -> dict[str, Any] | None:
+    """Rohit 11 Dec pt 6 and 12: one tested record per combo. The older evidence block (B n=5 at 80%,
+    D 1W n=46) sat next to the card's record in the combos table; the card's numbers now win."""
+    if not isinstance(card, dict) or card.get("hit_rate") is None or card.get("episodes") is None:
+        return evidence
+    out = dict(evidence or {})
+    out.update({
+        "status": "TESTED",
+        "label": card.get("label"),
+        "hit_rate": card["hit_rate"],
+        # The card carries no average return; never pair its hit rate with the stored-fire average.
+        "avg_return": card.get("avg_return"),
+        "n": card["episodes"],
+        "primary_horizon": card.get("horizon"),
+        "measure": card.get("measure"),
+        "base_rate": card.get("base_rate"),
+        "summary": card.get("evidence_text") or card.get("provisional_text"),
+        "low_n": card.get("low_n"),
+        "source": card.get("source"),
+    })
+    return out
+
+
 def _description_with_evidence(
     combo_id: str,
     description: str | None,
     evidence: dict[str, Any] | None,
+    card: dict[str, Any] | None = None,
 ) -> str | None:
+    if isinstance(card, dict) and card.get("evidence_text"):
+        # Rohit 11 Dec point 6: one grade and record per combo, the card's own.
+        side = (card.get("fearful") or {}).get("evidence_text")
+        record = f"{card['evidence_text']}." if not side else f"BRAVE side: {card['evidence_text']}. FEARFUL side: {side}."
+        return f"{description} {record}".strip()
     if evidence and evidence.get("status") == "PROVISIONAL" and evidence.get("summary"):
         return f"{description} Evidence: {evidence['summary']}"
     if not evidence or combo_id not in {"B", "C", "D", "E", "F"}:
@@ -1029,6 +1364,8 @@ _VARIABLE_META: dict[str, dict[str, Any]] = {
     "CPI":   {"source": "BLS.gov / FRED (actual), Trading Economics (consensus, from Apr 2026)", "compute": "Actual minus consensus pp", "rare_gate": "±0.2pp single", "extreme_gate": "±0.4pp OR 2× consec hot", "combos": ["C"]},
     "GSR":   {"source": "Yahoo: GC=F ÷ SI=F", "compute": "4-week % change of ratio", "rare_gate": "4wk Δ >±5%", "extreme_gate": "4wk Δ >±8%", "combos": ["A+"]},
     "CAPE":  {"source": "multpl.com scrape / FRED CAPE", "compute": "Absolute level, monthly", "rare_gate": ">28× or <16×", "extreme_gate": ">32× or <12×", "combos": ["E"]},
+    # Rohit 17 Dec item 8: display only, in no combo.
+    "USD":   {"source": "FRED: DTWEXBGS (Fed broad dollar index, daily, published weekly)", "compute": "Daily level, full-history pctile rank (since 2006) + 4-week % change", "rare_gate": "≤15th or ≥85th pctile", "extreme_gate": "≤5th or ≥95th pctile", "combos": []},
 }
 
 
@@ -1066,7 +1403,21 @@ def get_status_bar() -> dict[str, Any]:
         "early_warnings_active": [
             k for k, v in _early_warnings(data).items() if isinstance(v, dict) and v.get("is_active")
         ],
+        # Rohit 30 Nov: the top bar is on every page, so it carries the event-day banner, the
+        # intraday flash (state file, no Yahoo call) and the live G chips.
+        "site_banner": data.get("site_banner"),
+        "intraday_flash": _todays_flash_safe(),
+        "g_chips": g_chips(data),
     }
+
+
+def _todays_flash_safe() -> dict[str, Any] | None:
+    try:
+        from api.services.macro_intraday_scan import todays_flash
+
+        return todays_flash()
+    except Exception:
+        return None
 
 
 def _kpi_leg_facts(data: dict[str, Any], combo: str) -> dict[str, Any]:
@@ -1132,9 +1483,10 @@ def get_overview_kpis() -> dict[str, Any]:
         or e_row.get("status")
         or ("WATCH" if e_watch else "INACTIVE")
     )
-    e_total = int((e_watch or {}).get("total_legs") or e_row.get("total_legs") or 3)
+    e_total = int((e_watch or {}).get("total_legs") or e_row.get("total_legs") or 2)
     e_count = int((e_watch or {}).get("legs_confirmed") or e_row.get("legs_confirmed") or len(e_confirmed))
-    e_variables = ["CAPE", "NFCI", "CFTC"]
+    # CFTC >= 85th is a side flag, not a leg (test 5), unless the snapshot still counts three legs.
+    e_variables = ["CAPE", "NFCI"] + (["CFTC"] if e_total == 3 else [])
     e_unmet = [leg for leg in e_variables if leg not in e_confirmed]
     nfci_var = var_map.get("NFCI", {})
     cftc_var = var_map.get("CFTC", {})
@@ -1220,6 +1572,9 @@ def get_overview_kpis() -> dict[str, Any]:
             "tier": wti_var.get("tier"),
             "cancel_week": _safe(data, "combo_c_cancel", {}).get("wti_potential_week", 0),
         },
+        # Rohit 30 Nov: G1/G2 chip at the top of Overview while live; CFTC card with all four numbers.
+        "g_chips": g_chips(data),
+        **{k: v for k, v in runic_30nov_extras(data).items() if k in ("site_banner", "cftc_card", "combo_cards")},
     }
 
 
@@ -1316,6 +1671,21 @@ def _base_rate_block(data: dict[str, Any], combo: str, hit_rate: float | None) -
     return {**base, "edge_pp": edge, "label": label}
 
 
+def _card_base_rate_block(evidence: dict[str, Any] | None) -> dict[str, Any] | None:
+    """Base and edge on the card's own measure and horizon (D is SPX down at 1M, not the 1W Friday base)."""
+    if not evidence or evidence.get("status") != "TESTED" or evidence.get("base_rate") is None:
+        return None
+    base, hit = float(evidence["base_rate"]), float(evidence["hit_rate"])
+    edge = round((hit - base) * 100, 1)
+    measure = evidence.get("measure") or f"SPX at {evidence.get('primary_horizon')}"
+    return {
+        "horizon": f"spx_{str(evidence.get('primary_horizon') or '').lower()}",
+        "base_rate": base,
+        "edge_pp": edge,
+        "label": f"Base rate: {measure} on {base * 100:.1f}% of normal days · edge {edge:+.1f}pp",
+    }
+
+
 def get_all_combos() -> dict[str, Any]:
     """All 7 named combos A–G with status, legs, hit rates from latest nightly JSON."""
     data = _load_runic()
@@ -1335,15 +1705,22 @@ def get_all_combos() -> dict[str, Any]:
     try:
         from src.macro_intelligence.engine.combo_metadata import combo_hit_rate_stats
 
-        combo_evidence = {
-            letter: _combo_evidence(combo_hit_rate_stats(letter))
-            for letter in "ABCDEFG"
-        }
+        for letter in "ABCDEFG":
+            try:
+                combo_evidence[letter] = _combo_evidence(combo_hit_rate_stats(letter))
+            except Exception:
+                pass
     except Exception:
         pass
 
+    cards = data.get("combo_cards") if isinstance(data.get("combo_cards"), dict) else {}
+    g_sig = _g_signals(data)
+    touched = _legs_touched_today()
     combos = []
-    for letter in "ABCDEFG":
+    for letter in _combo_letters(data):
+        if letter in _COMBO_STATIC_30NOV:
+            combos.append(_extended_combo_entry(letter, data, touched))
+            continue
         static = _COMBO_STATIC.get(letter, {})
         live = active_map.get(letter, {})
         status_row = status_rows.get(letter)
@@ -1352,7 +1729,7 @@ def get_all_combos() -> dict[str, Any]:
         confirmed_legs = _combo_confirmed_legs(letter, active_map, watch_map, status_row)
         watch_entry = watch_map.get(letter, {})
         normalised_watch = _normalise_watch_detail(watch_entry)
-        evidence = combo_evidence.get(letter)
+        evidence = _evidence_from_card(combo_evidence.get(letter), cards.get(letter))
         combos.append({
             "combo": letter,
             "name": static.get("name"),
@@ -1365,6 +1742,7 @@ def get_all_combos() -> dict[str, Any]:
                 letter,
                 static.get("description"),
                 evidence,
+                cards.get(letter),
             ),
             "evidence": evidence,
             "status": live.get("status") or (status_row or {}).get("status") or ("WATCH" if is_watch else "INACTIVE"),
@@ -1382,13 +1760,20 @@ def get_all_combos() -> dict[str, Any]:
             "episode_start": live.get("episode_start"),
             "hit_rate_primary": evidence.get("hit_rate") if evidence else None,
             "avg_return_primary": evidence.get("avg_return") if evidence else None,
-            "base_rate": _base_rate_block(data, letter, evidence.get("hit_rate") if evidence else None),
+            "base_rate": _card_base_rate_block(evidence)
+            or _base_rate_block(data, letter, evidence.get("hit_rate") if evidence else None),
             "incident_table": _incident_table(letter, evidence, _safe(data, "date")),
             "combo_status_row": status_row,
+            # Rohit 30 Nov decisions 9/10: episodes, hit rate and own-horizon base on every card.
+            **({"combo_card": cards[letter]} if letter in cards else {}),
+            "legs_touched_today": touched.get(letter, []),
         })
     return {
         "date": _safe(data, "date"),
         "combos": combos,
+        **runic_30nov_extras(data),
+        "g_chips": g_chips(data),
+        "g_signals_present": bool(g_sig),
         "active_count": len(active_map),
         "watch_count": len(watch_ids),
         "recently_resolved": _recently_resolved(data),
@@ -1487,8 +1872,16 @@ def _recently_resolved(data: dict[str, Any]) -> list[dict[str, Any]]:
 
 def get_combo_detail(combo_id: str) -> dict[str, Any]:
     """Full detail for one named combo — live status + hit rate stats + analog dates."""
-    combo_id = combo_id.upper()
-    if combo_id not in "ABCDEFG":
+    combo_id = combo_id.upper().replace("-", "_")
+    if combo_id in ("DCONF", "D_CONFIRMED"):
+        combo_id = "D_CONF"
+    if combo_id in _COMBO_STATIC_30NOV:
+        ext = _load_runic()
+        entry = _extended_combo_entry(combo_id, ext)
+        entry["g_lifecycle_params"] = ext.get("g_lifecycle_params")
+        entry["history"] = (entry.get("g_signal") or {}).get("history") or []
+        return entry
+    if len(combo_id) != 1 or combo_id not in "ABCDEFG":
         raise ValueError(f"Invalid combo ID: {combo_id}")
 
     data = _load_runic()
@@ -1530,7 +1923,12 @@ def get_combo_detail(combo_id: str) -> dict[str, Any]:
     analog_details = _db_analog_details(combo_id)
     matured = len([a for a in analog_details if a.get("date")])
     min_episodes = _min_matured_episodes()
-    evidence = _combo_evidence(hr_stats) if hr_stats else None
+    card = (data.get("combo_cards") or {}).get(combo_id)
+    # Same record as get_all_combos (Rohit 11 Dec pts 6, 12): the card's tested record wins over the
+    # stored-fire stats, which stay in hit_rate_stats for reference (C: 0 stored live episodes, card
+    # 14 of 55 from the 2009+ replay).
+    evidence = _evidence_from_card(_combo_evidence(hr_stats) if hr_stats else None, card)
+    tested = bool(evidence and evidence.get("status") == "TESTED")
 
     return {
         "combo": combo_id,
@@ -1540,7 +1938,11 @@ def get_combo_detail(combo_id: str) -> dict[str, Any]:
         "legs_required": static.get("legs_required"),
         "total_legs": static.get("total_legs"),
         "variables": static.get("variables", []),
-        "description": _description_with_evidence(combo_id, static.get("description"), evidence),
+        "description": _description_with_evidence(
+            combo_id, static.get("description"), evidence, card
+        ),
+        **({"combo_card": card} if card else {}),
+        "base_rate": _card_base_rate_block(evidence),
         "evidence": evidence,
         "status": live.get("status") or (status_row or {}).get("status") or ("WATCH" if combo_id in watch_ids else "INACTIVE"),
         "is_active": combo_id in active_map,
@@ -1556,15 +1958,17 @@ def get_combo_detail(combo_id: str) -> dict[str, Any]:
         ),
         "episode_start": live.get("episode_start") or (fire_detail or {}).get("episode_start"),
         "hit_rate_stats": hr_stats,
-        "hit_rate_primary": hr_stats.get("hit_rate_primary"),
-        "avg_return_primary": hr_stats.get("avg_return_primary"),
-        "primary_label": hr_stats.get("primary_label"),
+        "hit_rate_source": "combo_card" if tested else "stored_fires",
+        "hit_rate_primary": evidence["hit_rate"] if tested else hr_stats.get("hit_rate_primary"),
+        "avg_return_primary": None if tested else hr_stats.get("avg_return_primary"),
+        "primary_label": evidence.get("primary_horizon") if tested else hr_stats.get("primary_label"),
         "fed_cycle_slices": fed_cycle_slices,
         "analog_dates": [a.get("date") for a in analog_details if a.get("date")],
         "analog_details": analog_details,
         "matured_episodes": matured,
         "min_matured_episodes": min_episodes,
         "insufficient_history": matured < min_episodes,
+        "legs_touched_today": _legs_touched_today().get(combo_id, []),
     }
 
 
@@ -1944,6 +2348,36 @@ def _parse_layer2_votes(payload_json: str | None) -> list[dict[str, Any]]:
     return []
 
 
+def _ssi_signal_flags(
+    payload: dict[str, Any], level: float | None, pctile: float | None
+) -> tuple[bool, bool]:
+    """Long/short active exactly as the engine stored them; the config rule as a fallback."""
+    signals = payload.get("signals") or {}
+    long_sig, short_sig = signals.get("long"), signals.get("short")
+    if isinstance(long_sig, dict) and isinstance(short_sig, dict) and "active" in long_sig:
+        return bool(long_sig.get("active")), bool(short_sig.get("active"))
+    from src.sentiment_superindex.config import load_config as _ssi_cfg
+
+    th = _ssi_cfg().get("thresholds", {})
+    lvl = float(level) if level is not None else 0.0
+    long_active = lvl <= float(th.get("long_entry", -0.6)) or (
+        pctile is not None and float(pctile) <= float(th.get("long_entry_pctile", 20))
+    )
+    short_active = lvl >= float(th.get("short_entry", 0.85)) or (
+        pctile is not None and float(pctile) >= float(th.get("short_entry_pctile", 85))
+    )
+    return long_active, short_active
+
+
+def _ssi_posture(long_active: bool, short_active: bool) -> str:
+    # Labels unchanged for the page: RISK_ON = contrarian long (fear), RISK_OFF = short.
+    if long_active and not short_active:
+        return "RISK_ON"
+    if short_active and not long_active:
+        return "RISK_OFF"
+    return "NEUTRAL"
+
+
 def get_ssi_summary() -> dict[str, Any]:
     """
     Latest SSI snapshot: level, percentile, multiplier, layer2 status,
@@ -1966,9 +2400,14 @@ def get_ssi_summary() -> dict[str, Any]:
     votes = _parse_layer2_votes(row["payload_json"])
     vote_map = {v["input"]: v for v in votes}
     payload = _parse_payload_json(row["payload_json"])
+    long_active, short_active = _ssi_signal_flags(
+        payload, row["ssi_level"], row["ssi_percentile_5y"]
+    )
     gate_label = payload.get("layer2_gate_label")
-    # Info-only rows (CBOE SKEW since Rohit's 19 Oct item 22) are listed but never vote.
-    gate_total = len([v for v in votes if not v.get("info_only")]) if votes else 6
+    # Info-only rows (CBOE SKEW 5-24 Nov) and score-only rows (SKEW since 24 Nov) never vote.
+    gate_total = (
+        len([v for v in votes if not v.get("info_only") and not v.get("score_only")]) if votes else 6
+    )
     min_confirmed = 2
     layer3_cftc = (payload.get("inputs") or {}).get("layer3_cftc") or {}
 
@@ -1994,6 +2433,7 @@ def get_ssi_summary() -> dict[str, Any]:
             "pctile": v.get("pctile"),
             "norm": _round2(v.get("norm")) if v.get("norm") is not None else None,
             **({"info_only": True, "reading": v.get("reading")} if v.get("info_only") else {}),
+            **({"score_only": True, "reading": v.get("reading")} if v.get("score_only") else {}),
         }
 
     # The SSI multiplier appears twice on the Runic page with two different values (1.20 in
@@ -2033,13 +2473,13 @@ def get_ssi_summary() -> dict[str, Any]:
         "coverage_ok": payload.get("coverage_ok", True),
         "coverage_unreliable_layers": payload.get("coverage_unreliable_layers") or {},
         "layer3_cftc": layer3_cftc,
-        "posture": (
-            "RISK_ON" if row["ssi_level"] < -0.6
-            else "RISK_OFF" if row["ssi_level"] > 0.85
-            else "NEUTRAL"
-        ),
-        "long_signal_active": row["ssi_level"] < -0.6,
-        "short_signal_active": row["ssi_level"] > 0.85,
+        # Same rule as the engine's long/short legs (positioning.py): level OR 5y percentile.
+        # Was level-only (< -0.6 / > 0.85), so a long signal fired on the percentile (20 Nov:
+        # 14.4th pct, level -0.42) still showed NEUTRAL on the Runic SSI panel (Rohit 24 Nov
+        # "ssi once corrected will not be neutral").
+        "posture": _ssi_posture(long_active, short_active),
+        "long_signal_active": long_active,
+        "short_signal_active": short_active,
         "inputs": gate_inputs or {
             "hyg_lqd": _vote("hyg_lqd"),
             "rbsa_cta": {

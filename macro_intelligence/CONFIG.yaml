@@ -2,7 +2,7 @@
 version: "2.2"
 
 claude:
-  model: "claude-sonnet-4-5-20250929"  # fallback; spec prefers claude-sonnet-4-6 when available
+  model: "claude-sonnet-5-5"
   regime_max_tokens: 150
   narrative_max_tokens: 2200
 
@@ -43,16 +43,19 @@ variables:
     pctile_window: full
     pctile_start: "1973-01-01"
     combos: [A, E]
+    # Rohit 30 Nov 2026 decision 1 (replaces 12 Nov "keep A at +/-0.3"): tiers from
+    # docs/rohit_reply_attachments/to_attach/09_NFCI_cutoff_proposal.md section 4. Full-history
+    # percentile since 1973. EASY is a level condition, TIGHT is level OR 4-week speed.
+    # EASY EXTREME is display only (no cell validated). The row shows level, full pctile, 4w, 13w.
     rare:
-      high_pctile: 80
-      low_pctile: 20
-      high_sd: 0.3
-      low_sd: -0.3
+      high_pctile: 85            # TIGHT RARE: full pctile >= 85th ...
+      tight_4wk_change: 0.075    # ... OR 4-week change >= +0.075
+      low_pctile: 15             # EASY RARE: full pctile <= 15th
     extreme:
-      high_pctile: 95
-      low_pctile: 5
-      high_sd: 0.8
-      low_sd: -0.8
+      high_pctile: 95            # TIGHT EXTREME: >= 95th ...
+      tight_4wk_change: 0.15     # ... OR 4-week change >= +0.15
+      low_pctile: 5              # EASY EXTREME: <= 5th, display only, not validated
+      easy_display_only: true
   - id: HY
     name: "HY Credit Spreads OAS"
     source: "FRED"
@@ -60,7 +63,7 @@ variables:
     paradigm: DUAL
     pctile_window: rolling_3y
     pctile_start: "1996-01-01"
-    combos: [A, B, F, G]
+    combos: [A, B, F, G1, G2]
     rare:
       abs_bps: 400
       sd_3y: 1.0
@@ -89,7 +92,7 @@ variables:
     paradigm: ROC
     pctile_window: rolling_3y
     pctile_start: "2010-01-01"
-    combos: [A, C, G]
+    combos: [A, C]
     rare:
       pct_4wk: 1.5
     extreme:
@@ -112,7 +115,7 @@ variables:
     paradigm: DUAL
     pctile_window: rolling_3y
     pctile_start: "1990-01-01"
-    combos: [B, D, G]
+    combos: [B, D, D_CONF, G1, G2]
     rare:
       abs_level: 25
       high_pctile: 80
@@ -130,20 +133,30 @@ variables:
     paradigm: RATIO
     pctile_window: rolling_3y
     pctile_start: "2007-01-01"
-    combos: [D, G]
+    combos: [D, G1, G2]
     rare:
       low_ratio: 0.95
       high_ratio: 1.10
     extreme:
       low_ratio: 0.85
       high_ratio: 1.20
+    # Rohit 30 Nov test 6 (R3, 3 Dec): gates unchanged; only <= 0.85 clears the bar (SPX down at 1M).
+    edge_labels:
+      inverted_extreme: "short-term pain, no 3M rebound edge"
+      inverted_rare: "context, no edge"
+      steep: "context, no edge"
+    edge_text: >-
+      VXTS <= 0.85 (EXTREME, inverted): short-term pain, no 3M rebound edge. Better than normal, small
+      sample: SPX lower at 1M in 50% of 8 episodes vs 35% on a normal day, p=0.29 (3M up 75% vs 72%). VXTS <= 0.95 (RARE, inverted):
+      context, no edge (29 episodes, 29% lower at 1M vs 35% base). Steep 1.10 / 1.20: colour only,
+      context, no edge.
   - id: CFTC
     name: "CFTC Net Spec (Fast Money)"
     source: "CFTC"
     paradigm: PCTILE
     pctile_window: rolling_3y
     pctile_start: "2006-06-13"   # first TFF report (was 2006-01-01, a date with no data)
-    combos: [B, D, E, F]
+    combos: [B, D, D_CONF, E, F]
     rare:
       low_pctile: 15
       high_pctile: 85
@@ -198,34 +211,101 @@ variables:
     extreme:
       high_level: 32
       low_level: 12
+  # Rohit 17 Dec 2026 item 8: "Add a US dollar index to the Macro page, treated like the other 12:
+  # full-history percentile, 4-week change, shown on the extreme map and in the variables table.
+  # Source: FRED DTWEXBGS ... Bands as for the others: <=5th EXTREME LOW, <=15th RARE LOW, 15th-85th
+  # NORMAL, >=85th RARE HIGH, >=95th EXTREME HIGH. Not part of any combo for now."
+  - id: USD
+    name: "US Dollar Index (Fed broad, DTWEXBGS)"
+    source: "FRED"
+    ticker: "DTWEXBGS"
+    paradigm: PCTILE
+    pctile_window: full
+    pctile_start: "2006-01-02"   # first DTWEXBGS observation
+    combos: []
+    display_only: true
+    # A new variable never emails on its own: tier changes show on the page and in the brief only,
+    # until Divyanshu / Rohit say it should alert.
+    tier_alert_email: false
+    rare:
+      low_pctile: 15
+      high_pctile: 85
+    extreme:
+      low_pctile: 5
+      high_pctile: 95
 
 named_combos:
   A:
     min_of_four: 2
     vars: [NFCI, HY, WALCL, CNH]
+    # NFCI's direction vote. Rohit 30 Nov decision 1: "switch to your new tiers, including Combo A's
+    # NFCI leg ... This replaces my 12 Nov 'keep A at +/-0.3'". The LEG is the NFCI tier (always).
+    # The VOTE: "tier" = NFCI votes TIGHT on TIGHT RARE+, EASY on EASY RARE+, no vote when NORMAL;
+    # "level" = the old +/-0.3 sign-of-level vote. File 09 section 6 measured "tier" (votes only
+    # when RARE+) at 6 BRAVE episodes, 6M edge -7.0pp, against +11.0pp with the level vote.
+    # LEAD: flip to "level" if the research/Rohit reply keeps the old vote.
+    nfci_vote: tier
+    nfci_vote_level: 0.3
   B:
     all_required: [VIX, HY, CFTC]
     vix_min: 25
     hy_bps_min: 400
     cftc_max_pctile: 15
+    # Rohit email 13 Dec 2026, point 2 (REPLACES 11 Dec point 2, which had kept CFTC as a gate):
+    # "Live rule from now: the live-detector definition without CFTC ... Grade it 'Better than normal,
+    # small sample'." When CFTC <= 15th is also met the card says "B with CFTC also met" + its record.
+    # He switches B back to the gate only if B with CFTC, extended before Jun 2009 with the legacy COT
+    # proxy, reaches 8+ episodes and beats normal by 10+ pts. Run 14 Dec: not robustly met (depends on
+    # the proxy and the HY timing), see docs/ssi_validation/rohit_9dec_b_timing/b_proxy_test.py.
+    # "gate" restores the 3-of-3 B.
+    cftc_mode: flag
+    no_cftc_card_source: docs/ssi_validation/rohit_30nov_runic/bed_cards/results/full_results.json
   C:
     wti_4wk_min: 10.0
     cpi_surprise_min: 0.2
     walcl_flat: true
   D:
-    # BEST PRODUCTION SCORE (n=46): VXTS≥1.18 / CFTC≥95 / VIX≤13 / 2-of-3
-    # Validated primary horizon: 1W (also report 2W). See de_threshold_test_analysis.md
+    # Rohit 30 Nov decision 4 (recommended D, file 10): 2 of 3 {VXTS>=1.18, CFTC>=95, VIX<=15}
+    # AND SPX within 2% of its 52-week (252-session) closing high. Provisional, graded SPX down at 1M.
+    # (Was 2 of 3 VXTS>=1.18 / CFTC>=95 / VIX<=13, no at-highs filter.)
     min_of_three: 2
     vxts_min: 1.18
     cftc_min_pctile: 95
-    vix_max: 13
+    vix_max: 15
+    require_near_high: true
+    near_high_pct: 2.0
+    near_high_sessions: 252
+    # Rohit 13 Dec point 22 (his words). D warns of a dip, not a top.
+    card_text: >-
+      Risk of a dip within 1 month: don't chase new longs. Not a sell signal: at 3 months SPX was
+      higher in 18 of 27 episodes.
+    fired_text: "Combo D fired: risk of a dip within 1 month, don't chase new longs (not a sell signal)"
+  D_CONF:
+    # Rohit 30 Nov decision 4: D-confirmed, 3 of 3 {VXTS>=1.10, CFTC>=95, VIX<=18}. Provisional.
+    min_of_three: 3
+    vxts_min: 1.10
+    cftc_min_pctile: 95
+    vix_max: 18
+    # Rohit 13 Dec point 22: SPX down at 3M in 3 of 11 (27%) vs 24.6% normally, +2.7 points and so
+    # under his 10-point bar for the "larger pullback" text.
+    card_text: >-
+      Risk of a dip within 1 month: don't chase new longs. Not a sell signal: at 3 months SPX was
+      higher in 8 of 11 episodes.
+    fired_text: "Combo D-confirmed fired: risk of a dip within 1 month, don't chase new longs (not a sell signal)"
   E:
     # BEST PRODUCTION SCORE (n≥10): CAPE≥32 / NFCI≤−0.15 / CFTC≥85 / 3-of-3
     # CFTC escalation alert when FM pctile rises during an active E episode
     # (NFCI tighter than −0.15 moves needle less than CFTC crowding — Rohit 2026-07-17)
     min_of_three: 3
     cape_min: 32
+    # Rohit 30 Nov decision 1: E's NFCI leg = "NFCI not tight" = NOT TIGHT RARE+ under the new NFCI
+    # tiers (full pctile < 85th AND 4-week change < +0.075). "level" restores NFCI <= nfci_easy_max.
+    nfci_leg: not_tight
     nfci_easy_max: -0.15
+    # R2 test 5 (3 Dec): CFTC >= 85 cannot hold "in both 2007-16 and 2017-26" (CAPE never hit 32 in
+    # 2007-16), so by Rohit's rule it is a FLAG, not a gate: E = CAPE + NFCI not tight, with
+    # "Fast Money least short in 3 years" (CFTC >= 85th) shown beside it. "gate" restores 3 of 3.
+    cftc_mode: flag
     cftc_min_pctile: 85
     cftc_escalation_alert: true
     cftc_escalation_lookback_weeks: 4
@@ -234,9 +314,20 @@ named_combos:
     spx_50wma_reclaim_weekly_pct: 3.0
     cftc_max_pctile: 50
     active_weeks: 26
-  G:
-    vxts_max: 1.0
-    hy_widen_4wk_bps: 30
+  # Rohit 30 Nov decision 5: G1 and G2 replace the old G (VXTS<1.00 / HY 4w>=+30 / VIX<=20).
+  # Both provisional, checked DAILY at the close (every nightly run, not Fridays only). If both fire,
+  # both show. Lifecycle in g_lifecycle below; engine/g_lifecycle.py.
+  G1:
+    name: "Fast credit jump"
+    vxts_max: 1.00          # strict <
+    hy_change_weeks: 4
+    hy_widen_bps: 30        # >=
+    vix_max: 20             # <=
+  G2:
+    name: "Slow credit deterioration"
+    vxts_max: 1.05
+    hy_change_weeks: 13
+    hy_widen_bps: 40
     vix_max: 20
 
 # macro_tasks 5c.3 (Rohit 29 Oct): A+ Early Warning on his GSR-based rule. Flag only: it shows on
@@ -317,9 +408,19 @@ dominant:
     C: 90
     F: 80
     E: 70
+    D_CONF: 61
     D: 60
-    G: 50
+    G2: 51
+    G1: 50
     A: 40
+  # Rohit 30 Nov decision 7: "B: leads when it fires." Combos listed here rank first whenever they
+  # are ACTIVE, ahead of the low-n demotion below (B keeps its incident table; no hit rate is shown
+  # under the episode floor).
+  lead_when_active: [B]
+  # Rohit 11 Dec points 18-20: "Until a fix passes, each stays on screen with its record but doesn't
+  # move the posture" (E "take it out of the posture now"; C; A's FEARFUL side). Remove an entry once
+  # its fix passes his bar (10+ pts over normal on 8+ episodes). G1 passed on 13 Dec (point 21).
+  no_posture: [C, E, A_FEARFUL]
   # General rule (same sign-off, not a C special case): any combo with fewer than
   # min_matured_episodes matured episodes ranks BELOW every validated combo,
   # regardless of its PRIORITY number. Episode counts come from the existing
@@ -395,6 +496,14 @@ cftc:
   #   Runic CFTC leg is still the rolling 156-week rank, so the warm-up is not live yet.
   # first_full_window_date: first week with a full 156-week window; analysis start for every COT study.
   first_report_date: "2006-06-13"
+  # Rohit 30 Nov decision 6: every combo (F and all others) uses only the COT report that was public
+  # at that day's close. Positions are dated Tuesday and released Friday 15:30 ET (before the 16:00
+  # close), so position T is usable from T + release_lag_days. Each US federal holiday falling on
+  # release_holiday_weekdays (0=Mon .. 4=Fri) of the release week delays the release by one business
+  # day (Thanksgiving week -> Monday). Live runs are unaffected (the zip only holds released
+  # reports); historical replays and the daily panel are the ones this guards.
+  release_lag_days: 3
+  release_holiday_weekdays: [2, 3, 4]
   full_history_warmup_weeks: 52
   first_full_window_date: "2009-06-02"
   # Placeholder display cuts per Rohit 13 Aug: "Ship placeholders with FM<10/SQUEEZE/No RM in
@@ -412,9 +521,14 @@ cftc:
   # render or gate on a threshold he rejected. Set to `released` only with his written approval,
   # and record the approval in the SSI sign-off sheet at the same time.
   positioning_patterns_signoff: held
+  # Rohit 17 Dec 2026, 3g: "The definition we agreed to test needs Real Money in the bottom 10-20%
+  # AND Fast Money in the top 10-20%. Change the label to that, and show the flag only when both
+  # are met, marked provisional." Liquidity exit is published as PROVISIONAL at the outer edge of
+  # his range (RM below the 20th, FM at or above the 80th, both 3-year net/OI); squeeze stays held.
+  positioning_patterns_provisional: [liquidity_exit]
   positioning_patterns:
     squeeze: { fm_pctile_max: 10 }
-    liquidity_exit: { fm_pctile_min: 80 }
+    liquidity_exit: { fm_pctile_min: 80, rm_pctile_max: 20 }
   pattern_templates:
     squeeze: "Fast money very short; real money less short"
     liquidity_exit: "Real money exiting; fast money still crowded long"
@@ -422,7 +536,7 @@ cftc:
 
 regime:
   min_regime_days_for_pctile: 50
-  geo_model: claude-sonnet-4-5-20250929
+  geo_model: claude-sonnet-5-5
   tavily_max_results: 5
   fed_funds_series: DFF
   fed_funds_start: "1990-01-01"
@@ -493,7 +607,15 @@ combo_hit_rates:
     primary_horizon: spx_6m
     secondary_horizon: spx_3m
     show_hit_rate: true
-  G:
+  D_CONF:
+    direction: bearish
+    primary_horizon: spx_1m
+    secondary_horizon: spx_2w
+    show_hit_rate: false      # stats come from combo_cards (daily replay), not combo_fires
+  G1:
+    direction: null
+    show_hit_rate: false
+  G2:
     direction: null
     show_hit_rate: false
 
@@ -504,18 +626,24 @@ briefing:
     A: "Liquidity"
     B: "Capitulation"
     C: "Stagflation / Energy Shock"
-    D: "FOMO Top"
+    D: "Complacency (dip warning)"
     E: "Valuation Extreme"
     F: "Recovery"
     G: "Hidden Stress"
+    D_CONF: "Complacency (dip warning) – confirmed"
+    G1: "G1 – Fast credit jump"
+    G2: "G2 – Slow credit deterioration"
   combo_direction:
     A: "TWO-WAY"
     B: "BULLISH"
     C: "BEARISH"
-    D: "BEARISH"
+    D: "DIP WARNING"
     E: "BEARISH"
     F: "BULLISH"
     G: "BEARISH"
+    D_CONF: "DIP WARNING"
+    G1: "DIP WARNING"
+    G2: "DIP WARNING"
   combo_max_weeks:
     C: 16
     F: 26
@@ -540,6 +668,7 @@ scheduled_events:
     NFP: 50
   event_times_et:
     CPI: "08:30"
+    PPI: "08:30"
     NFP: "08:30"
     FOMC: "14:00"
 
@@ -549,3 +678,91 @@ aws:
   friday_pull_et: "17:30"
   nightly_et: "18:00"
   ssi_daily_et: "08:00"
+
+# ---------------------------------------------------------------------------------------------
+# Rohit 30 Nov 2026 email (msg 1a22b11a1de7abb3). Research-dependent choices are keys here so the
+# lead can flip them once docs/ssi_validation/rohit_30nov_runic/*/results/decisions.json land.
+# ---------------------------------------------------------------------------------------------
+hy_timing:
+  # Rohit 11 Dec point 3: "Switch everything to the value actually available at decision time"
+  # (data/hy_release.py). default stays OFF until he answers the B question: with it on, live B goes
+  # from 8 episodes (+12.1 pts, the record in his 13 Dec mail) to 6 (+7.9). G1 is ON because his
+  # 13 Dec point 21 adopts the decision-time run as G1's official record (12 episodes, 6 hits).
+  known_at_close:
+    default: false
+    G1: true
+
+g_lifecycle:
+  # G section of the email. Defaults until test 2 says otherwise; source: default|test2.
+  confirm_pct: 5          # CONFIRMED: SPX closes 5% below the trigger close before 5% above
+  fail_pct: 5             # FAILED: SPX closes 5% above the trigger close before 5% below
+  active_months: 3        # ACTIVE/CONFIRMED end 3 months after the LAST trigger
+  resolved_weeks: 4       # Recently Resolved for 4 weeks or until G fires again
+  source: default
+  by_variant:
+    G2:
+      # Rohit 11 Dec point 1: 7% over 6 months "matches what we'd do with the warning"; adopt if it
+      # beats its own normal by 10+ points. 4 of 6 cards (67%) vs 30.4% on a normal day: adopted.
+      # A card lasts 6 months from the last fire; the 7% move counts only within 6 months of the trigger.
+      confirm_pct: 7
+      fail_pct: 7
+      active_months: 6
+      outcome_months: 6
+      source: "Rohit 11 Dec point 1"
+  # Every fire day while lit resets the clock (expiry = last fire + 3 months). A FRESH fire (legs
+  # off on the previous trading day) counts as a re-fire. Matches R1 g_study.simulate. Test 1's
+  # "re-fired" history column is a fresh fire within 8 weeks of the episode's first fire.
+  refire_min_gap_days: 1
+  refire_history_weeks: 8
+  # Test 1 rule 2: badge only if re-fired episodes beat one-off ones by >= 10pp. Per signal.
+  # R1 rerun on matured 12M windows only (3 Dec): G1 passes; G2 re-fired 56% vs one-off 50%
+  # (+5.6 < 10) -> off.
+  # Rohit 11 Dec point 14: G1's badge rested on 4 re-fired episodes. Off until re-fired episodes reach
+  # 8+ and still beat one-off ones by 10+ points; the cards say "re-fired x times" as plain information.
+  escalated_badge:
+    G1: false
+    G2: false
+  # Outcome measure for evidence + history (test 1): SPX falls dip_pct before rising up_pct
+  # within horizon_sessions of the first fire; base = same measure on every trading day.
+  dip_pct: 5
+  up_pct: 5
+  horizon_sessions: 252
+  sample_start: "2007-01-03"
+  # The label is the grade in engine/evidence_wording.py (Rohit 11 Dec point 6). G1 is a warning since
+  # his 13 Dec point 21: 6 of 12 (50%) vs 36.6%, p 0.25, "Better than normal, small sample".
+  # Notes shown on a history row whose first..last fire span covers the date (official closes only).
+  history_notes:
+    G2:
+      "2026-11-02": "2 Nov met G2 only on the 1 PM ET reading (close: VIX 21.15 > 20); on closes G2 fired 16 Oct and 9 Nov, one episode"
+  # R1 output; when present its per-variant evidence + history are used instead of the replay.
+  research_file: docs/ssi_validation/rohit_11dec_runic/g/evidence.json
+
+combo_cards:
+  # Decisions 9 + 10: every card shows episodes, hit rate, base for its own horizon and sample,
+  # one-sided binomial p-value (hits vs base). R2's file wins per card when present.
+  research_file: docs/ssi_validation/rohit_30nov_runic/bed_cards/results/decisions.json
+  low_n_episodes: 8
+  cards:
+    A: {measure: "SPX up at 6M (BRAVE side)", horizon: 6M, bullish: true, source: combo_a_split}
+    B: {measure: "SPX up at 3M", horizon: 3M, bullish: true, source: replay, sample_start: "2009-06-02"}
+    C: {measure: "SPX down at 6M", horizon: 6M, bullish: false, source: combo_fires}
+    D: {measure: "SPX down at 1M", horizon: 1M, bullish: false, source: replay, sample_start: "2009-06-02"}
+    D_CONF: {measure: "SPX down at 1M", horizon: 1M, bullish: false, source: replay, sample_start: "2009-06-02"}
+    E: {measure: "SPX down at 12M", horizon: 12M, bullish: false, source: replay, sample_start: "2009-06-02"}
+    F: {measure: "SPX up at 6M", horizon: 6M, bullish: true, source: replay, sample_start: "2009-06-02"}
+    G1: {measure: "SPX fell 5% before rising 5% within 12M", horizon: 12M, source: g_lifecycle}
+    G2: {measure: "SPX fell 7% before rising 7% within 6M", horizon: 6M, source: g_lifecycle}
+
+site_banner:
+  link: /macro
+  # Never for a card graded "No better than normal" (email G section).
+  kinds: [G1, G2, D, D_CONF]
+
+ppi_release:
+  # Outstanding 8: PPI final demand (FRED PPIFIS, SA index, monthly) ingested into pending_releases
+  # (release_type PPI) so the Friday Combo C cancel sequence can run its PPI step.
+  fred_series: PPIFIS
+  fred_release_id: 46
+  # Rohit 11 Dec point 4: consensus from Trading Economics (surprise decides). Without one, PPI is hot
+  # when its m/m change is this many points or more above its own prior 3-month average.
+  hot_vs_3m_avg_pp: 0.2

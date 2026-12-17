@@ -179,3 +179,10 @@ CREATE TABLE IF NOT EXISTS scan_findings (
     PRIMARY KEY (run_date, theme_key)
 );
 CREATE INDEX IF NOT EXISTS idx_scan_findings_pub ON scan_findings(published, run_date);
+CREATE TABLE IF NOT EXISTS scan_watch (
+    run_date TEXT NOT NULL,
+    series TEXT NOT NULL,
+    payload_json TEXT NOT NULL,
+    created_at TEXT DEFAULT (datetime('now')),
+    PRIMARY KEY (run_date, series)
+);

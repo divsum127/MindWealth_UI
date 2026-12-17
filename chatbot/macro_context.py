@@ -38,6 +38,8 @@ logger = logging.getLogger(__name__)
 _MACRO_RELEVANT_RE = re.compile(
     r"\b(macro\s+(regime|backdrop|picture|view)|current\s+regime|regime\b)"
     r"|\bcombo\s*[a-g]?\b|\brunic\b"
+    r"|\b(g\s*[12]|g[- ]?signals?|d[- _]?conf(irmed)?|fast\s+credit\s+jump|slow\s+credit\s+deterioration)\b"
+    r"|\b(since\s+the\s+trigger|past\s+episodes?|dip\s+warning|intraday\s+flash)\b"
     r"|\b(ssi|super\s*sentiment|sentiment\s+(index|layer|regime))\b"
     r"|\b(fear\s*(and|&|/)?\s*greed|naaim|aaii|put[- ]?call)\b"
     r"|\b(market\s+breadth|breadth)\b"
@@ -67,6 +69,12 @@ _MACRO_LEGEND = (
     "'Super Sentiment Index' section above (level, 5y percentile, multiplier, "
     "layer 2). It is never a breadth count or a 'Signal Strength Indicator': "
     "answer SSI questions from that section, not from breadth / new-signal rows.\n"
+    "- G1/G2 are dip warnings, not short calls. For 'is G live / since when / what state', "
+    "'what has SPX done since the trigger' and 'past episodes', answer from the G signals block "
+    "(state, the date that state began, first/last trigger, SPX vs trigger, episode list). The state "
+    "date and the trigger date differ: say e.g. 'CONFIRMED since 19 Nov, triggered 16 Oct'; never "
+    "call the trigger date the date it was confirmed. If a G variant is INACTIVE say so "
+    "and give its last episode from the history list.\n"
     "- If the web (SOURCE B) describes a different regime, MindWealth's regime "
     "here is the answer; surface the disagreement rather than adopting the web's."
 )
@@ -135,7 +143,7 @@ def _current_variable_lines(data: Dict[str, Any]) -> List[str]:
         lines.append(f"- {name} level: {_fmt(row.get('current'))}")
         lines.append(f"- {name} {meaning} regime/tier: {_fmt(row.get('tier'))}")
         if row.get("pctile_3yr") is not None:
-            lines.append(f"- {name} percentile ({_pctile_label(name)}): {_fmt(row.get('pctile_3yr'))}")
+            lines.append(f"- {name} percentile ({_pctile_label(name)}): {_pctile_for(name, row.get('pctile_3yr'))}")
         source_date = row.get("source_date")
         if source_date:
             lines.append(f"- {name} source_as_of: {_fmt(source_date)}")
@@ -182,9 +190,144 @@ def _tier_flag_lines(data: Dict[str, Any]) -> List[str]:
         if row.get("direction"):
             bits.append(f"direction {_fmt(row.get('direction'))}")
         if row.get("pctile_3yr") is not None:
-            bits.append(f"pctile ({_pctile_label(row.get('variable'))}) {_fmt(row.get('pctile_3yr'))}")
+            bits.append(f"pctile ({_pctile_label(row.get('variable'))}) {_pctile_for(row.get('variable'), row.get('pctile_3yr'))}")
         lines.append(" | ".join(bits))
     return lines
+
+
+def _pctile1(v: Any) -> str:
+    """Percentiles with one decimal (95.5th, not 95.5128)."""
+    try:
+        return f"{float(v):.1f}"
+    except (TypeError, ValueError):
+        return _fmt(v)
+
+
+def _pctile_for(name: Any, v: Any) -> str:
+    """CFTC percentile with one decimal (lead 3 Dec: 95.5th, never 95.5128); others unchanged."""
+    return _pctile1(v) if str(name or "").upper() == "CFTC" else _fmt(v)
+
+
+def _pct(v: Any) -> str:
+    try:
+        return f"{float(v):+.1f}%"
+    except (TypeError, ValueError):
+        return "n/a"
+
+
+def _leg_value(v: Any) -> str:
+    try:
+        from api.services.macro_watch import fmt_leg_value
+
+        return fmt_leg_value(v)
+    except Exception:
+        return _fmt(v)
+
+
+def _state_since(g: Dict[str, Any]) -> Optional[str]:
+    try:
+        from api.services.macro_watch import g_state_since
+
+        return g_state_since(g)
+    except Exception:
+        return g.get("state_since")
+
+
+# Reader wording for the engine state codes (Rohit 11 Dec 2026 point 5).
+_G_WORDS = {"CONFIRMED": "PLAYED OUT", "FAILED": "DID NOT PLAY OUT", "RECENTLY_RESOLVED": "RECENTLY RESOLVED"}
+
+
+def _g_signal_lines(data: Dict[str, Any]) -> List[str]:
+    """G1 / G2 lifecycle (Rohit 30 Nov): state, since when, SPX vs trigger, legs, past episodes.
+
+    Lets the chatbot answer "Is G1/G2 live, since when, in what state?", "What has SPX done since
+    the trigger?" and "What happened in past episodes?" from the engine's own block.
+    """
+    g_signals = data.get("g_signals")
+    if not isinstance(g_signals, dict) or not g_signals:
+        return []
+    params = data.get("g_lifecycle_params") or {}
+    lines = [
+        "G signals (G1 fast credit jump, G2 slow credit deterioration) — a DIP WARNING, never a short call. "
+        "Lifecycle: ACTIVE from the trigger; PLAYED OUT if SPX closes the set % below the trigger close before the "
+        "same % above; DID NOT PLAY OUT the other way round; EXPIRED if neither. 'On screen until' is only when the card "
+        "leaves the page, never a 'do not buy until' date. Use these words, never the engine codes CONFIRMED or "
+        f"FAILED. A closed card shows for {params.get('resolved_weeks', 4)} more weeks. Quote state and dates exactly as below:"
+    ]
+    for variant in ("G1", "G2"):
+        g = g_signals.get(variant)
+        if not isinstance(g, dict):
+            continue
+        legs = "; ".join(
+            f"{leg.get('leg')} {_leg_value(leg.get('value'))} vs gate {leg.get('gate')} ({'met' if leg.get('met') else 'not met'})"
+            for leg in (g.get("legs") or []) if isinstance(leg, dict)
+        )
+        ev = g.get("evidence") or {}
+        lines.append(
+            f"- {variant} {_fmt(g.get('name'))} [{_fmt(g.get('label'))}]: state {_fmt(g.get('state_label') or _G_WORDS.get(str(g.get('state')), g.get('state')))}"
+            f" since {_fmt(_state_since(g) or 'n/a (state start date not published)')}"
+            f" | played out on {_fmt(g.get('confirmed_date'))}"
+            f" | first trigger {_fmt(g.get('first_trigger_date'))}, last trigger {_fmt(g.get('last_trigger_date'))}"
+            f", days since trigger {_fmt(g.get('days_since_trigger'))}"
+            f" | SPX at trigger {_fmt(g.get('trigger_spx_close'))}, SPX now {_fmt(g.get('spx_now'))}"
+            f", SPX vs trigger {_pct(g.get('spx_vs_trigger_pct'))}"
+            f" | +{g.get('fail_pct') or params.get('fail_pct', 5)}% level {_fmt(g.get('up_level'))} (distance {_pct(g.get('dist_to_up_pct'))})"
+            f", -{g.get('confirm_pct') or params.get('confirm_pct', 5)}% level {_fmt(g.get('down_level'))} (distance {_pct(g.get('dist_to_down_pct'))})"
+            f" | largest fall so far {_pct(g.get('max_fall_pct'))} | re-fires {_fmt(g.get('refire_count'))}"
+            f" | on screen until {_fmt(g.get('on_screen_until') or g.get('expiry_date'))} | card closed {_fmt(g.get('resolved_date'))}"
+            f" outcome {_fmt(_G_WORDS.get(str(g.get('outcome')), g.get('outcome')))} | message {_fmt(g.get('message'))}"
+            f" | event today {_fmt(g.get('event_today'))}"
+        )
+        if legs:
+            lines.append(f"  legs today: {legs}")
+        if ev:
+            lines.append(
+                f"  past record: {_fmt(ev.get('provisional_text'))}; measure '{_fmt(ev.get('measure'))}', "
+                f"{_fmt(ev.get('hits'))} of {_fmt(ev.get('episodes'))} episodes vs base {_fmt(ev.get('base_rate'))}, "
+                f"sample {_fmt(ev.get('sample_start'))} to {_fmt(ev.get('sample_end'))}, p={_fmt(ev.get('p_value'))}"
+            )
+        if g.get("wording"):
+            lines.append(f"  card wording (use verbatim): {g.get('wording')}")
+        history = [h for h in (g.get("history") or []) if isinstance(h, dict)]
+        if history:
+            lines.append(f"  past episodes ({len(history)}, graded out to 12M):")
+            for h in history[-12:]:
+                lines.append(
+                    f"   · first fire {_fmt(h.get('first_fire'))}, last fire {_fmt(h.get('last_fire'))}"
+                    f" | SPX 1M {_pct(h.get('spx_1m'))}, 3M {_pct(h.get('spx_3m'))}, 6M {_pct(h.get('spx_6m'))}"
+                    f", 12M {_pct(h.get('spx_12m'))} | max fall 12M {_pct(h.get('max_fall_12m'))}"
+                    f" | fell 5% before +5%: {_fmt(h.get('fell5_before_up5'))}"
+                    f" | fell 10% before +5%: {_fmt(h.get('fell10_before_up5'))}"
+                    f" | re-fired {_fmt(h.get('refired'))} | outcome {_fmt(_G_WORDS.get(str(h.get('state_outcome')), h.get('state_outcome')))}"
+                )
+    return lines
+
+
+def _macro_watch_lines(data: Dict[str, Any]) -> List[str]:
+    """Live / on-watch signals with since and until (same block the nightly reports carry)."""
+    try:
+        from api.services.macro_watch import build_macro_watch
+
+        block = build_macro_watch(data, flash=False)
+    except Exception:
+        return []
+    return [block["text"].rstrip()] if block.get("rows") else []
+
+
+def _intraday_lines(banner: Optional[Dict[str, Any]]) -> List[str]:
+    if not isinstance(banner, dict):
+        return []
+    out = []
+    flash = banner.get("intraday_flash")
+    if isinstance(flash, dict) and flash.get("active"):
+        out.append(
+            f"INTRADAY FLASH today ({_fmt(flash.get('date'))}): {_fmt(flash.get('reason'))}. "
+            "Proactively mention this when discussing macro or risk."
+        )
+    for item in banner.get("items") or []:
+        if isinstance(item, dict) and item.get("kind") != "INTRADAY_FLASH" and item.get("text"):
+            out.append(f"Site banner today: {item.get('text')}")
+    return out
 
 
 class MacroContextBuilder:
@@ -214,6 +357,12 @@ class MacroContextBuilder:
         ]
         lines += _current_variable_lines(data)
         lines += _tier_flag_lines(data)
+        try:
+            lines += _intraday_lines(self.client.get("/macro/site-banner"))
+        except Exception as exc:
+            logger.warning(f"Macro site banner unavailable: {exc}")
+        lines += _g_signal_lines(data)
+        lines += _macro_watch_lines(data)
         active = data.get("active_combos") or []
         watch = data.get("watch_combos") or []
         if active:

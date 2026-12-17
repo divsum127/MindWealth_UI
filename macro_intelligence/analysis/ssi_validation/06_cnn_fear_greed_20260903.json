@@ -1,0 +1,230 @@
+{
+  "test_id": "06_cnn_fear_greed",
+  "start": "2011-01-01",
+  "rules": [
+    {
+      "rule": "fear_20",
+      "level": 20,
+      "n_crossings": 55,
+      "metrics": {
+        "n_events": 55,
+        "1w": {
+          "n": 55,
+          "avg": 0.2897,
+          "median": 0.3687,
+          "win_pct": 56.36,
+          "worst": -11.5443,
+          "sharpe": 0.6584
+        },
+        "2w": {
+          "n": 55,
+          "avg": 0.3304,
+          "median": 1.2906,
+          "win_pct": 58.18,
+          "worst": -16.7224,
+          "sharpe": 0.3881
+        },
+        "1m": {
+          "n": 55,
+          "avg": 1.8858,
+          "median": 3.0395,
+          "win_pct": 72.73,
+          "worst": -14.6803,
+          "sharpe": 1.3885
+        },
+        "3m": {
+          "n": 55,
+          "avg": 4.1474,
+          "median": 5.5395,
+          "win_pct": 76.36,
+          "worst": -8.5472,
+          "sharpe": 1.5107
+        },
+        "6m": {
+          "n": 53,
+          "avg": 7.0235,
+          "median": 7.6068,
+          "win_pct": 81.13,
+          "worst": -10.2964,
+          "sharpe": 1.1681
+        },
+        "12m": {
+          "n": 52,
+          "avg": 11.1734,
+          "median": 16.2969,
+          "win_pct": 75.0,
+          "worst": -14.5565,
+          "sharpe": 0.9376
+        }
+      }
+    },
+    {
+      "rule": "fear_10",
+      "level": 10,
+      "n_crossings": 37,
+      "metrics": {
+        "n_events": 37,
+        "1w": {
+          "n": 37,
+          "avg": 0.2299,
+          "median": 1.1679,
+          "win_pct": 62.16,
+          "worst": -17.9666,
+          "sharpe": 0.4029
+        },
+        "2w": {
+          "n": 37,
+          "avg": -0.0533,
+          "median": 1.6192,
+          "win_pct": 62.16,
+          "worst": -20.3228,
+          "sharpe": -0.0486
+        },
+        "1m": {
+          "n": 37,
+          "avg": 0.5682,
+          "median": 1.7859,
+          "win_pct": 62.16,
+          "worst": -17.7017,
+          "sharpe": 0.3237
+        },
+        "3m": {
+          "n": 37,
+          "avg": 5.4536,
+          "median": 4.999,
+          "win_pct": 83.78,
+          "worst": -8.5472,
+          "sharpe": 1.7829
+        },
+        "6m": {
+          "n": 35,
+          "avg": 6.7822,
+          "median": 6.5616,
+          "win_pct": 80.0,
+          "worst": -12.3185,
+          "sharpe": 1.0684
+        },
+        "12m": {
+          "n": 34,
+          "avg": 10.2518,
+          "median": 7.4371,
+          "win_pct": 82.35,
+          "worst": -16.7594,
+          "sharpe": 0.8557
+        }
+      }
+    },
+    {
+      "rule": "greed_80",
+      "level": 80,
+      "n_crossings": 30,
+      "metrics": {
+        "n_events": 30,
+        "1w": {
+          "n": 30,
+          "avg": 0.1046,
+          "median": 0.2273,
+          "win_pct": 56.67,
+          "worst": -1.9653,
+          "sharpe": 0.7456
+        },
+        "2w": {
+          "n": 30,
+          "avg": 0.5937,
+          "median": 0.6775,
+          "win_pct": 76.67,
+          "worst": -1.6712,
+          "sharpe": 3.2895
+        },
+        "1m": {
+          "n": 30,
+          "avg": 0.7745,
+          "median": 1.122,
+          "win_pct": 66.67,
+          "worst": -2.9395,
+          "sharpe": 1.5221
+        },
+        "3m": {
+          "n": 30,
+          "avg": 2.1244,
+          "median": 2.8012,
+          "win_pct": 70.0,
+          "worst": -24.8586,
+          "sharpe": 0.6438
+        },
+        "6m": {
+          "n": 30,
+          "avg": 6.9778,
+          "median": 6.7177,
+          "win_pct": 93.33,
+          "worst": -7.4669,
+          "sharpe": 2.0777
+        },
+        "12m": {
+          "n": 30,
+          "avg": 16.5061,
+          "median": 15.8349,
+          "win_pct": 100.0,
+          "worst": 5.2484,
+          "sharpe": 2.9727
+        }
+      }
+    },
+    {
+      "rule": "greed_90",
+      "level": 90,
+      "n_crossings": 10,
+      "metrics": {
+        "n_events": 10,
+        "1w": {
+          "n": 10,
+          "avg": 0.2439,
+          "median": 0.2507,
+          "win_pct": 90.0,
+          "worst": -1.0717,
+          "sharpe": 3.13
+        },
+        "2w": {
+          "n": 10,
+          "avg": 0.5848,
+          "median": 0.7482,
+          "win_pct": 80.0,
+          "worst": -1.6222,
+          "sharpe": 2.6827
+        },
+        "1m": {
+          "n": 10,
+          "avg": 0.8689,
+          "median": 1.2381,
+          "win_pct": 70.0,
+          "worst": -2.1507,
+          "sharpe": 1.9869
+        },
+        "3m": {
+          "n": 10,
+          "avg": -4.4874,
+          "median": -1.1315,
+          "win_pct": 40.0,
+          "worst": -24.0247,
+          "sharpe": -0.7744
+        },
+        "6m": {
+          "n": 10,
+          "avg": 2.2273,
+          "median": 2.7332,
+          "win_pct": 60.0,
+          "worst": -5.0237,
+          "sharpe": 0.5672
+        },
+        "12m": {
+          "n": 10,
+          "avg": 15.0411,
+          "median": 15.0647,
+          "win_pct": 100.0,
+          "worst": 8.3935,
+          "sharpe": 4.4936
+        }
+      }
+    }
+  ]
+}

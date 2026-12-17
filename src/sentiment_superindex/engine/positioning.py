@@ -23,7 +23,9 @@ from src.sentiment_superindex.engine.layer2 import (
 )
 from src.sentiment_superindex.data.cftc_patterns import (
     pattern_rules,
+    pattern_published,
     pattern_signoff_block,
+    published_pattern,
     patterns_signed_off,
 )
 from src.sentiment_superindex.data.pull_all import layer3_for_date, load_all_series, values_as_of
@@ -122,6 +124,11 @@ def _layer3_display_value(
     return None
 
 
+def _cot_contracts(layer3_cftc: dict[str, Any], key: str) -> float | None:
+    value = (layer3_cftc or {}).get(key)
+    return round(float(value), 1) if value is not None else None
+
+
 def _layer3_cftc_meta(
     as_of: pd.Timestamp,
     cftc: dict[str, Any],
@@ -196,11 +203,12 @@ def _layer3_cftc_meta(
         # in the payload so no consumer breaks; they just stop asserting a pattern.
         # `gross_net_divergence_active` is NOT part of that hold -- it is a separate signal.
         "pattern_signoff": pattern_signoff_block(),
-        "positioning_pattern": cftc.get("positioning_pattern") if signed_off else None,
+        "positioning_pattern": published_pattern(cftc)[0],
         "squeeze_setup": cftc.get("squeeze_setup") if signed_off else None,
-        "liquidity_exit": cftc.get("liquidity_exit") if signed_off else None,
+        # Rohit 17 Dec 3g: liquidity exit is published as PROVISIONAL while squeeze stays held.
+        "liquidity_exit": cftc.get("liquidity_exit") if pattern_published("liquidity_exit") else None,
         "gross_net_divergence_active": cftc.get("gross_net_divergence_active"),
-        "pattern_label": cftc.get("pattern_label") if signed_off else "Not published - sign-off held",
+        "pattern_label": published_pattern(cftc)[1],
     }
 
 
@@ -469,8 +477,13 @@ def build_positioning_payload(as_of: str | None = None) -> dict[str, Any]:
             },
             "layer3": {
                 "rbsa_cta": _round_display(layer3.get("rbsa_cta", {}).get("raw"), key="rbsa_cta"),
-                "cftc_fm_net": _layer3_display_value(layer3, layer3_cftc, "cftc_fm_net", "fm_net"),
-                "cftc_rm_net": _layer3_display_value(layer3, layer3_cftc, "cftc_rm_net", "rm_net"),
+                # Display the net contracts; the scored value is net / OI (Rohit 17 Dec 3b/3c).
+                "cftc_fm_net": _cot_contracts(layer3_cftc, "fm_net")
+                if _cot_contracts(layer3_cftc, "fm_net") is not None
+                else _layer3_display_value(layer3, layer3_cftc, "cftc_fm_net", "fm_net"),
+                "cftc_rm_net": _cot_contracts(layer3_cftc, "rm_net")
+                if _cot_contracts(layer3_cftc, "rm_net") is not None
+                else _layer3_display_value(layer3, layer3_cftc, "cftc_rm_net", "rm_net"),
                 "rm_fm_div": _layer3_display_value(
                     layer3, layer3_cftc, "rm_fm_div", "rm_fm_divergence"
                 ),

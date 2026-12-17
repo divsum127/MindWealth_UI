@@ -1,0 +1,239 @@
+{
+  "release_model_check_2026": {
+    "published_2026": 52,
+    "modelled": 52,
+    "mismatches": []
+  },
+  "reclaim_weeks_tested": 17,
+  "reclaim_weeks_where_report_differs": 4,
+  "reclaim_weeks_where_decision_flips": [
+    {
+      "week": "2026-04-03",
+      "current_report": "2026-03-31",
+      "current_pctile_3y": 89.2,
+      "public_report": "2026-03-24",
+      "public_pctile_3y": 30.1,
+      "fires_current": false,
+      "fires_public": true
+    }
+  ],
+  "reclaim_weeks_in_shutdown_windows": [],
+  "stored": {
+    "rule": "stored combo_fires table",
+    "episodes": 7,
+    "first_fires": [
+      "2010-07-23",
+      "2011-10-28",
+      "2012-06-08",
+      "2014-10-24",
+      "2015-11-20",
+      "2020-05-29",
+      "2023-11-03"
+    ],
+    "spx_up_6M": {
+      "n_graded": 7,
+      "hits": 6,
+      "hit_rate": 0.8571,
+      "base_rate": 0.7853,
+      "edge_pp": 7.2,
+      "p_value": 0.5367,
+      "avg_return": 10.82,
+      "sample": [
+        "2010-07-23",
+        "2023-11-03"
+      ],
+      "low_n": true
+    },
+    "spx_up_3M": {
+      "n_graded": 7,
+      "hits": 6,
+      "hit_rate": 0.8571,
+      "base_rate": 0.7392,
+      "edge_pp": 11.8,
+      "p_value": 0.4184,
+      "avg_return": 6.2,
+      "sample": [
+        "2010-07-23",
+        "2023-11-03"
+      ],
+      "low_n": true
+    }
+  },
+  "current_replay": {
+    "rule": "CURRENT read rule, replayed",
+    "episodes": 8,
+    "first_fires": [
+      "2009-07-17",
+      "2010-07-23",
+      "2011-10-28",
+      "2012-06-08",
+      "2014-10-24",
+      "2015-11-20",
+      "2020-05-29",
+      "2023-11-03"
+    ],
+    "spx_up_6M": {
+      "n_graded": 8,
+      "hits": 7,
+      "hit_rate": 0.875,
+      "base_rate": 0.7751,
+      "edge_pp": 10.0,
+      "p_value": 0.4327,
+      "avg_return": 12.07,
+      "sample": [
+        "2009-07-17",
+        "2023-11-03"
+      ],
+      "low_n": false
+    },
+    "spx_up_3M": {
+      "n_graded": 8,
+      "hits": 7,
+      "hit_rate": 0.875,
+      "base_rate": 0.7363,
+      "edge_pp": 13.9,
+      "p_value": 0.3338,
+      "avg_return": 7.39,
+      "sample": [
+        "2009-07-17",
+        "2023-11-03"
+      ],
+      "low_n": false
+    }
+  },
+  "public_rule": {
+    "rule": "PUBLIC-at-close rule (Rohit 12 Nov / 30 Nov decision 6)",
+    "episodes": 9,
+    "first_fires": [
+      "2009-07-17",
+      "2010-07-23",
+      "2011-10-28",
+      "2012-06-08",
+      "2014-10-24",
+      "2015-11-20",
+      "2020-05-29",
+      "2023-11-03",
+      "2026-04-03"
+    ],
+    "spx_up_6M": {
+      "n_graded": 9,
+      "hits": 8,
+      "hit_rate": 0.8889,
+      "base_rate": 0.7904,
+      "edge_pp": 9.9,
+      "p_value": 0.4077,
+      "avg_return": 12.65,
+      "sample": [
+        "2009-07-17",
+        "2026-04-03"
+      ],
+      "low_n": false
+    },
+    "spx_up_3M": {
+      "n_graded": 9,
+      "hits": 8,
+      "hit_rate": 0.8889,
+      "base_rate": 0.7514,
+      "edge_pp": 13.7,
+      "p_value": 0.3038,
+      "avg_return": 8.09,
+      "sample": [
+        "2009-07-17",
+        "2026-04-03"
+      ],
+      "low_n": false
+    }
+  },
+  "public_rule_from_2010": {
+    "rule": "PUBLIC rule, from stored table start (2010-07-23)",
+    "episodes": 8,
+    "first_fires": [
+      "2010-07-23",
+      "2011-10-28",
+      "2012-06-08",
+      "2014-10-24",
+      "2015-11-20",
+      "2020-05-29",
+      "2023-11-03",
+      "2026-04-03"
+    ],
+    "spx_up_6M": {
+      "n_graded": 8,
+      "hits": 7,
+      "hit_rate": 0.875,
+      "base_rate": 0.8,
+      "edge_pp": 7.5,
+      "p_value": 0.5033,
+      "avg_return": 11.63,
+      "sample": [
+        "2010-07-23",
+        "2026-04-03"
+      ],
+      "low_n": false
+    },
+    "spx_up_3M": {
+      "n_graded": 8,
+      "hits": 7,
+      "hit_rate": 0.875,
+      "base_rate": 0.7549,
+      "edge_pp": 12.0,
+      "p_value": 0.3794,
+      "avg_return": 7.14,
+      "sample": [
+        "2010-07-23",
+        "2026-04-03"
+      ],
+      "low_n": false
+    }
+  },
+  "stored_entry_rows_duration1": [
+    "2010-07-23",
+    "2010-09-03",
+    "2011-10-28",
+    "2012-06-08",
+    "2014-10-24",
+    "2015-11-20",
+    "2020-05-29",
+    "2020-07-03",
+    "2023-11-03"
+  ],
+  "vs_stored": {
+    "added": [
+      "2009-07-17",
+      "2026-04-03"
+    ],
+    "removed": []
+  },
+  "vs_current_replay": {
+    "added": [
+      "2026-04-03"
+    ],
+    "removed": []
+  },
+  "current_replay_vs_stored": {
+    "in_replay_not_stored": [
+      "2009-07-17"
+    ],
+    "in_stored_not_replay": []
+  },
+  "april_2026": [
+    {
+      "week": "2026-04-03",
+      "last_session": "2026-04-02",
+      "weekly_gain_pct": 3.36,
+      "current_report": "2026-03-31",
+      "current_report_release": "2026-04-03",
+      "current_pctile_3y": 89.2,
+      "public_report": "2026-03-24",
+      "public_report_release": "2026-03-27",
+      "public_pctile_3y": 30.1,
+      "report_differs": true,
+      "fires_current": false,
+      "fires_public": true,
+      "in_shutdown_window": false,
+      "spx_3m": 13.68,
+      "spx_6m": 17.32
+    }
+  ],
+  "stored_last_f_row": "2024-04-26"
+}

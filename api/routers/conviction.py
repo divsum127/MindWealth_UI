@@ -11,6 +11,7 @@ from api.schemas.conviction import (
     DailyPipelineRequest,
     OverlayFileRequest,
     OverlaySummaryResponse,
+    ResearchRequest,
     SignalEvaluateRequest,
     SignalModificationResponse,
     TickerOverridesRequest,
@@ -89,6 +90,47 @@ def recalculate_ticker(ticker: str) -> dict[str, Any]:
             status_code=status.HTTP_502_BAD_GATEWAY,
             detail=f"Recalculation failed for {ticker}: {exc}",
         ) from exc
+
+
+@router.get(
+    "/research/estimate",
+    operation_id="estimate_research",
+    summary="USD estimate and remaining daily budget for an on-demand research request",
+)
+def estimate_research(
+    dimensions: str = Query(default="", description="Comma-separated dimensions"),
+    fields: str = Query(default="", description="Comma-separated FD fields"),
+) -> dict[str, Any]:
+    return svc.estimate_research(
+        [d for d in dimensions.split(",") if d], [f for f in fields.split(",") if f]
+    )
+
+
+@router.post(
+    "/tickers/{ticker}/research",
+    operation_id="start_research",
+    summary="Research unknown / not-run items for one ticker on demand (agents + Tavily)",
+    status_code=status.HTTP_202_ACCEPTED,
+)
+def start_research(ticker: str, body: ResearchRequest) -> dict[str, Any]:
+    from src.conviction_engine.on_demand_research import ResearchError
+
+    try:
+        return svc.start_research(ticker, body.dimensions, body.fields, body.requested_by)
+    except ResearchError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
+
+
+@router.get(
+    "/research/{job_id}",
+    operation_id="get_research_job",
+    summary="Status and results of an on-demand research job",
+)
+def get_research_job(job_id: str) -> dict[str, Any]:
+    job = svc.get_research_job(job_id)
+    if job is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Research job not found: {job_id}")
+    return job
 
 
 @router.patch(

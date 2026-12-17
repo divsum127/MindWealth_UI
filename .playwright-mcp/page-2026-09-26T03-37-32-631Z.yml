@@ -1,0 +1,164 @@
+- generic [ref=f9e3]:
+  - generic [ref=f9e4]:
+    - banner [ref=f9e5]:
+      - link "MindWealth" [ref=f9e6] [cursor=pointer]:
+        - /url: /dashboard
+      - generic [ref=f9e7]: DASHBOARD
+      - generic [ref=f9e8]:
+        - button "Refresh" [ref=f9e9] [cursor=pointer]
+        - button "admin Signed in" [ref=f9e12] [cursor=pointer]:
+          - generic [ref=f9e13]: admin
+          - generic "Signed in" [ref=f9e14]
+    - generic "Market regime summary, horizontally scrollable" [ref=f9e17]:
+      - generic [ref=f9e19]: EUPHORIA / RECOVERY TENSION
+      - generic [ref=f9e21]:
+        - text: REGIME
+        - generic [ref=f9e22]: F ACTIVE · C ACTIVE · D WATCH · E WATCH
+      - generic [ref=f9e24]:
+        - text: SENTIMENT SCORE
+        - generic [ref=f9e25]: "+0.12"
+      - generic [ref=f9e27]:
+        - text: VIX
+        - generic [ref=f9e28]: "15"
+      - generic [ref=f9e30]:
+        - text: VIX REGIME
+        - generic [ref=f9e31]: NORMAL
+      - generic [ref=f9e33]:
+        - text: VALUATION REGIME
+        - generic [ref=f9e34]: EXTREME
+        - text: ·
+        - generic [ref=f9e35]: 70% DEPLOY
+    - tablist [ref=f9e36]:
+      - tab "Dashboard" [selected] [ref=f9e37] [cursor=pointer]
+      - tab "Outstanding Signals" [ref=f9e40] [cursor=pointer]
+      - tab "New Entries" [ref=f9e43] [cursor=pointer]
+      - tab "Claude Shortlisted" [ref=f9e46] [cursor=pointer]
+      - tab "Fractal Track" [ref=f9e49] [cursor=pointer]
+      - tab "TrendPulse" [ref=f9e52] [cursor=pointer]
+      - tab "DeltaDrift" [ref=f9e55] [cursor=pointer]
+      - tab "Band Matrix" [ref=f9e58] [cursor=pointer]
+      - tab "SigmaShell" [ref=f9e61] [cursor=pointer]
+      - tab "PulseGauge" [ref=f9e64] [cursor=pointer]
+      - tab "Altitude Alpha" [ref=f9e67] [cursor=pointer]
+      - tab "Oscillator Delta" [ref=f9e70] [cursor=pointer]
+      - tab "Baseline Divergence" [ref=f9e73] [cursor=pointer]
+      - tab "SBI" [ref=f9e76] [cursor=pointer]
+      - tab "Macro · Runic" [ref=f9e79] [cursor=pointer]
+      - tab "Conviction Engine" [ref=f9e82] [cursor=pointer]
+      - tab "Overwatch" [ref=f9e85] [cursor=pointer]
+    - main [ref=f9e89]:
+      - heading "Dashboard" [level=1] [ref=f9e90]
+      - generic [ref=f9e91]:
+        - generic [ref=f9e92]:
+          - generic [ref=f9e93]:
+            - generic [ref=f9e94]: Avg Fwd win rate
+            - generic [ref=f9e95]: 71.82%
+            - generic [ref=f9e96]: simple approved-gate avg · 16 gates · as of 2026-09-24 · 73.95% trade-weighted
+          - generic [ref=f9e97]:
+            - generic [ref=f9e98]: OUTSTANDING SIGNALS
+            - generic [ref=f9e99]: "104"
+            - generic [ref=f9e100]: 7 new today
+          - generic [ref=f9e101]:
+            - generic [ref=f9e102]: SENTIMENT SCORE (SSI)
+            - generic [ref=f9e103]: "+0.12"
+            - generic [ref=f9e104]: neutral · no trigger
+        - generic [ref=f9e105]:
+          - generic [ref=f9e106]:
+            - generic [ref=f9e107]: Forward Win Rate by Function
+            - generic "Forward win rate chart, horizontally scrollable" [ref=f9e108]:
+              - 'img "Y: Win rate (%) · X: Function · Scale: 55–100% · Metric: ALTITUDE ALPHA · Series: Long WR · Short WR · Backtested WR · Points: BAND MATRIX · BASELINEDIVERGENCE · DELTADRIFT · FRACTAL TRACK · OSCILLATOR DELTA · PULSEGAUGE · SIGMASHELL · TRENDPULSE · ALTITUDE ALPHA · Source: 2026-05-12_combined_performance_report.csv" [ref=f9e110]':
+                - img [ref=f9e111]:
+                  - generic [ref=f9e112]: Win rate (%)
+                  - generic [ref=f9e113]: 55%
+                  - generic [ref=f9e115]: 65%
+                  - generic [ref=f9e117]: 75%
+                  - generic [ref=f9e119]: 85%
+                  - generic [ref=f9e121]: 95%
+                  - generic [ref=f9e123]: 100%
+                  - generic "ALTITUDE ALPHA" [ref=f9e153]: AA
+                  - generic "BAND MATRIX" [ref=f9e155]: BM
+                  - generic "BASELINEDIVERGENCE" [ref=f9e157]: BASE
+                  - generic "DELTADRIFT" [ref=f9e159]: DD
+                  - generic "FRACTAL TRACK" [ref=f9e161]: FT
+                  - generic "OSCILLATOR DELTA" [ref=f9e163]: OD
+                  - generic "PULSEGAUGE" [ref=f9e165]: PG
+                  - generic "SIGMASHELL" [ref=f9e167]: SS
+                  - generic "TRENDPULSE" [ref=f9e169]: TP
+                  - generic [ref=f9e170]: Function
+                - generic [ref=f9e171]:
+                  - generic [ref=f9e172]: Long WR
+                  - generic [ref=f9e175]: Short WR
+                  - generic [ref=f9e178]: Backtested WR
+          - generic [ref=f9e181]:
+            - generic [ref=f9e182]:
+              - generic [ref=f9e183]: Top Active Signals
+              - table [ref=f9e185]:
+                - rowgroup [ref=f9e186]:
+                  - row [ref=f9e187]:
+                    - columnheader "Ticker" [ref=f9e188]
+                    - columnheader "Function · Interval" [ref=f9e189]
+                    - columnheader "Dir" [ref=f9e190]
+                    - columnheader "BT WR" [ref=f9e191]
+                - rowgroup [ref=f9e192]:
+                  - row [ref=f9e193]:
+                    - cell "PLTR" [ref=f9e194]
+                    - cell "TRENDPULSE · Daily" [ref=f9e197]
+                    - cell "LONG" [ref=f9e198]
+                    - cell "100.0%" [ref=f9e199]
+                  - row [ref=f9e200]:
+                    - cell "MAR" [ref=f9e201]
+                    - cell "TRENDPULSE · Daily" [ref=f9e204]
+                    - cell "LONG" [ref=f9e205]
+                    - cell "100.0%" [ref=f9e206]
+                  - row [ref=f9e207]:
+                    - cell "TCEHY" [ref=f9e208]
+                    - cell "TRENDPULSE · Daily" [ref=f9e211]
+                    - cell "LONG" [ref=f9e212]
+                    - cell "100.0%" [ref=f9e213]
+                  - row [ref=f9e214]:
+                    - cell "0700.HK" [ref=f9e215]
+                    - cell "TRENDPULSE · Daily" [ref=f9e218]
+                    - cell "LONG" [ref=f9e219]
+                    - cell "100.0%" [ref=f9e220]
+                  - row [ref=f9e221]:
+                    - cell "^STI" [ref=f9e222]
+                    - cell "FRACTAL TRACK · Daily" [ref=f9e225]
+                    - cell "LONG" [ref=f9e226]
+                    - cell "100.0%" [ref=f9e227]
+                  - row [ref=f9e228]:
+                    - cell "AMZN" [ref=f9e229]
+                    - cell "TRENDPULSE · Daily" [ref=f9e232]
+                    - cell "LONG" [ref=f9e233]
+                    - cell "100.0%" [ref=f9e234]
+            - generic [ref=f9e235]:
+              - generic [ref=f9e236]:
+                - generic [ref=f9e237]: ⚡ AI ANALYST · ON DEMAND
+                - generic [ref=f9e238]: + Tavily web
+              - generic [ref=f9e239]: Combo F (Recovery) remains the dominant signal in its 26th and final week since inception on April 3, delivering a 79.6% 6m hit rate with average forward returns of 5.61%.
+            - generic [ref=f9e240]:
+              - generic [ref=f9e241]: Portfolio Reports
+              - generic [ref=f9e242]:
+                - button "Performance Summary — Sharpe, CAGR & Win Rate" [ref=f9e243] [cursor=pointer]
+                - button "Diversification Analysis — Performance vs Unique Assets" [ref=f9e244] [cursor=pointer]
+    - generic "Agent status" [ref=f9e245]:
+      - generic [ref=f9e246]: SSI +0.12
+      - generic [ref=f9e249]: MACRO SIGNALS · 4
+      - generic [ref=f9e252]: SIGNALS · 104
+    - navigation "Main navigation" [ref=f9e255]:
+      - link "Home" [ref=f9e256] [cursor=pointer]:
+        - /url: /dashboard
+        - generic [aria-hidden] [ref=f9e257]: ◈
+      - link "Signals" [ref=f9e259] [cursor=pointer]:
+        - /url: /signals
+        - generic [aria-hidden] [ref=f9e260]: ◎
+      - link "Macro" [ref=f9e262] [cursor=pointer]:
+        - /url: /macro
+        - generic [aria-hidden] [ref=f9e263]: ◉
+      - link "Port" [ref=f9e265] [cursor=pointer]:
+        - /url: /portfolio
+        - generic [aria-hidden] [ref=f9e266]: ◆
+      - button "More sections" [ref=f9e268] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f9e269]: ···
+        - generic [ref=f9e270]: More
+  - button "Open AI Analyst" [ref=f9e271] [cursor=pointer]:
+    - generic [aria-hidden] [ref=f9e273]: 💬

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 from datetime import datetime
 from typing import Any
 
@@ -32,6 +33,8 @@ from src.macro_intelligence.engine.percentiles import (
     evaluate_variable_tier,
 )
 
+logger = logging.getLogger(__name__)
+
 _CACHE: dict[str, pd.Series | pd.DataFrame] = {}
 
 
@@ -46,11 +49,19 @@ def load_all_series(force: bool = False, as_of: str | None = None) -> dict[str, 
     hy = fetch_fred_series("BAMLH0A0HYM2", "1996-01-01")
     walcl = fetch_fred_series("WALCL", "2003-01-01")
     curve = fetch_fred_series("T10Y2Y", "1976-01-01")
+    try:
+        # Rohit 17 Dec item 8: Fed broad dollar index, the 13th variable (display only, no combo).
+        usd = fetch_fred_series("DTWEXBGS", "2006-01-02")
+    except Exception as exc:  # a new display-only series must never stop the nightly run
+        logger.warning("DTWEXBGS pull failed: %s", exc)
+        usd = pd.Series(dtype=float)
     vix = fetch_yahoo_close("^VIX", "1990-01-01")
     vxts = vix_term_structure("2007-01-01")
     wti, wti_source = fetch_wti_spot("1985-01-01", as_of)
     cnh = fetch_yahoo_close("USDCNH=X", "2010-01-01")
+    cnh_source = "Yahoo Finance: USDCNH=X"
     if len(cnh) < 100:
+        cnh_source = "FRED: DEXCHUS (fallback)"
         # Yahoo often returns a single stale USDCNH=X bar; FRED DEXCHUS is the production fallback.
         cnh = fetch_fred_series("DEXCHUS", "2010-01-01")
     gsr = gsr_ratio("1990-01-01")
@@ -59,6 +70,13 @@ def load_all_series(force: bool = False, as_of: str | None = None) -> dict[str, 
     cftc_net_oi = fetch_cftc_net_oi(2006)
     try_bls_cpi_pull()
     try_fred_cpi_fallback_if_stale()
+    try:
+        # Outstanding 8 (Rohit 30 Nov): PPI prints into pending_releases for the C cancel PPI step.
+        from src.macro_intelligence.data.ppi_pull import ingest_ppi_releases
+
+        ingest_ppi_releases()
+    except Exception:
+        pass
     try:
         from src.macro_intelligence.data.macro_calendar import sync_macro_releases_to_db
 
@@ -74,6 +92,7 @@ def load_all_series(force: bool = False, as_of: str | None = None) -> dict[str, 
     cpi_csv = load_cpi_surprises()
     cpi = cpi_db if not cpi_db.empty else cpi_csv
     spx_w = spx_with_50wma("1990-01-01")
+    spx_d = load_spx_daily()
 
     _CACHE.clear()
     _CACHE.update(
@@ -89,9 +108,12 @@ def load_all_series(force: bool = False, as_of: str | None = None) -> dict[str, 
             "GSR": calendar_pct_change(gsr, 28),
             "CAPE": cape,
             "CFTC": cftc,
+            "USD": usd,
             "CPI": cpi,
             "SPX_W": spx_w,
+            "SPX_D": spx_d,
             "_WTI_SOURCE": wti_source,
+            "_CNH_SOURCE": cnh_source,
             "_CFTC_NET_OI": cftc_net_oi,
         }
     )
@@ -156,7 +178,11 @@ def _reading_for_var(
         tier, direction = evaluate_variable_tier(
             vid, var_cfg, raw, uncond, meta={"steepen_4wk_bps": float(row.get("steepen_4wk_bps", 0))}
         )
-        return _pack(vid, as_of, raw, uncond, regime_p, tier, direction, meta={"steepen_4wk_bps": row.get("steepen_4wk_bps")})
+        return _pack(vid, as_of, raw, uncond, regime_p, tier, direction, meta={
+            "steepen_4wk_bps": row.get("steepen_4wk_bps"),
+            # Rohit 17 Dec item 7: the date the spread is for (FRED T10Y2Y lags the report a day).
+            "source_date": df.loc[:as_of_ts].index[-1].strftime("%Y-%m-%d"),
+        })
 
     if vid == "SPX_W":
         return None
@@ -166,6 +192,17 @@ def _reading_for_var(
         return None
 
     s: pd.Series = data  # type: ignore[assignment]
+    if vid == "CFTC":
+        # Rohit 30 Nov decision 6: only the COT report public at this close (Tue positions, Fri
+        # 15:30 ET release, holiday-delayed). A no-op live; guards replays over full history.
+        from src.macro_intelligence.data.cot_release import public_as_of
+
+        s = public_as_of(s, as_of_ts)
+    if vid == "HY":
+        from src.macro_intelligence.data.hy_release import known_at_close_enabled, public_at_close
+
+        if known_at_close_enabled():
+            s = public_at_close(s, as_of_ts)
     hist = s.loc[:as_of_ts]
     if hist.empty:
         return None
@@ -179,8 +216,16 @@ def _reading_for_var(
             tier_meta.update(
                 {"sd_3y_z": stats["z"], "sd_3y_mean": stats["mean"], "sd_3y": stats["sd"]}
             )
+    if vid == "NFCI":
+        tier_meta.update(_nfci_change_meta(hist))
+    if vid == "USD":
+        tier_meta.update(_pct_change_meta(hist, 28))
     if vid == "CFTC":
-        ratio_meta, ratio_pct, ratio_regime = _cftc_net_oi_meta(series.get("_CFTC_NET_OI"), var_cfg, as_of_ts, fed_cycle, raw_pct=uncond)
+        from src.macro_intelligence.data.cot_release import public_as_of
+
+        ratio_all = series.get("_CFTC_NET_OI")
+        ratio_pub = public_as_of(ratio_all, as_of_ts) if ratio_all is not None else None
+        ratio_meta, ratio_pct, ratio_regime = _cftc_net_oi_meta(ratio_pub, var_cfg, as_of_ts, fed_cycle, raw_pct=uncond)
         if ratio_pct is not None:
             uncond, regime_p = ratio_pct, ratio_regime
         tier_meta.update(ratio_meta)
@@ -189,9 +234,13 @@ def _reading_for_var(
     meta.update(tier_meta)
     if vid == "WTI":
         meta["source"] = series.get("_WTI_SOURCE")
-    if vid in ("WTI", "HY", "NFCI", "WALCL"):
+    if vid == "CNH":
+        meta["source"] = series.get("_CNH_SOURCE")
+    if vid in ("WTI", "HY", "NFCI", "WALCL", "VIX", "VXTS", "GSR", "CNH", "USD"):
         # FRED publishes a day (HY, WTI spot) or a week (NFCI, WALCL) behind; the stored row is
         # the latest print available on the report date, so say which date that print is for.
+        # Yahoo closes (VIX, VXTS, GSR, CNH) are keyed by run date too and lag a session when the
+        # run lands before the settle time (or on a holiday), so they carry the session date.
         meta["source_date"] = hist.index[-1].strftime("%Y-%m-%d")
     return _pack(vid, as_of, raw, uncond, regime_p, tier, direction, meta=meta)
 
@@ -226,6 +275,53 @@ def _cftc_net_oi_meta(
         "raw_net_pctile_3y": raw_pct,
     }
     return meta, pct_3y, regime_p
+
+
+def _pct_change_meta(hist: pd.Series, cal_days: int) -> dict[str, Any]:
+    """4-week % change of a level series, from the last value on or before ``cal_days`` ago."""
+    if hist.empty:
+        return {}
+    last_ts = hist.index[-1]
+    prior = hist.loc[: last_ts - pd.Timedelta(days=cal_days)]
+    if prior.empty or float(prior.iloc[-1]) == 0:
+        return {}
+    base = float(prior.iloc[-1])
+    return {
+        "change_4wk_pct": round((float(hist.iloc[-1]) / base - 1.0) * 100.0, 3),
+        "change_4wk_from": round(base, 4),
+        "change_4wk_from_date": prior.index[-1].strftime("%Y-%m-%d"),
+    }
+
+
+def _nfci_change_meta(hist: pd.Series) -> dict[str, Any]:
+    """NFCI 4-week and 13-week change in index points (file 09: shown on the row; 4w drives TIGHT)."""
+    out: dict[str, Any] = {}
+    if hist is None or hist.empty:
+        return out
+    last_ts, last = hist.index[-1], float(hist.iloc[-1])
+    for key, days in (("change_4wk", 28), ("change_13wk", 91)):
+        prior = hist.loc[: last_ts - pd.Timedelta(days=days)]
+        if not prior.empty:
+            out[key] = round(last - float(prior.iloc[-1]), 4)
+    return out
+
+
+def load_spx_daily() -> pd.Series:
+    """Daily SPX close (Yahoo ^GSPC), falling back to the SSI cache CSV when Yahoo is unreachable."""
+    try:
+        s = fetch_yahoo_close("^GSPC", "1990-01-01")
+        if s is not None and len(s) > 1000:
+            return s
+    except Exception:
+        pass
+    try:
+        from src.config_paths import MACRO_INTEL_DATA_DIR
+
+        df = pd.read_csv(MACRO_INTEL_DATA_DIR / "ssi" / "yahoo" / "gspc.csv", parse_dates=["date"])
+        s = df.set_index("date")["close"].astype(float)
+        return s[~s.index.duplicated(keep="last")].sort_index()
+    except Exception:
+        return pd.Series(dtype=float)
 
 
 def _single_day_change_meta(vid: str, hist: pd.Series, raw: float) -> dict[str, Any]:
@@ -323,4 +419,12 @@ def pull_series_for_date(var_id: str, as_of: str) -> dict[str, Any] | None:
 def get_readings_as_of(as_of: str) -> dict[str, dict[str, Any]]:
     with get_connection() as conn:
         rows = conn.execute("SELECT * FROM daily_readings WHERE date=?", (as_of,)).fetchall()
-    return {r["var_id"]: dict(r) for r in rows}
+        out = {r["var_id"]: dict(r) for r in rows}
+        if "HY" in out:
+            from src.macro_intelligence.data.hy_release import known_at_close_enabled, reading_known_at_close
+
+            if known_at_close_enabled():
+                known = reading_known_at_close(conn, as_of)
+                if known:
+                    out["HY"] = {**known, "date": as_of}
+    return out

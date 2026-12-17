@@ -39,7 +39,7 @@ def _gsr_4wk(as_of: str) -> float | None:
 
 def _legs(as_of: str, cfg: dict[str, Any]) -> tuple[float | None, float | None, bool]:
     gsr = _gsr_4wk(as_of)
-    hy = _hy_4wk_change_bps(as_of)
+    hy = _hy_4wk_change_bps(as_of, "A_PLUS")
     on = (
         gsr is not None and hy is not None
         and gsr >= float(cfg["gsr_4wk_min"]) and hy >= float(cfg["hy_widen_4wk_bps"])

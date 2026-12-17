@@ -1,0 +1,18 @@
+metric,meaning
+sample,"live_* = live B rule (VIX>=25 & top 20%, HY>=400bps AND top 20%, no CFTC); test4 = Rohit's written rule (VIX>=28 & top 20%, HY>=400bps OR top 20%). Years in the name. 1997-2009 is the pre-2009 split of the full live sample."
+episodes_total,"B episodes in the sample (fires grouped by the engine's 4 weeks + 10 days rule). Test 4 has 12, of which Nov 2026 is not matured."
+bought,Episodes where the version actually bought and that have 12 months of data after the buy.
+TIMELY,"Never more than 5% below the price paid (average price for staged versions) over the next 12 months, SPX higher 12 months later, and the buy not more than 5% above the lowest close of the prior 3 months. Daily closes."
+EARLY / TOO EARLY,"Higher after 12 months, but the worst close in those 12 months was 5-10% (EARLY) or more than 10% (TOO EARLY) below the price paid."
+LATE,Price paid more than 5% above the lowest close of the 3 months before the first fire: the bounce had already started.
+WRONG,SPX lower 12 months after the first fire than the price paid.
+up3_pct,"Share of bought episodes where the position was higher 63 trading days (about 3 months) after each buy, by any amount. Staged versions: average of the tranches' 3-month returns, cash counted as 0."
+normal_up3_pct,Same measure on every trading day of the sample: the 'its own normal' in Rohit's bar.
+up3_edge_pts,"up3_pct minus normal_up3_pct, in percentage points."
+rohit_bar,"Rohit 11 Dec: 10+ points over its own normal on 8+ episodes goes live. Under 8 episodes: 'Few episodes (n), not yet judged' (never a fail)."
+avg_3m_pct / median_3m_pct,"Average and median SPX return 3 months after the buy, on the whole intended position (cash = 0)."
+avg_12m_pct,Average return from the price(s) paid to 12 months after the first fire.
+avg_worst_drop_3m_pct,"Average of the worst close within 3 months after each buy, vs the price paid: the pain sat through."
+worst_3m_pct,The single worst 3-month result.
+avg_invested,Share of the intended position actually bought (below 1 only for keep-cash versions).
+fitting_check,"How the idea was formed: written down before the run, the source of each number, and whether the idea came from the same data it is tested on (in-sample). Rohit asked for sensible logic, not fitting."

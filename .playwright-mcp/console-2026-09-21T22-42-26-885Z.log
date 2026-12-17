@@ -1,0 +1,23 @@
+[     361ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:8514/api/v1/auth/me:0
+[     390ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:8514/api/v1/auth/me:0
+[     442ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[     442ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/page-alerts:0
+[     450ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/D1YRnUIc.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/D1YRnUIc.js:7:25929)
+[   60424ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[   60427ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/D1YRnUIc.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/D1YRnUIc.js:7:25929)
+[  120421ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[  120423ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/D1YRnUIc.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/D1YRnUIc.js:7:25929)
+[  180421ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[  180423ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/D1YRnUIc.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/D1YRnUIc.js:7:25929)
+[  240421ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[  240423ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/D1YRnUIc.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/D1YRnUIc.js:7:25929)

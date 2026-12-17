@@ -126,6 +126,7 @@ def full_recalculation(
             fundamentals.setdefault(f"{field_name}_prior", prior_value)
     record["manual_overrides"] = {**record.get("manual_overrides", {}), **overrides}
     record["quote_type"] = info.get("quoteType") or fundamentals.get("quote_type") or record.get("quote_type")
+    record["company_name"] = info.get("longName") or info.get("shortName") or record.get("company_name")
     quote_type = str(record.get("quote_type") or "").upper()
     record["asset_type"] = quote_type if quote_type else record.get("asset_type", "UNKNOWN")
 
@@ -276,6 +277,8 @@ def full_recalculation(
                 "rationale": detail.get("rationale"),
                 "api_model": detail.get("_api_model"),
                 "api_usage": detail.get("_api_usage"),
+                # Set when a user asked for this dimension from the card (on_demand_research).
+                "on_demand": detail.get("_on_demand"),
             }
         elif isinstance(detail, dict):
             # The agent was attempted and failed — distinct from never attempted.

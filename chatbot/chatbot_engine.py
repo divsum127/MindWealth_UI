@@ -53,6 +53,15 @@ from .asset_coverage import (
 )
 from .error_messages import safe_error_metadata, user_facing_error
 from .history_manager import HistoryManager
+from .prior_turn_guard import (
+    build_prior_data_provenance_note,
+    build_recheck_note,
+    build_ssi_focus_block,
+    current_question,
+    build_outstanding_inventory_block,
+    find_last_data_turn,
+    is_challenge_to_prior_answer,
+)
 from .unified_extractor import UnifiedExtractor
 from .smart_data_fetcher import (
     CONSOLIDATED_MTM_REPORT_COLUMN_NAMES,
@@ -64,7 +73,7 @@ from .smart_data_fetcher import (
     is_explicit_position_side_request,
     normalize_position_side,
 )
-from .signal_level_validator import build_entry_validation_section
+from .signal_level_validator import build_closed_trade_section, build_entry_validation_section
 from .signal_extractor import SignalExtractor
 from .signal_type_selector import SignalTypeSelector
 from .memory_manager import RollingMemoryLog, extract_memory_from_conversation
@@ -164,7 +173,8 @@ def _user_explicitly_mentions_date_window(user_message: str) -> bool:
     - explicit user date intent ("from 2026-01-01 to 2026-01-15", "last 30 days")
     - implicit UI defaults that are passed as from_date/to_date behind the scenes
     """
-    text = user_message.strip()
+    # Judge only the user's own words, never the quoted earlier answer.
+    text = current_question(user_message)
     low = text.lower()
 
     if re.search(r"\b(today|yesterday|ytd)\b", low):
@@ -216,6 +226,56 @@ def _query_requires_complete_signal_book(user_message: str) -> bool:
         )
     )
     return names_the_book and needs_complete_population
+
+
+_DEFAULT_IDENTITY_COLUMNS = (
+    "Function",
+    "Symbol, Signal, Signal Date/Price[$]",
+    "Interval, Confirmation Status",
+    "Exit Signal Date/Price[$]",
+    "Signal Open Price",
+)
+
+
+def _no_data_message(default: str, unresolved_tickers) -> str:
+    """No-rows reply that names untracked tickers instead of blaming the dates.
+
+    "open signals for ZZQX" used to get "No Signal in the Specified date
+    duration choosen", which reads as if the symbol exists and the date range
+    is wrong (dev battery Q18, 24 Nov 2026).
+    """
+    symbols = [str(t).strip() for t in (unresolved_tickers or []) if str(t).strip()]
+    if not symbols:
+        return default
+    names = ", ".join(symbols)
+    verb = "is" if len(symbols) == 1 else "are"
+    return (
+        f"{names} {verb} not in the MindWealth universe, so there are no signals for "
+        f"{'it' if len(symbols) == 1 else 'them'}. Please check the symbol, or ask about "
+        "a ticker we track."
+    )
+
+
+_MEMORY_BLOCK_MARKER = "\n\n=== MEMORY FROM PREVIOUS SESSIONS ==="
+_SYSTEM_PROMPT_HEAD = "You are an expert financial trading analyst assistant for MindWealth."
+
+
+def refresh_stored_system_prompt(stored: Optional[str]) -> str:
+    """Return the current SYSTEM_PROMPT, keeping a stored session's memory block.
+
+    A session stores its system prompt once, at creation, and replays it on
+    every turn, so a session opened before a prompt fix never received it
+    (Rohit's 23 Nov session ran on the prompt of that day). The stored base is
+    swapped for today's; the cross-session memory tail is kept. A system
+    message that is not ours (custom or test prompt) is returned unchanged.
+    """
+    if not stored:
+        return SYSTEM_PROMPT
+    if not stored.lstrip().startswith(_SYSTEM_PROMPT_HEAD):
+        return stored
+    idx = stored.find(_MEMORY_BLOCK_MARKER)
+    memory_tail = stored[idx:] if idx >= 0 else ""
+    return SYSTEM_PROMPT + memory_tail
 
 
 class ChatbotEngine:
@@ -317,7 +377,7 @@ class ChatbotEngine:
                 })
         
         return {
-            "system": system_message if system_message else SYSTEM_PROMPT,
+            "system": refresh_stored_system_prompt(system_message),
             "messages": claude_messages
         }
     
@@ -1138,6 +1198,17 @@ class ChatbotEngine:
                         logger.info(f"{signal_type.upper()}: Selected {len(cols)} columns")
                         logger.info(f"  Reasoning: {reasoning[:100]}...")
 
+            # Caller-provided table types the extractor gave no columns for (it can
+            # read a follow-up such as "why did you give me rubbish?" as a
+            # claude_report question) get the identity columns; the MTM guardrail
+            # below adds the rest. Without this the re-check of a disputed answer
+            # stopped at "Could not determine required columns" (dev battery Q01).
+            for _st in table_signal_types:
+                if _st in ("entry", "exit", "portfolio_target_achieved") and not columns_by_signal_type.get(_st):
+                    columns_by_signal_type[_st] = list(_DEFAULT_IDENTITY_COLUMNS)
+                    reasoning_by_signal_type[_st] = "Default identity columns (extractor selected none)."
+                    logger.info(f"{_st.upper()}: extractor gave no columns; using default identity columns")
+
             # Guardrail for breadth analysis: always include core ratio columns.
             if "breadth" in table_signal_types:
                 breadth_cols = columns_by_signal_type.get("breadth") or []
@@ -1189,6 +1260,9 @@ class ChatbotEngine:
             fetched_data = {}
             total_rows = 0
             row_limit = _row_limit_for_query(query_kind, assets, user_message)
+            canonical_outstanding_only = bool(
+                not assets and _query_requires_complete_signal_book(user_message)
+            )
             deep_dive_date_fallback_used = False
             
             # Only fetch table data for non-claude_report signal types
@@ -1218,6 +1292,7 @@ class ChatbotEngine:
                     position_side=position_side,
                     date_filter_mode=date_filter_mode,
                     user_message=user_message,
+                    canonical_outstanding_only=canonical_outstanding_only,
                 )
                 
                 if signal_data and signal_type in signal_data:
@@ -1258,6 +1333,7 @@ class ChatbotEngine:
                         position_side=position_side,
                         date_filter_mode=date_filter_mode,
                         user_message=user_message,
+                        canonical_outstanding_only=canonical_outstanding_only,
                     )
                     if signal_data and signal_type in signal_data:
                         fetched_data[signal_type] = signal_data[signal_type]
@@ -1292,6 +1368,7 @@ class ChatbotEngine:
                         column_indices=indices_dict,
                         position_side=position_side,
                         user_message=user_message,
+                        canonical_outstanding_only=canonical_outstanding_only,
                     )
                     if signal_data and signal_type in signal_data:
                         fetched_data[signal_type] = signal_data[signal_type]
@@ -1310,7 +1387,10 @@ class ChatbotEngine:
                         human_from = from_date or "start"
                         human_to = to_date or "end"
                         logger.warning(f"No data for interval {human_from} to {human_to}")
-                        return NO_DATA_MESSAGE, {"warning": "no_data", "from_date": from_date, "to_date": to_date}
+                        return (
+                            _no_data_message(NO_DATA_MESSAGE, unresolved_tickers),
+                            {"warning": "no_data", "from_date": from_date, "to_date": to_date},
+                        )
 
                     # Date range came from UI defaults, not explicit user intent.
                     # Retry once without date filters to avoid false "no data" outcomes.
@@ -1339,15 +1419,24 @@ class ChatbotEngine:
                             column_indices=indices_dict,
                             position_side=position_side,
                             user_message=user_message,
+                            canonical_outstanding_only=canonical_outstanding_only,
                         )
                         if signal_data and signal_type in signal_data:
                             fetched_data[signal_type] = signal_data[signal_type]
                             total_rows += len(signal_data[signal_type])
                 
-                logger.warning("No data fetched for the initial date range, trying to expand search...")
-                
+                # The no-date retry above may already have found the rows. Expanding
+                # after that replaced them: a re-check of 36 MSFT/META rows kept only
+                # the 1 row from the last 30 days, because "best" in the quoted
+                # earlier answer triggered this branch (dev battery Q01, 24 Nov 2026).
+                if not fetched_data:
+                    logger.warning("No data fetched for the initial date range, trying to expand search...")
+
                 # Try expanding the date range for queries like "top N signals" where date is less important
-                if any(keyword in user_message.lower() for keyword in ['top', 'best', 'highest', 'lowest']):
+                if not fetched_data and any(
+                    keyword in current_question(user_message).lower()
+                    for keyword in ['top', 'best', 'highest', 'lowest']
+                ):
                     logger.info("Query seems to be asking for 'top/best' signals - expanding date range")
                     
                     # Expand to last 30 days
@@ -1381,6 +1470,7 @@ class ChatbotEngine:
                             column_indices=indices_dict,
                             position_side=position_side,
                             user_message=user_message,
+                            canonical_outstanding_only=canonical_outstanding_only,
                         )
                         
                         if signal_data and signal_type in signal_data:
@@ -1389,7 +1479,10 @@ class ChatbotEngine:
                 
                 if not fetched_data:
                     logger.warning("No data fetched even with expanded date range")
-                    return NO_DATA_MESSAGE, {"warning": "no_data"}
+                    return (
+                        _no_data_message(NO_DATA_MESSAGE, unresolved_tickers),
+                        {"warning": "no_data", "unresolved_tickers": list(unresolved_tickers)},
+                    )
 
             missing_signal_keys: List[str] = []
             if query_kind == "deep_dive" and assets and len(assets) == 1:
@@ -1442,6 +1535,12 @@ class ChatbotEngine:
                     complete_message += f"\n  Columns: {', '.join(columns_by_signal_type[signal_type])}"
                     complete_message += f"\n  Reasoning: {reasoning_by_signal_type.get(signal_type, '')}"
             
+            data_as_of = self._current_data_as_of()
+            complete_message += (
+                "\n\n=== DATA AS-OF ===\n"
+                f"Today: {time.strftime('%Y-%m-%d')}. "
+                f"MindWealth prices and signals as of last close: {data_as_of or 'unknown'}."
+            )
             complete_message += f"\n\n=== SIGNAL DATA CONTEXT ===\n{data_context}"
             source_legend = build_signal_data_source_legend(fetched_data.get("entry"))
             if source_legend:
@@ -1449,6 +1548,16 @@ class ChatbotEngine:
             entry_validation = build_entry_validation_section(fetched_data.get("entry"))
             if entry_validation:
                 complete_message += f"\n\n{entry_validation}"
+            closed_trades = build_closed_trade_section(fetched_data.get("exit"))
+            if closed_trades:
+                complete_message += f"\n\n{closed_trades}"
+            from .live_price_check import build_live_price_section
+
+            live_price_block, live_price_meta = build_live_price_section(
+                fetched_data.get("entry"), assets=assets
+            )
+            if live_price_block:
+                complete_message += f"\n\n{live_price_block}"
 
             claude_report_loaded_sq = False
             if has_claude_report:
@@ -1493,6 +1602,7 @@ class ChatbotEngine:
                 "query_kind": query_kind,
                 "deep_dive_date_fallback_used": deep_dive_date_fallback_used,
                 "missing_signal_keys": missing_signal_keys,
+                "live_price_check": live_price_meta,
             }
             
             # Add user message to history (use display_prompt_override for UI so only current question is shown)
@@ -1824,6 +1934,9 @@ class ChatbotEngine:
             assets,
             user_message,
         )
+        canonical_outstanding_only = bool(
+            not assets and _query_requires_complete_signal_book(user_message)
+        )
 
         for signal_type in table_signal_types:
             required_cols = columns_by_signal_type[signal_type]
@@ -1847,6 +1960,7 @@ class ChatbotEngine:
                 position_side=position_side,
                 date_filter_mode=date_filter_mode,
                 user_message=user_message,
+                canonical_outstanding_only=canonical_outstanding_only,
             )
             if signal_result and signal_type in signal_result:
                 fetched_data[signal_type] = signal_result[signal_type]
@@ -1881,6 +1995,7 @@ class ChatbotEngine:
                     column_indices=indices_dict,
                     position_side=position_side,
                     user_message=user_message,
+                    canonical_outstanding_only=canonical_outstanding_only,
                 )
                 if signal_result and signal_type in signal_result:
                     fetched_data[signal_type] = signal_result[signal_type]
@@ -1930,6 +2045,7 @@ class ChatbotEngine:
                         column_indices=indices_dict,
                         position_side=position_side,
                         user_message=user_message,
+                        canonical_outstanding_only=canonical_outstanding_only,
                     )
                     if signal_result and signal_type in signal_result:
                         fetched_data[signal_type] = signal_result[signal_type]
@@ -1981,6 +2097,7 @@ class ChatbotEngine:
                         column_indices=indices_dict,
                         position_side=position_side,
                         user_message=user_message,
+                        canonical_outstanding_only=canonical_outstanding_only,
                     )
                     if signal_result and signal_type in signal_result:
                         fetched_data[signal_type] = signal_result[signal_type]
@@ -2111,6 +2228,57 @@ class ChatbotEngine:
         is the suggested default).
         """
         return self.prompt_changelog.record_quality(prompt_name, score=score, notes=notes)
+
+    def _outstanding_inventory_block(
+        self, user_message: str, assets: Optional[List[str]]
+    ) -> Optional[str]:
+        """Exact open / exited counts for "how many outstanding signals" questions.
+
+        The canonical report is a retention window: besides open rows ("No Exit
+        Yet") it lists exits that fired in the last few days. Left to count 118
+        rows itself the model answered 60 (52 long / 8 short) when the report
+        held 57 open (49 / 8) and 61 recent exits (dev battery Q15, 24 Nov 2026).
+        """
+        if assets or not _query_requires_complete_signal_book(user_message):
+            return None
+        try:
+            df = self.smart_data_fetcher._load_canonical_outstanding_dataframe()
+        except Exception as exc:  # noqa: BLE001 - the answer runs without it
+            logger.warning(f"[ENGINE] inventory count skipped: {exc}")
+            return None
+        return build_outstanding_inventory_block(df)
+
+    def _claude_report_block_for(self, signal_metadata: Optional[Dict]) -> Optional[str]:
+        """Claude report text block when the internal branch selected claude_report."""
+        meta = signal_metadata or {}
+        selected = list(meta.get("selected_signal_types") or []) + list(
+            meta.get("signal_types") or []
+        )
+        if "claude_report" not in selected:
+            return None
+        try:
+            text = self.data_processor.load_claude_report()
+        except Exception as exc:  # noqa: BLE001 - answer still runs without it
+            logger.warning(f"[ENGINE] claude_report load failed: {exc}")
+            return None
+        if not text:
+            return None
+        return (
+            "=== SOURCE A (continued): CLAUDE COMPREHENSIVE REPORT — MindWealth internal ===\n"
+            "This is MindWealth's own daily Claude report and counts as internal data: answer "
+            "questions about \"the Claude report\" from it, not from web pages about Anthropic. "
+            "Any \"NO DATA RETURNED\" above refers only to signal tables, not to this report.\n\n"
+            f"{text}"
+        )
+
+    def _last_data_turn_info(self) -> Optional[Dict[str, Any]]:
+        """Describe the most recent user turn that carried MindWealth signal data.
+
+        That payload is stripped from the history the model sees on later turns,
+        so this is the only record that the earlier answer was data-grounded.
+        """
+        history = getattr(self.history_manager, "conversation_history", None) or []
+        return find_last_data_turn(history)
 
     def _answer_from_history(
         self,
@@ -2363,20 +2531,12 @@ class ChatbotEngine:
         Read from the same stamp the rest of the platform uses, so a web quote is
         judged against the prices it will be printed beside.
         """
+        # Last trading close, not the fetch-run date: the Sunday 22 Nov run
+        # holds Friday 20 Nov prices but was printed as "last close: 2026-11-22".
         try:
-            from src.utils.helpers import get_data_fetch_datetime
+            from .data_as_of import last_close_date
 
-            stamp = get_data_fetch_datetime()
-            if isinstance(stamp, dict):
-                value = stamp.get("date") or stamp.get("datetime")
-            else:
-                value = stamp
-            if value:
-                import re as _re
-
-                match = _re.search(r"(\d{4}-\d{2}-\d{2})", str(value))
-                if match:
-                    return match.group(1)
+            return last_close_date()
         except Exception as exc:
             logger.debug(f"Could not resolve data as-of for web ageing: {exc}")
         return None
@@ -2734,6 +2894,43 @@ class ChatbotEngine:
                 f"{decision.route} (intent={decision.intent_result.primary_intent}, conf={decision.intent_result.confidence:.2f})",
             )
 
+            # ── CONVERSATIONAL that disputes a data answer → re-fetch ─────────
+            # History strips earlier data payloads, so a history-only reply to
+            # "you got confused" sees its own numbers with no source and
+            # "confesses" to fabricating them (Rohit, 24 Nov 2026, MSFT/META:
+            # the first answer matched its 40 entry rows exactly). A dispute of
+            # a data-grounded answer re-runs the internal fetch for the same
+            # symbols so the reply checks the figures against live rows.
+            prior_data_turn = self._last_data_turn_info()
+            if (
+                decision.route == ROUTE_CONVERSATIONAL
+                and prior_data_turn
+                and is_challenge_to_prior_answer(user_message)
+            ):
+                logger.info(
+                    "[ENGINE] CONVERSATIONAL dispute of a data answer — re-routing to "
+                    f"INTERNAL with prior assets={prior_data_turn.get('assets')}"
+                )
+                decision.route = ROUTE_INTERNAL
+                route_meta_base["route"] = ROUTE_INTERNAL
+                route_meta_base["rerouted_from"] = ROUTE_CONVERSATIONAL
+                route_meta_base["reroute_reason"] = "challenge_to_prior_data_answer"
+                if not assets and prior_data_turn.get("assets"):
+                    assets = list(prior_data_turn["assets"])
+                if prior_data_turn.get("selected_signal_types"):
+                    selected_signal_types = list(prior_data_turn["selected_signal_types"])
+                if not functions and prior_data_turn.get("functions"):
+                    functions = list(prior_data_turn["functions"])
+                recheck_note = build_recheck_note(prior_data_turn)
+                additional_context = (
+                    f"{additional_context}\n\n{recheck_note}"
+                    if additional_context else recheck_note
+                )
+                add_flow_step(
+                    "Re-check",
+                    "User disputed the previous data answer; re-fetching the same symbols",
+                )
+
             # ── MACRO HISTORY ONLY: answer from runic.db, no signal dump ──────
             # "lowest VXTS this week" / "CAPE on 24 Nov" routed INTERNAL loaded
             # every asset's signal rows (27k chars) and the model answered "no
@@ -2784,6 +2981,11 @@ class ChatbotEngine:
                     add_flow_step(
                         "Platform Capabilities",
                         "Added MindWealth signal-type and function taxonomy",
+                    )
+                if prior_data_turn:
+                    provenance = build_prior_data_provenance_note(prior_data_turn)
+                    platform_block = (
+                        f"{platform_block}\n\n{provenance}" if platform_block else provenance
                     )
                 response, meta = self._answer_from_history(
                     user_message, meta, additional_context=platform_block
@@ -2913,6 +3115,19 @@ class ChatbotEngine:
                     f"prompt_chars={len(synthesized_prompt)}"
                 )
 
+                # claude_report is a text report, not a table, so _fetch_signal_data
+                # never loads it; only sequential smart_query did. When the extractor
+                # picks it inside this parallel branch the answer said "SOURCE A: NO
+                # DATA RETURNED" and filled the gap with web pages about Anthropic
+                # (dev battery Q19, 24 Nov 2026). Load the report text here too.
+                report_block = self._claude_report_block_for(orch_result.signal_metadata)
+                if report_block:
+                    synthesized_prompt = f"{synthesized_prompt}\n\n{report_block}"
+                    add_flow_step("Claude Report", "Loaded the latest Claude comprehensive report")
+                inventory_block = self._outstanding_inventory_block(user_message, assets)
+                if inventory_block:
+                    synthesized_prompt = f"{synthesized_prompt}\n\n{inventory_block}"
+
                 # SOURCE C — conviction, fundamentals and Signal Quality Composite
                 # Scores. Appended after synthesis so it sits alongside SOURCE A
                 # (internal signals) and SOURCE B (web) without changing their
@@ -2921,6 +3136,16 @@ class ChatbotEngine:
                     (orch_result.signal_metadata or {}).get("assets")
                     if orch_result.signal_metadata else None
                 )
+                # Live market price vs the nightly-synced system price (Rohit,
+                # 23 Nov: META 560.84 quoted at 19:20 ET while the close was 597.60).
+                from .live_price_check import build_live_price_section
+
+                live_price_block, live_price_meta = build_live_price_section(
+                    (orch_result.signal_data or {}).get("entry"), assets=conviction_assets
+                )
+                if live_price_block:
+                    synthesized_prompt = f"{synthesized_prompt}\n\n{live_price_block}"
+                    add_flow_step("Live Price Check", "Compared system prices with the live market")
                 conviction_block = self._build_conviction_block(user_message, conviction_assets)
                 if conviction_block:
                     synthesized_prompt = f"{synthesized_prompt}\n\n{conviction_block}"
@@ -2963,6 +3188,7 @@ class ChatbotEngine:
                     "web_failed": orch_result.web_failed,
                     "internal_failed": orch_result.internal_failed,
                     "orchestrator_elapsed_ms": orch_result.elapsed_ms,
+                    "live_price_check": live_price_meta,
                     "web_sources": (
                         getattr(orch_result.web_result, "sources", [])
                         if orch_result.web_result else []
@@ -3018,9 +3244,20 @@ class ChatbotEngine:
                     f"block_chars={len(conviction_block)}"
                 )
 
+            inventory_block = self._outstanding_inventory_block(user_message, assets)
+            if inventory_block:
+                additional_context = (
+                    f"{additional_context}\n\n{inventory_block}"
+                    if additional_context else inventory_block
+                )
+                add_flow_step("Inventory Count", "Counted the outstanding report deterministically")
+
             # SOURCE D / SOURCE E on the internal path, same channel.
             macro_block = self._build_macro_block(user_message)
             if macro_block:
+                ssi_focus = build_ssi_focus_block(user_message, macro_block)
+                if ssi_focus:
+                    macro_block = f"{ssi_focus}\n\n{macro_block}"
                 additional_context = (
                     f"{additional_context}\n\n{macro_block}"
                     if additional_context else macro_block
@@ -3690,12 +3927,12 @@ Note: This is batch {group_idx + 1} of {len(ticker_groups)} analyzing assets: {'
             response = self.claude_client.messages.create(
                 model=CLAUDE_MODEL,
                 max_tokens=CLAUDE_MAX_TOKENS,
-                temperature=CLAUDE_TEMPERATURE,
+                extra_body={"thinking": {"type": "between_tools"}},  # sdk 0.43 has no thinking kwarg
                 system=claude_messages["system"],
                 messages=claude_messages["messages"]
             )
             
-            assistant_message = response.content[0].text
+            assistant_message = "".join(b.text for b in response.content if getattr(b, "type", None) == "text")
             
             metadata = {
                 "tokens_used": {
@@ -3833,12 +4070,12 @@ Note: This is batch {group_idx + 1} of {len(ticker_groups)} analyzing assets: {'
                 response = self.claude_client.messages.create(
                     model=CLAUDE_MODEL,
                     max_tokens=CLAUDE_MAX_TOKENS,
-                    temperature=CLAUDE_TEMPERATURE,
+                    extra_body={"thinking": {"type": "between_tools"}},  # sdk 0.43 has no thinking kwarg
                     system=claude_messages["system"],
                     messages=claude_messages["messages"]
                 )
                 
-                assistant_message = response.content[0].text
+                assistant_message = "".join(b.text for b in response.content if getattr(b, "type", None) == "text")
                 
                 metadata = {
                     "tokens_used": {

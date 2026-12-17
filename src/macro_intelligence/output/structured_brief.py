@@ -2,7 +2,7 @@
 
   1. Posture, with a one-line reason
   2. Combo table: state, legs met, each leg's value vs gate, nearest unmet leg and distance,
-     horizon, evidence (hit rate with n, source, base rate, provisional/validated label)
+     horizon, evidence (hit rate with n, source, base rate, evidence grade)
   3. Flagged variables: RARE/EXTREME only, as-of, tier, percentile, tier basis, distance to the
      next gate
   4. Analog table (engine.analogs) -- or, with no combo active, the code-built no-combo line
@@ -24,6 +24,13 @@ from src.macro_intelligence.config import load_config
 
 _ACTIVE = ("ACTIVE", "CONFIRMED", "CONFIRMED_3_OF_3", "ESCALATION_ALERT", "PARTIAL")
 
+
+
+def _flip_value(v):
+    """Round leg values for the brief: 1.0169291461273124 printed raw in the 15 Dec email."""
+    if isinstance(v, float):
+        return f"{v:.2f}" if abs(v) >= 10 else f"{v:.3f}".rstrip("0").rstrip(".")
+    return v
 
 def _fmt_var(vid: str, v: Any) -> str:
     if v is None:
@@ -53,9 +60,14 @@ def _num(v: Any) -> Any:
     return round(v, 2) if isinstance(v, float) else v
 
 
-def _ordinal(p: Any) -> str | None:
+def _ordinal(p: Any, var_id: str | None = None) -> str | None:
     if p is None:
         return None
+    if var_id == "CFTC":
+        try:
+            return f"{float(p):.1f}th pctile"   # 95.5th, not a rounded 96th
+        except (TypeError, ValueError):
+            return str(p)
     try:
         n = int(round(float(p)))
     except (TypeError, ValueError):
@@ -73,8 +85,37 @@ def _order(status: str) -> int:
     return 2
 
 
-def _evidence(letter: str, base_rates: dict[str, Any]) -> dict[str, Any]:
+def _card_evidence(letter: str, card: dict[str, Any]) -> dict[str, Any]:
+    """Evidence from combo_cards (Rohit 30 Nov decisions 9 + 10): episodes, hit rate, base for the
+    card's own horizon and sample, one-sided binomial p. Replaces the old frozen panels (D n=46)."""
+    hit, base = card.get("hit_rate"), card.get("base_rate")
+    out = {
+        "status": str(card.get("label") or "Not graded").upper(),
+        "horizon": card.get("horizon"),
+        "measure": card.get("measure"),
+        "hit_rate": hit,
+        "base_rate": base,
+        "edge_pp": round((hit - base) * 100, 1) if hit is not None and base is not None else None,
+        "p_value": card.get("p_value"),
+        "n": card.get("episodes"),
+        "unit": "episodes",
+        "low_n": card.get("low_n"),
+        "sample": [card.get("sample_start"), card.get("sample_end")],
+        "provisional_text": card.get("provisional_text"),
+        "source": card.get("source"),
+    }
+    if letter == "A" and card.get("fearful"):
+        out["fearful_provisional_text"] = card["fearful"].get("provisional_text")
+    if card.get("evidence_note"):
+        out["note"] = card["evidence_note"]
+    return out
+
+
+def _evidence(letter: str, base_rates: dict[str, Any], card: dict[str, Any] | None = None) -> dict[str, Any]:
     from src.macro_intelligence.engine.combo_metadata import combo_hit_rate_stats
+
+    if card and card.get("provisional_text"):
+        return _card_evidence(letter, card)
 
     try:
         s = combo_hit_rate_stats(letter)
@@ -136,13 +177,15 @@ def build_structured_brief(payload: dict[str, Any]) -> dict[str, Any]:
     leg_rows = {r.get("combo"): r for r in payload.get("combo_leg_table") or []}
     status_rows = {r.get("combo"): r for r in payload.get("combo_status_rows") or []}
     combos = []
-    for letter in "ABCDEFG":
+    cards = payload.get("combo_cards") or {}
+    for letter in ("A", "B", "C", "D", "D_CONF", "E", "F", "G1", "G2"):
         lr = leg_rows.get(letter) or {}
         st = (status_rows.get(letter) or {}).get("status") or lr.get("status") or "INACTIVE"
         combos.append({
             "combo": letter,
             "name": labels.get(letter, letter),
             "status": st,
+            "status_label": (status_rows.get(letter) or {}).get("status_label"),
             "direction": lr.get("direction"),
             "legs_met": lr.get("legs_met"),
             "legs_required": lr.get("legs_required"),
@@ -150,7 +193,8 @@ def build_structured_brief(payload: dict[str, Any]) -> dict[str, Any]:
                      for l in (lr.get("legs") or [])],
             "nearest_unmet_leg": lr.get("nearest_unmet_leg"),
             "horizon": (horizons.get(letter) or "").replace("spx_", "").upper() or None,
-            "evidence": _evidence(letter, base_rates),
+            "evidence": _evidence(letter, base_rates, cards.get(letter)),
+            "provisional_text": (cards.get(letter) or {}).get("provisional_text"),
         })
     combos.sort(key=lambda r: (_order(r["status"]), r["combo"]))
 
@@ -166,7 +210,7 @@ def build_structured_brief(payload: dict[str, Any]) -> dict[str, Any]:
             "variable": vid,
             "value": v.get("current_display") or _fmt_var(vid, v.get("current")),
             "tier": tier,
-            "pctile": v.get("pctile_display") or _ordinal(v.get("pctile_3yr")),
+            "pctile": v.get("pctile_display") or _ordinal(v.get("pctile_3yr"), vid),
             "as_of": v.get("as_of") or v.get("source_date") or payload.get("date"),
             "tier_basis": v.get("tier_basis") or _basis(vid, var_cfg.get(vid, {})),
             "distance_to_next_gate": distance_to_next_gate(vid, var_cfg.get(vid, {}), v.get("current"),
@@ -180,6 +224,7 @@ def build_structured_brief(payload: dict[str, Any]) -> dict[str, Any]:
         "posture": posture,
         "combo_table": combos,
         "flagged_variables": flagged,
+        "intraday_close_lines": list(payload.get("intraday_close_lines") or []),
         "early_warnings": [w for w in (payload.get("early_warnings") or {}).values() if isinstance(w, dict)],
         "analogs": analogs,
         "similar_conditions": payload.get("similar_conditions"),
@@ -254,7 +299,13 @@ def render_text(brief: dict[str, Any]) -> str:
     lines = []
     for c in brief["combo_table"]:
         ev = c["evidence"]
-        if ev.get("hit_rate") is not None:
+        if ev.get("provisional_text"):
+            evt = (f"{ev['provisional_text']}"
+                   + (f", p={ev['p_value']:.2f}" if ev.get("p_value") is not None else "")
+                   )
+            if ev.get("fearful_provisional_text"):
+                evt = f"BRAVE side: {evt}. FEARFUL side: {ev['fearful_provisional_text']}"
+        elif ev.get("hit_rate") is not None:
             evt = (f"{ev['status'].lower()} {_pct(ev['hit_rate'])} at {ev.get('horizon')}, n={ev.get('n')} {ev.get('unit')}"
                    + (f", baseline {_pct(ev['base_rate'])}" if ev.get("base_rate") is not None else ""))
         elif ev.get("status") == "INSUFFICIENT EPISODES":
@@ -267,7 +318,7 @@ def render_text(brief: dict[str, Any]) -> str:
         near = c.get("nearest_unmet_leg")
         neart = (f" Nearest unmet: {near['leg']}, {_num(near['distance_to_gate'])}"
                  f"{(' ' + near['unit']) if near.get('unit') else ''} away.") if near else ""
-        lines.append(f"Combo {c['combo']} ({c['name']}) is {c['status']}, {c.get('legs_met')}/{c.get('legs_required')} legs. "
+        lines.append(f"Combo {c['combo']} ({c['name']}) is {c.get('status_label') or c['status']}, {c.get('legs_met')}/{c.get('legs_required')} legs. "
                      f"{legs}.{neart} Evidence: {evt}.")
     out.append("SECTION 2 — COMBO TABLE\n" + "\n".join(lines))
 
@@ -282,6 +333,8 @@ def render_text(brief: dict[str, Any]) -> str:
         fl.append(f"{w['id']} {w['name']} is ACTIVE{since} ({w.get('publication_status', 'FLAG ONLY').lower()}): {legs}. "
                   f"{w.get('meaning') or ''}".strip())
     out.append("SECTION 3 — FLAGGED VARIABLES\n" + ("\n".join(fl) if fl else "No variable is at RARE or EXTREME."))
+    if brief.get("intraday_close_lines"):
+        out[-1] += "\nIntraday flashes at the close: " + " | ".join(brief["intraday_close_lines"]) + "."
 
     a = brief.get("analogs")
     if brief.get("no_combo_line") or not a:
@@ -305,8 +358,11 @@ def render_text(brief: dict[str, Any]) -> str:
     fc = brief.get("flip_conditions") or {}
     fl5 = []
     for i, it in enumerate(fc.get("flip") or [], 1):
-        um = "; ".join(f"{u['leg']} {u['value']} vs {u['gate']}" for u in it.get("unmet_legs") or [])
-        fl5.append(f"({i}) Combo {it['combo']} would push {it['would_push']}: needs {it['legs_still_needed']} more leg(s); {um}.")
+        um = "; ".join(f"{u['leg']} {_flip_value(u['value'])} vs {u['gate']}" for u in it.get("unmet_legs") or [])
+        # Rohit 13 Dec pt 22: D and D-confirmed warn of a dip within 1 month, never a top.
+        push = (f"{it['would_push']} (dip warning, not a top)" if it["combo"] in ("D", "D_CONF")
+                else it["would_push"])
+        fl5.append(f"({i}) Combo {it['combo']} would push {push}: needs {it['legs_still_needed']} more leg(s); {um}.")
     if fc.get("strengthen"):
         fl5.append("Would strengthen: " + ", ".join(f"Combo {it['combo']}" for it in fc["strengthen"]) + ".")
     out.append("SECTION 5 — FLIP CONDITIONS\n" + ("\n".join(fl5) if fl5 else "No flip conditions computed."))

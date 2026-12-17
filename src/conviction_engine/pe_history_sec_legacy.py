@@ -30,11 +30,15 @@ against real filings (2026-07-29, see job-status docs for the validation record)
    with the GAAP figure) — live-verified against MSFT's FY2002 10-K, which returns
    exactly the 5 values for FY1998-FY2002 matching the known-published figures.
 
-Both sources are **not** retroactively split-adjusted (same documented caveat as
-``pe_history_sec.py``'s XBRL path) — figures reflect only splits that had already
-happened *as of that filing*, so a P/E series spanning multiple sources across the
-legacy/modern boundary or across the EX-27/Item-6 boundary can show a step-change
-discontinuity at split dates. Not solved here; flagged as a known gap.
+Both sources are as filed: a figure reflects only the splits that had happened by its
+filing date. Since 14 Dec 2026 each point keeps that filing date and is divided by the
+splits after it (``pe_history_core.split_factor_after``), so it sits on the same share
+basis as Yahoo's split-adjusted prices. Before that, NVDA's 1999 EPS was 480x too large
+on today's basis and its legacy P/Es read 0.07 to 0.65.
+
+Item 6 tables are not all laid out oldest-to-newest: NVDA's, MSFT's from 2003 and NKE's
+list the newest year first. The column order is read from the table's year header; a
+table whose header cannot be read is skipped rather than guessed.
 """
 
 from __future__ import annotations
@@ -57,6 +61,12 @@ logger = logging.getLogger(__name__)
 
 LEGACY_CACHE_DIR = CONVICTION_STORE_DIR / "pe_history_cache"
 LEGACY_CACHE_MAX_AGE_DAYS = 365  # pre-2009 filings never change; cache aggressively
+# 2: points carry their filing date and Item 6 column order is read from the header.
+LEGACY_CACHE_SCHEMA = 2
+# When a figure's EPS became public: its own filing date if that filing is its first
+# report (within this lag of the year end), else the usual 10-K lag after the year end.
+_MAX_ANNUAL_FILING_LAG_DAYS = 120
+_DEFAULT_ANNUAL_FILING_LAG_DAYS = 75
 
 _TENK_FORMS = {"10-K", "10-K405", "10-K/A", "10-K405/A"}
 _EX27_CUTOFF = date(2001, 9, 1)  # SEC eliminated the FDS requirement for periods ending after 2001-06-15; a small buffer covers filings straddling that date
@@ -172,6 +182,24 @@ def parse_ex27_annual_eps(ex27_text: str) -> tuple[date, float] | None:
     return None
 
 
+_YEAR_TOKEN = re.compile(r"(?<!\d)(19[89]\d|20[0-2]\d)(?!\d)")
+
+
+def _column_years_newest_first(header_text: str, n: int) -> bool | None:
+    """True if the table lists the newest year first, False if oldest first, None if
+    the header does not show ``n`` consecutive years in either order. The run closest
+    to the EPS row wins."""
+    years = [int(y) for y in _YEAR_TOKEN.findall(header_text)]
+    for start in range(len(years) - n, -1, -1):
+        run = years[start : start + n]
+        steps = {b - a for a, b in zip(run, run[1:])}
+        if steps == {-1}:
+            return True
+        if steps == {1}:
+            return False
+    return None
+
+
 def parse_selected_financial_data(document_text: str, anchor_report_date: date) -> dict[date, float]:
     """Extract the Item 6 "Selected Financial Data" 5(ish)-year annual-EPS table from a
     10-K's plain document text (HTML or SGML — tags are stripped here). ``anchor_report_date``
@@ -196,10 +224,14 @@ def parse_selected_financial_data(document_text: str, anchor_report_date: date) 
         values = [v for v in (_clean_number(tok) for tok in re.findall(_NUM_TOKEN, eps_m.group(1))) if v is not None]
         if len(values) < 2:
             continue
-        # Rightmost (newest) column = anchor_report_date; each column left of it is one
-        # fiscal year earlier. Same month/day as the anchor, year decremented.
+        # The newest column = anchor_report_date; each further column is one fiscal year
+        # earlier. Which end is newest comes from the year header above the EPS row.
         n = len(values)
-        for offset, val in enumerate(reversed(values)):
+        newest_first = _column_years_newest_first(window[: eps_m.start()], n)
+        if newest_first is None:
+            continue
+        ordered = values if newest_first else list(reversed(values))
+        for offset, val in enumerate(ordered):
             fy_end = date(anchor_report_date.year - offset, anchor_report_date.month, anchor_report_date.day)
             if -500.0 < val < 500.0:
                 results[fy_end] = val
@@ -267,6 +299,7 @@ def fetch_legacy_annual_eps(
     existing_earliest_date: pd.Timestamp | None,
     *,
     cache_dir: Path | None = None,
+    splits: pd.Series | None = None,
 ) -> pd.Series:
     """Fetch + parse pre-``existing_earliest_date`` annual EPS from old 10-Ks (EX-27
     Financial Data Schedules for filings before the ~2001 cutoff, one "Selected Financial
@@ -283,11 +316,7 @@ def fetch_legacy_annual_eps(
 
     cached = _load_legacy_cache(ticker, resolved_cache_dir)
     if cached is not None:
-        series = pd.Series(cached, dtype=float)
-        series.index = pd.DatetimeIndex(series.index)
-        if cutoff is not None:
-            series = series[series.index < cutoff]
-        return series.sort_index()
+        return _to_known_date_series(cached, splits, cutoff)
 
     all_filings = _list_all_10k_filings(cik)
     if not all_filings:
@@ -300,7 +329,7 @@ def fetch_legacy_annual_eps(
     if not candidates:
         return pd.Series(dtype=float)
 
-    points: dict[date, float] = {}
+    points: dict[date, tuple[float, str | None]] = {}
 
     ex27_candidates = [f for f in candidates if date.fromisoformat(f["reportDate"]) <= _EX27_CUTOFF]
     for filing in ex27_candidates[-_MAX_LEGACY_FILINGS_PER_TICKER:]:
@@ -313,7 +342,7 @@ def fetch_legacy_annual_eps(
         parsed = parse_ex27_annual_eps(ex27_body)
         if parsed:
             fy_end, val = parsed
-            points.setdefault(fy_end, val)
+            points.setdefault(fy_end, (val, filing.get("filingDate")))
 
     # Bridge whatever gap remains (post-EX27-cutoff up to existing_earliest_date) with
     # one Selected Financial Data table lookup, picked so its ~5y lookback covers the gap.
@@ -326,26 +355,51 @@ def fetch_legacy_annual_eps(
             anchor = date.fromisoformat(bridge_filing["reportDate"])
             bridged = parse_selected_financial_data(tenk_body, anchor)
             for fy_end, val in bridged.items():
-                points.setdefault(fy_end, val)
+                points.setdefault(fy_end, (val, bridge_filing.get("filingDate")))
 
     if not points:
         _save_legacy_cache(ticker, {}, resolved_cache_dir)
         return pd.Series(dtype=float)
 
-    series = pd.Series(points).sort_index()
-    series.index = pd.DatetimeIndex(series.index)
-    _save_legacy_cache(ticker, {d.strftime("%Y-%m-%d"): v for d, v in series.items()}, resolved_cache_dir)
+    raw = {d.strftime("%Y-%m-%d"): {"eps": v, "filed": f} for d, (v, f) in sorted(points.items())}
+    _save_legacy_cache(ticker, raw, resolved_cache_dir)
+    return _to_known_date_series(raw, splits, cutoff)
 
-    if cutoff is not None:
-        series = series[series.index < cutoff]
-    return series
+
+def _to_known_date_series(
+    raw: dict[str, dict[str, Any]], splits: pd.Series | None, cutoff: pd.Timestamp | None
+) -> pd.Series:
+    """Cached points -> split-adjusted annual EPS indexed by the date it became public.
+
+    Points at or after ``cutoff`` (where XBRL quarters take over) are dropped by fiscal
+    year end, before re-dating, so the two sources never overlap.
+    """
+    from .pe_history_core import split_factor_after
+
+    values: dict[pd.Timestamp, float] = {}
+    for fy_end_s, point in raw.items():
+        fy_end = pd.Timestamp(fy_end_s)
+        if cutoff is not None and fy_end >= cutoff:
+            continue
+        filed = point.get("filed")
+        try:
+            filed_ts = pd.Timestamp(filed) if filed else None
+        except (TypeError, ValueError):
+            filed_ts = None
+        known = filed_ts
+        if known is None or not (pd.Timedelta(0) <= known - fy_end <= pd.Timedelta(days=_MAX_ANNUAL_FILING_LAG_DAYS)):
+            known = fy_end + pd.Timedelta(days=_DEFAULT_ANNUAL_FILING_LAG_DAYS)
+        values[known] = float(point["eps"]) / split_factor_after(splits, filed_ts or known)
+    if not values:
+        return pd.Series(dtype=float)
+    return pd.Series(values).sort_index()
 
 
 def _legacy_cache_path(ticker: str, cache_dir: Path) -> Path:
     return cache_dir / f"{ticker.upper()}_sec_legacy.json"
 
 
-def _load_legacy_cache(ticker: str, cache_dir: Path) -> dict[str, float] | None:
+def _load_legacy_cache(ticker: str, cache_dir: Path) -> dict[str, dict[str, Any]] | None:
     path = _legacy_cache_path(ticker, cache_dir)
     if not path.exists():
         return None
@@ -358,13 +412,17 @@ def _load_legacy_cache(ticker: str, cache_dir: Path) -> dict[str, float] | None:
         return None
     if (time.time() - fetched_at) / 86400.0 > LEGACY_CACHE_MAX_AGE_DAYS:
         return None
+    if payload.get("schema") != LEGACY_CACHE_SCHEMA:
+        return None
     points = payload.get("points")
     return points if isinstance(points, dict) else None
 
 
-def _save_legacy_cache(ticker: str, points: dict[str, float], cache_dir: Path) -> None:
+def _save_legacy_cache(ticker: str, points: dict[str, dict[str, Any]], cache_dir: Path) -> None:
     try:
         cache_dir.mkdir(parents=True, exist_ok=True)
-        _legacy_cache_path(ticker, cache_dir).write_text(json.dumps({"fetched_at": time.time(), "points": points}))
+        _legacy_cache_path(ticker, cache_dir).write_text(
+            json.dumps({"fetched_at": time.time(), "schema": LEGACY_CACHE_SCHEMA, "points": points})
+        )
     except Exception:
         logger.debug("pe_history_sec_legacy: failed to write cache for %s", ticker, exc_info=True)

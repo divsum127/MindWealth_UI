@@ -1,5 +1,5 @@
 """
-Build the "SOURCE C" prompt block: MindWealth's own ranked buy/exit lists,
+Build the "SOURCE C" prompt block: MindWealth's own ranked entry/exit lists,
 per-signal quality scores, conviction scores and fundamentals.
 
 The chatbot's CSV pipeline never had access to any of this, so recommendation
@@ -9,7 +9,7 @@ even though the numbers exist, are computed nightly, and are served over HTTP.
 
 Data comes from our own API (see ``chatbot/tools/mindwealth_api_client.py``):
 
-    GET /signals/entries?book_id=model            ranked buy candidates
+    GET /signals/entries?book_id=model            ranked entry candidates (Long or Short)
     GET /signals/exits?book_id=model              exit / sell candidates
     GET /signals/surface?report=outstanding-signals   Signal Quality Composite Score + tier
     GET /conviction/overlays/dates → …/{date}/score-sheet   conviction per signal
@@ -57,6 +57,19 @@ _SCORE_LEGEND = (
     "- 'conviction_score' = bq_raw (business quality) + valuation_tax, FS-capped. "
     "'verdict' and 'sizing_pct' come from the conviction engine.\n"
     "- forward_win_rate_pct is the forward-tested win rate; Gate A2b requires >= 60%.\n"
+    "- The ENTRY candidates list holds new positions the model would open, Long OR Short, "
+    "ranked by Signal Quality Composite Score. It is NOT a buy list: a Short row is a sell "
+    "or short idea. Never call a list or a ticker a 'BUY candidate' unless its direction is "
+    "Long, and always state the direction next to the rank.\n"
+    "- conviction_score is business quality plus valuation, independent of any signal's "
+    "direction; it is not a buy or sell call and does not rank the entry list. When it "
+    "disagrees with the signal (e.g. high conviction on a Short, or COVERAGE INCOMPLETE), "
+    "say both plainly, e.g. 'the active signal is a Short; the conviction engine does not "
+    "score this business type'. Never call the entry rank or the Signal Quality score "
+    "'conviction' (no 'Model Conviction' heading, no 'model conviction: ranked #2').\n"
+    "- verdict COVERAGE INCOMPLETE means the engine has no valuation framework for this "
+    "business type yet (telcos, regulated utilities, holding companies), so it does not "
+    "score it at all; it is not a negative judgement on the business.\n"
     "- For non-US tickers (.NZ, .AX, .NS, ...) 20-year P/E history is unavailable, so "
     "pe_percentile_20y is null and the FS/conviction score is computed WITHOUT the P/E "
     "percentile component. Say so when comparing a non-US name against a US name; do "
@@ -103,19 +116,24 @@ class ConvictionContextBuilder:
 
     # ── sections ────────────────────────────────────────────────────────────
 
-    def _buy_candidates(self) -> Optional[str]:
+    def _entry_candidates(self) -> Optional[str]:
         data = self.client.get("/signals/entries", {"book_id": self.book_id})
         rows = (data or {}).get("entries") or []
         if not rows:
             return None
+        # Labelled "BUY candidates" until 19 Nov 2026, though the list carries Shorts: the
+        # chatbot then told Rohit "SFTBY ranks #2 in the current BUY candidates list" for a
+        # FRACTAL TRACK Quarterly Short and called the section "Model Conviction".
         lines = [
-            f"Ranked BUY candidates from the MindWealth model "
+            f"Ranked ENTRY candidates from the MindWealth model: new positions it would open, "
+            f"Long or Short, ranked by Signal Quality Composite Score, not by conviction "
             f"(book={self.book_id}, as_of={(data or {}).get('as_of')}):"
         ]
         for row in rows[:CONVICTION_CONTEXT_MAX_ROWS]:
+            direction = str(row.get("direction") or "").upper() or "UNKNOWN-DIRECTION"
             lines.append(
-                f"- rank {_fmt(row.get('rank'))}: {_symbol_of(row)} | "
-                f"{row.get('function')} {row.get('interval')} {row.get('direction')} | "
+                f"- rank {_fmt(row.get('rank'))}: {_symbol_of(row)} | {direction} entry | "
+                f"{row.get('function')} {row.get('interval')} | "
                 f"signal_date={row.get('signal_date')} | "
                 f"Signal Quality Composite Score={_fmt(row.get('score'))} | "
                 f"forward_win_rate={_fmt(row.get('forward_win_rate_pct'))}%"
@@ -128,7 +146,8 @@ class ConvictionContextBuilder:
         if not rows:
             return None
         lines = [
-            f"EXIT / SELL candidates from the MindWealth model "
+            f"EXIT candidates from the MindWealth model: open positions it would close "
+            f"(closing a Short is a buy-to-cover, closing a Long is a sell) "
             f"(book={self.book_id}, as_of={(data or {}).get('as_of')}):"
         ]
         for row in rows[:CONVICTION_CONTEXT_MAX_ROWS]:
@@ -245,7 +264,7 @@ class ConvictionContextBuilder:
 
         sections: List[str] = []
         for name, builder in (
-            ("buy_candidates", lambda: self._buy_candidates()),
+            ("entry_candidates", lambda: self._entry_candidates()),
             ("exit_candidates", lambda: self._exit_candidates()),
             ("signal_quality", lambda: self._signal_quality(assets)),
             ("conviction_score_sheet", lambda: self._conviction_score_sheet(assets)),
@@ -265,7 +284,7 @@ class ConvictionContextBuilder:
 
         logger.info(f"Conviction context: built {len(sections)} section(s)")
         return (
-            "=== SOURCE C — MINDWEALTH CONVICTION & SIGNAL QUALITY (INTERNAL) ===\n"
+            "=== SOURCE C — MINDWEALTH MODEL ENTRIES/EXITS, SIGNAL QUALITY & CONVICTION (INTERNAL) ===\n"
             + "\n\n".join(sections)
             + "\n\n"
             + _SCORE_LEGEND

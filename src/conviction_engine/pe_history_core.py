@@ -46,6 +46,42 @@ def pe_history_confidence(years_available: float | None, has_series: bool = True
 # ever rank against the trailing 20Y, defeating the point of the deeper extension.
 PE_HISTORY_MAX_STORED_POINTS = 360
 
+# A trailing-EPS figure older than this is not carried forward: NVDA's legacy path held
+# its FY2000 EPS for four years across a gap in parsed filings (Rohit 14 Dec 2026).
+# Annual figures arrive every ~365 days, plus a late or 53-week year.
+PE_MAX_EPS_AGE_DAYS = 460
+# Four consecutive quarters span ~273 days from first to last quarter end. A wider span
+# means a quarter is missing and a rolling sum would mix in a quarter from another year.
+_TTM_MAX_SPAN_DAYS = 300
+
+
+def split_factor_after(splits: pd.Series | None, when: Any) -> float:
+    """Product of every split ratio dated strictly after ``when``.
+
+    SEC EPS is as filed: it reflects only the splits that had happened by its filing
+    date. Yahoo prices are adjusted for every split since. Dividing an as-filed EPS by
+    this factor puts it on today's share basis, so price / EPS is the P/E of the day.
+    NVDA has six splits since 2000 (factor 480 for a 1999 figure); without this its
+    pre-2021 P/Es read 0.07 to 7 and the current P/E ranked at the 93rd percentile.
+    """
+    if splits is None or len(splits) == 0 or when is None:
+        return 1.0
+    ts = pd.Timestamp(when)
+    if ts.tzinfo is not None:
+        ts = ts.tz_localize(None)
+    idx = splits.index
+    if getattr(idx, "tz", None) is not None:
+        idx = idx.tz_localize(None)
+    factor = 1.0
+    for dt, ratio in zip(idx, splits.values):
+        try:
+            r = float(ratio)
+        except (TypeError, ValueError):
+            continue
+        if r > 0 and r != 1.0 and pd.Timestamp(dt).normalize() > ts.normalize():
+            factor *= r
+    return factor
+
 
 def _empty_pe_history_bundle() -> dict[str, Any]:
     return {
@@ -66,11 +102,33 @@ def _empty_pe_history_bundle() -> dict[str, Any]:
 
 
 def _rolling_ttm_from_quarterly(quarterly_eps: pd.Series) -> pd.Series:
-    """Reconstructed-quarterly EPS -> trailing-twelve-months EPS as of each quarter end."""
+    """Reconstructed-quarterly EPS -> trailing-twelve-months EPS as of each quarter end.
+
+    Only windows of four consecutive quarters count. A missing quarter (an unplugged Q4,
+    say) used to be summed straight through, adding a quarter from the following year.
+    """
     eps = quarterly_eps.dropna().sort_index()
     if eps.index.tz is not None:
         eps.index = eps.index.tz_localize(None)
-    return eps.rolling(window=4, min_periods=4).sum()
+    ttm = eps.rolling(window=4, min_periods=4).sum()
+    if len(eps) >= 4:
+        ends = pd.Series(eps.index, index=eps.index)
+        span = (ends - ends.shift(3)).dt.days
+        ttm = ttm[span <= _TTM_MAX_SPAN_DAYS]
+    return ttm.dropna()
+
+
+def _date_by_known(ttm: pd.Series, known_dates: dict[str, pd.Timestamp] | None) -> pd.Series:
+    """Re-index a TTM series from quarter end to the date it was published.
+
+    Dating by quarter end let a price in early February divide by an EPS NVDA only filed
+    in late February. ``known_dates`` maps a quarter end (YYYY-MM-DD) to its filing date.
+    """
+    if not known_dates or ttm.empty:
+        return ttm
+    idx = [known_dates.get(pd.Timestamp(d).strftime("%Y-%m-%d"), pd.Timestamp(d)) for d in ttm.index]
+    out = pd.Series(ttm.values, index=pd.DatetimeIndex(idx)).sort_index()
+    return out[~out.index.duplicated(keep="last")]
 
 
 def _pe_from_ttm_series(
@@ -99,9 +157,12 @@ def _pe_from_ttm_series(
 
     pe_dates: list[pd.Timestamp] = []
     pe_values: list[float] = []
+    max_age = pd.Timedelta(days=PE_MAX_EPS_AGE_DAYS)
     for dt, price in prices.items():
         mask = ttm_eps.index <= dt
         if not mask.any():
+            continue
+        if dt - ttm_eps.index[mask][-1] > max_age:
             continue
         eps_val = float(ttm_eps[mask].iloc[-1])
         if eps_val > 0:
@@ -176,7 +237,11 @@ def reconstruct_quarterly_eps_from_net_income(q_inc: pd.DataFrame | None) -> pd.
     return eps.sort_index()
 
 
-def compute_pe_history(price_series: pd.Series, quarterly_eps: pd.Series) -> dict[str, Any]:
+def compute_pe_history(
+    price_series: pd.Series,
+    quarterly_eps: pd.Series,
+    known_dates: dict[str, pd.Timestamp] | None = None,
+) -> dict[str, Any]:
     """Build trailing P/E history: each day's close / TTM EPS known as of that date.
 
     Uses **historical** prices from ``history(period='max')`` (not today's spot for past dates).
@@ -194,7 +259,7 @@ def compute_pe_history(price_series: pd.Series, quarterly_eps: pd.Series) -> dic
     if len(eps) < 4:
         return _empty_pe_history_bundle()
 
-    ttm_eps = _rolling_ttm_from_quarterly(quarterly_eps)
+    ttm_eps = _date_by_known(_rolling_ttm_from_quarterly(quarterly_eps), known_dates)
     return _pe_from_ttm_series(price_series, ttm_eps, eps_point_count=len(eps))
 
 
@@ -202,6 +267,7 @@ def compute_pe_history_with_legacy_annual(
     price_series: pd.Series,
     quarterly_eps: pd.Series,
     legacy_annual_eps: pd.Series | None,
+    known_dates: dict[str, pd.Timestamp] | None = None,
 ) -> dict[str, Any]:
     """Extend ``compute_pe_history`` with older annual-only EPS points (pre-2009 SEC
     filings, extracted by ``pe_history_sec_legacy.py`` from EX-27 Financial Data
@@ -223,13 +289,13 @@ def compute_pe_history_with_legacy_annual(
     legacy_eps = legacy_annual_eps.dropna() if legacy_annual_eps is not None else pd.Series(dtype=float)
 
     if legacy_eps.empty:
-        return compute_pe_history(price_series, quarterly_eps)
+        return compute_pe_history(price_series, quarterly_eps, known_dates)
 
     if getattr(legacy_eps.index, "tz", None) is not None:
         legacy_eps.index = legacy_eps.index.tz_localize(None)
 
     modern_ttm = _rolling_ttm_from_quarterly(modern_eps) if len(modern_eps) >= 4 else pd.Series(dtype=float)
-    modern_ttm = modern_ttm.dropna()
+    modern_ttm = _date_by_known(modern_ttm.dropna(), known_dates)
 
     if not modern_ttm.empty:
         legacy_eps = legacy_eps[legacy_eps.index < modern_ttm.index.min()]

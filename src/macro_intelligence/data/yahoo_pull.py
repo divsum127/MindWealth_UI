@@ -2,28 +2,72 @@
 
 from __future__ import annotations
 
-from datetime import datetime, time
+from datetime import date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
 import pandas as pd
 import yfinance as yf
 
+from src.macro_intelligence.data.us_market_calendar import (
+    REGULAR_CLOSE,
+    is_nyse_holiday,
+    nyse_close_time,
+)
+
 _ET = ZoneInfo("America/New_York")
-_CLOSE_SETTLED = time(16, 20)  # US cash close 16:00 ET plus time for the final print to settle
+# Time after the cash close for the final print to settle: VIX / VIX3M finalise at 16:15 ET on a
+# normal day and 13:15 ET on an NYSE early-close day, so close + 20 min covers both.
+_SETTLE_DELAY = timedelta(minutes=20)
+# Futures and FX daily bars keep moving until the 17:00 ET session break, so the nightly (16:30 ET)
+# stored a still-trading gold / silver bar as that day's close: on 30 Nov 2026 the GSR row read +7.9%
+# against +9.1% on the final bars (Rohit 11 Dec point 15).
+_ROUND_THE_CLOCK_CLOSE = time(17, 0)
+_ROUND_THE_CLOCK_SUFFIXES = ("=F", "=X")
 
 
-def drop_unfinished_bar(close: pd.Series, now: datetime | None = None) -> pd.Series:
-    """Drop today's Yahoo bar while the US session is still open (Rohit 7 Nov: "default
+def _settled_at(day: date, round_the_clock: bool = False) -> datetime:
+    close_t = _ROUND_THE_CLOCK_CLOSE if round_the_clock else (nyse_close_time(day) or REGULAR_CLOSE)
+    return datetime.combine(day, close_t, tzinfo=_ET) + _SETTLE_DELAY
+
+
+def session_settled(as_of: str, now: datetime | None = None) -> bool:
+    """True when the US cash session dated ``as_of`` has a final close (a past date always has)."""
+    day = pd.Timestamp(as_of).date()
+    now_et = (now or datetime.now(_ET)).astimezone(_ET)
+    return now_et.date() > day or (now_et.date() == day and now_et >= _settled_at(day))
+
+
+def drop_unfinished_bar(
+    close: pd.Series, now: datetime | None = None, round_the_clock: bool = False
+) -> pd.Series:
+    """Drop today's Yahoo bar while the US session is still settling (Rohit 7 Nov: "default
     everything at daily close"). yfinance returns a live partial bar for the current day, so a
-    nightly run before 16:20 ET stored the intraday VIX / VXTS / GSR level as if it were the close.
+    nightly run before the settle time stored the intraday VIX / VXTS / GSR level as the close.
+
+    The settle time follows the NYSE calendar: 16:20 ET normally, 13:20 ET on early-close days
+    (27 Nov 2026 closed at 13:00), so a run after a half-day close keeps that day's close.
+    ``round_the_clock`` (futures, FX) waits for 17:20 ET instead.
     """
     if close.empty:
         return close
     now_et = (now or datetime.now(_ET)).astimezone(_ET)
-    if now_et.weekday() < 5 and now_et.time() < _CLOSE_SETTLED:
+    if now_et.weekday() >= 5:
+        return close
+    # On a weekday NYSE holiday futures / FX may still print a live bar; keep the 16:00 rule.
+    if now_et < _settled_at(now_et.date(), round_the_clock):
         today = pd.Timestamp(now_et.date())
         close = close[close.index.normalize() < today]
     return close
+
+
+def drop_holiday_bars(close: pd.Series) -> pd.Series:
+    """Drop bars dated on NYSE full holidays. Since 2026 Yahoo prints a ^VIX bar from the
+    Cboe global-trading-hours session on US holidays (25 May, 7 Sep, 26 Nov 2026); it is not a
+    settled close and became the 27 Nov VIX reading (26.80) and the next day's prior close."""
+    if close.empty:
+        return close
+    keep = [not is_nyse_holiday(ts.date()) for ts in close.index]
+    return close[keep]
 
 
 def fetch_yahoo_close(ticker: str, start: str = "1990-01-01") -> pd.Series:
@@ -35,7 +79,11 @@ def fetch_yahoo_close(ticker: str, start: str = "1990-01-01") -> pd.Series:
     else:
         close = data["Close"] if "Close" in data.columns else data.iloc[:, 0]
     close.index = pd.to_datetime(close.index).tz_localize(None)
-    return drop_unfinished_bar(close.dropna().astype(float))
+    close = drop_unfinished_bar(close.dropna().astype(float), round_the_clock=ticker.endswith(_ROUND_THE_CLOCK_SUFFIXES))
+    if ticker.startswith("^"):
+        # US cash indices only; futures (GC=F, SI=F) and FX trade on some NYSE holidays.
+        close = drop_holiday_bars(close)
+    return close
 
 
 def rolling_pct_change(series: pd.Series, periods: int = 20) -> pd.Series:

@@ -1,0 +1,2005 @@
+{
+  "test_id": "cftc_robustness_subsample",
+  "spec": "rohit_subsample_stability_primary",
+  "data_note": "CFTC TFF S&P 500, restated into emini_equivalent units (component contract lines at notional weight - E-mini 1.0, big 5.0, micro 0.1 - so CFTC's 2023-05-02 redefinition of the Consolidated line no longer puts a 5x seam mid-sample); raw 2006-06-13 to 2026-08-25 (1055 weekly prints); first full 156w window 2009-06-02; analysis weeks 900 (2009-06-02 to 2026-08-25); unit breaks detected: none.",
+  "cells": [
+    {
+      "condition": "FM_roll_pct<7.5 AND RM_roll_pct>45",
+      "source": "fixed_key_cell",
+      "n_qualifying_weeks": 20,
+      "subsample_stability": {
+        "method": "weekly_calendar_stride",
+        "stride": 12,
+        "horizon": "12w",
+        "full": {
+          "n_weeks": 20,
+          "n_episodes": 7,
+          "mean": 2.5396,
+          "median": 4.2369,
+          "mean_excess": -0.5705,
+          "hit_pct": 85.71,
+          "hit_excess_pct": 71.43
+        },
+        "offsets": [
+          {
+            "offset": 0,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 3.1887,
+            "median": 3.1887,
+            "mean_excess": 0.0786,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 50.0
+          },
+          {
+            "offset": 1,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": null,
+            "median": null,
+            "mean_excess": null,
+            "hit_pct": null,
+            "hit_excess_pct": null
+          },
+          {
+            "offset": 2,
+            "n_weeks": 0,
+            "n_episodes": 0,
+            "mean": null,
+            "median": null,
+            "mean_excess": null,
+            "hit_pct": null,
+            "hit_excess_pct": null
+          },
+          {
+            "offset": 3,
+            "n_weeks": 0,
+            "n_episodes": 0,
+            "mean": null,
+            "median": null,
+            "mean_excess": null,
+            "hit_pct": null,
+            "hit_excess_pct": null
+          },
+          {
+            "offset": 4,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 7.053,
+            "median": 7.053,
+            "mean_excess": 3.9429,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 5,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": 8.4173,
+            "median": 8.4173,
+            "mean_excess": 5.3071,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 6,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": -3.0884,
+            "median": -3.0884,
+            "mean_excess": -6.1986,
+            "hit_pct": 50.0,
+            "hit_excess_pct": 50.0
+          },
+          {
+            "offset": 7,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 4.16,
+            "median": 4.16,
+            "mean_excess": 1.0498,
+            "hit_pct": 50.0,
+            "hit_excess_pct": 50.0
+          },
+          {
+            "offset": 8,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 5.9546,
+            "median": 5.9546,
+            "mean_excess": 2.8444,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 9,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 5.4008,
+            "median": 5.4008,
+            "mean_excess": 2.2906,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 10,
+            "n_weeks": 4,
+            "n_episodes": 4,
+            "mean": 3.3817,
+            "median": 3.8335,
+            "mean_excess": 0.2716,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 75.0
+          },
+          {
+            "offset": 11,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 3.4086,
+            "median": 3.4086,
+            "mean_excess": 0.2985,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 50.0
+          }
+        ],
+        "offset_excess_spread": 11.5057,
+        "offsets_positive_excess": 8,
+        "offsets_with_data": 9,
+        "median_episodes_per_offset": 2,
+        "min_episodes_per_offset": 0,
+        "meaningful_offset_size": false,
+        "stable_across_offsets": false
+      },
+      "block_bootstrap": {
+        "method": "stationary_block_bootstrap_politis_romano",
+        "n_draws": 10000,
+        "n_successful_draws": 9995,
+        "block_weeks": 12,
+        "horizon": "12w",
+        "observed": {
+          "n_episodes": 7,
+          "mean_excess": -0.5705
+        },
+        "bootstrap_mean_excess": {
+          "pctile_of_observed": 56.06,
+          "mean": -0.407,
+          "median": -0.5749,
+          "p5": -4.3704,
+          "p95": 3.1472
+        },
+        "episode_excess_percentiles": [
+          {
+            "date": "2019-11-05",
+            "excess": 2.5588,
+            "bootstrap_pctile": 71.49
+          },
+          {
+            "date": "2020-02-11",
+            "excess": -17.303,
+            "bootstrap_pctile": 13.28
+          },
+          {
+            "date": "2020-08-11",
+            "excess": 0.182,
+            "bootstrap_pctile": 41.31
+          },
+          {
+            "date": "2023-04-18",
+            "excess": 5.3269,
+            "bootstrap_pctile": 86.03
+          },
+          {
+            "date": "2023-05-09",
+            "excess": 5.6018,
+            "bootstrap_pctile": 100.0
+          },
+          {
+            "date": "2025-09-16",
+            "excess": 1.1267,
+            "bootstrap_pctile": 55.9
+          },
+          {
+            "date": "2026-05-26",
+            "excess": -1.4871,
+            "bootstrap_pctile": 27.59
+          }
+        ]
+      },
+      "seam_split": {
+        "split_at": "2023-05-02",
+        "horizon": "12w",
+        "pre": {
+          "n_weeks": 9,
+          "n_episodes": 4,
+          "mean": 0.8013,
+          "mean_excess": -2.3088,
+          "hit_excess_pct": 75.0
+        },
+        "post": {
+          "n_weeks": 11,
+          "n_episodes": 3,
+          "mean": 4.8573,
+          "mean_excess": 1.7471,
+          "hit_excess_pct": 66.67
+        },
+        "all": {
+          "n_weeks": 20,
+          "n_episodes": 7,
+          "mean": 2.5396,
+          "mean_excess": -0.5705,
+          "hit_excess_pct": 71.43
+        },
+        "fires_both_sides": true,
+        "consistent_sign": false,
+        "survives_split": false
+      }
+    },
+    {
+      "condition": "FM_roll_pct<7.5 AND RM_roll_pct>40",
+      "source": "fixed_key_cell",
+      "n_qualifying_weeks": 21,
+      "subsample_stability": {
+        "method": "weekly_calendar_stride",
+        "stride": 12,
+        "horizon": "12w",
+        "full": {
+          "n_weeks": 21,
+          "n_episodes": 7,
+          "mean": 2.3426,
+          "median": 4.2369,
+          "mean_excess": -0.7676,
+          "hit_pct": 85.71,
+          "hit_excess_pct": 71.43
+        },
+        "offsets": [
+          {
+            "offset": 0,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 3.1887,
+            "median": 3.1887,
+            "mean_excess": 0.0786,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 50.0
+          },
+          {
+            "offset": 1,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": null,
+            "median": null,
+            "mean_excess": null,
+            "hit_pct": null,
+            "hit_excess_pct": null
+          },
+          {
+            "offset": 2,
+            "n_weeks": 0,
+            "n_episodes": 0,
+            "mean": null,
+            "median": null,
+            "mean_excess": null,
+            "hit_pct": null,
+            "hit_excess_pct": null
+          },
+          {
+            "offset": 3,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": 7.058,
+            "median": 7.058,
+            "mean_excess": 3.9478,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 4,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 7.053,
+            "median": 7.053,
+            "mean_excess": 3.9429,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 5,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": 8.4173,
+            "median": 8.4173,
+            "mean_excess": 5.3071,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 6,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": -3.0884,
+            "median": -3.0884,
+            "mean_excess": -6.1986,
+            "hit_pct": 50.0,
+            "hit_excess_pct": 50.0
+          },
+          {
+            "offset": 7,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 4.16,
+            "median": 4.16,
+            "mean_excess": 1.0498,
+            "hit_pct": 50.0,
+            "hit_excess_pct": 50.0
+          },
+          {
+            "offset": 8,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 5.9546,
+            "median": 5.9546,
+            "mean_excess": 2.8444,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 9,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 5.4008,
+            "median": 5.4008,
+            "mean_excess": 2.2906,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 10,
+            "n_weeks": 4,
+            "n_episodes": 4,
+            "mean": 3.3817,
+            "median": 3.8335,
+            "mean_excess": 0.2716,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 75.0
+          },
+          {
+            "offset": 11,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 3.4086,
+            "median": 3.4086,
+            "mean_excess": 0.2985,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 50.0
+          }
+        ],
+        "offset_excess_spread": 11.5057,
+        "offsets_positive_excess": 9,
+        "offsets_with_data": 10,
+        "median_episodes_per_offset": 2,
+        "min_episodes_per_offset": 0,
+        "meaningful_offset_size": false,
+        "stable_across_offsets": false
+      },
+      "block_bootstrap": {
+        "method": "stationary_block_bootstrap_politis_romano",
+        "n_draws": 10000,
+        "n_successful_draws": 9995,
+        "block_weeks": 12,
+        "horizon": "12w",
+        "observed": {
+          "n_episodes": 7,
+          "mean_excess": -0.7676
+        },
+        "bootstrap_mean_excess": {
+          "pctile_of_observed": 50.83,
+          "mean": -0.5381,
+          "median": -0.8136,
+          "p5": -4.2007,
+          "p95": 2.8993
+        },
+        "episode_excess_percentiles": [
+          {
+            "date": "2019-11-05",
+            "excess": 2.5588,
+            "bootstrap_pctile": 71.03
+          },
+          {
+            "date": "2020-02-11",
+            "excess": -17.303,
+            "bootstrap_pctile": 13.2
+          },
+          {
+            "date": "2020-08-11",
+            "excess": 0.182,
+            "bootstrap_pctile": 41.05
+          },
+          {
+            "date": "2023-04-11",
+            "excess": 3.9479,
+            "bootstrap_pctile": 84.21
+          },
+          {
+            "date": "2023-05-09",
+            "excess": 5.6018,
+            "bootstrap_pctile": 100.0
+          },
+          {
+            "date": "2025-09-16",
+            "excess": 1.1267,
+            "bootstrap_pctile": 55.54
+          },
+          {
+            "date": "2026-05-26",
+            "excess": -1.4871,
+            "bootstrap_pctile": 27.41
+          }
+        ]
+      },
+      "seam_split": {
+        "split_at": "2023-05-02",
+        "horizon": "12w",
+        "pre": {
+          "n_weeks": 10,
+          "n_episodes": 4,
+          "mean": 0.4566,
+          "mean_excess": -2.6536,
+          "hit_excess_pct": 75.0
+        },
+        "post": {
+          "n_weeks": 11,
+          "n_episodes": 3,
+          "mean": 4.8573,
+          "mean_excess": 1.7471,
+          "hit_excess_pct": 66.67
+        },
+        "all": {
+          "n_weeks": 21,
+          "n_episodes": 7,
+          "mean": 2.3426,
+          "mean_excess": -0.7676,
+          "hit_excess_pct": 71.43
+        },
+        "fires_both_sides": true,
+        "consistent_sign": false,
+        "survives_split": false
+      }
+    },
+    {
+      "condition": "FM_roll_pct<7.5 AND FM_net<0",
+      "source": "fixed_key_cell",
+      "n_qualifying_weeks": 62,
+      "subsample_stability": {
+        "method": "weekly_calendar_stride",
+        "stride": 12,
+        "horizon": "12w",
+        "full": {
+          "n_weeks": 62,
+          "n_episodes": 19,
+          "mean": 3.5611,
+          "median": 4.2369,
+          "mean_excess": 0.4509,
+          "hit_pct": 73.68,
+          "hit_excess_pct": 63.16
+        },
+        "offsets": [
+          {
+            "offset": 0,
+            "n_weeks": 7,
+            "n_episodes": 7,
+            "mean": 1.1629,
+            "median": 2.0252,
+            "mean_excess": -1.9473,
+            "hit_pct": 57.14,
+            "hit_excess_pct": 42.86
+          },
+          {
+            "offset": 1,
+            "n_weeks": 3,
+            "n_episodes": 3,
+            "mean": -0.9638,
+            "median": -0.9638,
+            "mean_excess": -4.074,
+            "hit_pct": 50.0,
+            "hit_excess_pct": 50.0
+          },
+          {
+            "offset": 2,
+            "n_weeks": 4,
+            "n_episodes": 4,
+            "mean": 2.768,
+            "median": 4.1515,
+            "mean_excess": -0.3422,
+            "hit_pct": 75.0,
+            "hit_excess_pct": 50.0
+          },
+          {
+            "offset": 3,
+            "n_weeks": 4,
+            "n_episodes": 4,
+            "mean": 2.9434,
+            "median": 5.5425,
+            "mean_excess": -0.1668,
+            "hit_pct": 75.0,
+            "hit_excess_pct": 75.0
+          },
+          {
+            "offset": 4,
+            "n_weeks": 4,
+            "n_episodes": 4,
+            "mean": 3.0616,
+            "median": 6.3047,
+            "mean_excess": -0.0486,
+            "hit_pct": 75.0,
+            "hit_excess_pct": 75.0
+          },
+          {
+            "offset": 5,
+            "n_weeks": 3,
+            "n_episodes": 3,
+            "mean": 0.8637,
+            "median": 7.1031,
+            "mean_excess": -2.2465,
+            "hit_pct": 66.67,
+            "hit_excess_pct": 66.67
+          },
+          {
+            "offset": 6,
+            "n_weeks": 4,
+            "n_episodes": 4,
+            "mean": -1.6616,
+            "median": -0.2347,
+            "mean_excess": -4.7718,
+            "hit_pct": 50.0,
+            "hit_excess_pct": 50.0
+          },
+          {
+            "offset": 7,
+            "n_weeks": 7,
+            "n_episodes": 7,
+            "mean": 4.0066,
+            "median": 1.0311,
+            "mean_excess": 0.8964,
+            "hit_pct": 57.14,
+            "hit_excess_pct": 42.86
+          },
+          {
+            "offset": 8,
+            "n_weeks": 7,
+            "n_episodes": 7,
+            "mean": 6.1743,
+            "median": 6.4146,
+            "mean_excess": 3.0642,
+            "hit_pct": 85.71,
+            "hit_excess_pct": 85.71
+          },
+          {
+            "offset": 9,
+            "n_weeks": 6,
+            "n_episodes": 6,
+            "mean": 2.0023,
+            "median": 2.7131,
+            "mean_excess": -1.1078,
+            "hit_pct": 66.67,
+            "hit_excess_pct": 50.0
+          },
+          {
+            "offset": 10,
+            "n_weeks": 8,
+            "n_episodes": 8,
+            "mean": 2.5299,
+            "median": 3.8335,
+            "mean_excess": -0.5803,
+            "hit_pct": 75.0,
+            "hit_excess_pct": 62.5
+          },
+          {
+            "offset": 11,
+            "n_weeks": 5,
+            "n_episodes": 5,
+            "mean": 1.4917,
+            "median": 1.5928,
+            "mean_excess": -1.6185,
+            "hit_pct": 60.0,
+            "hit_excess_pct": 40.0
+          }
+        ],
+        "offset_excess_spread": 7.836,
+        "offsets_positive_excess": 2,
+        "offsets_with_data": 12,
+        "median_episodes_per_offset": 4,
+        "min_episodes_per_offset": 3,
+        "meaningful_offset_size": false,
+        "stable_across_offsets": false
+      },
+      "block_bootstrap": {
+        "method": "stationary_block_bootstrap_politis_romano",
+        "n_draws": 10000,
+        "n_successful_draws": 10000,
+        "block_weeks": 12,
+        "horizon": "12w",
+        "observed": {
+          "n_episodes": 19,
+          "mean_excess": 0.4509
+        },
+        "bootstrap_mean_excess": {
+          "pctile_of_observed": 54.37,
+          "mean": 0.3028,
+          "median": 0.3414,
+          "p5": -1.5696,
+          "p95": 2.1192
+        },
+        "episode_excess_percentiles": [
+          {
+            "date": "2011-08-23",
+            "excess": 3.3044,
+            "bootstrap_pctile": 63.31
+          },
+          {
+            "date": "2012-07-24",
+            "excess": 6.0506,
+            "bootstrap_pctile": 89.51
+          },
+          {
+            "date": "2012-08-21",
+            "excess": -6.8811,
+            "bootstrap_pctile": 17.0
+          },
+          {
+            "date": "2012-09-04",
+            "excess": -2.3101,
+            "bootstrap_pctile": 32.16
+          },
+          {
+            "date": "2015-10-06",
+            "excess": 0.1233,
+            "bootstrap_pctile": 42.26
+          },
+          {
+            "date": "2019-11-05",
+            "excess": 2.5588,
+            "bootstrap_pctile": 58.53
+          },
+          {
+            "date": "2020-02-11",
+            "excess": -17.303,
+            "bootstrap_pctile": 4.79
+          },
+          {
+            "date": "2020-05-12",
+            "excess": 13.5804,
+            "bootstrap_pctile": 100.0
+          },
+          {
+            "date": "2020-07-07",
+            "excess": 3.8106,
+            "bootstrap_pctile": 68.31
+          },
+          {
+            "date": "2020-08-04",
+            "excess": -4.1832,
+            "bootstrap_pctile": 26.51
+          },
+          {
+            "date": "2022-07-05",
+            "excess": -6.0425,
+            "bootstrap_pctile": 21.77
+          },
+          {
+            "date": "2022-10-18",
+            "excess": 4.3928,
+            "bootstrap_pctile": 74.19
+          },
+          {
+            "date": "2022-11-15",
+            "excess": 0.5364,
+            "bootstrap_pctile": 47.47
+          },
+          {
+            "date": "2022-12-13",
+            "excess": -7.1874,
+            "bootstrap_pctile": 12.02
+          },
+          {
+            "date": "2023-03-21",
+            "excess": 7.4565,
+            "bootstrap_pctile": 94.32
+          },
+          {
+            "date": "2023-04-04",
+            "excess": 5.4198,
+            "bootstrap_pctile": 79.68
+          },
+          {
+            "date": "2023-05-09",
+            "excess": 5.6018,
+            "bootstrap_pctile": 84.72
+          },
+          {
+            "date": "2025-09-16",
+            "excess": 1.1267,
+            "bootstrap_pctile": 52.71
+          },
+          {
+            "date": "2026-05-26",
+            "excess": -1.4871,
+            "bootstrap_pctile": 37.33
+          }
+        ]
+      },
+      "seam_split": {
+        "split_at": "2023-05-02",
+        "horizon": "12w",
+        "pre": {
+          "n_weeks": 51,
+          "n_episodes": 16,
+          "mean": 3.3181,
+          "mean_excess": 0.2079,
+          "hit_excess_pct": 62.5
+        },
+        "post": {
+          "n_weeks": 11,
+          "n_episodes": 3,
+          "mean": 4.8573,
+          "mean_excess": 1.7471,
+          "hit_excess_pct": 66.67
+        },
+        "all": {
+          "n_weeks": 62,
+          "n_episodes": 19,
+          "mean": 3.5611,
+          "mean_excess": 0.4509,
+          "hit_excess_pct": 63.16
+        },
+        "fires_both_sides": true,
+        "consistent_sign": true,
+        "survives_split": true
+      }
+    },
+    {
+      "condition": "FM_roll_pct<5 AND RM_roll_pct>45",
+      "source": "fixed_key_cell",
+      "n_qualifying_weeks": 11,
+      "subsample_stability": {
+        "method": "weekly_calendar_stride",
+        "stride": 12,
+        "horizon": "12w",
+        "full": {
+          "n_weeks": 11,
+          "n_episodes": 5,
+          "mean": 4.6104,
+          "median": 4.0611,
+          "mean_excess": 1.5003,
+          "hit_pct": 100.0,
+          "hit_excess_pct": 80.0
+        },
+        "offsets": [
+          {
+            "offset": 0,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": 4.3523,
+            "median": 4.3523,
+            "mean_excess": 1.2421,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 1,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": null,
+            "median": null,
+            "mean_excess": null,
+            "hit_pct": null,
+            "hit_excess_pct": null
+          },
+          {
+            "offset": 2,
+            "n_weeks": 0,
+            "n_episodes": 0,
+            "mean": null,
+            "median": null,
+            "mean_excess": null,
+            "hit_pct": null,
+            "hit_excess_pct": null
+          },
+          {
+            "offset": 3,
+            "n_weeks": 0,
+            "n_episodes": 0,
+            "mean": null,
+            "median": null,
+            "mean_excess": null,
+            "hit_pct": null,
+            "hit_excess_pct": null
+          },
+          {
+            "offset": 4,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 7.053,
+            "median": 7.053,
+            "mean_excess": 3.9429,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 5,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": 8.4173,
+            "median": 8.4173,
+            "mean_excess": 5.3071,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 6,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": 8.0159,
+            "median": 8.0159,
+            "mean_excess": 4.9057,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 7,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": -0.392,
+            "median": -0.392,
+            "mean_excess": -3.5022,
+            "hit_pct": 0.0,
+            "hit_excess_pct": 0.0
+          },
+          {
+            "offset": 8,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": 3.2921,
+            "median": 3.2921,
+            "mean_excess": 0.1819,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 9,
+            "n_weeks": 0,
+            "n_episodes": 0,
+            "mean": null,
+            "median": null,
+            "mean_excess": null,
+            "hit_pct": null,
+            "hit_excess_pct": null
+          },
+          {
+            "offset": 10,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": 4.0611,
+            "median": 4.0611,
+            "mean_excess": 0.9509,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 11,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 3.4086,
+            "median": 3.4086,
+            "mean_excess": 0.2985,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 50.0
+          }
+        ],
+        "offset_excess_spread": 8.8093,
+        "offsets_positive_excess": 7,
+        "offsets_with_data": 8,
+        "median_episodes_per_offset": 1,
+        "min_episodes_per_offset": 0,
+        "meaningful_offset_size": false,
+        "stable_across_offsets": false
+      },
+      "block_bootstrap": {
+        "method": "stationary_block_bootstrap_politis_romano",
+        "n_draws": 10000,
+        "n_successful_draws": 9937,
+        "block_weeks": 12,
+        "horizon": "12w",
+        "observed": {
+          "n_episodes": 5,
+          "mean_excess": 1.5003
+        },
+        "bootstrap_mean_excess": {
+          "pctile_of_observed": 52.73,
+          "mean": 1.4886,
+          "median": 1.5003,
+          "p5": -0.2832,
+          "p95": 2.9455
+        },
+        "episode_excess_percentiles": [
+          {
+            "date": "2019-11-05",
+            "excess": 2.5588,
+            "bootstrap_pctile": 78.99
+          },
+          {
+            "date": "2020-08-11",
+            "excess": 0.182,
+            "bootstrap_pctile": 38.77
+          },
+          {
+            "date": "2023-04-18",
+            "excess": 5.3269,
+            "bootstrap_pctile": 100.0
+          },
+          {
+            "date": "2023-05-30",
+            "excess": 0.9509,
+            "bootstrap_pctile": 58.13
+          },
+          {
+            "date": "2026-06-02",
+            "excess": -1.5173,
+            "bootstrap_pctile": 19.82
+          }
+        ]
+      },
+      "seam_split": {
+        "split_at": "2023-05-02",
+        "horizon": "12w",
+        "pre": {
+          "n_weeks": 6,
+          "n_episodes": 3,
+          "mean": 5.7994,
+          "mean_excess": 2.6892,
+          "hit_excess_pct": 100.0
+        },
+        "post": {
+          "n_weeks": 5,
+          "n_episodes": 2,
+          "mean": 2.827,
+          "mean_excess": -0.2832,
+          "hit_excess_pct": 50.0
+        },
+        "all": {
+          "n_weeks": 11,
+          "n_episodes": 5,
+          "mean": 4.6104,
+          "mean_excess": 1.5003,
+          "hit_excess_pct": 80.0
+        },
+        "fires_both_sides": true,
+        "consistent_sign": false,
+        "survives_split": false
+      }
+    },
+    {
+      "condition": "FM_roll_pct<5 AND RM_roll_pct>40",
+      "source": "grid_ranking",
+      "n_qualifying_weeks": 12,
+      "subsample_stability": {
+        "method": "weekly_calendar_stride",
+        "stride": 12,
+        "horizon": "12w",
+        "full": {
+          "n_weeks": 12,
+          "n_episodes": 5,
+          "mean": 4.3346,
+          "median": 4.0611,
+          "mean_excess": 1.2244,
+          "hit_pct": 100.0,
+          "hit_excess_pct": 80.0
+        },
+        "offsets": [
+          {
+            "offset": 0,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": 4.3523,
+            "median": 4.3523,
+            "mean_excess": 1.2421,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 1,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": null,
+            "median": null,
+            "mean_excess": null,
+            "hit_pct": null,
+            "hit_excess_pct": null
+          },
+          {
+            "offset": 2,
+            "n_weeks": 0,
+            "n_episodes": 0,
+            "mean": null,
+            "median": null,
+            "mean_excess": null,
+            "hit_pct": null,
+            "hit_excess_pct": null
+          },
+          {
+            "offset": 3,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": 7.058,
+            "median": 7.058,
+            "mean_excess": 3.9478,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 4,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 7.053,
+            "median": 7.053,
+            "mean_excess": 3.9429,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 5,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": 8.4173,
+            "median": 8.4173,
+            "mean_excess": 5.3071,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 6,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": 8.0159,
+            "median": 8.0159,
+            "mean_excess": 4.9057,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 7,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": -0.392,
+            "median": -0.392,
+            "mean_excess": -3.5022,
+            "hit_pct": 0.0,
+            "hit_excess_pct": 0.0
+          },
+          {
+            "offset": 8,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": 3.2921,
+            "median": 3.2921,
+            "mean_excess": 0.1819,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 9,
+            "n_weeks": 0,
+            "n_episodes": 0,
+            "mean": null,
+            "median": null,
+            "mean_excess": null,
+            "hit_pct": null,
+            "hit_excess_pct": null
+          },
+          {
+            "offset": 10,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": 4.0611,
+            "median": 4.0611,
+            "mean_excess": 0.9509,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 11,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 3.4086,
+            "median": 3.4086,
+            "mean_excess": 0.2985,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 50.0
+          }
+        ],
+        "offset_excess_spread": 8.8093,
+        "offsets_positive_excess": 8,
+        "offsets_with_data": 9,
+        "median_episodes_per_offset": 1,
+        "min_episodes_per_offset": 0,
+        "meaningful_offset_size": false,
+        "stable_across_offsets": false
+      },
+      "block_bootstrap": {
+        "method": "stationary_block_bootstrap_politis_romano",
+        "n_draws": 10000,
+        "n_successful_draws": 9939,
+        "block_weeks": 12,
+        "horizon": "12w",
+        "observed": {
+          "n_episodes": 5,
+          "mean_excess": 1.2244
+        },
+        "bootstrap_mean_excess": {
+          "pctile_of_observed": 35.86,
+          "mean": 1.2844,
+          "median": 1.2307,
+          "p5": -0.2832,
+          "p95": 2.5439
+        },
+        "episode_excess_percentiles": [
+          {
+            "date": "2019-11-05",
+            "excess": 2.5588,
+            "bootstrap_pctile": 78.26
+          },
+          {
+            "date": "2020-08-11",
+            "excess": 0.182,
+            "bootstrap_pctile": 38.41
+          },
+          {
+            "date": "2023-04-11",
+            "excess": 3.9479,
+            "bootstrap_pctile": 97.25
+          },
+          {
+            "date": "2023-05-30",
+            "excess": 0.9509,
+            "bootstrap_pctile": 57.59
+          },
+          {
+            "date": "2026-06-02",
+            "excess": -1.5173,
+            "bootstrap_pctile": 19.64
+          }
+        ]
+      },
+      "seam_split": {
+        "split_at": "2023-05-02",
+        "horizon": "12w",
+        "pre": {
+          "n_weeks": 7,
+          "n_episodes": 3,
+          "mean": 5.3397,
+          "mean_excess": 2.2295,
+          "hit_excess_pct": 100.0
+        },
+        "post": {
+          "n_weeks": 5,
+          "n_episodes": 2,
+          "mean": 2.827,
+          "mean_excess": -0.2832,
+          "hit_excess_pct": 50.0
+        },
+        "all": {
+          "n_weeks": 12,
+          "n_episodes": 5,
+          "mean": 4.3346,
+          "mean_excess": 1.2244,
+          "hit_excess_pct": 80.0
+        },
+        "fires_both_sides": true,
+        "consistent_sign": false,
+        "survives_split": false
+      }
+    },
+    {
+      "condition": "FM_roll_pct<5 AND RM_roll_pct>50",
+      "source": "grid_ranking",
+      "n_qualifying_weeks": 10,
+      "subsample_stability": {
+        "method": "weekly_calendar_stride",
+        "stride": 12,
+        "horizon": "12w",
+        "full": {
+          "n_weeks": 10,
+          "n_episodes": 4,
+          "mean": 4.94,
+          "median": 4.8651,
+          "mean_excess": 1.8298,
+          "hit_pct": 100.0,
+          "hit_excess_pct": 75.0
+        },
+        "offsets": [
+          {
+            "offset": 0,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": 4.3523,
+            "median": 4.3523,
+            "mean_excess": 1.2421,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 1,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": null,
+            "median": null,
+            "mean_excess": null,
+            "hit_pct": null,
+            "hit_excess_pct": null
+          },
+          {
+            "offset": 2,
+            "n_weeks": 0,
+            "n_episodes": 0,
+            "mean": null,
+            "median": null,
+            "mean_excess": null,
+            "hit_pct": null,
+            "hit_excess_pct": null
+          },
+          {
+            "offset": 3,
+            "n_weeks": 0,
+            "n_episodes": 0,
+            "mean": null,
+            "median": null,
+            "mean_excess": null,
+            "hit_pct": null,
+            "hit_excess_pct": null
+          },
+          {
+            "offset": 4,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 7.053,
+            "median": 7.053,
+            "mean_excess": 3.9429,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 5,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": 8.4173,
+            "median": 8.4173,
+            "mean_excess": 5.3071,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 6,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": 8.0159,
+            "median": 8.0159,
+            "mean_excess": 4.9057,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 7,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": -0.392,
+            "median": -0.392,
+            "mean_excess": -3.5022,
+            "hit_pct": 0.0,
+            "hit_excess_pct": 0.0
+          },
+          {
+            "offset": 8,
+            "n_weeks": 0,
+            "n_episodes": 0,
+            "mean": null,
+            "median": null,
+            "mean_excess": null,
+            "hit_pct": null,
+            "hit_excess_pct": null
+          },
+          {
+            "offset": 9,
+            "n_weeks": 0,
+            "n_episodes": 0,
+            "mean": null,
+            "median": null,
+            "mean_excess": null,
+            "hit_pct": null,
+            "hit_excess_pct": null
+          },
+          {
+            "offset": 10,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": 4.0611,
+            "median": 4.0611,
+            "mean_excess": 0.9509,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 11,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 3.4086,
+            "median": 3.4086,
+            "mean_excess": 0.2985,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 50.0
+          }
+        ],
+        "offset_excess_spread": 8.8093,
+        "offsets_positive_excess": 6,
+        "offsets_with_data": 7,
+        "median_episodes_per_offset": 1,
+        "min_episodes_per_offset": 0,
+        "meaningful_offset_size": false,
+        "stable_across_offsets": false
+      },
+      "block_bootstrap": {
+        "method": "stationary_block_bootstrap_politis_romano",
+        "n_draws": 10000,
+        "n_successful_draws": 9842,
+        "block_weeks": 12,
+        "horizon": "12w",
+        "observed": {
+          "n_episodes": 4,
+          "mean_excess": 1.8298
+        },
+        "bootstrap_mean_excess": {
+          "pctile_of_observed": 39.02,
+          "mean": 1.7866,
+          "median": 1.8298,
+          "p5": -0.2832,
+          "p95": 3.3333
+        },
+        "episode_excess_percentiles": [
+          {
+            "date": "2019-11-05",
+            "excess": 2.5588,
+            "bootstrap_pctile": 74.07
+          },
+          {
+            "date": "2023-04-18",
+            "excess": 5.3269,
+            "bootstrap_pctile": 100.0
+          },
+          {
+            "date": "2023-05-30",
+            "excess": 0.9509,
+            "bootstrap_pctile": 48.34
+          },
+          {
+            "date": "2026-06-02",
+            "excess": -1.5173,
+            "bootstrap_pctile": 24.45
+          }
+        ]
+      },
+      "seam_split": {
+        "split_at": "2023-05-02",
+        "horizon": "12w",
+        "pre": {
+          "n_weeks": 5,
+          "n_episodes": 2,
+          "mean": 7.053,
+          "mean_excess": 3.9429,
+          "hit_excess_pct": 100.0
+        },
+        "post": {
+          "n_weeks": 5,
+          "n_episodes": 2,
+          "mean": 2.827,
+          "mean_excess": -0.2832,
+          "hit_excess_pct": 50.0
+        },
+        "all": {
+          "n_weeks": 10,
+          "n_episodes": 4,
+          "mean": 4.94,
+          "mean_excess": 1.8298,
+          "hit_excess_pct": 75.0
+        },
+        "fires_both_sides": true,
+        "consistent_sign": false,
+        "survives_split": false
+      }
+    },
+    {
+      "condition": "FM_roll_pct<40 AND RM_roll_pct>50",
+      "source": "grid_ranking",
+      "n_qualifying_weeks": 164,
+      "subsample_stability": {
+        "method": "weekly_calendar_stride",
+        "stride": 12,
+        "horizon": "12w",
+        "full": {
+          "n_weeks": 164,
+          "n_episodes": 28,
+          "mean": 3.4423,
+          "median": 5.2976,
+          "mean_excess": 0.3321,
+          "hit_pct": 85.71,
+          "hit_excess_pct": 75.0
+        },
+        "offsets": [
+          {
+            "offset": 0,
+            "n_weeks": 13,
+            "n_episodes": 13,
+            "mean": -0.1505,
+            "median": 2.0252,
+            "mean_excess": -3.2607,
+            "hit_pct": 69.23,
+            "hit_excess_pct": 46.15
+          },
+          {
+            "offset": 1,
+            "n_weeks": 11,
+            "n_episodes": 11,
+            "mean": -0.9446,
+            "median": 0.8856,
+            "mean_excess": -4.0547,
+            "hit_pct": 50.0,
+            "hit_excess_pct": 30.0
+          },
+          {
+            "offset": 2,
+            "n_weeks": 12,
+            "n_episodes": 12,
+            "mean": 1.783,
+            "median": 3.088,
+            "mean_excess": -1.3272,
+            "hit_pct": 54.55,
+            "hit_excess_pct": 45.45
+          },
+          {
+            "offset": 3,
+            "n_weeks": 13,
+            "n_episodes": 13,
+            "mean": 1.1076,
+            "median": 3.236,
+            "mean_excess": -2.0025,
+            "hit_pct": 58.33,
+            "hit_excess_pct": 50.0
+          },
+          {
+            "offset": 4,
+            "n_weeks": 15,
+            "n_episodes": 15,
+            "mean": 1.288,
+            "median": 2.2286,
+            "mean_excess": -1.8221,
+            "hit_pct": 64.29,
+            "hit_excess_pct": 50.0
+          },
+          {
+            "offset": 5,
+            "n_weeks": 14,
+            "n_episodes": 14,
+            "mean": 3.0259,
+            "median": 5.0165,
+            "mean_excess": -0.0843,
+            "hit_pct": 76.92,
+            "hit_excess_pct": 53.85
+          },
+          {
+            "offset": 6,
+            "n_weeks": 16,
+            "n_episodes": 16,
+            "mean": 4.179,
+            "median": 5.4048,
+            "mean_excess": 1.0688,
+            "hit_pct": 87.5,
+            "hit_excess_pct": 75.0
+          },
+          {
+            "offset": 7,
+            "n_weeks": 14,
+            "n_episodes": 14,
+            "mean": 2.6105,
+            "median": 4.3624,
+            "mean_excess": -0.4996,
+            "hit_pct": 78.57,
+            "hit_excess_pct": 71.43
+          },
+          {
+            "offset": 8,
+            "n_weeks": 13,
+            "n_episodes": 13,
+            "mean": 3.8429,
+            "median": 4.4764,
+            "mean_excess": 0.7327,
+            "hit_pct": 84.62,
+            "hit_excess_pct": 61.54
+          },
+          {
+            "offset": 9,
+            "n_weeks": 15,
+            "n_episodes": 15,
+            "mean": 2.5623,
+            "median": 3.8996,
+            "mean_excess": -0.5479,
+            "hit_pct": 86.67,
+            "hit_excess_pct": 53.33
+          },
+          {
+            "offset": 10,
+            "n_weeks": 16,
+            "n_episodes": 16,
+            "mean": 4.3982,
+            "median": 3.4198,
+            "mean_excess": 1.2881,
+            "hit_pct": 93.75,
+            "hit_excess_pct": 56.25
+          },
+          {
+            "offset": 11,
+            "n_weeks": 12,
+            "n_episodes": 12,
+            "mean": -0.0555,
+            "median": 2.2243,
+            "mean_excess": -3.1656,
+            "hit_pct": 75.0,
+            "hit_excess_pct": 41.67
+          }
+        ],
+        "offset_excess_spread": 5.3428,
+        "offsets_positive_excess": 3,
+        "offsets_with_data": 12,
+        "median_episodes_per_offset": 13,
+        "min_episodes_per_offset": 11,
+        "meaningful_offset_size": true,
+        "stable_across_offsets": false
+      },
+      "block_bootstrap": {
+        "method": "stationary_block_bootstrap_politis_romano",
+        "n_draws": 10000,
+        "n_successful_draws": 10000,
+        "block_weeks": 12,
+        "horizon": "12w",
+        "observed": {
+          "n_episodes": 28,
+          "mean_excess": 0.3321
+        },
+        "bootstrap_mean_excess": {
+          "pctile_of_observed": 62.53,
+          "mean": 0.0458,
+          "median": 0.0035,
+          "p5": -1.6346,
+          "p95": 1.8036
+        },
+        "episode_excess_percentiles": [
+          {
+            "date": "2013-05-28",
+            "excess": -4.1499,
+            "bootstrap_pctile": 15.56
+          },
+          {
+            "date": "2014-02-18",
+            "excess": -0.515,
+            "bootstrap_pctile": 25.18
+          },
+          {
+            "date": "2014-03-11",
+            "excess": 0.7894,
+            "bootstrap_pctile": 39.62
+          },
+          {
+            "date": "2014-05-20",
+            "excess": 1.2869,
+            "bootstrap_pctile": 46.54
+          },
+          {
+            "date": "2014-06-03",
+            "excess": 0.8332,
+            "bootstrap_pctile": 42.6
+          },
+          {
+            "date": "2019-06-18",
+            "excess": 0.0368,
+            "bootstrap_pctile": 32.4
+          },
+          {
+            "date": "2019-08-13",
+            "excess": 2.0314,
+            "bootstrap_pctile": 50.54
+          },
+          {
+            "date": "2019-10-15",
+            "excess": 5.8918,
+            "bootstrap_pctile": 92.61
+          },
+          {
+            "date": "2019-12-24",
+            "excess": -33.6986,
+            "bootstrap_pctile": 2.94
+          },
+          {
+            "date": "2020-08-25",
+            "excess": 0.4956,
+            "bootstrap_pctile": 36.43
+          },
+          {
+            "date": "2021-01-12",
+            "excess": 5.5085,
+            "bootstrap_pctile": 86.44
+          },
+          {
+            "date": "2021-02-09",
+            "excess": 4.3144,
+            "bootstrap_pctile": 73.62
+          },
+          {
+            "date": "2021-04-06",
+            "excess": 2.3774,
+            "bootstrap_pctile": 60.26
+          },
+          {
+            "date": "2023-04-18",
+            "excess": 5.3269,
+            "bootstrap_pctile": 83.37
+          },
+          {
+            "date": "2023-05-02",
+            "excess": 8.1203,
+            "bootstrap_pctile": 96.79
+          },
+          {
+            "date": "2023-09-19",
+            "excess": 2.8111,
+            "bootstrap_pctile": 66.69
+          },
+          {
+            "date": "2023-10-10",
+            "excess": 4.6682,
+            "bootstrap_pctile": 76.68
+          },
+          {
+            "date": "2023-11-14",
+            "excess": 8.593,
+            "bootstrap_pctile": 99.85
+          },
+          {
+            "date": "2024-01-23",
+            "excess": -0.0982,
+            "bootstrap_pctile": 28.78
+          },
+          {
+            "date": "2024-06-04",
+            "excess": 2.5712,
+            "bootstrap_pctile": 63.49
+          },
+          {
+            "date": "2024-07-16",
+            "excess": -0.9073,
+            "bootstrap_pctile": 21.57
+          },
+          {
+            "date": "2024-08-20",
+            "excess": 3.8266,
+            "bootstrap_pctile": 70.56
+          },
+          {
+            "date": "2024-09-17",
+            "excess": 4.8693,
+            "bootstrap_pctile": 79.72
+          },
+          {
+            "date": "2025-01-21",
+            "excess": -15.8976,
+            "bootstrap_pctile": 6.82
+          },
+          {
+            "date": "2025-02-11",
+            "excess": -9.7767,
+            "bootstrap_pctile": 10.42
+          },
+          {
+            "date": "2025-07-29",
+            "excess": 2.0468,
+            "bootstrap_pctile": 53.45
+          },
+          {
+            "date": "2025-08-12",
+            "excess": 2.328,
+            "bootstrap_pctile": 57.05
+          },
+          {
+            "date": "2026-04-14",
+            "excess": 5.6164,
+            "bootstrap_pctile": 89.52
+          }
+        ]
+      },
+      "seam_split": {
+        "split_at": "2023-05-02",
+        "horizon": "12w",
+        "pre": {
+          "n_weeks": 66,
+          "n_episodes": 14,
+          "mean": 2.4337,
+          "mean_excess": -0.6765,
+          "hit_excess_pct": 78.57
+        },
+        "post": {
+          "n_weeks": 98,
+          "n_episodes": 14,
+          "mean": 4.451,
+          "mean_excess": 1.3408,
+          "hit_excess_pct": 71.43
+        },
+        "all": {
+          "n_weeks": 164,
+          "n_episodes": 28,
+          "mean": 3.4423,
+          "mean_excess": 0.3321,
+          "hit_excess_pct": 75.0
+        },
+        "fires_both_sides": true,
+        "consistent_sign": false,
+        "survives_split": false
+      }
+    },
+    {
+      "condition": "FM_roll_pct<12.5 AND RM_roll_pct>50",
+      "source": "grid_ranking",
+      "n_qualifying_weeks": 26,
+      "subsample_stability": {
+        "method": "weekly_calendar_stride",
+        "stride": 12,
+        "horizon": "12w",
+        "full": {
+          "n_weeks": 26,
+          "n_episodes": 11,
+          "mean": 3.5686,
+          "median": 3.6058,
+          "mean_excess": 0.4585,
+          "hit_pct": 90.91,
+          "hit_excess_pct": 72.73
+        },
+        "offsets": [
+          {
+            "offset": 0,
+            "n_weeks": 3,
+            "n_episodes": 3,
+            "mean": 3.1751,
+            "median": 3.1477,
+            "mean_excess": 0.0649,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 66.67
+          },
+          {
+            "offset": 1,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 2.1428,
+            "median": 2.1428,
+            "mean_excess": -0.9674,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 0.0
+          },
+          {
+            "offset": 2,
+            "n_weeks": 0,
+            "n_episodes": 0,
+            "mean": null,
+            "median": null,
+            "mean_excess": null,
+            "hit_pct": null,
+            "hit_excess_pct": null
+          },
+          {
+            "offset": 3,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 5.1205,
+            "median": 5.1205,
+            "mean_excess": 2.0103,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 4,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 7.053,
+            "median": 7.053,
+            "mean_excess": 3.9429,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 5,
+            "n_weeks": 1,
+            "n_episodes": 1,
+            "mean": 8.4173,
+            "median": 8.4173,
+            "mean_excess": 5.3071,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 6,
+            "n_weeks": 3,
+            "n_episodes": 3,
+            "mean": 1.6845,
+            "median": 8.0159,
+            "mean_excess": -1.4256,
+            "hit_pct": 66.67,
+            "hit_excess_pct": 66.67
+          },
+          {
+            "offset": 7,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 4.16,
+            "median": 4.16,
+            "mean_excess": 1.0498,
+            "hit_pct": 50.0,
+            "hit_excess_pct": 50.0
+          },
+          {
+            "offset": 8,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 8.7,
+            "median": 8.7,
+            "mean_excess": 5.5898,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 9,
+            "n_weeks": 2,
+            "n_episodes": 2,
+            "mean": 6.643,
+            "median": 6.643,
+            "mean_excess": 3.5328,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 100.0
+          },
+          {
+            "offset": 10,
+            "n_weeks": 4,
+            "n_episodes": 4,
+            "mean": 3.3817,
+            "median": 3.8335,
+            "mean_excess": 0.2716,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 75.0
+          },
+          {
+            "offset": 11,
+            "n_weeks": 3,
+            "n_episodes": 3,
+            "mean": 2.5955,
+            "median": 1.5928,
+            "mean_excess": -0.5147,
+            "hit_pct": 100.0,
+            "hit_excess_pct": 33.33
+          }
+        ],
+        "offset_excess_spread": 7.0154,
+        "offsets_positive_excess": 8,
+        "offsets_with_data": 11,
+        "median_episodes_per_offset": 2,
+        "min_episodes_per_offset": 0,
+        "meaningful_offset_size": false,
+        "stable_across_offsets": false
+      },
+      "block_bootstrap": {
+        "method": "stationary_block_bootstrap_politis_romano",
+        "n_draws": 10000,
+        "n_successful_draws": 10000,
+        "block_weeks": 12,
+        "horizon": "12w",
+        "observed": {
+          "n_episodes": 11,
+          "mean_excess": 0.4585
+        },
+        "bootstrap_mean_excess": {
+          "pctile_of_observed": 50.37,
+          "mean": 0.5403,
+          "median": 0.4585,
+          "p5": -2.053,
+          "p95": 3.0859
+        },
+        "episode_excess_percentiles": [
+          {
+            "date": "2014-06-24",
+            "excess": 0.0376,
+            "bootstrap_pctile": 35.81
+          },
+          {
+            "date": "2019-10-29",
+            "excess": 3.6975,
+            "bootstrap_pctile": 72.09
+          },
+          {
+            "date": "2020-02-11",
+            "excess": -17.303,
+            "bootstrap_pctile": 8.62
+          },
+          {
+            "date": "2020-08-25",
+            "excess": 0.4956,
+            "bootstrap_pctile": 52.9
+          },
+          {
+            "date": "2023-04-18",
+            "excess": 5.3269,
+            "bootstrap_pctile": 81.89
+          },
+          {
+            "date": "2023-05-02",
+            "excess": 8.1203,
+            "bootstrap_pctile": 100.0
+          },
+          {
+            "date": "2024-03-12",
+            "excess": 0.3233,
+            "bootstrap_pctile": 44.37
+          },
+          {
+            "date": "2025-09-16",
+            "excess": 1.1267,
+            "bootstrap_pctile": 61.97
+          },
+          {
+            "date": "2025-10-07",
+            "excess": -0.9674,
+            "bootstrap_pctile": 27.27
+          },
+          {
+            "date": "2026-02-17",
+            "excess": 5.6727,
+            "bootstrap_pctile": 91.35
+          },
+          {
+            "date": "2026-05-26",
+            "excess": -1.4871,
+            "bootstrap_pctile": 18.29
+          }
+        ]
+      },
+      "seam_split": {
+        "split_at": "2023-05-02",
+        "horizon": "12w",
+        "pre": {
+          "n_weeks": 9,
+          "n_episodes": 5,
+          "mean": 1.5611,
+          "mean_excess": -1.5491,
+          "hit_excess_pct": 80.0
+        },
+        "post": {
+          "n_weeks": 17,
+          "n_episodes": 6,
+          "mean": 5.2416,
+          "mean_excess": 2.1314,
+          "hit_excess_pct": 66.67
+        },
+        "all": {
+          "n_weeks": 26,
+          "n_episodes": 11,
+          "mean": 3.5686,
+          "mean_excess": 0.4585,
+          "hit_excess_pct": 72.73
+        },
+        "fires_both_sides": true,
+        "consistent_sign": false,
+        "survives_split": false
+      }
+    }
+  ]
+}

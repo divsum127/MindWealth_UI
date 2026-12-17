@@ -1,0 +1,408 @@
+/home/ubuntu/uiv2/git/MindWealth_UI/src/utils/atomic_io.py:70: DtypeWarning: Columns (25,31,32,33,34,35,36,37,38,39,40,41,42,56,72,78,95) have mixed types. Specify dtype option on import or set low_memory=False.
+  return pd.read_csv(path, encoding=encoding)
+/home/ubuntu/uiv2/git/MindWealth_UI/src/utils/atomic_io.py:70: DtypeWarning: Columns (25,31,32,33,34,35,36,37,38,39,40,41,42,56,72,78,95) have mixed types. Specify dtype option on import or set low_memory=False.
+  return pd.read_csv(path, encoding=encoding)
+/home/ubuntu/uiv2/git/MindWealth_UI/src/utils/atomic_io.py:70: DtypeWarning: Columns (11,43,50,67) have mixed types. Specify dtype option on import or set low_memory=False.
+  return pd.read_csv(path, encoding=encoding)
+
+================================================================================
+TRADING SIGNAL, TARGET & BREADTH DATA CONVERTER
+================================================================================
+
+This script converts trading CSV files to the chatbot data structure.
+Structure (Consolidated CSV Approach):
+  - chatbot/data/entry.csv (all open positions)
+  - chatbot/data/exit.csv (all completed trades)
+  - chatbot/data/portfolio_target_achieved.csv (all portfolio target achieved)
+  - chatbot/data/breadth.csv (all market breadth data)
+Note: Folder structure creation is disabled - using consolidated CSVs only.
+
+--------------------------------------------------------------------------------
+Converting SIGNAL data (outstanding_signal.csv)
+--------------------------------------------------------------------------------
+ℹ Found dated file: 2026-12-08_outstanding_signal.csv
+
+================================================================================
+CONVERTING: /home/ubuntu/uiv2/git/MindWealth_UI/trade_store/US/2026-12-08_outstanding_signal.csv
+================================================================================
+
+✓ Loaded 79 rows from /home/ubuntu/uiv2/git/MindWealth_UI/trade_store/US/2026-12-08_outstanding_signal.csv
+✓ Parsing column: 'Symbol, Signal, Signal Date/Price[$]'
+✓ Exit column: 'Exit Signal Date/Price[$]'
+✓ Confirmation column found: 'Interval, Confirmation Status'
+
+--------------------------------------------------------------------------------
+CONVERSION SUMMARY
+--------------------------------------------------------------------------------
+Signal Type: SIGNAL
+✓ Total rows processed: 66
+⚠ Rows skipped: 13
+🚫 Unconfirmed entry signals skipped: 13 (only 'is CONFIRMED' or 'was CONFIRMED' are processed)
+✓ Unique assets: 54
+✓ Unique functions: 6
+
+� Signal Distribution:
+   ✓ EXIT signals (completed trades): 27
+      → Appended to: chatbot/data/exit.csv
+      → Deduplication keys: Function, Symbol, Signal Type, Interval, Signal Date, Signal Open Price
+   ✓ ENTRY signals (confirmed open positions): 39
+      → Appended to: chatbot/data/entry.csv
+      → Deduplication keys: Function, Symbol, Signal Type, Interval, Signal Open Price
+   ⚠ Unconfirmed entry signals filtered out: 13
+
+✓ Functions: DELTADRIFT, FRACTAL TRACK, OSCILLATOR DELTA, PULSEGAUGE, SIGMASHELL, TRENDPULSE
+
+✓ Assets (sample): 0700.HK, DBC, GILD, IHI, KXS.TO, NIFTY_MIDCAP_100.NS, TCEHY, USO, VGT, ^GSPC
+  ... and 44 more
+
+✓ Consolidated CSVs:
+   - chatbot/data/entry.csv (updated)
+   - chatbot/data/exit.csv (updated)
+================================================================================
+
+
+--------------------------------------------------------------------------------
+Converting SIGNAL data (all_signal.csv — supplements entry.csv)
+--------------------------------------------------------------------------------
+ℹ Using all_signal file: 2026-12-08_all_signal.csv
+
+================================================================================
+CONVERTING: /home/ubuntu/uiv2/git/MindWealth_UI/trade_store/US/2026-12-08_all_signal.csv
+================================================================================
+
+✓ Loaded 281 rows from /home/ubuntu/uiv2/git/MindWealth_UI/trade_store/US/2026-12-08_all_signal.csv
+✓ Parsing column: 'Symbol, Signal, Signal Date/Price[$]'
+✓ Exit column: 'Exit Signal Date/Price[$]'
+✓ Confirmation column found: 'Interval, Confirmation Status'
+
+--------------------------------------------------------------------------------
+CONVERSION SUMMARY
+--------------------------------------------------------------------------------
+Signal Type: SIGNAL
+✓ Total rows processed: 268
+⚠ Rows skipped: 13
+🚫 Unconfirmed entry signals skipped: 13 (only 'is CONFIRMED' or 'was CONFIRMED' are processed)
+✓ Unique assets: 108
+✓ Unique functions: 6
+
+� Signal Distribution:
+   ✓ EXIT signals (completed trades): 69
+      → Appended to: chatbot/data/exit.csv
+      → Deduplication keys: Function, Symbol, Signal Type, Interval, Signal Date, Signal Open Price
+   ✓ ENTRY signals (confirmed open positions): 199
+      → Appended to: chatbot/data/entry.csv
+      → Deduplication keys: Function, Symbol, Signal Type, Interval, Signal Open Price
+   ⚠ Unconfirmed entry signals filtered out: 13
+
+✓ Functions: DELTADRIFT, FRACTAL TRACK, OSCILLATOR DELTA, PULSEGAUGE, SIGMASHELL, TRENDPULSE
+
+✓ Assets (sample): 0700.HK, AIA.NZ, DBC, EURUSD=X, MAZDOCK.NS, META, NIFTY_MIDCAP_100.NS, PG, TCEHY, USO
+  ... and 98 more
+
+✓ Consolidated CSVs:
+   - chatbot/data/entry.csv (updated)
+   - chatbot/data/exit.csv (updated)
+================================================================================
+
+
+--------------------------------------------------------------------------------
+Converting TARGET data (target_signal.csv)
+--------------------------------------------------------------------------------
+ℹ Found dated file: 2026-12-08_target_signal.csv
+
+================================================================================
+CONVERTING: /home/ubuntu/uiv2/git/MindWealth_UI/trade_store/US/2026-12-08_target_signal.csv
+================================================================================
+
+✓ Loaded 33 rows from /home/ubuntu/uiv2/git/MindWealth_UI/trade_store/US/2026-12-08_target_signal.csv
+✓ Parsing column: 'Symbol, Signal, Signal Date/Price[$]'
+
+--------------------------------------------------------------------------------
+CONVERSION SUMMARY
+--------------------------------------------------------------------------------
+Signal Type: PORTFOLIO_TARGET_ACHIEVED
+✓ Total rows processed: 33
+⚠ Rows skipped: 0
+🚫 Duplicates rejected: 0
+   → Deduplication keys: Function, Symbol, Signal Type, Interval, Signal Open Price
+✓ Unique assets: 25
+✓ Unique functions: 5
+
+✓ Functions: DELTADRIFT, OSCILLATOR DELTA, PULSEGAUGE, SIGMASHELL, TRENDPULSE
+
+✓ Assets (sample): ASHR, ASML, BTC-USD, HDFCBANK.NS, IFT.NZ, NAUKRI.NS, PERSISTENT.NS, PG, TCS.NS, USO
+  ... and 15 more
+
+✓ Consolidated CSV: chatbot/data/portfolio_target_achieved.csv (updated)
+================================================================================
+
+
+--------------------------------------------------------------------------------
+Converting BREADTH data (breadth.csv)
+--------------------------------------------------------------------------------
+ℹ Ingesting 1 breadth file(s)
+
+================================================================================
+CONVERTING BREADTH REPORT: /home/ubuntu/uiv2/git/MindWealth_UI/trade_store/US/2026-12-08_breadth.csv
+================================================================================
+
+✓ Loaded 4 rows from /home/ubuntu/uiv2/git/MindWealth_UI/trade_store/US/2026-12-08_breadth.csv
+✓ Functions in report: 4
+✓ Columns: Date, Function, Total New Long Signal, Last 6 Month Top 10 Percentile No of Long Signal, Today Long Signal Percentile From Top (Last 6 Month), Total New Short Signal, Last 6 Month Top 10 Percentile No of Short Signal, Today Short Signal Percentile From Top (Last 6 Month)
+
+--------------------------------------------------------------------------------
+BREADTH CONVERSION SUMMARY
+--------------------------------------------------------------------------------
+✓ Dates ingested: 2026-12-08
+✓ Total rows: 4
+✓ Consolidated CSV: chatbot/data/breadth.csv (updated)
+================================================================================
+
+
+--------------------------------------------------------------------------------
+Copying CLAUDE REPORT to chatbot data folder
+--------------------------------------------------------------------------------
+ℹ Found Claude report: 2026-12-08_claude_signals_report.txt
+✓ Copied to: /home/ubuntu/uiv2/git/MindWealth_UI/chatbot/data/claude_report.txt
+
+--------------------------------------------------------------------------------
+Updating today prices from live stock data
+--------------------------------------------------------------------------------
+
+================================================================================
+UPDATING TODAY PRICES FROM LIVE STOCK DATA
+================================================================================
+/home/ubuntu/uiv2/git/MindWealth_UI/src/utils/atomic_io.py:70: DtypeWarning: Columns (25,31,32,33,34,35,36,37,38,39,40,41,42,56,72,78,95) have mixed types. Specify dtype option on import or set low_memory=False.
+  return pd.read_csv(path, encoding=encoding)
+/home/ubuntu/uiv2/git/MindWealth_UI/src/utils/atomic_io.py:70: DtypeWarning: Columns (11,43,50,67) have mixed types. Specify dtype option on import or set low_memory=False.
+  return pd.read_csv(path, encoding=encoding)
+
+
+📂 Processing Entry Signals (Open Positions)...
+  ✓ Updated 2334 rows
+
+📂 Processing Exit Signals (Completed Trades)...
+  ✓ Updated 18610 rows
+
+📂 Processing Portfolio Target Achieved...
+  ✓ Updated 8923 rows
+
+--------------------------------------------------------------------------------
+PRICE UPDATE SUMMARY
+--------------------------------------------------------------------------------
+✓ Total files updated: 3
+✓ Total rows updated: 29867
+⚠ Files skipped: 0
+⚠ Symbols with no price data: 1
+================================================================================
+
+
+--------------------------------------------------------------------------------
+Refreshing CLAUDE SHORTLIST CSV (trade_store)
+--------------------------------------------------------------------------------
+✓ 2026-12-08_claude_signals_report.csv: 0 row(s) MTM/today updated
+
+================================================================================
+✓ Conversion Complete!
+================================================================================
+
+Consolidated CSV files updated:
+  - chatbot/data/entry.csv (open positions)
+  - chatbot/data/exit.csv (completed trades)
+  - chatbot/data/portfolio_target_achieved.csv (target achievements)
+  - chatbot/data/breadth.csv (market breadth)
+  - chatbot/data/claude_report.txt (Claude signals analysis)
+  - trade_store/US/*_claude_signals_report.csv (shortlist MTM/today refresh)
+
+✓ Today prices updated from live stock data
+
+[statement_coverage] 0700.HK: empty statements from the feed: quarterly_cashflow_cols
+[statement_coverage] 2807.HK: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] 3033.HK: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] 3690.HK: empty statements from the feed: quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] ACWX: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] AIA.NZ: empty statements from the feed: quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] ASHR: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] ATM.NZ: empty statements from the feed: quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] BBTC.NS: empty statements from the feed: quarterly_cashflow_cols
+[statement_coverage] BDL.NS: empty statements from the feed: quarterly_cashflow_cols
+[statement_coverage] BEL.NS: empty statements from the feed: quarterly_cashflow_cols
+$BIPC.TO: possibly delisted; no price data found  (period=5d)
+[statement_coverage] BPCL.NS: empty statements from the feed: quarterly_cashflow_cols
+[statement_coverage] BTC-USD: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] BTI: empty statements from the feed: quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] C6L.SI: empty statements from the feed: quarterly_cashflow_cols
+[statement_coverage] CAD=X: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] CEN.NZ: empty statements from the feed: quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] CNU.NZ: empty statements from the feed: quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] DBC: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] DIA: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] EBO.NZ: empty statements from the feed: quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] EEM: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] EFA: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] EMAMILTD.NS: empty statements from the feed: quarterly_cashflow_cols
+[statement_coverage] ENZL: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] ETH-USD: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] EURUSD=X: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] EWJ: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] FBU.NZ: empty statements from the feed: quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] FRW.NZ: empty statements from the feed: quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] FSF.NZ: empty statements from the feed: quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] FUTU: empty statements from the feed: quarterly_cashflow_cols
+[statement_coverage] FXI: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] GBPSGD=X: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] GBPUSD=X: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] GDX: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] GLD: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] GNE.NZ: empty statements from the feed: quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] GRANULES.NS: empty statements from the feed: quarterly_cashflow_cols
+[statement_coverage] HDB: empty statements from the feed: quarterly_cashflow_cols
+[statement_coverage] HDFCBANK.NS: empty statements from the feed: quarterly_cashflow_cols
+[statement_coverage] HYG: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] IBIT: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] IEI: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] IFT.NZ: empty statements from the feed: quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] IHI: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] INDA: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] INDY: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] IWM: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] JETS: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] JNK: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] JPY=X: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] KWEB: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] MAZDOCK.NS: empty statements from the feed: quarterly_cashflow_cols
+[statement_coverage] MCHI: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] MCY.NZ: empty statements from the feed: quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] MEL.NZ: empty statements from the feed: quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] MFT.NZ: empty statements from the feed: quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] MSE.PA: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] NAUKRI.NS: empty statements from the feed: quarterly_cashflow_cols
+[statement_coverage] NIFTY_MIDCAP_100.NS: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] NIO: empty statements from the feed: quarterly_cashflow_cols
+[statement_coverage] NZDCAD=X: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] NZDUSD=X: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] PERSISTENT.NS: empty statements from the feed: quarterly_cashflow_cols
+[statement_coverage] PPH: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] QQQ: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] RELIANCE.NS: empty statements from the feed: quarterly_cashflow_cols
+[statement_coverage] RHHBY: empty statements from the feed: quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] RINF: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] SLV: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] SOXX: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] SPK.NZ: empty statements from the feed: quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] SPY: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] SUM.NZ: empty statements from the feed: quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] SUNPHARMA.NS: empty statements from the feed: quarterly_cashflow_cols
+[statement_coverage] TCEHY: empty statements from the feed: quarterly_cashflow_cols
+[statement_coverage] TLT: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] TWR.NZ: empty statements from the feed: quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] URNM: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] USCI: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] USDCHF=X: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] USO: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] VGT: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] XIU.TO: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] XLE: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] XLF: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] XLU: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] XLV: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] XLY: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] ^BVSP: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] ^DJI: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] ^GSPC: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] ^NDX: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] ^NSEI: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] ^NZ50: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] ^STI: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] ^TNX: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+[statement_coverage] ^VIX: empty statements from the feed: annual_income_cols, quarterly_balance_cols, quarterly_cashflow_cols, quarterly_income_cols
+{
+  "status": "completed",
+  "report_date": "2026-12-08",
+  "generated_at": "2026-12-10T00:32:16+00:00",
+  "fundamentals_mode": "daily",
+  "skip_fundamentals": false,
+  "dry_run": false,
+  "tickers_in_universe": 200,
+  "fundamentals_updated": 200,
+  "fundamentals_errors": 0,
+  "signal_reports": [
+    {
+      "label": "Virtual Trading Long",
+      "source_file": "/home/ubuntu/uiv2/git/MindWealth_UI/trade_store/US/virtual_trading_long.csv",
+      "overlay_file": "/home/ubuntu/uiv2/git/MindWealth_UI/conviction_store/daily/2026-12-08/virtual_trading_long_conviction.csv",
+      "conviction_scores_file": "/home/ubuntu/uiv2/git/MindWealth_UI/conviction_store/daily/2026-12-08/virtual_trading_long_conviction_scores.csv",
+      "latest_overlay_file": "/home/ubuntu/uiv2/git/MindWealth_UI/conviction_store/overlays/virtual_trading_long_conviction.csv",
+      "rows": 2179,
+      "summary": {
+        "total_signals": 2179,
+        "applicable": 1491,
+        "cancel_buy": 725,
+        "max_conviction": 126,
+        "yield_traps": 0,
+        "tactical_plus": 386
+      },
+      "status": "ok"
+    },
+    {
+      "label": "Virtual Trading Short",
+      "source_file": "/home/ubuntu/uiv2/git/MindWealth_UI/trade_store/US/virtual_trading_short.csv",
+      "overlay_file": "/home/ubuntu/uiv2/git/MindWealth_UI/conviction_store/daily/2026-12-08/virtual_trading_short_conviction.csv",
+      "conviction_scores_file": "/home/ubuntu/uiv2/git/MindWealth_UI/conviction_store/daily/2026-12-08/virtual_trading_short_conviction_scores.csv",
+      "latest_overlay_file": "/home/ubuntu/uiv2/git/MindWealth_UI/conviction_store/overlays/virtual_trading_short_conviction.csv",
+      "rows": 624,
+      "summary": {
+        "total_signals": 624,
+        "applicable": 530,
+        "cancel_buy": 0,
+        "max_conviction": 0,
+        "yield_traps": 0,
+        "tactical_plus": 0
+      },
+      "status": "ok"
+    },
+    {
+      "label": "New Signals",
+      "source_file": "/home/ubuntu/uiv2/git/MindWealth_UI/trade_store/US/2026-12-08_new_signal.csv",
+      "overlay_file": "/home/ubuntu/uiv2/git/MindWealth_UI/conviction_store/daily/2026-12-08/2026-12-08_new_signal_conviction.csv",
+      "conviction_scores_file": "/home/ubuntu/uiv2/git/MindWealth_UI/conviction_store/daily/2026-12-08/2026-12-08_new_signal_conviction_scores.csv",
+      "latest_overlay_file": "/home/ubuntu/uiv2/git/MindWealth_UI/conviction_store/overlays/2026-12-08_new_signal_conviction.csv",
+      "rows": 12,
+      "summary": {
+        "total_signals": 12,
+        "applicable": 7,
+        "cancel_buy": 2,
+        "max_conviction": 1,
+        "yield_traps": 0,
+        "tactical_plus": 3
+      },
+      "status": "ok"
+    },
+    {
+      "label": "Outstanding Signals",
+      "source_file": "/home/ubuntu/uiv2/git/MindWealth_UI/trade_store/US/2026-12-08_outstanding_signal.csv",
+      "overlay_file": "/home/ubuntu/uiv2/git/MindWealth_UI/conviction_store/daily/2026-12-08/2026-12-08_outstanding_signal_conviction.csv",
+      "conviction_scores_file": "/home/ubuntu/uiv2/git/MindWealth_UI/conviction_store/daily/2026-12-08/2026-12-08_outstanding_signal_conviction_scores.csv",
+      "latest_overlay_file": "/home/ubuntu/uiv2/git/MindWealth_UI/conviction_store/overlays/2026-12-08_outstanding_signal_conviction.csv",
+      "rows": 79,
+      "summary": {
+        "total_signals": 79,
+        "applicable": 62,
+        "cancel_buy": 29,
+        "max_conviction": 1,
+        "yield_traps": 0,
+        "tactical_plus": 15
+      },
+      "status": "ok"
+    }
+  ],
+  "overlay_errors": [],
+  "overlay_reports": [
+    "virtual_trading_long.csv",
+    "virtual_trading_short.csv",
+    "new_signal.csv",
+    "outstanding_signal.csv"
+  ],
+  "snapshot_dir": "/home/ubuntu/uiv2/git/MindWealth_UI/conviction_store/daily/2026-12-08",
+  "daily_report": "Conviction Engine Daily Report\n\nUniverse size: 200\nScored equities: 138\nStrong conviction names: 40\nWeak / cancel-buy names: 70\n\nAlerts:\n- 000660.KS: pe_history_insufficient\n- 005930.KS: pe_history_insufficient\n- 0700.HK: yield_trap_watching, pe_history_insufficient, buyback_suspension_needs_recalc\n- 2807.HK: low_conviction, coverage_incomplete\n- 3033.HK: low_conviction, coverage_incomplete\n- 3690.HK: fs_moderate_low, low_conviction, pe_history_insufficient, buyback_suspension_needs_recalc\n- ABNB: pe_history_insufficient\n- ACWX: low_conviction, coverage_incomplete\n- ADBE: dividend_basis_conflict\n- AEM.TO: pe_history_insufficient\n- AIA.NZ: fs_moderate_low, low_conviction, pe_history_insufficient\n- AMD: low_conviction, pe_history_provisional\n- AMZN: low_conviction, pe_history_provisional\n- ARM: low_conviction, pe_history_insufficient\n- ASHR: low_conviction, coverage_incomplete\n- ASML: pe_history_insufficient\n- ATD.TO: pe_history_insufficient\n- ATM.NZ: dividend_basis_conflict, pe_history_insufficient\n- ATZ.TO: pe_history_insufficient\n- AVGO: pe_history_insufficient, buyback_suspension_needs_recalc\n- BABA: low_conviction, pe_history_insufficient, buyback_suspension_needs_recalc, dividend_cut_needs_recalc\n- BBD-B.TO: low_conviction, pe_history_insufficient\n- BBTC.NS: yield_trap_watching, pe_history_insufficient\n- BDGI.TO: low_conviction, pe_history_insufficient\n- BDL.NS: pe_history_insufficient\n- BEL.NS: low_conviction, pe_history_insufficient\n- BIPC.TO: low_conviction, pe_history_insufficient, coverage_incomplete\n- BN.TO: fs_moderate_low, low_conviction, pe_history_insufficient\n- BNS.TO: low_conviction, pe_history_insufficient\n- BPCL.NS: yield_trap_watching, pe_history_insufficient\n- BRK-B: low_conviction, pe_history_provisional, coverage_incomplete\n- BTC-USD: low_conviction, coverage_incomplete\n- BTI: low_conviction, pe_history_insufficient\n- BYD.TO: yield_trap_watching, low_conviction, pe_history_insufficient\n- BYDDY: low_conviction, pe_history_insufficient, dividend_cut_needs_recalc\n- C6L.SI: yield_trap_watching, low_conviction, pe_history_insufficient\n- CAD=X: low_conviction, coverage_incomplete\n- CEG: pe_history_insufficient\n- CEN.NZ: low_conviction, pe_history_insufficient\n- CNQ.TO: pe_history_insufficient\n- CNR.TO: low_conviction, pe_history_insufficient\n- CNU.NZ: yield_trap_watching, low_conviction, pe_history_insufficient, coverage_incomplete\n- COIN: low_conviction, pe_history_insufficient\n- CRM: yield_trap_watching, pe_history_provisional\n- CSCO: low_conviction\n- CSU.TO: pe_history_insufficient\n- CVS: low_conviction, buyback_suspension_needs_recalc\n- DBC: low_conviction, coverage_incomplete\n- DIA: low_conviction, coverage_incomplete\n- DIS: low_conviction, pe_history_insufficient\n- DOL.TO: pe_history_insufficient\n- EBO.NZ: yield_trap_watching, pe_history_insufficient\n- EEM: low_conviction, coverage_incomplete\n- EFA: low_conviction, coverage_incomplete\n- EFN.TO: yield_trap_watching, pe_history_insufficient\n- EIF.TO: low_conviction, pe_history_insufficient\n- EMAMILTD.NS: dividend_basis_conflict, pe_history_insufficient, buyback_suspension_needs_recalc\n- ENZL: low_conviction, coverage_incomplete\n- ETH-USD: low_conviction, coverage_incomplete\n- EURUSD=X: low_conviction, coverage_incomplete\n- EWJ: low_conviction, coverage_incomplete\n- FBU.NZ: low_conviction, pe_history_insufficient\n- FMCC: pe_history_insufficient, dividend_cut_needs_recalc\n- FPH.NZ: pe_history_insufficient\n- FRW.NZ: pe_history_insufficient\n- FSF.NZ: low_conviction, pe_history_insufficient\n- FUTU: pe_history_insufficient\n- FXI: low_conviction, coverage_incomplete\n- GBPSGD=X: low_conviction, coverage_incomplete\n- GBPUSD=X: low_conviction, coverage_incomplete\n- GDX: low_conviction, coverage_incomplete\n- GILD: low_conviction, pe_history_provisional\n- GLD: low_conviction, coverage_incomplete\n- GLXY: low_conviction, pe_history_insufficient\n- GNE.NZ: low_conviction, pe_history_insufficient\n- GNRC: low_conviction, pe_history_provisional, buyback_suspension_needs_recalc\n- GOOG: fs_moderate_low, low_conviction, pe_history_provisional, buyback_suspension_needs_recalc\n- GRANULES.NS: low_conviction, pe_history_insufficient, buyback_suspension_needs_recalc\n- GS: low_conviction\n- HDB: pe_history_insufficient\n- HDFCBANK.NS: pe_history_insufficient\n- HOOD: low_conviction, pe_history_insufficient\n- HYG: low_conviction, coverage_incomplete\n- IBIT: low_conviction, coverage_incomplete\n- IBKR: pe_history_provisional\n- IEI: low_conviction, coverage_incomplete\n- IFT.NZ: low_conviction, pe_history_insufficient\n- IHI: low_conviction, coverage_incomplete\n- IMO.TO: pe_history_insufficient\n- INDA: low_conviction, coverage_incomplete\n- INDY: low_conviction, coverage_incomplete\n- INFY: yield_trap_watching, dividend_basis_conflict, pe_history_insufficient\n- IREN: fs_moderate_low, low_conviction, pe_history_insufficient\n- IWM: low_conviction, coverage_incomplete\n- JD: yield_trap_watching, pe_history_insufficient\n- JETS: low_conviction, coverage_incomplete\n- JNK: low_conviction, coverage_incomplete\n- JPY=X: low_conviction, coverage_incomplete\n- KWEB: low_conviction, coverage_incomplete\n- KXS.TO: pe_history_insufficient\n- LULU: pe_history_provisional, buyback_suspension_needs_recalc\n- LYFT: pe_history_insufficient\n- MA: pe_history_provisional\n- MAR: low_conviction\n- MAZDOCK.NS: low_conviction, pe_history_insufficient\n- MCD: yield_trap_watching, low_conviction\n- MCHI: low_conviction, coverage_incomplete\n- MCY.NZ: low_conviction, pe_history_insufficient\n- MEL.NZ: low_conviction, pe_history_insufficient\n- META: low_conviction, pe_history_provisional, buyback_suspension_needs_recalc\n- MFT.NZ: pe_history_insufficient\n- MSE.PA: low_conviction, coverage_incomplete\n- MSFT: low_conviction\n- MTY.TO: yield_trap_watching, pe_history_insufficient\n- MX.TO: low_conviction, pe_history_insufficient\n- NA.TO: pe_history_insufficient\n- NAUKRI.NS: yield_trap_watching, dividend_basis_conflict, low_conviction, pe_history_insufficient\n- NBIS: fs_moderate_low, low_conviction, pe_history_insufficient\n- NEE: low_conviction, pe_history_insufficient, coverage_incomplete\n- NFLX: pe_history_provisional\n- NIFTY_MIDCAP_100.NS: low_conviction, coverage_incomplete\n- NIO: low_conviction, pe_history_insufficient\n- NKE: yield_trap_watching, low_conviction, buyback_suspension_needs_recalc\n- NOVA.F: yield_trap_watching, pe_history_insufficient, buyback_suspension_needs_recalc\n- NU: pe_history_insufficient\n- NVDA: yield_trap_watching\n- NVO: yield_trap_watching, pe_history_insufficient, buyback_suspension_needs_recalc\n- NZDCAD=X: low_conviction, coverage_incomplete\n- NZDUSD=X: low_conviction, coverage_incomplete\n- ORCL: yield_trap_watching, low_conviction, pe_history_provisional, buyback_suspension_needs_recalc\n- PERSISTENT.NS: pe_history_insufficient\n- PFE: yield_trap_watching, low_conviction\n- PG: low_conviction\n- PLTR: pe_history_insufficient\n- PPH: low_conviction, coverage_incomplete\n- PPL.TO: low_conviction, pe_history_insufficient\n- PYPL: yield_trap_watching, pe_history_insufficient\n- QQQ: low_conviction, coverage_incomplete\n- RELIANCE.NS: dividend_basis_conflict, low_conviction, pe_history_insufficient\n- RHHBY: low_conviction, pe_history_insufficient, buyback_suspension_needs_recalc\n- RINF: low_conviction, coverage_incomplete\n- RY.TO: pe_history_insufficient\n- SBUX: fs_weak, low_conviction, buyback_suspension_needs_recalc\n- SFM: pe_history_provisional\n- SFTBY: low_conviction, pe_history_insufficient, coverage_incomplete, buyback_suspension_needs_recalc\n- SJ.TO: yield_trap_watching, pe_history_insufficient\n- SLV: low_conviction, coverage_incomplete\n- SONY: pe_history_insufficient\n- SOXX: low_conviction, coverage_incomplete\n- SPK.NZ: pe_history_insufficient, coverage_incomplete, dividend_cut_needs_recalc\n- SPOT: pe_history_insufficient\n- SPY: low_conviction, coverage_incomplete\n- SUM.NZ: yield_trap_watching, fs_moderate_low, low_conviction, pe_history_insufficient, dividend_cut_needs_recalc\n- SUNPHARMA.NS: pe_history_insufficient, buyback_suspension_needs_recalc\n- T.TO: yield_trap_watching, low_conviction, pe_history_insufficient, coverage_incomplete\n- TCEHY: pe_history_insufficient, buyback_suspension_needs_recalc\n- TCS.NS: pe_history_insufficient, buyback_suspension_needs_recalc\n- TD: pe_history_insufficient\n- TD.TO: low_conviction, pe_history_insufficient\n- TFII.TO: yield_trap_watching, low_conviction, pe_history_insufficient\n- TLT: low_conviction, coverage_incomplete\n- TRI.TO: pe_history_insufficient\n- TSLA: fs_moderate_low, low_conviction, pe_history_insufficient\n- TSM: pe_history_insufficient, buyback_suspension_needs_recalc\n- TWR.NZ: pe_history_insufficient, coverage_incomplete\n- UBER: pe_history_insufficient\n- UPS: low_conviction, buyback_suspension_needs_recalc\n- URNM: low_conviction, coverage_incomplete\n- USCI: low_conviction, coverage_incomplete\n- USDCHF=X: low_conviction, coverage_incomplete\n- USO: low_conviction, coverage_incomplete\n- VEEV: pe_history_provisional\n- VGT: low_conviction, coverage_incomplete\n- WCN.TO: yield_trap_watching, dividend_basis_conflict, low_conviction, pe_history_insufficient\n- WFG.TO: low_conviction, pe_history_insufficient, buyback_suspension_needs_recalc\n- WIPRO.NS: pe_history_insufficient\n- WMT: low_conviction\n- WPM: low_conviction, pe_history_insufficient\n- WPM.TO: low_conviction, pe_history_insufficient\n- XIU.TO: low_conviction, coverage_incomplete\n- XLE: low_conviction, coverage_incomplete\n- XLF: low_conviction, coverage_incomplete\n- XLU: low_conviction, coverage_incomplete\n- XLV: low_conviction, coverage_incomplete\n- XLY: low_conviction, coverage_incomplete\n- ZM: pe_history_insufficient\n- ZTS: yield_trap_watching, low_conviction, pe_history_provisional\n- ^BVSP: low_conviction, coverage_incomplete\n- ^DJI: low_conviction, coverage_incomplete\n- ^GSPC: low_conviction, coverage_incomplete\n- ^NDX: low_conviction, coverage_incomplete\n- ^NSEI: low_conviction, coverage_incomplete\n- ^NZ50: low_conviction, coverage_incomplete\n- ^STI: low_conviction, coverage_incomplete\n- ^TNX: low_conviction, coverage_incomplete\n- ^VIX: low_conviction, coverage_incomplete"
+}

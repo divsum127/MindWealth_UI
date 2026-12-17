@@ -1,0 +1,13 @@
+first_fire,last_fire,fire_days,guard_falling,guard_nfci,entry,entry_vs_first_pct,label,up3,r3_pct,r12_pct,dip_pct,days_to_low,local_bottom
+2010-05-07,2010-06-07,6,False,False,2010-06-15,0.4,LATE,True,0.5,15.5,-8.3,13.0,False
+2011-08-08,2011-11-09,18,False,False,2011-08-29,8.1,LATE,False,-1.4,16.5,-9.2,24.0,False
+2015-08-21,2015-09-01,6,False,False,2015-09-15,0.4,LATE,True,2.2,7.5,-7.5,103.0,True
+2016-02-11,2016-02-11,1,True,False,2016-02-17,5.3,LATE,True,6.2,21.9,-0.5,2.0,True
+2018-12-20,2018-12-28,6,False,False,2019-01-04,2.6,LATE,True,14.2,28.2,0.0,0.0,True
+2020-02-27,2020-07-16,82,False,False,2020-04-06,-10.6,LATE,True,18.1,53.2,-0.2,1.0,True
+2020-09-03,2020-11-04,21,False,False,2020-10-01,-2.1,LATE,True,11.1,28.9,-3.3,21.0,True
+2022-03-07,2022-03-15,6,False,False,2022-03-17,5.0,WRONG,False,-16.9,-10.4,-18.9,144.0,False
+2022-05-02,2022-06-30,23,False,False,2022-05-27,0.1,LATE,False,-3.1,0.5,-14.0,94.0,False
+2022-09-23,2022-10-24,21,True,False,2022-10-21,1.6,TIMELY,True,7.0,13.2,-0.9,9.0,True
+2025-04-03,2025-04-21,12,False,False,2025-04-24,1.6,LATE,True,16.5,30.8,0.0,0.0,True
+2026-11-05,2026-11-25,4,False,False,SKIPPED,,SKIPPED,,,,,,

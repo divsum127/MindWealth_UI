@@ -103,3 +103,39 @@ def test_cadence_once_per_theme_and_two_per_week(temp_db):
     r3 = {"as_of": "2026-12-05", "data_date": "2026-12-05", "findings": [_card("A3", ["XLK/SPY"], 1)]}
     ps.persist(r3)
     assert r3["findings"][0]["published"] is True
+
+
+def test_relative_value_watch_speed_and_recent():
+    """[W49] Rohit 15 Nov: NVDA vs SOXX / NDX / S&P speed = change in price / change in time."""
+    idx = _bdays(10 * 252)
+    rng = np.random.default_rng(1)
+    bench = pd.Series(100 * np.exp(np.cumsum(rng.normal(0, 0.01, len(idx)))), index=idx)
+    stock = bench * np.exp(np.cumsum(rng.normal(0, 0.01, len(idx))))
+    stock.iloc[-2] *= 0.86          # crash day
+    stock.iloc[-1] = stock.iloc[-2] * 1.315  # rebound day
+    px = pd.DataFrame({"NVDA": stock, "SPY": bench})
+    out = ps.relative_value_watch(px, {"NVDA": ["SPY"]})
+    assert [w["series"] for w in out] == ["NVDA", "NVDA/SPY"]
+    w = out[1]
+    assert [r["lookback"] for r in w["speed"]] == list(ps.SPEED_LOOKBACKS)
+    one = w["speed"][0]
+    assert one["pctile"] > 99.9 and one["since"] is None  # biggest 1-day relative jump in the data
+    assert abs(one["speed_pct_per_day"] - one["change"] * 100) < 1e-3
+    assert w["fastest"]["lookback"] == 1
+    assert len(w["recent"]) == ps.RECENT_DAYS and w["recent"][-2]["day_pctile"] < 1
+    assert "History is context" in w["caveats"][-1]
+
+
+def test_seasonality_uses_one_average_per_year_and_needs_history():
+    idx = pd.bdate_range("2000-01-03", periods=12 * 252)
+    s = pd.Series(100.0 + np.arange(len(idx)) * 0.05, index=idx)  # steadily rising
+    out = ps.seasonality(s, False, pd.Timestamp("2011-11-04"))
+    assert out and out["month"] == "November" and out["n_years"] >= 10
+    assert out["up_share"] == 1.0 and out["all_up_share"] == 1.0
+    assert out["text"].startswith("Seasonality: starting in November")
+    short = pd.Series(np.linspace(1, 2, 300), index=pd.bdate_range("2020-01-01", periods=300))
+    assert ps.seasonality(short, False, pd.Timestamp("2020-11-02")) is None
+
+
+def test_pinned_tech_vs_sp_series_are_the_ratio_keys():
+    assert "SPY/XLK" in ps.PINNED_SERIES and "XLK/SPY" in ps.PINNED_SERIES

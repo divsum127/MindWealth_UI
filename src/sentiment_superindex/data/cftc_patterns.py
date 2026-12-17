@@ -61,11 +61,38 @@ def patterns_signed_off() -> bool:
     return str(_pattern_cfg().get("positioning_patterns_signoff", "held")).strip().lower() == "released"
 
 
+def pattern_status(name: str) -> str:
+    """RELEASED, PROVISIONAL or HELD for one pattern (``squeeze`` / ``liquidity_exit``)."""
+    if patterns_signed_off():
+        return "RELEASED"
+    provisional = _pattern_cfg().get("positioning_patterns_provisional") or []
+    return "PROVISIONAL" if name in provisional else "HELD"
+
+
+def pattern_published(name: str) -> bool:
+    return pattern_status(name) != "HELD"
+
+
+def published_pattern(cftc: dict[str, Any]) -> tuple[str | None, str]:
+    """(pattern, label) as published: a held pattern is never asserted; a provisional one says so.
+
+    Nothing fired, or only a held pattern fired -> (None, "Not published - sign-off held").
+    """
+    if patterns_signed_off():
+        return cftc.get("positioning_pattern"), str(cftc.get("pattern_label") or "None")
+    pat = cftc.get("positioning_pattern")
+    if pat and pattern_published(str(pat)):
+        return str(pat), f"{cftc.get('pattern_label') or pat} (provisional)"
+    return None, "Not published - sign-off held"
+
+
 def pattern_signoff_block() -> dict[str, Any]:
     """The sign-off state, published beside the (suppressed) flags so the reason travels."""
+    per_pattern = {name: pattern_status(name) for name in ("squeeze", "liquidity_exit")}
     if patterns_signed_off():
-        return {"status": "RELEASED", "rules": pattern_rules()}
+        return {"status": "RELEASED", "rules": pattern_rules(), "per_pattern": per_pattern}
     return {
+        "per_pattern": per_pattern,
         "status": "HELD",
         "since": "2026-08-04",
         "reason": (
@@ -104,7 +131,12 @@ def evaluate_cftc_positioning(
     cfg = _pattern_cfg()
     templates = cfg.get("pattern_templates", {})
     pending_status = cfg.get("pending_status", "PENDING_CFTC_CONFIRM")
-    freshness_row = check_cftc_freshness(as_of, fetch_cftc_fast_money_net())
+    # Only reports public at this close (release-calendar aware). Without the cut, a report
+    # downloaded after the close but not yet due (14 Dec positions, due 18 Dec, in the zip on 16 Dec)
+    # stamped the 16 Dec row "as of 2026-12-14 positions" (orc / Rohit 17 Dec).
+    from src.macro_intelligence.data.cot_release import public_as_of
+
+    freshness_row = check_cftc_freshness(as_of, public_as_of(fetch_cftc_fast_money_net(), as_of))
     stale = bool(freshness_row.stale)
     data_freshness = "waiting_for_friday_release" if stale else "current"
     status = pending_status if stale else "CONFIRMED"

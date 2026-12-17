@@ -472,7 +472,8 @@ class TestPatternSignoffGate(unittest.TestCase):
             {"squeeze_setup": True, "liquidity_exit": True, "positioning_pattern": "squeeze"}
         )
         self.assertIsNone(flags["squeeze_setup"])
-        self.assertIsNone(flags["liquidity_exit"])
+        # Rohit 17 Dec 3g: liquidity exit is published as PROVISIONAL; squeeze stays held.
+        self.assertTrue(flags["liquidity_exit"])
         self.assertEqual(flags["pattern_signoff"]["status"], "HELD")
 
     def test_stored_rows_do_not_assert_a_pattern(self) -> None:

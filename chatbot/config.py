@@ -180,7 +180,7 @@ def get_claude_api_key() -> str:
     return os.getenv("CLAUDE_API_KEY", "")
 
 CLAUDE_API_KEY = get_claude_api_key()
-CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-4-5-20250929")
+CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")
 
 # Tavily Web Search Configuration
 def get_tavily_api_key() -> str:

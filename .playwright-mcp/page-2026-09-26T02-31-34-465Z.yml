@@ -1,0 +1,1902 @@
+- generic [ref=f28e3]:
+  - generic [ref=f28e4]:
+    - generic [ref=f28e5]:
+      - link "MindWealth" [ref=f28e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f28e8]:
+          - generic [ref=f28e9]: M
+          - generic [ref=f28e12]: i
+          - generic [ref=f28e15]: "n"
+          - generic [ref=f28e18]: d
+          - generic [ref=f28e21]: W
+          - generic [ref=f28e24]: e
+          - generic [ref=f28e27]: a
+          - generic [ref=f28e30]: l
+          - generic [ref=f28e33]: t
+          - generic [ref=f28e36]: h
+      - generic [ref=f28e39]:
+        - link "DASHBOARD" [ref=f28e40] [cursor=pointer]:
+          - /url: /dashboard
+        - link "SIGNALS · 104" [ref=f28e41] [cursor=pointer]:
+          - /url: /signals
+        - link "MACRO · RUNIC" [ref=f28e42] [cursor=pointer]:
+          - /url: /macro
+        - link "SUPER SENTIMENT" [ref=f28e43] [cursor=pointer]:
+          - /url: /sentiment
+        - link "CONVICTION" [ref=f28e44] [cursor=pointer]:
+          - /url: /conviction
+        - link "PORTFOLIO" [ref=f28e45] [cursor=pointer]:
+          - /url: /portfolio
+        - link "OVERWATCH" [ref=f28e46] [cursor=pointer]:
+          - /url: /overwatch
+      - generic [ref=f28e47]:
+        - generic [ref=f28e48]: VIX LOW_VOL
+        - button "Refresh engine data" [ref=f28e50] [cursor=pointer]
+        - generic [ref=f28e52]: Sep 24, 04:00 PM EDT
+        - button "admin Signed in" [ref=f28e54] [cursor=pointer]:
+          - generic [ref=f28e55]: admin
+          - generic "Signed in" [ref=f28e56]
+    - generic [ref=f28e59]:
+      - generic [ref=f28e61]: "VIX REGIME: LOW_VOL"
+      - generic [ref=f28e63]:
+        - text: VIX
+        - generic [ref=f28e64]: "15"
+      - generic [ref=f28e66]:
+        - text: SSI MULT
+        - generic [ref=f28e67]: 1.00×
+      - generic [ref=f28e69]:
+        - text: CEILING
+        - generic [ref=f28e70]: 80%
+      - generic [ref=f28e72]:
+        - text: VAL REGIME
+        - generic [ref=f28e73]: EXTREME
+      - generic [ref=f28e74]: 80% regime max × 1.00 VIX × 1.00 trend × 1.00 HY credit × 1.00 SSI
+    - generic [ref=f28e76]:
+      - generic [ref=f28e77]:
+        - generic [ref=f28e78]:
+          - generic [ref=f28e79]: Portfolio
+          - button "Overview NAV entries exits" [ref=f28e80] [cursor=pointer]:
+            - generic [ref=f28e82]:
+              - generic [ref=f28e83]: Overview
+              - generic [ref=f28e84]: NAVentriesexits
+          - button "Sizing & Allocation regime-aware sizing" [ref=f28e85] [cursor=pointer]:
+            - generic [ref=f28e87]:
+              - generic [ref=f28e88]: Sizing & Allocation
+              - generic [ref=f28e89]: regime-aware sizing
+          - button "Portfolio Risk correlation holdings" [ref=f28e90] [cursor=pointer]:
+            - generic [ref=f28e92]:
+              - generic [ref=f28e93]: Portfolio Risk
+              - generic [ref=f28e94]: correlationholdings
+          - button "Live P&L open positions" [ref=f28e95] [cursor=pointer]:
+            - generic [ref=f28e97]:
+              - generic [ref=f28e98]: Live P&L
+              - generic [ref=f28e99]: open positions
+        - generic [ref=f28e100]:
+          - generic [ref=f28e101]: Flag guide
+          - generic [ref=f28e102]:
+            - generic [ref=f28e103]:
+              - generic [ref=f28e104]: MULTI-SIG
+              - generic [ref=f28e105]: 2+ analysis functions agree on direction this week → ranking boost within investment type budget
+            - generic [ref=f28e106]:
+              - generic [ref=f28e107]: FD+
+              - generic [ref=f28e108]: Fundamental Divergence positive — price fell, Business Quality improved → upsize allocation
+            - generic [ref=f28e109]:
+              - generic [ref=f28e110]: FD−
+              - generic [ref=f28e111]: Fundamental Divergence negative — price rose, Business Quality fell → downsize allocation
+            - generic [ref=f28e112]:
+              - generic [ref=f28e113]: YIELD TRAP
+              - generic [ref=f28e114]: High yield + financial distress both confirmed → hard zero, no entry
+            - generic [ref=f28e115]:
+              - generic [ref=f28e116]: DRAWDOWN
+              - generic [ref=f28e117]: Position down >10% from entry (virtual trading MTM) → drawdown flag
+      - main [ref=f28e118]:
+        - heading "Portfolio" [level=1] [ref=f28e119]
+        - generic [ref=f28e120]:
+          - generic [ref=f28e121]:
+            - generic [ref=f28e122]: BOOK
+            - tablist "Portfolio book" [ref=f28e123]:
+              - tab "MODEL" [selected] [ref=f28e124] [cursor=pointer]
+              - tab "BROKERAGE" [ref=f28e125] [cursor=pointer]
+              - tab "PERSONAL" [ref=f28e126] [cursor=pointer]
+            - generic [ref=f28e127]: simulated multi-currency track record
+          - generic [ref=f28e129]:
+            - generic [ref=f28e130]:
+              - generic [ref=f28e131]: MODEL VALUATION
+              - generic [ref=f28e132]:
+                - button "BASE" [ref=f28e133] [cursor=pointer]
+                - button "BASE + SSI" [ref=f28e134] [cursor=pointer]
+                - button "BASE + CONVICTION" [ref=f28e135] [cursor=pointer]
+                - button "ENHANCED — PRODUCTION SETTINGS" [ref=f28e136] [cursor=pointer]
+            - generic [ref=f28e137]:
+              - generic [ref=f28e138]:
+                - generic [ref=f28e139]:
+                  - generic [ref=f28e140]:
+                    - generic [ref=f28e141]: MODEL · PORTFOLIO VALUE · NAV
+                    - generic [ref=f28e142]: $10,095,120
+                    - generic [ref=f28e143]: All figures USD · FX at daily close · as of 9/24/2026, 4:00:00 PM
+                  - generic [ref=f28e144]:
+                    - generic [ref=f28e145]:
+                      - generic [ref=f28e146]: DAY MTM
+                      - generic [ref=f28e147]: +$652,136
+                      - generic [ref=f28e148]: +6.5%
+                    - generic [ref=f28e149]:
+                      - generic [ref=f28e150]: SINCE GO-LIVE
+                      - generic [ref=f28e151]: +0.9%
+                      - generic [ref=f28e152]: MTM incl. open positions
+                    - generic [ref=f28e153]:
+                      - generic [ref=f28e154]: POSITIONS
+                      - generic [ref=f28e155]: "104"
+                      - generic [ref=f28e156]: of 60
+                    - generic [ref=f28e157]:
+                      - generic [ref=f28e158]: DEPLOYED
+                      - generic [ref=f28e159]: 80.0%
+                      - generic [ref=f28e160]: cash 20.0%
+                    - generic [ref=f28e161]:
+                      - generic [ref=f28e162]: L / S · NET · GROSS
+                      - generic [ref=f28e163]: 927 / 362
+                      - generic [ref=f28e164]: net +229.6% · gross 798.9%
+                - generic [ref=f28e165]:
+                  - generic [ref=f28e166]:
+                    - generic [ref=f28e167]: BASE
+                    - generic [ref=f28e168]: +44.6%
+                    - generic [ref=f28e169]: Equal-weight base book (Axiom 2 hold-original), full history
+                  - generic [ref=f28e170]:
+                    - generic [ref=f28e171]: BASE + SSI
+                    - generic [ref=f28e172]: +45.6%
+                    - generic [ref=f28e173]: SSI ceiling overlay effect +0.95pp (full history)
+                  - generic [ref=f28e174]:
+                    - generic [ref=f28e175]: BASE + CONVICTION
+                    - generic [ref=f28e176]: +0.8%
+                    - generic [ref=f28e177]: Conviction overlay effect +0.02pp — BASE+CONVICTION/ENHANCED only reflect trades entered on/after 2026-05-15 — conviction_store/daily/ has no snapshots before this date and none are fabricated.
+                  - generic [ref=f28e178]:
+                    - generic [ref=f28e179]: ENHANCED
+                    - generic [ref=f28e180]: +0.9%
+                    - generic [ref=f28e181]: SSI + Conviction combined, interaction -0.35pp
+                - generic [ref=f28e182]:
+                  - button "NEW ENTRIES · TODAY SIGNALS PAGE FEED 7" [ref=f28e183] [cursor=pointer]:
+                    - generic [ref=f28e184]: NEW ENTRIES · TODAY SIGNALS PAGE FEED
+                    - strong [ref=f28e185]: "7"
+                  - generic [ref=f28e186]: →
+                  - button "HOLDINGS 104" [ref=f28e187] [cursor=pointer]:
+                    - generic [ref=f28e188]: HOLDINGS
+                    - strong [ref=f28e189]: "104"
+                  - generic [ref=f28e190]: →
+                  - button "NEW EXITS · TODAY SIGNALS PAGE FEED 16" [ref=f28e191] [cursor=pointer]:
+                    - generic [ref=f28e192]: NEW EXITS · TODAY SIGNALS PAGE FEED
+                    - strong [ref=f28e193]: "16"
+                - generic [ref=f28e194]:
+                  - generic [ref=f28e196]:
+                    - strong [ref=f28e197]: Next In / Next Out
+                    - text: admission engine · backend-ranked
+                  - generic [ref=f28e198]:
+                    - generic [ref=f28e199]:
+                      - generic [ref=f28e200]: NEXT IN — highest-score candidate not held
+                      - generic [ref=f28e201]: PLTR
+                      - generic [ref=f28e202]: TRENDPULSE · Daily · Long · Sep 24, 2026
+                      - generic [ref=f28e203]: SCORE 63.0 · FWD WR 78.9%
+                    - generic [ref=f28e204]:
+                      - generic [ref=f28e205]: EVICTION MARGIN
+                      - generic [ref=f28e206]: "+81.9"
+                      - generic [ref=f28e207]: Challenger score minus weakest holding score
+                    - generic [ref=f28e208]:
+                      - generic [ref=f28e209]: NEXT OUT — weakest holding by score
+                      - generic [ref=f28e210]: DIA
+                      - generic [ref=f28e211]: TRENDPULSE · Monthly · Long · Feb 28, 2026
+                      - generic [ref=f28e212]: SCORE -8.2 · R:R dynamic — · hold-time used —
+                - generic [ref=f28e213]:
+                  - generic [ref=f28e214]:
+                    - generic [ref=f28e215]: NAV since go-live
+                    - generic [ref=f28e216]:
+                      - button "INCL. MTM" [ref=f28e217] [cursor=pointer]
+                      - button "CLOSED TRADES ONLY" [ref=f28e218] [cursor=pointer]
+                      - button "S&P 500" [ref=f28e219] [cursor=pointer]
+                  - img "Portfolio NAV, high-water mark, drawdown, base, and benchmark series" [ref=f28e220]:
+                    - generic [ref=f28e228]: MAY
+                    - generic [ref=f28e229]: JUN
+                    - generic [ref=f28e230]: JUL
+                  - generic [ref=f28e231]:
+                    - generic [ref=f28e232]:
+                      - generic [ref=f28e233]: +0.8%
+                      - generic [ref=f28e234]: 2026-05
+                    - generic [ref=f28e235]:
+                      - generic [ref=f28e236] [cursor=pointer]: "-1.1%"
+                      - generic [ref=f28e237]: 2026-06
+                    - generic [ref=f28e238]:
+                      - generic [ref=f28e239]: +1.2%
+                      - generic [ref=f28e240]: 2026-07
+                - generic [ref=f28e241]:
+                  - generic [ref=f28e242]:
+                    - generic [ref=f28e243]: TOP 5 CONTRIBUTORS
+                    - generic [ref=f28e244]:
+                      - generic [ref=f28e245]: CSCO · FRACTAL TRACK Monthly
+                      - strong [ref=f28e246]: +36 bps
+                    - generic [ref=f28e247]:
+                      - generic [ref=f28e248]: CSCO · FRACTAL TRACK Quarterly
+                      - strong [ref=f28e249]: +36 bps
+                    - generic [ref=f28e250]:
+                      - generic [ref=f28e251]: BDGI.TO · FRACTAL TRACK Weekly
+                      - strong [ref=f28e252]: +24 bps
+                    - generic [ref=f28e253]:
+                      - generic [ref=f28e254]: SOXX · TRENDPULSE Weekly
+                      - strong [ref=f28e255]: +14 bps
+                    - generic [ref=f28e256]:
+                      - generic [ref=f28e257]: GDX · FRACTAL TRACK Quarterly
+                      - strong [ref=f28e258]: +12 bps
+                  - generic [ref=f28e259]:
+                    - generic [ref=f28e260]: TOP 5 DETRACTORS
+                    - generic [ref=f28e261]:
+                      - generic [ref=f28e262]: SJ.TO · FRACTAL TRACK Weekly
+                      - strong [ref=f28e263]: −15 bps
+                    - generic [ref=f28e264]:
+                      - generic [ref=f28e265]: URNM · TRENDPULSE Daily
+                      - strong [ref=f28e266]: −9 bps
+                    - generic [ref=f28e267]:
+                      - generic [ref=f28e268]: AMZN · TRENDPULSE Daily
+                      - strong [ref=f28e269]: −7 bps
+                    - generic [ref=f28e270]:
+                      - generic [ref=f28e271]: IEI · PULSEGAUGE Weekly
+                      - strong [ref=f28e272]: −7 bps
+                    - generic [ref=f28e273]:
+                      - generic [ref=f28e274]: ZM · FRACTAL TRACK Daily
+                      - strong [ref=f28e275]: −7 bps
+                - generic [ref=f28e276]:
+                  - generic [ref=f28e277]:
+                    - generic [ref=f28e278]:
+                      - strong [ref=f28e279]: Holdings
+                      - text: ranked by Signal Quality Score
+                    - 'button "GROUP SAME-ASSET: ON" [ref=f28e280] [cursor=pointer]'
+                  - table [ref=f28e283]:
+                    - rowgroup [ref=f28e284]:
+                      - row [ref=f28e285] [cursor=pointer]:
+                        - columnheader "TICKER" [ref=f28e286]
+                        - columnheader "FUNCTION · INTERVAL" [ref=f28e287]
+                        - columnheader "DIR" [ref=f28e288]
+                        - columnheader "ENTRY" [ref=f28e289]
+                        - columnheader "MTM %" [ref=f28e290]
+                        - columnheader "SCORE ▼" [ref=f28e291]
+                        - columnheader "RANK" [ref=f28e292]
+                        - columnheader "R:R DYN" [ref=f28e293]
+                        - columnheader "HOLD-TIME USED" [ref=f28e294]
+                        - columnheader "SIZE" [ref=f28e295]
+                        - columnheader "CONVICTION" [ref=f28e296]
+                        - columnheader "SLEEVE" [ref=f28e297]
+                    - rowgroup [ref=f28e298]:
+                      - row [ref=f28e299] [cursor=pointer]:
+                        - cell "0700.HK" [ref=f28e300]
+                        - cell "TRENDPULSE · Daily" [ref=f28e301]
+                        - cell "Long" [ref=f28e302]
+                        - cell "Sep 22, 2026" [ref=f28e303]
+                        - cell "−9.4%" [ref=f28e304]
+                        - cell "83.0" [ref=f28e305]
+                        - cell "1" [ref=f28e306]
+                        - cell "2.0×" [ref=f28e307]
+                        - cell "14.3%" [ref=f28e308]
+                        - cell "$57,651" [ref=f28e309]
+                        - cell "MAX" [ref=f28e310]
+                        - cell "Global risk-on" [ref=f28e311]
+                      - row [ref=f28e312] [cursor=pointer]:
+                        - cell "GLXY" [ref=f28e313]
+                        - cell "TRENDPULSE · Daily" [ref=f28e314]
+                        - cell "Long" [ref=f28e315]
+                        - cell "Sep 21, 2026" [ref=f28e316]
+                        - cell "−3.4%" [ref=f28e317]
+                        - cell "83.0" [ref=f28e318]
+                        - cell "2" [ref=f28e319]
+                        - cell "23.7×" [ref=f28e320]
+                        - cell "14.3%" [ref=f28e321]
+                        - cell "$0" [ref=f28e322]
+                        - cell "BLOCKED" [ref=f28e323]
+                        - cell "Global risk-on" [ref=f28e324]
+                      - row [ref=f28e325] [cursor=pointer]:
+                        - cell "MAZDOCK.NS" [ref=f28e326]
+                        - cell "BASELINEDIVERGENCE · Weekly" [ref=f28e327]
+                        - cell "Long" [ref=f28e328]
+                        - cell "Sep 24, 2026" [ref=f28e329]
+                        - cell "−9.1%" [ref=f28e330]
+                        - cell "79.5" [ref=f28e331]
+                        - cell "3" [ref=f28e332]
+                        - cell "47.9×" [ref=f28e333]
+                        - cell "0.0%" [ref=f28e334]
+                        - cell "$0" [ref=f28e335]
+                        - cell "BLOCKED" [ref=f28e336]
+                        - cell "India" [ref=f28e337]
+                      - row [ref=f28e338] [cursor=pointer]:
+                        - cell "HDFCBANK.NS ◔ HELD MULTI-SIG 3" [ref=f28e339]:
+                          - text: HDFCBANK.NS
+                          - generic [ref=f28e340]: ◔ HELD
+                          - button "MULTI-SIG 3" [ref=f28e341]
+                        - cell "TRENDPULSE · Daily" [ref=f28e342]
+                        - cell "Long" [ref=f28e343]
+                        - cell "Sep 21, 2026" [ref=f28e344]
+                        - cell "−11.6%" [ref=f28e345]
+                        - cell "78.6" [ref=f28e346]
+                        - cell "4" [ref=f28e347]
+                        - cell "1.4×" [ref=f28e348]
+                        - cell "12.5%" [ref=f28e349]
+                        - cell "$25,280" [ref=f28e350]
+                        - cell "REDUCED" [ref=f28e351]
+                        - cell "India" [ref=f28e352]
+                      - row [ref=f28e353] [cursor=pointer]:
+                        - cell "HDFCBANK.NS ◔ HELD MULTI-SIG 2" [ref=f28e354]:
+                          - text: HDFCBANK.NS
+                          - generic [ref=f28e355]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f28e356]
+                        - cell "BASELINEDIVERGENCE · Weekly" [ref=f28e357]
+                        - cell "Long" [ref=f28e358]
+                        - cell "Sep 24, 2026" [ref=f28e359]
+                        - cell "−11.6%" [ref=f28e360]
+                        - cell "29.8" [ref=f28e361]
+                        - cell "42" [ref=f28e362]
+                        - cell "6.1×" [ref=f28e363]
+                        - cell "0.0%" [ref=f28e364]
+                        - cell "$25,280" [ref=f28e365]
+                        - cell "REDUCED" [ref=f28e366]
+                        - cell "India" [ref=f28e367]
+                      - row [ref=f28e368] [cursor=pointer]:
+                        - cell "HDFCBANK.NS ◔ HELD MULTI-SIG 2" [ref=f28e369]:
+                          - text: HDFCBANK.NS
+                          - generic [ref=f28e370]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f28e371]
+                        - cell "BASELINEDIVERGENCE · Weekly" [ref=f28e372]
+                        - cell "Long" [ref=f28e373]
+                        - cell "Sep 20, 2026" [ref=f28e374]
+                        - cell "−11.6%" [ref=f28e375]
+                        - cell "29.8" [ref=f28e376]
+                        - cell "43" [ref=f28e377]
+                        - cell "2.6×" [ref=f28e378]
+                        - cell "4.2%" [ref=f28e379]
+                        - cell "$25,280" [ref=f28e380]
+                        - cell "REDUCED" [ref=f28e381]
+                        - cell "India" [ref=f28e382]
+                      - row [ref=f28e383] [cursor=pointer]:
+                        - cell "HDFCBANK.NS ◔ HELD MULTI-SIG 3" [ref=f28e384]:
+                          - text: HDFCBANK.NS
+                          - generic [ref=f28e385]: ◔ HELD
+                          - button "MULTI-SIG 3" [ref=f28e386]
+                        - cell "FRACTAL TRACK · Weekly" [ref=f28e387]
+                        - cell "Long" [ref=f28e388]
+                        - cell "Sep 24, 2026" [ref=f28e389]
+                        - cell "+0.0%" [ref=f28e390]
+                        - cell "24.7" [ref=f28e391]
+                        - cell "51" [ref=f28e392]
+                        - cell "13.1×" [ref=f28e393]
+                        - cell "0.0%" [ref=f28e394]
+                        - cell "$0" [ref=f28e395]
+                        - cell "n/a" [ref=f28e396]
+                        - cell "—" [ref=f28e397]
+                      - row [ref=f28e398] [cursor=pointer]:
+                        - cell "AMZN" [ref=f28e399]
+                        - cell "TRENDPULSE · Daily" [ref=f28e400]
+                        - cell "Long" [ref=f28e401]
+                        - cell "Sep 21, 2026" [ref=f28e402]
+                        - cell "−12.2%" [ref=f28e403]
+                        - cell "75.3" [ref=f28e404]
+                        - cell "5" [ref=f28e405]
+                        - cell "6.5×" [ref=f28e406]
+                        - cell "10.7%" [ref=f28e407]
+                        - cell "$58,372" [ref=f28e408]
+                        - cell "TACTICAL" [ref=f28e409]
+                        - cell "US Tech" [ref=f28e410]
+                      - row [ref=f28e411] [cursor=pointer]:
+                        - cell "AMD ◔ HELD" [ref=f28e412]:
+                          - text: AMD
+                          - generic [ref=f28e413]: ◔ HELD
+                        - cell "DELTADRIFT · Weekly" [ref=f28e414]
+                        - cell "Short" [ref=f28e415]
+                        - cell "May 24, 2026" [ref=f28e416]
+                        - cell "−34.6%" [ref=f28e417]
+                        - cell "73.2" [ref=f28e418]
+                        - cell "6" [ref=f28e419]
+                        - cell "—" [ref=f28e420]
+                        - cell "—" [ref=f28e421]
+                        - cell "$0" [ref=f28e422]
+                        - cell "n/a" [ref=f28e423]
+                        - cell "—" [ref=f28e424]
+                      - row [ref=f28e425] [cursor=pointer]:
+                        - cell "AMD ◔ HELD" [ref=f28e426]:
+                          - text: AMD
+                          - generic [ref=f28e427]: ◔ HELD
+                        - cell "TRENDPULSE · Daily" [ref=f28e428]
+                        - cell "Long" [ref=f28e429]
+                        - cell "Sep 09, 2026" [ref=f28e430]
+                        - cell "+19.7%" [ref=f28e431]
+                        - cell "12.2" [ref=f28e432]
+                        - cell "80" [ref=f28e433]
+                        - cell "-0.4× reward exhausted" [ref=f28e434]:
+                          - text: "-0.4×"
+                          - generic [ref=f28e435]: reward exhausted
+                        - cell "27.8%" [ref=f28e436]
+                        - cell "$0" [ref=f28e437]
+                        - cell "n/a" [ref=f28e438]
+                        - cell "—" [ref=f28e439]
+                      - row [ref=f28e440] [cursor=pointer]:
+                        - cell "TCEHY" [ref=f28e441]
+                        - cell "TRENDPULSE · Daily" [ref=f28e442]
+                        - cell "Long" [ref=f28e443]
+                        - cell "Sep 22, 2026" [ref=f28e444]
+                        - cell "−5.8%" [ref=f28e445]
+                        - cell "70.7" [ref=f28e446]
+                        - cell "7" [ref=f28e447]
+                        - cell "3.0×" [ref=f28e448]
+                        - cell "20.0%" [ref=f28e449]
+                        - cell "$41,637" [ref=f28e450]
+                        - cell "TACTICAL" [ref=f28e451]
+                        - cell "Global risk-on" [ref=f28e452]
+                      - row [ref=f28e453] [cursor=pointer]:
+                        - cell "NVDA" [ref=f28e454]
+                        - cell "BASELINEDIVERGENCE · Weekly" [ref=f28e455]
+                        - cell "Long" [ref=f28e456]
+                        - cell "Sep 20, 2026" [ref=f28e457]
+                        - cell "+4.3%" [ref=f28e458]
+                        - cell "70.3" [ref=f28e459]
+                        - cell "8" [ref=f28e460]
+                        - cell "3.3×" [ref=f28e461]
+                        - cell "3.6%" [ref=f28e462]
+                        - cell "$63,047" [ref=f28e463]
+                        - cell "MAX" [ref=f28e464]
+                        - cell "Semiconductors" [ref=f28e465]
+                      - row [ref=f28e466] [cursor=pointer]:
+                        - cell "NVO" [ref=f28e467]
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f28e468]
+                        - cell "Long" [ref=f28e469]
+                        - cell "Sep 18, 2026" [ref=f28e470]
+                        - cell "−11.7%" [ref=f28e471]
+                        - cell "69.6" [ref=f28e472]
+                        - cell "9" [ref=f28e473]
+                        - cell "5.5×" [ref=f28e474]
+                        - cell "37.5%" [ref=f28e475]
+                        - cell "$0" [ref=f28e476]
+                        - cell "n/a" [ref=f28e477]
+                        - cell "—" [ref=f28e478]
+                      - row [ref=f28e479] [cursor=pointer]:
+                        - cell "BDGI.TO ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f28e480]:
+                          - text: BDGI.TO
+                          - generic [ref=f28e481]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e482]
+                          - generic [ref=f28e483]: ⚑ CROSS-FN EXIT
+                        - cell "TRENDPULSE · Monthly" [ref=f28e484]
+                        - cell "Long" [ref=f28e485]
+                        - cell "Oct 31, 2025" [ref=f28e486]
+                        - cell "−1.3%" [ref=f28e487]
+                        - cell "64.6" [ref=f28e488]
+                        - cell "10" [ref=f28e489]
+                        - cell "0.3×" [ref=f28e490]
+                        - cell "—" [ref=f28e491]
+                        - cell "$55,839" [ref=f28e492]
+                        - cell "TACTICAL" [ref=f28e493]
+                        - cell "Canada defensive" [ref=f28e494]
+                      - row [ref=f28e495] [cursor=pointer]:
+                        - cell "BDGI.TO ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f28e496]:
+                          - text: BDGI.TO
+                          - generic [ref=f28e497]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e498]
+                          - generic [ref=f28e499]: ⚑ CROSS-FN EXIT
+                        - cell "FRACTAL TRACK · Weekly" [ref=f28e500]
+                        - cell "Long" [ref=f28e501]
+                        - cell "Sep 20, 2026" [ref=f28e502]
+                        - cell "+44.0%" [ref=f28e503]
+                        - cell "26.5" [ref=f28e504]
+                        - cell "47" [ref=f28e505]
+                        - cell "1.2×" [ref=f28e506]
+                        - cell "1.4%" [ref=f28e507]
+                        - cell "$55,839" [ref=f28e508]
+                        - cell "TACTICAL" [ref=f28e509]
+                        - cell "Canada defensive" [ref=f28e510]
+                      - row [ref=f28e511] [cursor=pointer]:
+                        - cell "PLTR" [ref=f28e512]
+                        - cell "TRENDPULSE · Daily" [ref=f28e513]
+                        - cell "Long" [ref=f28e514]
+                        - cell "Sep 24, 2026" [ref=f28e515]
+                        - cell "+0.0%" [ref=f28e516]
+                        - cell "63.0" [ref=f28e517]
+                        - cell "11" [ref=f28e518]
+                        - cell "0.5×" [ref=f28e519]
+                        - cell "0.0%" [ref=f28e520]
+                        - cell "$80,823" [ref=f28e521]
+                        - cell "MAX" [ref=f28e522]
+                        - cell "US Tech" [ref=f28e523]
+                      - row [ref=f28e524] [cursor=pointer]:
+                        - cell "VEEV" [ref=f28e525]
+                        - cell "TRENDPULSE · Weekly" [ref=f28e526]
+                        - cell "Long" [ref=f28e527]
+                        - cell "Jun 08, 2025" [ref=f28e528]
+                        - cell "−3.7%" [ref=f28e529]
+                        - cell "59.7" [ref=f28e530]
+                        - cell "12" [ref=f28e531]
+                        - cell "1.1×" [ref=f28e532]
+                        - cell "—" [ref=f28e533]
+                        - cell "$0" [ref=f28e534]
+                        - cell "n/a" [ref=f28e535]
+                        - cell "—" [ref=f28e536]
+                      - row [ref=f28e537] [cursor=pointer]:
+                        - cell "NAUKRI.NS ⚑ CROSS-FN EXIT" [ref=f28e538]:
+                          - text: NAUKRI.NS
+                          - generic [ref=f28e539]: ⚑ CROSS-FN EXIT
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f28e540]
+                        - cell "Long" [ref=f28e541]
+                        - cell "Sep 21, 2026" [ref=f28e542]
+                        - cell "−5.6%" [ref=f28e543]
+                        - cell "58.3" [ref=f28e544]
+                        - cell "13" [ref=f28e545]
+                        - cell "1.9×" [ref=f28e546]
+                        - cell "15.8%" [ref=f28e547]
+                        - cell "$54,773" [ref=f28e548]
+                        - cell "TACTICAL" [ref=f28e549]
+                        - cell "India" [ref=f28e550]
+                      - row [ref=f28e551] [cursor=pointer]:
+                        - cell "DOL.TO" [ref=f28e552]
+                        - cell "DELTADRIFT · Daily" [ref=f28e553]
+                        - cell "Long" [ref=f28e554]
+                        - cell "Aug 31, 2026" [ref=f28e555]
+                        - cell "+3.2%" [ref=f28e556]
+                        - cell "52.4" [ref=f28e557]
+                        - cell "14" [ref=f28e558]
+                        - cell "0.2×" [ref=f28e559]
+                        - cell "200.0%" [ref=f28e560]
+                        - cell "$0" [ref=f28e561]
+                        - cell "n/a" [ref=f28e562]
+                        - cell "—" [ref=f28e563]
+                      - row [ref=f28e564] [cursor=pointer]:
+                        - cell "GNE.NZ" [ref=f28e565]
+                        - cell "DELTADRIFT · Daily" [ref=f28e566]
+                        - cell "Long" [ref=f28e567]
+                        - cell "Sep 24, 2026" [ref=f28e568]
+                        - cell "+0.0%" [ref=f28e569]
+                        - cell "51.9" [ref=f28e570]
+                        - cell "15" [ref=f28e571]
+                        - cell "2.0×" [ref=f28e572]
+                        - cell "0.0%" [ref=f28e573]
+                        - cell "$0" [ref=f28e574]
+                        - cell "BLOCKED" [ref=f28e575]
+                        - cell "Other" [ref=f28e576]
+                      - row [ref=f28e577] [cursor=pointer]:
+                        - cell "URNM ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f28e578]:
+                          - text: URNM
+                          - generic [ref=f28e579]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e580]
+                          - generic [ref=f28e581]: ⚑ CROSS-FN EXIT
+                        - cell "DELTADRIFT · Daily" [ref=f28e582]
+                        - cell "Long" [ref=f28e583]
+                        - cell "Sep 16, 2026" [ref=f28e584]
+                        - cell "+5.1%" [ref=f28e585]
+                        - cell "49.5" [ref=f28e586]
+                        - cell "16" [ref=f28e587]
+                        - cell "2.1×" [ref=f28e588]
+                        - cell "66.7%" [ref=f28e589]
+                        - cell "$0" [ref=f28e590]
+                        - cell "n/a" [ref=f28e591]
+                        - cell "—" [ref=f28e592]
+                      - row [ref=f28e593] [cursor=pointer]:
+                        - cell "URNM ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f28e594]:
+                          - text: URNM
+                          - generic [ref=f28e595]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e596]
+                          - generic [ref=f28e597]: ⚑ CROSS-FN EXIT
+                        - cell "TRENDPULSE · Daily" [ref=f28e598]
+                        - cell "Long" [ref=f28e599]
+                        - cell "Sep 22, 2026" [ref=f28e600]
+                        - cell "−16.3%" [ref=f28e601]
+                        - cell "26.3" [ref=f28e602]
+                        - cell "49" [ref=f28e603]
+                        - cell "0.3×" [ref=f28e604]
+                        - cell "4.8%" [ref=f28e605]
+                        - cell "$57,651" [ref=f28e606]
+                        - cell "N/A" [ref=f28e607]
+                        - cell "Global risk-on" [ref=f28e608]
+                      - row [ref=f28e609] [cursor=pointer]:
+                        - cell "ZM ◔ HELD MULTI-SIG 1" [ref=f28e610]:
+                          - text: ZM
+                          - generic [ref=f28e611]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e612]
+                        - cell "FRACTAL TRACK · Daily" [ref=f28e613]
+                        - cell "Long" [ref=f28e614]
+                        - cell "Sep 23, 2026" [ref=f28e615]
+                        - cell "−8.2%" [ref=f28e616]
+                        - cell "48.1" [ref=f28e617]
+                        - cell "17" [ref=f28e618]
+                        - cell "7.3×" [ref=f28e619]
+                        - cell "—" [ref=f28e620]
+                        - cell "$80,823" [ref=f28e621]
+                        - cell "MAX" [ref=f28e622]
+                        - cell "US Tech" [ref=f28e623]
+                      - row [ref=f28e624] [cursor=pointer]:
+                        - cell "ZM ◔ HELD MULTI-SIG 1" [ref=f28e625]:
+                          - text: ZM
+                          - generic [ref=f28e626]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e627]
+                        - cell "DELTADRIFT · Daily" [ref=f28e628]
+                        - cell "Long" [ref=f28e629]
+                        - cell "Sep 21, 2026" [ref=f28e630]
+                        - cell "−0.6%" [ref=f28e631]
+                        - cell "13.6" [ref=f28e632]
+                        - cell "77" [ref=f28e633]
+                        - cell "3.5×" [ref=f28e634]
+                        - cell "25.0%" [ref=f28e635]
+                        - cell "$80,823" [ref=f28e636]
+                        - cell "MAX" [ref=f28e637]
+                        - cell "US Tech" [ref=f28e638]
+                      - row [ref=f28e639] [cursor=pointer]:
+                        - cell "MAR ◔ HELD MULTI-SIG 2 ⚑ CROSS-FN EXIT" [ref=f28e640]:
+                          - text: MAR
+                          - generic [ref=f28e641]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f28e642]
+                          - generic [ref=f28e643]: ⚑ CROSS-FN EXIT
+                        - cell "TRENDPULSE · Daily" [ref=f28e644]
+                        - cell "Long" [ref=f28e645]
+                        - cell "Sep 23, 2026" [ref=f28e646]
+                        - cell "−0.0%" [ref=f28e647]
+                        - cell "47.8" [ref=f28e648]
+                        - cell "18" [ref=f28e649]
+                        - cell "3.1×" [ref=f28e650]
+                        - cell "—" [ref=f28e651]
+                        - cell "$0" [ref=f28e652]
+                        - cell "BLOCKED" [ref=f28e653]
+                        - cell "Global risk-on" [ref=f28e654]
+                      - row [ref=f28e655] [cursor=pointer]:
+                        - cell "MAR ◔ HELD MULTI-SIG 2 ⚑ CROSS-FN EXIT" [ref=f28e656]:
+                          - text: MAR
+                          - generic [ref=f28e657]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f28e658]
+                          - generic [ref=f28e659]: ⚑ CROSS-FN EXIT
+                        - cell "FRACTAL TRACK · Weekly" [ref=f28e660]
+                        - cell "Long" [ref=f28e661]
+                        - cell "Sep 24, 2026" [ref=f28e662]
+                        - cell "+0.0%" [ref=f28e663]
+                        - cell "38.1" [ref=f28e664]
+                        - cell "29" [ref=f28e665]
+                        - cell "14.9×" [ref=f28e666]
+                        - cell "0.0%" [ref=f28e667]
+                        - cell "$0" [ref=f28e668]
+                        - cell "n/a" [ref=f28e669]
+                        - cell "—" [ref=f28e670]
+                      - row [ref=f28e671] [cursor=pointer]:
+                        - cell "MAR ◔ HELD MULTI-SIG 2 ⚑ CROSS-FN EXIT" [ref=f28e672]:
+                          - text: MAR
+                          - generic [ref=f28e673]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f28e674]
+                          - generic [ref=f28e675]: ⚑ CROSS-FN EXIT
+                        - cell "DELTADRIFT · Daily" [ref=f28e676]
+                        - cell "Long" [ref=f28e677]
+                        - cell "Sep 03, 2026" [ref=f28e678]
+                        - cell "+3.6%" [ref=f28e679]
+                        - cell "16.3" [ref=f28e680]
+                        - cell "68" [ref=f28e681]
+                        - cell "-0.1× reward exhausted" [ref=f28e682]:
+                          - text: "-0.1×"
+                          - generic [ref=f28e683]: reward exhausted
+                        - cell "140.0%" [ref=f28e684]
+                        - cell "$0" [ref=f28e685]
+                        - cell "n/a" [ref=f28e686]
+                        - cell "—" [ref=f28e687]
+                      - row [ref=f28e688] [cursor=pointer]:
+                        - cell "ATD.TO" [ref=f28e689]
+                        - cell "DELTADRIFT · Daily" [ref=f28e690]
+                        - cell "Long" [ref=f28e691]
+                        - cell "Sep 21, 2026" [ref=f28e692]
+                        - cell "−1.4%" [ref=f28e693]
+                        - cell "45.3" [ref=f28e694]
+                        - cell "19" [ref=f28e695]
+                        - cell "0.2×" [ref=f28e696]
+                        - cell "18.8%" [ref=f28e697]
+                        - cell "$77,315" [ref=f28e698]
+                        - cell "MAX" [ref=f28e699]
+                        - cell "Canada defensive" [ref=f28e700]
+                      - row [ref=f28e701] [cursor=pointer]:
+                        - cell "GDX" [ref=f28e702]
+                        - cell "FRACTAL TRACK · Quarterly" [ref=f28e703]
+                        - cell "Short" [ref=f28e704]
+                        - cell "Jun 30, 2026" [ref=f28e705]
+                        - cell "−11.4%" [ref=f28e706]
+                        - cell "43.5" [ref=f28e707]
+                        - cell "20" [ref=f28e708]
+                        - cell "0.6×" [ref=f28e709]
+                        - cell "—" [ref=f28e710]
+                        - cell "$103,026" [ref=f28e711]
+                        - cell "N/A" [ref=f28e712]
+                        - cell "Commodities" [ref=f28e713]
+                      - row [ref=f28e714] [cursor=pointer]:
+                        - cell "HDB" [ref=f28e715]
+                        - cell "FRACTAL TRACK · Quarterly" [ref=f28e716]
+                        - cell "Short" [ref=f28e717]
+                        - cell "Mar 31, 2026" [ref=f28e718]
+                        - cell "+8.2%" [ref=f28e719]
+                        - cell "43.4" [ref=f28e720]
+                        - cell "21" [ref=f28e721]
+                        - cell "0.3×" [ref=f28e722]
+                        - cell "—" [ref=f28e723]
+                        - cell "$0" [ref=f28e724]
+                        - cell "n/a" [ref=f28e725]
+                        - cell "—" [ref=f28e726]
+                      - row [ref=f28e727] [cursor=pointer]:
+                        - cell "BEL.NS" [ref=f28e728]
+                        - cell "BASELINEDIVERGENCE · Weekly" [ref=f28e729]
+                        - cell "Long" [ref=f28e730]
+                        - cell "Sep 24, 2026" [ref=f28e731]
+                        - cell "−7.0%" [ref=f28e732]
+                        - cell "42.2" [ref=f28e733]
+                        - cell "22" [ref=f28e734]
+                        - cell "17.4×" [ref=f28e735]
+                        - cell "0.0%" [ref=f28e736]
+                        - cell "$0" [ref=f28e737]
+                        - cell "BLOCKED" [ref=f28e738]
+                        - cell "India" [ref=f28e739]
+                      - row [ref=f28e740] [cursor=pointer]:
+                        - cell "^TNX" [ref=f28e741]
+                        - cell "TRENDPULSE · Weekly" [ref=f28e742]
+                        - cell "Long" [ref=f28e743]
+                        - cell "Sep 24, 2026" [ref=f28e744]
+                        - cell "+3.8%" [ref=f28e745]
+                        - cell "42.0" [ref=f28e746]
+                        - cell "23" [ref=f28e747]
+                        - cell "1.6×" [ref=f28e748]
+                        - cell "0.0%" [ref=f28e749]
+                        - cell "$165,899" [ref=f28e750]
+                        - cell "N/A" [ref=f28e751]
+                        - cell "Bonds" [ref=f28e752]
+                      - row [ref=f28e753] [cursor=pointer]:
+                        - cell "^TNX" [ref=f28e754]
+                        - cell "TRENDPULSE · Weekly" [ref=f28e755]
+                        - cell "Long" [ref=f28e756]
+                        - cell "Sep 20, 2026" [ref=f28e757]
+                        - cell "+3.8%" [ref=f28e758]
+                        - cell "42.0" [ref=f28e759]
+                        - cell "24" [ref=f28e760]
+                        - cell "1.2×" [ref=f28e761]
+                        - cell "2.7%" [ref=f28e762]
+                        - cell "$165,899" [ref=f28e763]
+                        - cell "N/A" [ref=f28e764]
+                        - cell "Bonds" [ref=f28e765]
+                      - row [ref=f28e766] [cursor=pointer]:
+                        - cell "FPH.NZ ◔ HELD MULTI-SIG 1" [ref=f28e767]:
+                          - text: FPH.NZ
+                          - generic [ref=f28e768]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e769]
+                        - cell "TRENDPULSE · Monthly" [ref=f28e770]
+                        - cell "Long" [ref=f28e771]
+                        - cell "Sep 24, 2026" [ref=f28e772]
+                        - cell "+0.0%" [ref=f28e773]
+                        - cell "39.9" [ref=f28e774]
+                        - cell "25" [ref=f28e775]
+                        - cell "21.6×" [ref=f28e776]
+                        - cell "0.0%" [ref=f28e777]
+                        - cell "$0" [ref=f28e778]
+                        - cell "n/a" [ref=f28e779]
+                        - cell "—" [ref=f28e780]
+                      - row [ref=f28e781] [cursor=pointer]:
+                        - cell "FPH.NZ ◔ HELD MULTI-SIG 1" [ref=f28e782]:
+                          - text: FPH.NZ
+                          - generic [ref=f28e783]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e784]
+                        - cell "TRENDPULSE · Weekly" [ref=f28e785]
+                        - cell "Long" [ref=f28e786]
+                        - cell "Sep 24, 2026" [ref=f28e787]
+                        - cell "+3.6%" [ref=f28e788]
+                        - cell "20.0" [ref=f28e789]
+                        - cell "60" [ref=f28e790]
+                        - cell "5.9×" [ref=f28e791]
+                        - cell "0.0%" [ref=f28e792]
+                        - cell "$210,490" [ref=f28e793]
+                        - cell "MAX" [ref=f28e794]
+                        - cell "Other" [ref=f28e795]
+                      - row [ref=f28e796] [cursor=pointer]:
+                        - cell "CSCO ◔ HELD MULTI-SIG 2" [ref=f28e797]:
+                          - text: CSCO
+                          - generic [ref=f28e798]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f28e799]
+                        - cell "FRACTAL TRACK · Monthly" [ref=f28e800]
+                        - cell "Short" [ref=f28e801]
+                        - cell "Sep 24, 2026" [ref=f28e802]
+                        - cell "−41.9%" [ref=f28e803]
+                        - cell "39.4" [ref=f28e804]
+                        - cell "26" [ref=f28e805]
+                        - cell "0.7×" [ref=f28e806]
+                        - cell "0.0%" [ref=f28e807]
+                        - cell "$87,572" [ref=f28e808]
+                        - cell "TACTICAL" [ref=f28e809]
+                        - cell "Commodities" [ref=f28e810]
+                      - row [ref=f28e811] [cursor=pointer]:
+                        - cell "CSCO ◔ HELD MULTI-SIG 2" [ref=f28e812]:
+                          - text: CSCO
+                          - generic [ref=f28e813]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f28e814]
+                        - cell "FRACTAL TRACK · Quarterly" [ref=f28e815]
+                        - cell "Short" [ref=f28e816]
+                        - cell "Sep 24, 2026" [ref=f28e817]
+                        - cell "−41.9%" [ref=f28e818]
+                        - cell "35.4" [ref=f28e819]
+                        - cell "34" [ref=f28e820]
+                        - cell "1.8×" [ref=f28e821]
+                        - cell "0.0%" [ref=f28e822]
+                        - cell "$87,572" [ref=f28e823]
+                        - cell "TACTICAL" [ref=f28e824]
+                        - cell "Commodities" [ref=f28e825]
+                      - row [ref=f28e826] [cursor=pointer]:
+                        - cell "BPCL.NS ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f28e827]:
+                          - text: BPCL.NS
+                          - generic [ref=f28e828]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e829]
+                          - generic [ref=f28e830]: ⚑ CROSS-FN EXIT
+                        - cell "TRENDPULSE · Daily" [ref=f28e831]
+                        - cell "Long" [ref=f28e832]
+                        - cell "Sep 17, 2026" [ref=f28e833]
+                        - cell "+2.9%" [ref=f28e834]
+                        - cell "39.3" [ref=f28e835]
+                        - cell "27" [ref=f28e836]
+                        - cell "2.7×" [ref=f28e837]
+                        - cell "10.6%" [ref=f28e838]
+                        - cell "$0" [ref=f28e839]
+                        - cell "n/a" [ref=f28e840]
+                        - cell "—" [ref=f28e841]
+                      - row [ref=f28e842] [cursor=pointer]:
+                        - cell "BPCL.NS ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f28e843]:
+                          - text: BPCL.NS
+                          - generic [ref=f28e844]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e845]
+                          - generic [ref=f28e846]: ⚑ CROSS-FN EXIT
+                        - cell "FRACTAL TRACK · Weekly" [ref=f28e847]
+                        - cell "Long" [ref=f28e848]
+                        - cell "Sep 24, 2026" [ref=f28e849]
+                        - cell "−1.6%" [ref=f28e850]
+                        - cell "32.5" [ref=f28e851]
+                        - cell "38" [ref=f28e852]
+                        - cell "22.5×" [ref=f28e853]
+                        - cell "0.0%" [ref=f28e854]
+                        - cell "$54,773" [ref=f28e855]
+                        - cell "TACTICAL" [ref=f28e856]
+                        - cell "India" [ref=f28e857]
+                      - row [ref=f28e858] [cursor=pointer]:
+                        - cell "C6L.SI ◔ HELD" [ref=f28e859]:
+                          - text: C6L.SI
+                          - generic [ref=f28e860]: ◔ HELD
+                        - cell "FRACTAL TRACK · Monthly" [ref=f28e861]
+                        - cell "Short" [ref=f28e862]
+                        - cell "Sep 24, 2026" [ref=f28e863]
+                        - cell "−2.5%" [ref=f28e864]
+                        - cell "38.9" [ref=f28e865]
+                        - cell "28" [ref=f28e866]
+                        - cell "2.6×" [ref=f28e867]
+                        - cell "0.0%" [ref=f28e868]
+                        - cell "$0" [ref=f28e869]
+                        - cell "BLOCKED" [ref=f28e870]
+                        - cell "Financials" [ref=f28e871]
+                      - row [ref=f28e872] [cursor=pointer]:
+                        - cell "C6L.SI ◔ HELD" [ref=f28e873]:
+                          - text: C6L.SI
+                          - generic [ref=f28e874]: ◔ HELD
+                        - cell "DELTADRIFT · Weekly" [ref=f28e875]
+                        - cell "Long" [ref=f28e876]
+                        - cell "Sep 20, 2026" [ref=f28e877]
+                        - cell "+2.0%" [ref=f28e878]
+                        - cell "4.1" [ref=f28e879]
+                        - cell "89" [ref=f28e880]
+                        - cell "0.5×" [ref=f28e881]
+                        - cell "2.2%" [ref=f28e882]
+                        - cell "$0" [ref=f28e883]
+                        - cell "BLOCKED" [ref=f28e884]
+                        - cell "Financials" [ref=f28e885]
+                      - row [ref=f28e886] [cursor=pointer]:
+                        - cell "META ◔ HELD MULTI-SIG 3" [ref=f28e887]:
+                          - text: META
+                          - generic [ref=f28e888]: ◔ HELD
+                          - button "MULTI-SIG 3" [ref=f28e889]
+                        - cell "TRENDPULSE · Weekly" [ref=f28e890]
+                        - cell "Long" [ref=f28e891]
+                        - cell "Sep 24, 2026" [ref=f28e892]
+                        - cell "+0.0%" [ref=f28e893]
+                        - cell "37.8" [ref=f28e894]
+                        - cell "30" [ref=f28e895]
+                        - cell "1.6×" [ref=f28e896]
+                        - cell "0.0%" [ref=f28e897]
+                        - cell "$0" [ref=f28e898]
+                        - cell "n/a" [ref=f28e899]
+                        - cell "—" [ref=f28e900]
+                      - row [ref=f28e901] [cursor=pointer]:
+                        - cell "META ◔ HELD MULTI-SIG 1" [ref=f28e902]:
+                          - text: META
+                          - generic [ref=f28e903]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e904]
+                        - cell "TRENDPULSE · Daily" [ref=f28e905]
+                        - cell "Long" [ref=f28e906]
+                        - cell "Sep 22, 2026" [ref=f28e907]
+                        - cell "+5.6%" [ref=f28e908]
+                        - cell "21.0" [ref=f28e909]
+                        - cell "57" [ref=f28e910]
+                        - cell "-0.1× reward exhausted" [ref=f28e911]:
+                          - text: "-0.1×"
+                          - generic [ref=f28e912]: reward exhausted
+                        - cell "4.2%" [ref=f28e913]
+                        - cell "$58,372" [ref=f28e914]
+                        - cell "TACTICAL" [ref=f28e915]
+                        - cell "US Tech" [ref=f28e916]
+                      - row [ref=f28e917] [cursor=pointer]:
+                        - cell "META ◔ HELD MULTI-SIG 1" [ref=f28e918]:
+                          - text: META
+                          - generic [ref=f28e919]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e920]
+                        - cell "TRENDPULSE · Daily" [ref=f28e921]
+                        - cell "Long" [ref=f28e922]
+                        - cell "Sep 15, 2026" [ref=f28e923]
+                        - cell "+5.6%" [ref=f28e924]
+                        - cell "21.0" [ref=f28e925]
+                        - cell "58" [ref=f28e926]
+                        - cell "-0.5× reward exhausted" [ref=f28e927]:
+                          - text: "-0.5×"
+                          - generic [ref=f28e928]: reward exhausted
+                        - cell "18.8%" [ref=f28e929]
+                        - cell "$58,372" [ref=f28e930]
+                        - cell "TACTICAL" [ref=f28e931]
+                        - cell "US Tech" [ref=f28e932]
+                      - row [ref=f28e933] [cursor=pointer]:
+                        - cell "META ◔ HELD MULTI-SIG 1" [ref=f28e934]:
+                          - text: META
+                          - generic [ref=f28e935]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e936]
+                        - cell "TRENDPULSE · Daily" [ref=f28e937]
+                        - cell "Long" [ref=f28e938]
+                        - cell "Jul 10, 2026" [ref=f28e939]
+                        - cell "+5.6%" [ref=f28e940]
+                        - cell "21.0" [ref=f28e941]
+                        - cell "59" [ref=f28e942]
+                        - cell "-0.6× reward exhausted" [ref=f28e943]:
+                          - text: "-0.6×"
+                          - generic [ref=f28e944]: reward exhausted
+                        - cell "—" [ref=f28e945]
+                        - cell "$58,372" [ref=f28e946]
+                        - cell "TACTICAL" [ref=f28e947]
+                        - cell "US Tech" [ref=f28e948]
+                      - row [ref=f28e949] [cursor=pointer]:
+                        - cell "CNU.NZ ◔ HELD ⚑ CROSS-FN EXIT" [ref=f28e950]:
+                          - text: CNU.NZ
+                          - generic [ref=f28e951]: ◔ HELD
+                          - generic [ref=f28e952]: ⚑ CROSS-FN EXIT
+                        - cell "DELTADRIFT · Daily" [ref=f28e953]
+                        - cell "Long" [ref=f28e954]
+                        - cell "Aug 27, 2026" [ref=f28e955]
+                        - cell "−7.3%" [ref=f28e956]
+                        - cell "37.7" [ref=f28e957]
+                        - cell "31" [ref=f28e958]
+                        - cell "0.6×" [ref=f28e959]
+                        - cell "233.3%" [ref=f28e960]
+                        - cell "$0" [ref=f28e961]
+                        - cell "n/a" [ref=f28e962]
+                        - cell "—" [ref=f28e963]
+                      - row [ref=f28e964] [cursor=pointer]:
+                        - cell "CNU.NZ ◔ HELD" [ref=f28e965]:
+                          - text: CNU.NZ
+                          - generic [ref=f28e966]: ◔ HELD
+                        - cell "FRACTAL TRACK · Monthly" [ref=f28e967]
+                        - cell "Short" [ref=f28e968]
+                        - cell "Sep 24, 2026" [ref=f28e969]
+                        - cell "+7.8%" [ref=f28e970]
+                        - cell "15.4" [ref=f28e971]
+                        - cell "71" [ref=f28e972]
+                        - cell "0.4×" [ref=f28e973]
+                        - cell "0.0%" [ref=f28e974]
+                        - cell "$0" [ref=f28e975]
+                        - cell "BLOCKED" [ref=f28e976]
+                        - cell "Other" [ref=f28e977]
+                      - row [ref=f28e978] [cursor=pointer]:
+                        - cell "CNU.NZ ◔ HELD" [ref=f28e979]:
+                          - text: CNU.NZ
+                          - generic [ref=f28e980]: ◔ HELD
+                        - cell "FRACTAL TRACK · Monthly" [ref=f28e981]
+                        - cell "Short" [ref=f28e982]
+                        - cell "Aug 31, 2026" [ref=f28e983]
+                        - cell "+7.8%" [ref=f28e984]
+                        - cell "15.4" [ref=f28e985]
+                        - cell "72" [ref=f28e986]
+                        - cell "-0.0× reward exhausted" [ref=f28e987]:
+                          - text: "-0.0×"
+                          - generic [ref=f28e988]: reward exhausted
+                        - cell "30.8%" [ref=f28e989]
+                        - cell "$0" [ref=f28e990]
+                        - cell "BLOCKED" [ref=f28e991]
+                        - cell "Other" [ref=f28e992]
+                      - row [ref=f28e993] [cursor=pointer]:
+                        - cell "WFG.TO ◔ HELD MULTI-SIG 1" [ref=f28e994]:
+                          - text: WFG.TO
+                          - generic [ref=f28e995]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e996]
+                        - cell "TRENDPULSE · Weekly" [ref=f28e997]
+                        - cell "Long" [ref=f28e998]
+                        - cell "Sep 20, 2026" [ref=f28e999]
+                        - cell "+5.0%" [ref=f28e1000]
+                        - cell "36.3" [ref=f28e1001]
+                        - cell "32" [ref=f28e1002]
+                        - cell "1.7×" [ref=f28e1003]
+                        - cell "2.8%" [ref=f28e1004]
+                        - cell "$0" [ref=f28e1005]
+                        - cell "BLOCKED" [ref=f28e1006]
+                        - cell "Canada defensive" [ref=f28e1007]
+                      - row [ref=f28e1008] [cursor=pointer]:
+                        - cell "WFG.TO ◔ HELD MULTI-SIG 1" [ref=f28e1009]:
+                          - text: WFG.TO
+                          - generic [ref=f28e1010]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e1011]
+                        - cell "TRENDPULSE · Monthly" [ref=f28e1012]
+                        - cell "Long" [ref=f28e1013]
+                        - cell "Sep 24, 2026" [ref=f28e1014]
+                        - cell "+0.0%" [ref=f28e1015]
+                        - cell "30.4" [ref=f28e1016]
+                        - cell "39" [ref=f28e1017]
+                        - cell "4.6×" [ref=f28e1018]
+                        - cell "0.0%" [ref=f28e1019]
+                        - cell "$0" [ref=f28e1020]
+                        - cell "n/a" [ref=f28e1021]
+                        - cell "—" [ref=f28e1022]
+                      - row [ref=f28e1023] [cursor=pointer]:
+                        - cell "CVS ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f28e1024]:
+                          - text: CVS
+                          - generic [ref=f28e1025]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e1026]
+                          - generic [ref=f28e1027]: ⚑ CROSS-FN EXIT
+                        - cell "DELTADRIFT · Daily" [ref=f28e1028]
+                        - cell "Long" [ref=f28e1029]
+                        - cell "Sep 23, 2026" [ref=f28e1030]
+                        - cell "−0.9%" [ref=f28e1031]
+                        - cell "35.5" [ref=f28e1032]
+                        - cell "33" [ref=f28e1033]
+                        - cell "0.5×" [ref=f28e1034]
+                        - cell "—" [ref=f28e1035]
+                        - cell "$40,649" [ref=f28e1036]
+                        - cell "REDUCED" [ref=f28e1037]
+                        - cell "Financials" [ref=f28e1038]
+                      - row [ref=f28e1039] [cursor=pointer]:
+                        - cell "CVS ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f28e1040]:
+                          - text: CVS
+                          - generic [ref=f28e1041]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e1042]
+                          - generic [ref=f28e1043]: ⚑ CROSS-FN EXIT
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f28e1044]
+                        - cell "Long" [ref=f28e1045]
+                        - cell "Sep 01, 2026" [ref=f28e1046]
+                        - cell "−10.3%" [ref=f28e1047]
+                        - cell "-18.9" [ref=f28e1048]
+                        - cell "104" [ref=f28e1049]
+                        - cell "1.8×" [ref=f28e1050]
+                        - cell "76.7%" [ref=f28e1051]
+                        - cell "$0" [ref=f28e1052]
+                        - cell "n/a" [ref=f28e1053]
+                        - cell "—" [ref=f28e1054]
+                      - row [ref=f28e1055] [cursor=pointer]:
+                        - cell "CEN.NZ ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f28e1056]:
+                          - text: CEN.NZ
+                          - generic [ref=f28e1057]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e1058]
+                          - generic [ref=f28e1059]: ⚑ CROSS-FN EXIT
+                        - cell "DELTADRIFT · Weekly" [ref=f28e1060]
+                        - cell "Long" [ref=f28e1061]
+                        - cell "Sep 20, 2026" [ref=f28e1062]
+                        - cell "−0.2%" [ref=f28e1063]
+                        - cell "35.2" [ref=f28e1064]
+                        - cell "35" [ref=f28e1065]
+                        - cell "6.7×" [ref=f28e1066]
+                        - cell "6.3%" [ref=f28e1067]
+                        - cell "$0" [ref=f28e1068]
+                        - cell "BLOCKED" [ref=f28e1069]
+                        - cell "Other" [ref=f28e1070]
+                      - row [ref=f28e1071] [cursor=pointer]:
+                        - cell "CEN.NZ ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f28e1072]:
+                          - text: CEN.NZ
+                          - generic [ref=f28e1073]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e1074]
+                          - generic [ref=f28e1075]: ⚑ CROSS-FN EXIT
+                        - cell "TRENDPULSE · Monthly" [ref=f28e1076]
+                        - cell "Long" [ref=f28e1077]
+                        - cell "Mar 31, 2025" [ref=f28e1078]
+                        - cell "−5.6%" [ref=f28e1079]
+                        - cell "-0.1" [ref=f28e1080]
+                        - cell "93" [ref=f28e1081]
+                        - cell "1.6×" [ref=f28e1082]
+                        - cell "—" [ref=f28e1083]
+                        - cell "$0" [ref=f28e1084]
+                        - cell "n/a" [ref=f28e1085]
+                        - cell "—" [ref=f28e1086]
+                      - row [ref=f28e1087] [cursor=pointer]:
+                        - cell "WIPRO.NS" [ref=f28e1088]
+                        - cell "DELTADRIFT · Weekly" [ref=f28e1089]
+                        - cell "Long" [ref=f28e1090]
+                        - cell "Mar 08, 2026" [ref=f28e1091]
+                        - cell "−16.3%" [ref=f28e1092]
+                        - cell "33.7" [ref=f28e1093]
+                        - cell "36" [ref=f28e1094]
+                        - cell "2.3×" [ref=f28e1095]
+                        - cell "—" [ref=f28e1096]
+                        - cell "$0" [ref=f28e1097]
+                        - cell "n/a" [ref=f28e1098]
+                        - cell "—" [ref=f28e1099]
+                      - row [ref=f28e1100] [cursor=pointer]:
+                        - cell "BNS.TO" [ref=f28e1101]
+                        - cell "TRENDPULSE · Weekly" [ref=f28e1102]
+                        - cell "Long" [ref=f28e1103]
+                        - cell "Jun 21, 2026" [ref=f28e1104]
+                        - cell "+17.9%" [ref=f28e1105]
+                        - cell "33.2" [ref=f28e1106]
+                        - cell "37" [ref=f28e1107]
+                        - cell "0.0×" [ref=f28e1108]
+                        - cell "—" [ref=f28e1109]
+                        - cell "$0" [ref=f28e1110]
+                        - cell "BLOCKED" [ref=f28e1111]
+                        - cell "Canada defensive" [ref=f28e1112]
+                      - row [ref=f28e1113] [cursor=pointer]:
+                        - cell "MEL.NZ" [ref=f28e1114]
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f28e1115]
+                        - cell "Long" [ref=f28e1116]
+                        - cell "Sep 21, 2026" [ref=f28e1117]
+                        - cell "−3.6%" [ref=f28e1118]
+                        - cell "30.3" [ref=f28e1119]
+                        - cell "40" [ref=f28e1120]
+                        - cell "0.3×" [ref=f28e1121]
+                        - cell "8.3%" [ref=f28e1122]
+                        - cell "$0" [ref=f28e1123]
+                        - cell "BLOCKED" [ref=f28e1124]
+                        - cell "Other" [ref=f28e1125]
+                      - row [ref=f28e1126] [cursor=pointer]:
+                        - cell "NZDCAD=X" [ref=f28e1127]
+                        - cell "FRACTAL TRACK · Daily" [ref=f28e1128]
+                        - cell "Long" [ref=f28e1129]
+                        - cell "Sep 21, 2026" [ref=f28e1130]
+                        - cell "−0.0%" [ref=f28e1131]
+                        - cell "30.1" [ref=f28e1132]
+                        - cell "41" [ref=f28e1133]
+                        - cell "181.0×" [ref=f28e1134]
+                        - cell "6.7%" [ref=f28e1135]
+                        - cell "$210,490" [ref=f28e1136]
+                        - cell "N/A" [ref=f28e1137]
+                        - cell "Other" [ref=f28e1138]
+                      - row [ref=f28e1139] [cursor=pointer]:
+                        - cell "ARM" [ref=f28e1140]
+                        - cell "TRENDPULSE · Daily" [ref=f28e1141]
+                        - cell "Long" [ref=f28e1142]
+                        - cell "Sep 18, 2026" [ref=f28e1143]
+                        - cell "+11.2%" [ref=f28e1144]
+                        - cell "28.6" [ref=f28e1145]
+                        - cell "44" [ref=f28e1146]
+                        - cell "0.0×" [ref=f28e1147]
+                        - cell "14.3%" [ref=f28e1148]
+                        - cell "$0" [ref=f28e1149]
+                        - cell "n/a" [ref=f28e1150]
+                        - cell "—" [ref=f28e1151]
+                      - row [ref=f28e1152] [cursor=pointer]:
+                        - cell "ARM" [ref=f28e1153]
+                        - cell "TRENDPULSE · Daily" [ref=f28e1154]
+                        - cell "Long" [ref=f28e1155]
+                        - cell "Aug 27, 2026" [ref=f28e1156]
+                        - cell "+30.6%" [ref=f28e1157]
+                        - cell "28.6" [ref=f28e1158]
+                        - cell "45" [ref=f28e1159]
+                        - cell "-0.3× reward exhausted" [ref=f28e1160]:
+                          - text: "-0.3×"
+                          - generic [ref=f28e1161]: reward exhausted
+                        - cell "66.7%" [ref=f28e1162]
+                        - cell "$0" [ref=f28e1163]
+                        - cell "n/a" [ref=f28e1164]
+                        - cell "—" [ref=f28e1165]
+                      - row [ref=f28e1166] [cursor=pointer]:
+                        - cell "FBU.NZ ⚑ CROSS-FN EXIT" [ref=f28e1167]:
+                          - text: FBU.NZ
+                          - generic [ref=f28e1168]: ⚑ CROSS-FN EXIT
+                        - cell "FRACTAL TRACK · Weekly" [ref=f28e1169]
+                        - cell "Long" [ref=f28e1170]
+                        - cell "Aug 23, 2026" [ref=f28e1171]
+                        - cell "−10.0%" [ref=f28e1172]
+                        - cell "28.6" [ref=f28e1173]
+                        - cell "46" [ref=f28e1174]
+                        - cell "14.8×" [ref=f28e1175]
+                        - cell "—" [ref=f28e1176]
+                        - cell "$0" [ref=f28e1177]
+                        - cell "n/a" [ref=f28e1178]
+                        - cell "—" [ref=f28e1179]
+                      - row [ref=f28e1180] [cursor=pointer]:
+                        - cell "INDA" [ref=f28e1181]
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f28e1182]
+                        - cell "Long" [ref=f28e1183]
+                        - cell "Sep 21, 2026" [ref=f28e1184]
+                        - cell "−1.9%" [ref=f28e1185]
+                        - cell "26.4" [ref=f28e1186]
+                        - cell "48" [ref=f28e1187]
+                        - cell "1.1×" [ref=f28e1188]
+                        - cell "11.1%" [ref=f28e1189]
+                        - cell "$75,839" [ref=f28e1190]
+                        - cell "N/A" [ref=f28e1191]
+                        - cell "India" [ref=f28e1192]
+                      - row [ref=f28e1193] [cursor=pointer]:
+                        - cell "KXS.TO" [ref=f28e1194]
+                        - cell "TRENDPULSE · Weekly" [ref=f28e1195]
+                        - cell "Long" [ref=f28e1196]
+                        - cell "May 18, 2025" [ref=f28e1197]
+                        - cell "+11.3%" [ref=f28e1198]
+                        - cell "25.2" [ref=f28e1199]
+                        - cell "50" [ref=f28e1200]
+                        - cell "4.3×" [ref=f28e1201]
+                        - cell "—" [ref=f28e1202]
+                        - cell "$68,725" [ref=f28e1203]
+                        - cell "MAX" [ref=f28e1204]
+                        - cell "Canada defensive" [ref=f28e1205]
+                      - row [ref=f28e1206] [cursor=pointer]:
+                        - cell "XLF" [ref=f28e1207]
+                        - cell "FRACTAL TRACK · Weekly" [ref=f28e1208]
+                        - cell "Long" [ref=f28e1209]
+                        - cell "Jun 21, 2026" [ref=f28e1210]
+                        - cell "+7.4%" [ref=f28e1211]
+                        - cell "24.4" [ref=f28e1212]
+                        - cell "52" [ref=f28e1213]
+                        - cell "1.1×" [ref=f28e1214]
+                        - cell "—" [ref=f28e1215]
+                        - cell "$121,948" [ref=f28e1216]
+                        - cell "N/A" [ref=f28e1217]
+                        - cell "Financials" [ref=f28e1218]
+                      - row [ref=f28e1219] [cursor=pointer]:
+                        - cell "BRK-B ⚑ CROSS-FN EXIT" [ref=f28e1220]:
+                          - text: BRK-B
+                          - generic [ref=f28e1221]: ⚑ CROSS-FN EXIT
+                        - cell "TRENDPULSE · Weekly" [ref=f28e1222]
+                        - cell "Long" [ref=f28e1223]
+                        - cell "Jun 28, 2026" [ref=f28e1224]
+                        - cell "+1.3%" [ref=f28e1225]
+                        - cell "23.2" [ref=f28e1226]
+                        - cell "53" [ref=f28e1227]
+                        - cell "1.5×" [ref=f28e1228]
+                        - cell "—" [ref=f28e1229]
+                        - cell "$88,073" [ref=f28e1230]
+                        - cell "TACTICAL" [ref=f28e1231]
+                        - cell "Financials" [ref=f28e1232]
+                      - row [ref=f28e1233] [cursor=pointer]:
+                        - cell "^STI" [ref=f28e1234]
+                        - cell "FRACTAL TRACK · Daily" [ref=f28e1235]
+                        - cell "Long" [ref=f28e1236]
+                        - cell "Sep 22, 2026" [ref=f28e1237]
+                        - cell "−0.3%" [ref=f28e1238]
+                        - cell "22.6" [ref=f28e1239]
+                        - cell "54" [ref=f28e1240]
+                        - cell "8.8×" [ref=f28e1241]
+                        - cell "1.1%" [ref=f28e1242]
+                        - cell "$57,651" [ref=f28e1243]
+                        - cell "N/A" [ref=f28e1244]
+                        - cell "Global risk-on" [ref=f28e1245]
+                      - row [ref=f28e1246] [cursor=pointer]:
+                        - cell "IEI" [ref=f28e1247]
+                        - cell "PULSEGAUGE · Weekly" [ref=f28e1248]
+                        - cell "Long" [ref=f28e1249]
+                        - cell "Oct 09, 2025" [ref=f28e1250]
+                        - cell "−4.3%" [ref=f28e1251]
+                        - cell "21.8" [ref=f28e1252]
+                        - cell "55" [ref=f28e1253]
+                        - cell "35.9×" [ref=f28e1254]
+                        - cell "—" [ref=f28e1255]
+                        - cell "$165,899" [ref=f28e1256]
+                        - cell "N/A" [ref=f28e1257]
+                        - cell "Bonds" [ref=f28e1258]
+                      - row [ref=f28e1259] [cursor=pointer]:
+                        - cell "XLE" [ref=f28e1260]
+                        - cell "FRACTAL TRACK · Daily" [ref=f28e1261]
+                        - cell "Long" [ref=f28e1262]
+                        - cell "Sep 24, 2026" [ref=f28e1263]
+                        - cell "+9.9%" [ref=f28e1264]
+                        - cell "21.0" [ref=f28e1265]
+                        - cell "56" [ref=f28e1266]
+                        - cell "7.3×" [ref=f28e1267]
+                        - cell "0.0%" [ref=f28e1268]
+                        - cell "$92,724" [ref=f28e1269]
+                        - cell "N/A" [ref=f28e1270]
+                        - cell "Commodities" [ref=f28e1271]
+                      - row [ref=f28e1272] [cursor=pointer]:
+                        - cell "^DJI" [ref=f28e1273]
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f28e1274]
+                        - cell "Long" [ref=f28e1275]
+                        - cell "Sep 21, 2026" [ref=f28e1276]
+                        - cell "−4.4%" [ref=f28e1277]
+                        - cell "20.0" [ref=f28e1278]
+                        - cell "61" [ref=f28e1279]
+                        - cell "1.7×" [ref=f28e1280]
+                        - cell "16.7%" [ref=f28e1281]
+                        - cell "$57,651" [ref=f28e1282]
+                        - cell "N/A" [ref=f28e1283]
+                        - cell "Global risk-on" [ref=f28e1284]
+                      - row [ref=f28e1285] [cursor=pointer]:
+                        - cell "PPL.TO" [ref=f28e1286]
+                        - cell "TRENDPULSE · Monthly" [ref=f28e1287]
+                        - cell "Long" [ref=f28e1288]
+                        - cell "Mar 31, 2026" [ref=f28e1289]
+                        - cell "−2.1%" [ref=f28e1290]
+                        - cell "19.7" [ref=f28e1291]
+                        - cell "62" [ref=f28e1292]
+                        - cell "0.5×" [ref=f28e1293]
+                        - cell "—" [ref=f28e1294]
+                        - cell "$0" [ref=f28e1295]
+                        - cell "BLOCKED" [ref=f28e1296]
+                        - cell "Canada defensive" [ref=f28e1297]
+                      - row [ref=f28e1298] [cursor=pointer]:
+                        - cell "IHI" [ref=f28e1299]
+                        - cell "DELTADRIFT · Daily" [ref=f28e1300]
+                        - cell "Long" [ref=f28e1301]
+                        - cell "Sep 11, 2026" [ref=f28e1302]
+                        - cell "+2.1%" [ref=f28e1303]
+                        - cell "19.1" [ref=f28e1304]
+                        - cell "63" [ref=f28e1305]
+                        - cell "0.4×" [ref=f28e1306]
+                        - cell "144.4%" [ref=f28e1307]
+                        - cell "$0" [ref=f28e1308]
+                        - cell "n/a" [ref=f28e1309]
+                        - cell "—" [ref=f28e1310]
+                      - row [ref=f28e1311] [cursor=pointer]:
+                        - cell "VGT" [ref=f28e1312]
+                        - cell "TRENDPULSE · Weekly" [ref=f28e1313]
+                        - cell "Long" [ref=f28e1314]
+                        - cell "Sep 24, 2026" [ref=f28e1315]
+                        - cell "+0.0%" [ref=f28e1316]
+                        - cell "18.7" [ref=f28e1317]
+                        - cell "64" [ref=f28e1318]
+                        - cell "5.6×" [ref=f28e1319]
+                        - cell "0.0%" [ref=f28e1320]
+                        - cell "$0" [ref=f28e1321]
+                        - cell "n/a" [ref=f28e1322]
+                        - cell "—" [ref=f28e1323]
+                      - row [ref=f28e1324] [cursor=pointer]:
+                        - cell "CSU.TO" [ref=f28e1325]
+                        - cell "DELTADRIFT · Daily" [ref=f28e1326]
+                        - cell "Long" [ref=f28e1327]
+                        - cell "Sep 23, 2026" [ref=f28e1328]
+                        - cell "+2.2%" [ref=f28e1329]
+                        - cell "17.7" [ref=f28e1330]
+                        - cell "65" [ref=f28e1331]
+                        - cell "1.0×" [ref=f28e1332]
+                        - cell "—" [ref=f28e1333]
+                        - cell "$77,315" [ref=f28e1334]
+                        - cell "MAX" [ref=f28e1335]
+                        - cell "Canada defensive" [ref=f28e1336]
+                      - row [ref=f28e1337] [cursor=pointer]:
+                        - cell "WCN.TO" [ref=f28e1338]
+                        - cell "DELTADRIFT · Daily" [ref=f28e1339]
+                        - cell "Long" [ref=f28e1340]
+                        - cell "Sep 21, 2026" [ref=f28e1341]
+                        - cell "+1.1%" [ref=f28e1342]
+                        - cell "17.1" [ref=f28e1343]
+                        - cell "66" [ref=f28e1344]
+                        - cell "0.8×" [ref=f28e1345]
+                        - cell "20.0%" [ref=f28e1346]
+                        - cell "$0" [ref=f28e1347]
+                        - cell "BLOCKED" [ref=f28e1348]
+                        - cell "Canada defensive" [ref=f28e1349]
+                      - row [ref=f28e1350] [cursor=pointer]:
+                        - cell "^GSPC" [ref=f28e1351]
+                        - cell "BASELINEDIVERGENCE · Weekly" [ref=f28e1352]
+                        - cell "Long" [ref=f28e1353]
+                        - cell "Sep 24, 2026" [ref=f28e1354]
+                        - cell "+8.1%" [ref=f28e1355]
+                        - cell "16.4" [ref=f28e1356]
+                        - cell "67" [ref=f28e1357]
+                        - cell "2.6×" [ref=f28e1358]
+                        - cell "0.0%" [ref=f28e1359]
+                        - cell "$57,651" [ref=f28e1360]
+                        - cell "N/A" [ref=f28e1361]
+                        - cell "Global risk-on" [ref=f28e1362]
+                      - row [ref=f28e1363] [cursor=pointer]:
+                        - cell "DIA ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f28e1364]:
+                          - text: DIA
+                          - generic [ref=f28e1365]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e1366]
+                          - generic [ref=f28e1367]: ⚑ CROSS-FN EXIT
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f28e1368]
+                        - cell "Long" [ref=f28e1369]
+                        - cell "Sep 21, 2026" [ref=f28e1370]
+                        - cell "−4.5%" [ref=f28e1371]
+                        - cell "15.8" [ref=f28e1372]
+                        - cell "69" [ref=f28e1373]
+                        - cell "1.8×" [ref=f28e1374]
+                        - cell "17.6%" [ref=f28e1375]
+                        - cell "$57,651" [ref=f28e1376]
+                        - cell "N/A" [ref=f28e1377]
+                        - cell "Global risk-on" [ref=f28e1378]
+                      - row [ref=f28e1379] [cursor=pointer]:
+                        - cell "DIA ◔ HELD MULTI-SIG 1 ⚑ CROSS-FN EXIT" [ref=f28e1380]:
+                          - text: DIA
+                          - generic [ref=f28e1381]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e1382]
+                          - generic [ref=f28e1383]: ⚑ CROSS-FN EXIT
+                        - cell "TRENDPULSE · Monthly" [ref=f28e1384]
+                        - cell "Long" [ref=f28e1385]
+                        - cell "Feb 28, 2026" [ref=f28e1386]
+                        - cell "−1.9%" [ref=f28e1387]
+                        - cell "-8.2" [ref=f28e1388]
+                        - cell "99" [ref=f28e1389]
+                        - cell "0.5×" [ref=f28e1390]
+                        - cell "—" [ref=f28e1391]
+                        - cell "$57,651" [ref=f28e1392]
+                        - cell "N/A" [ref=f28e1393]
+                        - cell "Global risk-on" [ref=f28e1394]
+                      - row [ref=f28e1395] [cursor=pointer]:
+                        - cell "SOXX ◔ HELD MULTI-SIG 1" [ref=f28e1396]:
+                          - text: SOXX
+                          - generic [ref=f28e1397]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e1398]
+                        - cell "TRENDPULSE · Weekly" [ref=f28e1399]
+                        - cell "Long" [ref=f28e1400]
+                        - cell "Sep 24, 2026" [ref=f28e1401]
+                        - cell "+22.6%" [ref=f28e1402]
+                        - cell "15.4" [ref=f28e1403]
+                        - cell "70" [ref=f28e1404]
+                        - cell "2.0×" [ref=f28e1405]
+                        - cell "0.0%" [ref=f28e1406]
+                        - cell "$63,047" [ref=f28e1407]
+                        - cell "N/A" [ref=f28e1408]
+                        - cell "Semiconductors" [ref=f28e1409]
+                      - row [ref=f28e1410] [cursor=pointer]:
+                        - cell "SOXX ◔ HELD MULTI-SIG 1" [ref=f28e1411]:
+                          - text: SOXX
+                          - generic [ref=f28e1412]: ◔ HELD
+                          - button "MULTI-SIG 1" [ref=f28e1413]
+                        - cell "TRENDPULSE · Daily" [ref=f28e1414]
+                        - cell "Long" [ref=f28e1415]
+                        - cell "Sep 21, 2026" [ref=f28e1416]
+                        - cell "+1.2%" [ref=f28e1417]
+                        - cell "5.6" [ref=f28e1418]
+                        - cell "88" [ref=f28e1419]
+                        - cell "0.3×" [ref=f28e1420]
+                        - cell "10.0%" [ref=f28e1421]
+                        - cell "$63,047" [ref=f28e1422]
+                        - cell "N/A" [ref=f28e1423]
+                        - cell "Semiconductors" [ref=f28e1424]
+                      - row [ref=f28e1425] [cursor=pointer]:
+                        - cell "005930.KS" [ref=f28e1426]
+                        - cell "DELTADRIFT · Daily" [ref=f28e1427]
+                        - cell "Long" [ref=f28e1428]
+                        - cell "Jul 14, 2026" [ref=f28e1429]
+                        - cell "+5.1%" [ref=f28e1430]
+                        - cell "15.4" [ref=f28e1431]
+                        - cell "73" [ref=f28e1432]
+                        - cell "-0.3× reward exhausted" [ref=f28e1433]:
+                          - text: "-0.3×"
+                          - generic [ref=f28e1434]: reward exhausted
+                        - cell "—" [ref=f28e1435]
+                        - cell "$0" [ref=f28e1436]
+                        - cell "n/a" [ref=f28e1437]
+                        - cell "—" [ref=f28e1438]
+                      - row [ref=f28e1439] [cursor=pointer]:
+                        - cell "BBD-B.TO" [ref=f28e1440]
+                        - cell "FRACTAL TRACK · Weekly" [ref=f28e1441]
+                        - cell "Long" [ref=f28e1442]
+                        - cell "Sep 20, 2026" [ref=f28e1443]
+                        - cell "+3.4%" [ref=f28e1444]
+                        - cell "15.2" [ref=f28e1445]
+                        - cell "74" [ref=f28e1446]
+                        - cell "3.7×" [ref=f28e1447]
+                        - cell "0.6%" [ref=f28e1448]
+                        - cell "$0" [ref=f28e1449]
+                        - cell "BLOCKED" [ref=f28e1450]
+                        - cell "Canada defensive" [ref=f28e1451]
+                      - row [ref=f28e1452] [cursor=pointer]:
+                        - cell "JPY=X" [ref=f28e1453]
+                        - cell "FRACTAL TRACK · Weekly" [ref=f28e1454]
+                        - cell "Long" [ref=f28e1455]
+                        - cell "Sep 24, 2026" [ref=f28e1456]
+                        - cell "+0.0%" [ref=f28e1457]
+                        - cell "14.5" [ref=f28e1458]
+                        - cell "75" [ref=f28e1459]
+                        - cell "373.1×" [ref=f28e1460]
+                        - cell "0.0%" [ref=f28e1461]
+                        - cell "$0" [ref=f28e1462]
+                        - cell "n/a" [ref=f28e1463]
+                        - cell "—" [ref=f28e1464]
+                      - row [ref=f28e1465] [cursor=pointer]:
+                        - cell "XLY" [ref=f28e1466]
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f28e1467]
+                        - cell "Long" [ref=f28e1468]
+                        - cell "Sep 22, 2026" [ref=f28e1469]
+                        - cell "−5.4%" [ref=f28e1470]
+                        - cell "13.9" [ref=f28e1471]
+                        - cell "76" [ref=f28e1472]
+                        - cell "0.2×" [ref=f28e1473]
+                        - cell "10.0%" [ref=f28e1474]
+                        - cell "$57,651" [ref=f28e1475]
+                        - cell "N/A" [ref=f28e1476]
+                        - cell "Global risk-on" [ref=f28e1477]
+                      - row [ref=f28e1478] [cursor=pointer]:
+                        - cell "^NDX" [ref=f28e1479]
+                        - cell "TRENDPULSE · Weekly" [ref=f28e1480]
+                        - cell "Long" [ref=f28e1481]
+                        - cell "Sep 24, 2026" [ref=f28e1482]
+                        - cell "+4.3%" [ref=f28e1483]
+                        - cell "12.7" [ref=f28e1484]
+                        - cell "78" [ref=f28e1485]
+                        - cell "3.6×" [ref=f28e1486]
+                        - cell "0.0%" [ref=f28e1487]
+                        - cell "$57,651" [ref=f28e1488]
+                        - cell "N/A" [ref=f28e1489]
+                        - cell "Global risk-on" [ref=f28e1490]
+                      - row [ref=f28e1491] [cursor=pointer]:
+                        - cell "EURUSD=X" [ref=f28e1492]
+                        - cell "FRACTAL TRACK · Daily" [ref=f28e1493]
+                        - cell "Long" [ref=f28e1494]
+                        - cell "Sep 21, 2026" [ref=f28e1495]
+                        - cell "−0.8%" [ref=f28e1496]
+                        - cell "12.7" [ref=f28e1497]
+                        - cell "79" [ref=f28e1498]
+                        - cell "0.3×" [ref=f28e1499]
+                        - cell "2.7%" [ref=f28e1500]
+                        - cell "$210,490" [ref=f28e1501]
+                        - cell "N/A" [ref=f28e1502]
+                        - cell "Other" [ref=f28e1503]
+                      - row [ref=f28e1504] [cursor=pointer]:
+                        - cell "JETS" [ref=f28e1505]
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f28e1506]
+                        - cell "Long" [ref=f28e1507]
+                        - cell "Sep 03, 2026" [ref=f28e1508]
+                        - cell "+0.1%" [ref=f28e1509]
+                        - cell "11.6" [ref=f28e1510]
+                        - cell "81" [ref=f28e1511]
+                        - cell "0.1×" [ref=f28e1512]
+                        - cell "140.0%" [ref=f28e1513]
+                        - cell "$0" [ref=f28e1514]
+                        - cell "n/a" [ref=f28e1515]
+                        - cell "—" [ref=f28e1516]
+                      - row [ref=f28e1517] [cursor=pointer]:
+                        - cell "SJ.TO ◔ HELD MULTI-SIG 2" [ref=f28e1518]:
+                          - text: SJ.TO
+                          - generic [ref=f28e1519]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f28e1520]
+                        - cell "FRACTAL TRACK · Weekly" [ref=f28e1521]
+                        - cell "Long" [ref=f28e1522]
+                        - cell "Sep 24, 2026" [ref=f28e1523]
+                        - cell "−27.1%" [ref=f28e1524]
+                        - cell "10.3" [ref=f28e1525]
+                        - cell "82" [ref=f28e1526]
+                        - cell "10.6×" [ref=f28e1527]
+                        - cell "0.0%" [ref=f28e1528]
+                        - cell "$55,839" [ref=f28e1529]
+                        - cell "TACTICAL" [ref=f28e1530]
+                        - cell "Canada defensive" [ref=f28e1531]
+                      - row [ref=f28e1532] [cursor=pointer]:
+                        - cell "SJ.TO ◔ HELD MULTI-SIG 2" [ref=f28e1533]:
+                          - text: SJ.TO
+                          - generic [ref=f28e1534]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f28e1535]
+                        - cell "DELTADRIFT · Weekly" [ref=f28e1536]
+                        - cell "Long" [ref=f28e1537]
+                        - cell "Sep 20, 2026" [ref=f28e1538]
+                        - cell "−8.1%" [ref=f28e1539]
+                        - cell "-7.3" [ref=f28e1540]
+                        - cell "97" [ref=f28e1541]
+                        - cell "7.3×" [ref=f28e1542]
+                        - cell "4.8%" [ref=f28e1543]
+                        - cell "$55,839" [ref=f28e1544]
+                        - cell "TACTICAL" [ref=f28e1545]
+                        - cell "Canada defensive" [ref=f28e1546]
+                      - row [ref=f28e1547] [cursor=pointer]:
+                        - cell "SJ.TO ◔ HELD MULTI-SIG 2" [ref=f28e1548]:
+                          - text: SJ.TO
+                          - generic [ref=f28e1549]: ◔ HELD
+                          - button "MULTI-SIG 2" [ref=f28e1550]
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f28e1551]
+                        - cell "Long" [ref=f28e1552]
+                        - cell "Sep 21, 2026" [ref=f28e1553]
+                        - cell "−2.0%" [ref=f28e1554]
+                        - cell "-14.1" [ref=f28e1555]
+                        - cell "101" [ref=f28e1556]
+                        - cell "2.9×" [ref=f28e1557]
+                        - cell "18.8%" [ref=f28e1558]
+                        - cell "$55,839" [ref=f28e1559]
+                        - cell "TACTICAL" [ref=f28e1560]
+                        - cell "Canada defensive" [ref=f28e1561]
+                      - row [ref=f28e1562] [cursor=pointer]:
+                        - cell "MCY.NZ" [ref=f28e1563]
+                        - cell "TRENDPULSE · Weekly" [ref=f28e1564]
+                        - cell "Long" [ref=f28e1565]
+                        - cell "Sep 20, 2026" [ref=f28e1566]
+                        - cell "+2.7%" [ref=f28e1567]
+                        - cell "10.1" [ref=f28e1568]
+                        - cell "83" [ref=f28e1569]
+                        - cell "33.6×" [ref=f28e1570]
+                        - cell "2.1%" [ref=f28e1571]
+                        - cell "$0" [ref=f28e1572]
+                        - cell "BLOCKED" [ref=f28e1573]
+                        - cell "Other" [ref=f28e1574]
+                      - row [ref=f28e1575] [cursor=pointer]:
+                        - cell "FRW.NZ" [ref=f28e1576]
+                        - cell "DELTADRIFT · Weekly" [ref=f28e1577]
+                        - cell "Long" [ref=f28e1578]
+                        - cell "Sep 24, 2026" [ref=f28e1579]
+                        - cell "+0.0%" [ref=f28e1580]
+                        - cell "7.9" [ref=f28e1581]
+                        - cell "84" [ref=f28e1582]
+                        - cell "33.7×" [ref=f28e1583]
+                        - cell "0.0%" [ref=f28e1584]
+                        - cell "$0" [ref=f28e1585]
+                        - cell "n/a" [ref=f28e1586]
+                        - cell "—" [ref=f28e1587]
+                      - row [ref=f28e1588] [cursor=pointer]:
+                        - cell "PG ⚑ CROSS-FN EXIT" [ref=f28e1589]:
+                          - text: PG
+                          - generic [ref=f28e1590]: ⚑ CROSS-FN EXIT
+                        - cell "TRENDPULSE · Daily" [ref=f28e1591]
+                        - cell "Long" [ref=f28e1592]
+                        - cell "Aug 31, 2026" [ref=f28e1593]
+                        - cell "+0.7%" [ref=f28e1594]
+                        - cell "7.9" [ref=f28e1595]
+                        - cell "85" [ref=f28e1596]
+                        - cell "1.0×" [ref=f28e1597]
+                        - cell "26.7%" [ref=f28e1598]
+                        - cell "$0" [ref=f28e1599]
+                        - cell "n/a" [ref=f28e1600]
+                        - cell "—" [ref=f28e1601]
+                      - row [ref=f28e1602] [cursor=pointer]:
+                        - cell "GILD" [ref=f28e1603]
+                        - cell "PULSEGAUGE · Weekly" [ref=f28e1604]
+                        - cell "Long" [ref=f28e1605]
+                        - cell "Apr 23, 2026" [ref=f28e1606]
+                        - cell "+13.3%" [ref=f28e1607]
+                        - cell "7.0" [ref=f28e1608]
+                        - cell "86" [ref=f28e1609]
+                        - cell "0.5×" [ref=f28e1610]
+                        - cell "—" [ref=f28e1611]
+                        - cell "$0" [ref=f28e1612]
+                        - cell "n/a" [ref=f28e1613]
+                        - cell "—" [ref=f28e1614]
+                      - row [ref=f28e1615] [cursor=pointer]:
+                        - cell "QQQ" [ref=f28e1616]
+                        - cell "TRENDPULSE · Weekly" [ref=f28e1617]
+                        - cell "Long" [ref=f28e1618]
+                        - cell "Sep 24, 2026" [ref=f28e1619]
+                        - cell "+11.6%" [ref=f28e1620]
+                        - cell "6.0" [ref=f28e1621]
+                        - cell "87" [ref=f28e1622]
+                        - cell "4.1×" [ref=f28e1623]
+                        - cell "0.0%" [ref=f28e1624]
+                        - cell "$57,651" [ref=f28e1625]
+                        - cell "N/A" [ref=f28e1626]
+                        - cell "Global risk-on" [ref=f28e1627]
+                      - row [ref=f28e1628] [cursor=pointer]:
+                        - cell "GBPSGD=X" [ref=f28e1629]
+                        - cell "DELTADRIFT · Daily" [ref=f28e1630]
+                        - cell "Long" [ref=f28e1631]
+                        - cell "Sep 07, 2026" [ref=f28e1632]
+                        - cell "−0.7%" [ref=f28e1633]
+                        - cell "4.0" [ref=f28e1634]
+                        - cell "90" [ref=f28e1635]
+                        - cell "2.0×" [ref=f28e1636]
+                        - cell "81.0%" [ref=f28e1637]
+                        - cell "$0" [ref=f28e1638]
+                        - cell "n/a" [ref=f28e1639]
+                        - cell "—" [ref=f28e1640]
+                      - row [ref=f28e1641] [cursor=pointer]:
+                        - cell "EBO.NZ ⚑ CROSS-FN EXIT" [ref=f28e1642]:
+                          - text: EBO.NZ
+                          - generic [ref=f28e1643]: ⚑ CROSS-FN EXIT
+                        - cell "DELTADRIFT · Daily" [ref=f28e1644]
+                        - cell "Long" [ref=f28e1645]
+                        - cell "Sep 02, 2026" [ref=f28e1646]
+                        - cell "−5.3%" [ref=f28e1647]
+                        - cell "3.8" [ref=f28e1648]
+                        - cell "91" [ref=f28e1649]
+                        - cell "30.6×" [ref=f28e1650]
+                        - cell "129.4%" [ref=f28e1651]
+                        - cell "$0" [ref=f28e1652]
+                        - cell "n/a" [ref=f28e1653]
+                        - cell "—" [ref=f28e1654]
+                      - row [ref=f28e1655] [cursor=pointer]:
+                        - cell "BTC-USD ⚑ CROSS-FN EXIT" [ref=f28e1656]:
+                          - text: BTC-USD
+                          - generic [ref=f28e1657]: ⚑ CROSS-FN EXIT
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f28e1658]
+                        - cell "Long" [ref=f28e1659]
+                        - cell "Sep 19, 2026" [ref=f28e1660]
+                        - cell "+6.5%" [ref=f28e1661]
+                        - cell "3.3" [ref=f28e1662]
+                        - cell "92" [ref=f28e1663]
+                        - cell "0.1×" [ref=f28e1664]
+                        - cell "45.5%" [ref=f28e1665]
+                        - cell "$0" [ref=f28e1666]
+                        - cell "n/a" [ref=f28e1667]
+                        - cell "—" [ref=f28e1668]
+                      - row [ref=f28e1669] [cursor=pointer]:
+                        - cell "INDY" [ref=f28e1670]
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f28e1671]
+                        - cell "Long" [ref=f28e1672]
+                        - cell "Sep 21, 2026" [ref=f28e1673]
+                        - cell "−6.0%" [ref=f28e1674]
+                        - cell "-2.1" [ref=f28e1675]
+                        - cell "94" [ref=f28e1676]
+                        - cell "0.8×" [ref=f28e1677]
+                        - cell "11.1%" [ref=f28e1678]
+                        - cell "$75,839" [ref=f28e1679]
+                        - cell "N/A" [ref=f28e1680]
+                        - cell "India" [ref=f28e1681]
+                      - row [ref=f28e1682] [cursor=pointer]:
+                        - cell "MU" [ref=f28e1683]
+                        - cell "TRENDPULSE · Daily" [ref=f28e1684]
+                        - cell "Long" [ref=f28e1685]
+                        - cell "Sep 18, 2026" [ref=f28e1686]
+                        - cell "+6.4%" [ref=f28e1687]
+                        - cell "-3.2" [ref=f28e1688]
+                        - cell "95" [ref=f28e1689]
+                        - cell "0.2×" [ref=f28e1690]
+                        - cell "10.0%" [ref=f28e1691]
+                        - cell "$0" [ref=f28e1692]
+                        - cell "n/a" [ref=f28e1693]
+                        - cell "—" [ref=f28e1694]
+                      - row [ref=f28e1695] [cursor=pointer]:
+                        - cell "MCD ⚑ CROSS-FN EXIT" [ref=f28e1696]:
+                          - text: MCD
+                          - generic [ref=f28e1697]: ⚑ CROSS-FN EXIT
+                        - cell "OSCILLATOR DELTA · Daily" [ref=f28e1698]
+                        - cell "Long" [ref=f28e1699]
+                        - cell "Sep 22, 2026" [ref=f28e1700]
+                        - cell "−5.3%" [ref=f28e1701]
+                        - cell "-4.4" [ref=f28e1702]
+                        - cell "96" [ref=f28e1703]
+                        - cell "6.3×" [ref=f28e1704]
+                        - cell "8.0%" [ref=f28e1705]
+                        - cell "$0" [ref=f28e1706]
+                        - cell "BLOCKED" [ref=f28e1707]
+                        - cell "Financials" [ref=f28e1708]
+                      - row [ref=f28e1709] [cursor=pointer]:
+                        - cell "ASHR" [ref=f28e1710]
+                        - cell "TRENDPULSE · Daily" [ref=f28e1711]
+                        - cell "Long" [ref=f28e1712]
+                        - cell "Sep 22, 2026" [ref=f28e1713]
+                        - cell "−2.9%" [ref=f28e1714]
+                        - cell "-8.1" [ref=f28e1715]
+                        - cell "98" [ref=f28e1716]
+                        - cell "0.3×" [ref=f28e1717]
+                        - cell "2.9%" [ref=f28e1718]
+                        - cell "$57,651" [ref=f28e1719]
+                        - cell "N/A" [ref=f28e1720]
+                        - cell "Global risk-on" [ref=f28e1721]
+                      - row [ref=f28e1722] [cursor=pointer]:
+                        - cell "WMT" [ref=f28e1723]
+                        - cell "DELTADRIFT · Daily" [ref=f28e1724]
+                        - cell "Long" [ref=f28e1725]
+                        - cell "Aug 25, 2026" [ref=f28e1726]
+                        - cell "+1.9%" [ref=f28e1727]
+                        - cell "-10.5" [ref=f28e1728]
+                        - cell "100" [ref=f28e1729]
+                        - cell "0.1×" [ref=f28e1730]
+                        - cell "—" [ref=f28e1731]
+                        - cell "$0" [ref=f28e1732]
+                        - cell "n/a" [ref=f28e1733]
+                        - cell "—" [ref=f28e1734]
+                      - row [ref=f28e1735] [cursor=pointer]:
+                        - cell "NA.TO" [ref=f28e1736]
+                        - cell "TRENDPULSE · Daily" [ref=f28e1737]
+                        - cell "Long" [ref=f28e1738]
+                        - cell "Sep 21, 2026" [ref=f28e1739]
+                        - cell "−2.5%" [ref=f28e1740]
+                        - cell "-14.3" [ref=f28e1741]
+                        - cell "102" [ref=f28e1742]
+                        - cell "15.4×" [ref=f28e1743]
+                        - cell "5.3%" [ref=f28e1744]
+                        - cell "$55,839" [ref=f28e1745]
+                        - cell "TACTICAL" [ref=f28e1746]
+                        - cell "Canada defensive" [ref=f28e1747]
+                      - row [ref=f28e1748] [cursor=pointer]:
+                        - cell "MA" [ref=f28e1749]
+                        - cell "TRENDPULSE · Weekly" [ref=f28e1750]
+                        - cell "Long" [ref=f28e1751]
+                        - cell "Jun 08, 2025" [ref=f28e1752]
+                        - cell "−4.1%" [ref=f28e1753]
+                        - cell "-16.1" [ref=f28e1754]
+                        - cell "103" [ref=f28e1755]
+                        - cell "4.4×" [ref=f28e1756]
+                        - cell "—" [ref=f28e1757]
+                        - cell "$0" [ref=f28e1758]
+                        - cell "n/a" [ref=f28e1759]
+                        - cell "—" [ref=f28e1760]
+                  - generic [ref=f28e1761]: MULTI-SIG is informational only. Multiple signals on one asset do not affect entry or sizing under current methodology.
+              - complementary [ref=f28e1762]:
+                - generic [ref=f28e1763]:
+                  - generic [ref=f28e1764]: DEPLOYMENT WATERFALL · SSI
+                  - generic [ref=f28e1765]:
+                    - generic [ref=f28e1766]:
+                      - generic [ref=f28e1767]: Regime max
+                      - strong [ref=f28e1768]: 80%
+                    - generic [ref=f28e1769]:
+                      - generic [ref=f28e1770]: VIX level mult
+                      - strong [ref=f28e1771]: ×1.00
+                    - generic [ref=f28e1772]:
+                      - generic [ref=f28e1773]: SPX trend mult
+                      - strong [ref=f28e1774]: ×1.00
+                    - generic [ref=f28e1775]:
+                      - generic [ref=f28e1776]: HY credit mult
+                      - strong [ref=f28e1777]: ×1.00
+                    - generic [ref=f28e1778]:
+                      - generic [ref=f28e1779]: SSI ceiling term (capped at 1.00)
+                      - strong [ref=f28e1780]: ×1.00
+                    - generic [ref=f28e1781]:
+                      - generic [ref=f28e1782]: Final ceiling
+                      - strong [ref=f28e1783]: 80.0%
+                    - generic [ref=f28e1784]:
+                      - generic [ref=f28e1785]: Final ceiling
+                      - strong [ref=f28e1786]: 80.0%
+                - generic [ref=f28e1790]:
+                  - text: CAUTIOUSLY DEPLOYED
+                  - generic [ref=f28e1791]: "Valuation extreme: CAPE 40.9×"
+                - generic [ref=f28e1792]:
+                  - generic [ref=f28e1793]: CONVICTION ENGINE · UNIQUE EQUITY TICKERS
+                  - generic [ref=f28e1794]:
+                    - generic [ref=f28e1795]:
+                      - generic [ref=f28e1796]: MAX ≥ +8
+                      - strong [ref=f28e1797]: 40 names · 324 legs
+                    - generic [ref=f28e1798]:
+                      - generic [ref=f28e1799]: TACTICAL ≥ +5
+                      - strong [ref=f28e1800]: 29 names · 184 legs
+                    - generic [ref=f28e1801]:
+                      - generic [ref=f28e1802]: REDUCED ≥ +2
+                      - strong [ref=f28e1803]: 15 names · 145 legs
+                    - generic [ref=f28e1804]:
+                      - generic [ref=f28e1805]: YIELD TRAP
+                      - strong [ref=f28e1806]: 2 names · 6 legs
+                    - generic [ref=f28e1807]:
+                      - generic [ref=f28e1808]: CLASSIFIED POPULATION
+                      - strong [ref=f28e1809]: 86 names · 659 signal legs
+                    - generic [ref=f28e1810]:
+                      - generic [ref=f28e1811]: EXCLUDED
+                      - strong [ref=f28e1812]: 359 N/A · 271 other blocked
+                    - generic [ref=f28e1813]:
+                      - generic [ref=f28e1814]: AS OF
+                      - strong [ref=f28e1815]: 2026-09-26
+                - generic [ref=f28e1816]: RISK SNAPSHOT · SINCE GO-LIVE
+                - generic [ref=f28e1817]:
+                  - generic [ref=f28e1818]:
+                    - generic [ref=f28e1819]: REALIZED VOL (ANN.)
+                    - generic [ref=f28e1820]: 4.2%
+                  - generic [ref=f28e1821]:
+                    - generic [ref=f28e1822]: BETA VS S&P
+                    - generic [ref=f28e1823]: "2.0"
+                  - generic [ref=f28e1824]:
+                    - generic [ref=f28e1825]: BEST MONTH
+                    - generic [ref=f28e1826]: +1.2%
+                  - generic [ref=f28e1827]:
+                    - generic [ref=f28e1828]: WORST MONTH
+                    - generic [ref=f28e1829]: −1.1%
+                - generic [ref=f28e1830]: RISK
+                - 'button "⚠ Correlation action + exposure cap breach Correlation action: ρ 0.93 > 0.85. Exposure breach: 24.0% > 20.0%. Reduce US Tech by ~$4,000,000 or trim Global risk-on. VIEW RISK" [ref=f28e1831] [cursor=pointer]':
+                  - generic [ref=f28e1832]: ⚠
+                  - generic [ref=f28e1833]:
+                    - generic [ref=f28e1834]: Correlation action + exposure cap breach
+                    - text: "Correlation action: ρ 0.93 > 0.85. Exposure breach: 24.0% > 20.0%. Reduce US Tech by ~$4,000,000 or trim Global risk-on."
+                    - generic [ref=f28e1835]: VIEW RISK
+                - 'button "⚠ Correlation action · exposure within cap Correlation action: ρ 0.88 > 0.85. Exposure within cap: 17.6% <= 20.0%. VIEW RISK" [ref=f28e1836] [cursor=pointer]':
+                  - generic [ref=f28e1837]: ⚠
+                  - generic [ref=f28e1838]:
+                    - generic [ref=f28e1839]: Correlation action · exposure within cap
+                    - text: "Correlation action: ρ 0.88 > 0.85. Exposure within cap: 17.6% <= 20.0%."
+                    - generic [ref=f28e1840]: VIEW RISK
+    - generic [ref=f28e1841]:
+      - generic [ref=f28e1842]: OPEN · 1012
+      - generic [ref=f28e1844]: CEILING · 80%
+  - generic:
+    - button "Open AI Analyst" [ref=f28e1846] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f28e1848]: 💬
+    - complementary "AI Analyst panel":
+      - generic:
+        - generic: 💬
+        - generic:
+          - generic: AI ANALYST
+          - generic: On-demand · signals · macro · web
+        - generic:
+          - button "Start new chat": +
+          - button "Close": ✕
+      - generic:
+        - button "CHAT"
+        - button "ALERTS (0)"
+        - button "SIGNALS"
+        - button "MACRO"
+        - button "SYSTEM"
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic: 💬
+              - generic: AI ANALYST
+              - generic: Ask about signals, macro regime, portfolio sizing, or any ticker. Deep research and web search when needed.
+              - generic:
+                - button "Summarize today's outstanding signals"
+                - button "What's the current macro regime?"
+                - button "Which functions are drifting?"
+                - button "Review AAPL open positions"
+          - generic:
+            - generic:
+              - textbox "Ask about signals, regime, portfolio..."
+              - button "Send message" [disabled]:
+                - generic: ↑
+            - generic: Enter to send · Shift+Enter for new line

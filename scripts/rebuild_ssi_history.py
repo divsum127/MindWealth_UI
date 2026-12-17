@@ -48,7 +48,12 @@ def rebuild_ssi_history(start: str = "2015-01-01", *, limit: int | None = None) 
     if levels.empty:
         return {"rows": 0, "error": "no history levels"}
 
-    dates = [d.strftime("%Y-%m-%d") for d in levels.index]
+    # Never write a row for a session whose close is not in yet: a rebuild run in the morning UTC
+    # wrote a 17 Dec row at 11:40 UTC on 2026-12-17, before the US open.
+    from src.sentiment_superindex.engine.positioning import latest_completed_session
+
+    last = latest_completed_session()
+    dates = [d.strftime("%Y-%m-%d") for d in levels.index if d.strftime("%Y-%m-%d") <= last]
     if limit is not None:
         dates = dates[-limit:]
 

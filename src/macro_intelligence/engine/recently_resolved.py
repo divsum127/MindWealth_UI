@@ -45,7 +45,8 @@ def build_recently_resolved(
     if today is None:
         return []
     out: list[dict[str, Any]] = []
-    for combo in "ABCDEFG":
+    # G1/G2 carry their own Recently Resolved state (engine/g_lifecycle.py, g_signals in the JSON).
+    for combo in ("A", "B", "C", "D", "D_CONF", "E", "F"):
         status = str(statuses.get(combo) or "INACTIVE").upper()
         if status.split()[0] in ACTIVE_STATES:
             continue  # active again -> drops out ("until the combo re-fires")

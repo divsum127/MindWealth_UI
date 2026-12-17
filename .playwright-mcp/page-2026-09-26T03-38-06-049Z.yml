@@ -1,0 +1,199 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link "MindWealth" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e8]:
+          - generic [ref=e9]: M
+          - generic [ref=e12]: i
+          - generic [ref=e15]: "n"
+          - generic [ref=e18]: d
+          - generic [ref=e21]: W
+          - generic [ref=e24]: e
+          - generic [ref=e27]: a
+          - generic [ref=e30]: l
+          - generic [ref=e33]: t
+          - generic [ref=e36]: h
+      - generic [ref=e39]:
+        - link "DASHBOARD" [ref=e40] [cursor=pointer]:
+          - /url: /dashboard
+        - link "SIGNALS · 104" [ref=e41] [cursor=pointer]:
+          - /url: /signals
+        - link "MACRO · RUNIC" [ref=e42] [cursor=pointer]:
+          - /url: /macro
+        - link "SUPER SENTIMENT" [ref=e43] [cursor=pointer]:
+          - /url: /sentiment
+        - link "CONVICTION" [ref=e44] [cursor=pointer]:
+          - /url: /conviction
+        - link "PORTFOLIO" [ref=e45] [cursor=pointer]:
+          - /url: /portfolio
+        - link "OVERWATCH" [ref=e46] [cursor=pointer]:
+          - /url: /overwatch
+      - generic [ref=e47]:
+        - generic [ref=e48]: LIVE · MindWealth API v1.17.0
+        - button "Refresh engine data" [ref=e50] [cursor=pointer]
+        - generic [ref=e52]: Sep 24, 04:00 PM EDT
+        - button "admin Signed in" [ref=e54] [cursor=pointer]:
+          - generic [ref=e55]: admin
+          - generic "Signed in" [ref=e56]
+    - generic [ref=e59]:
+      - generic [ref=e61]: EUPHORIA / RECOVERY TENSION
+      - generic [ref=e63]:
+        - text: REGIME
+        - generic [ref=e64]: F ACTIVE · C ACTIVE · D WATCH · E WATCH
+      - generic [ref=e66]:
+        - text: SENTIMENT SCORE
+        - generic [ref=e67]: "+0.12"
+      - generic [ref=e69]:
+        - text: VIX
+        - generic [ref=e70]: "15"
+      - generic [ref=e72]:
+        - text: VIX REGIME
+        - generic [ref=e73]: NORMAL
+      - generic [ref=e75]:
+        - text: VALUATION REGIME
+        - generic [ref=e76]: EXTREME
+        - text: ·
+        - generic [ref=e77]: 70% DEPLOY
+      - generic [ref=e78]: TACTICAL BULLISH · STRATEGIC BEARISH
+    - generic [ref=e80]:
+      - generic [ref=e81]:
+        - generic [ref=e82]:
+          - generic [ref=e83]: Overview
+          - button "Dashboard" [ref=e84] [cursor=pointer]
+          - button "Outstanding Signals 104 active" [ref=e88] [cursor=pointer]:
+            - generic [ref=e90]:
+              - generic [ref=e91]: Outstanding Signals
+              - generic [ref=e92]: 104 active
+          - button "New Entries 7 today" [ref=e93] [cursor=pointer]:
+            - generic [ref=e95]:
+              - generic [ref=e96]: New Entries
+              - generic [ref=e97]: 7 today
+          - button "Claude Shortlisted 85" [ref=e98] [cursor=pointer]:
+            - generic [ref=e100]:
+              - generic [ref=e101]: Claude Shortlisted
+              - generic [ref=e102]: "85"
+        - generic [ref=e103]:
+          - generic [ref=e104]: Functions (10)
+          - button "Fractal Track" [ref=e105] [cursor=pointer]
+          - button "TrendPulse" [ref=e109] [cursor=pointer]
+          - button "DeltaDrift" [ref=e113] [cursor=pointer]
+          - button "Band Matrix 66.3% WR" [ref=e117] [cursor=pointer]:
+            - generic [ref=e119]:
+              - generic [ref=e120]: Band Matrix
+              - generic [ref=e121]: 66.3% WR
+          - button "SigmaShell" [ref=e122] [cursor=pointer]
+          - button "PulseGauge" [ref=e126] [cursor=pointer]
+          - button "Altitude Alpha 64.2% WR" [ref=e130] [cursor=pointer]:
+            - generic [ref=e132]:
+              - generic [ref=e133]: Altitude Alpha
+              - generic [ref=e134]: 64.2% WR
+          - button "Oscillator Delta" [ref=e135] [cursor=pointer]
+          - button "Baseline Divergence" [ref=e139] [cursor=pointer]
+          - button "SBI" [ref=e143] [cursor=pointer]
+        - generic [ref=e147]:
+          - generic [ref=e148]: Agents
+          - button [ref=e149] [cursor=pointer]:
+            - generic [ref=e151]: MacroRunic
+          - button "Conviction Engine" [ref=e153] [cursor=pointer]
+          - button "Overwatch" [ref=e157] [cursor=pointer]
+      - main [ref=e161]:
+        - heading "Dashboard" [level=1] [ref=e162]
+        - generic [ref=e163]:
+          - generic [ref=e164]:
+            - generic [ref=e165]:
+              - generic [ref=e166]: Avg Fwd win rate
+              - generic [ref=e167]: 71.82%
+              - generic [ref=e168]: simple approved-gate avg · 16 gates · as of 2026-09-24 · 73.95% trade-weighted
+            - generic [ref=e169]:
+              - generic [ref=e170]: OUTSTANDING SIGNALS
+              - generic [ref=e171]: "104"
+              - generic [ref=e172]: 7 new today
+            - generic [ref=e173]:
+              - generic [ref=e174]: SENTIMENT SCORE (SSI)
+              - generic [ref=e175]: "+0.12"
+              - generic [ref=e176]: neutral · no trigger
+          - generic [ref=e177]:
+            - generic [ref=e178]:
+              - generic [ref=e179]: Forward Win Rate by Function
+              - generic "Forward win rate chart, horizontally scrollable" [ref=e180]:
+                - 'img "Y: Win rate (%) · X: Function · Scale: 55–100% · Metric: ALTITUDE ALPHA · Series: Long WR · Short WR · Backtested WR · Points: BAND MATRIX · BASELINEDIVERGENCE · DELTADRIFT · FRACTAL TRACK · OSCILLATOR DELTA · PULSEGAUGE · SIGMASHELL · TRENDPULSE · ALTITUDE ALPHA · Source: 2026-05-12_combined_performance_report.csv" [ref=e182]':
+                  - img [ref=e183]:
+                    - generic [ref=e184]: Win rate (%)
+                    - generic [ref=e185]: 55%
+                    - generic [ref=e187]: 65%
+                    - generic [ref=e189]: 75%
+                    - generic [ref=e191]: 85%
+                    - generic [ref=e193]: 95%
+                    - generic [ref=e195]: 100%
+                    - generic "ALTITUDE ALPHA" [ref=e225]: AA
+                    - generic "BAND MATRIX" [ref=e227]: BM
+                    - generic "BASELINEDIVERGENCE" [ref=e229]: BASE
+                    - generic "DELTADRIFT" [ref=e231]: DD
+                    - generic "FRACTAL TRACK" [ref=e233]: FT
+                    - generic "OSCILLATOR DELTA" [ref=e235]: OD
+                    - generic "PULSEGAUGE" [ref=e237]: PG
+                    - generic "SIGMASHELL" [ref=e239]: SS
+                    - generic "TRENDPULSE" [ref=e241]: TP
+                    - generic [ref=e242]: Function
+                  - generic [ref=e243]:
+                    - generic [ref=e244]: Long WR
+                    - generic [ref=e247]: Short WR
+                    - generic [ref=e250]: Backtested WR
+            - generic [ref=e253]:
+              - generic [ref=e254]:
+                - generic [ref=e255]: Top Active Signals
+                - table [ref=e257]:
+                  - rowgroup [ref=e258]:
+                    - row [ref=e259]:
+                      - columnheader "Ticker" [ref=e260]
+                      - columnheader "Function · Interval" [ref=e261]
+                      - columnheader "Dir" [ref=e262]
+                      - columnheader "BT WR" [ref=e263]
+                  - rowgroup [ref=e264]:
+                    - row [ref=e265]:
+                      - cell "PLTR" [ref=e266]
+                      - cell "TRENDPULSE · Daily" [ref=e269]
+                      - cell "LONG" [ref=e270]
+                      - cell "100.0%" [ref=e271]
+                    - row [ref=e272]:
+                      - cell "MAR" [ref=e273]
+                      - cell "TRENDPULSE · Daily" [ref=e276]
+                      - cell "LONG" [ref=e277]
+                      - cell "100.0%" [ref=e278]
+                    - row [ref=e279]:
+                      - cell "TCEHY" [ref=e280]
+                      - cell "TRENDPULSE · Daily" [ref=e283]
+                      - cell "LONG" [ref=e284]
+                      - cell "100.0%" [ref=e285]
+                    - row [ref=e286]:
+                      - cell "0700.HK" [ref=e287]
+                      - cell "TRENDPULSE · Daily" [ref=e290]
+                      - cell "LONG" [ref=e291]
+                      - cell "100.0%" [ref=e292]
+                    - row [ref=e293]:
+                      - cell "^STI" [ref=e294]
+                      - cell "FRACTAL TRACK · Daily" [ref=e297]
+                      - cell "LONG" [ref=e298]
+                      - cell "100.0%" [ref=e299]
+                    - row [ref=e300]:
+                      - cell "AMZN" [ref=e301]
+                      - cell "TRENDPULSE · Daily" [ref=e304]
+                      - cell "LONG" [ref=e305]
+                      - cell "100.0%" [ref=e306]
+              - generic [ref=e307]:
+                - generic [ref=e308]:
+                  - generic [ref=e309]: ⚡ AI ANALYST · ON DEMAND
+                  - generic [ref=e310]: + Tavily web
+                - generic [ref=e311]: Combo F (Recovery) remains the dominant signal in its 26th and final week since inception on April 3, delivering a 79.6% 6m hit rate with average forward returns of 5.61%.
+              - generic [ref=e312]:
+                - generic [ref=e313]: Portfolio Reports
+                - generic [ref=e314]:
+                  - button "Performance Summary — Sharpe, CAGR & Win Rate" [ref=e315] [cursor=pointer]
+                  - button "Diversification Analysis — Performance vs Unique Assets" [ref=e316] [cursor=pointer]
+    - generic [ref=e317]:
+      - generic [ref=e318]: SSI +0.12
+      - generic [ref=e320]: MACRO SIGNALS · 4
+      - generic [ref=e322]: SIGNALS · 104
+  - button "Open AI Analyst" [ref=e324] [cursor=pointer]:
+    - generic [aria-hidden] [ref=e326]: 💬

@@ -1,0 +1,337 @@
+- generic [ref=f15e3]:
+  - generic [ref=f15e4]:
+    - generic [ref=f15e5]:
+      - link "MindWealth" [ref=f15e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f15e8]:
+          - generic [ref=f15e9]: M
+          - generic [ref=f15e12]: i
+          - generic [ref=f15e15]: "n"
+          - generic [ref=f15e18]: d
+          - generic [ref=f15e21]: W
+          - generic [ref=f15e24]: e
+          - generic [ref=f15e27]: a
+          - generic [ref=f15e30]: l
+          - generic [ref=f15e33]: t
+          - generic [ref=f15e36]: h
+      - generic [ref=f15e39]:
+        - link "DASHBOARD" [ref=f15e40] [cursor=pointer]:
+          - /url: /dashboard
+        - link "SIGNALS · 104" [ref=f15e41] [cursor=pointer]:
+          - /url: /signals
+        - link "MACRO · RUNIC" [ref=f15e42] [cursor=pointer]:
+          - /url: /macro
+        - link "SUPER SENTIMENT" [ref=f15e43] [cursor=pointer]:
+          - /url: /sentiment
+        - link "CONVICTION" [ref=f15e44] [cursor=pointer]:
+          - /url: /conviction
+        - link "PORTFOLIO" [ref=f15e45] [cursor=pointer]:
+          - /url: /portfolio
+        - link "OVERWATCH" [ref=f15e46] [cursor=pointer]:
+          - /url: /overwatch
+      - generic [ref=f15e47]:
+        - generic [ref=f15e48]: CONVICTION ENGINE
+        - button "Refresh engine data" [ref=f15e50] [cursor=pointer]
+        - generic [ref=f15e52]: Sep 24, 04:00 PM EDT
+        - button "admin Signed in" [ref=f15e54] [cursor=pointer]:
+          - generic [ref=f15e55]: admin
+          - generic "Signed in" [ref=f15e56]
+    - generic [ref=f15e59]:
+      - generic [ref=f15e61]: CONVICTION ENGINE v5
+      - generic [ref=f15e63]:
+        - text: MAR
+        - generic [ref=f15e64]: +1 · CANCEL
+      - generic [ref=f15e66]:
+        - text: ZM
+        - generic [ref=f15e67]: +6 · TACTICAL
+      - generic [ref=f15e69]:
+        - text: CVS
+        - generic [ref=f15e70]: +2 · REDUCED
+      - generic [ref=f15e71]: SOURCE conviction_store live · as of 2026-09-24
+    - generic [ref=f15e73]:
+      - generic [ref=f15e74]:
+        - generic [ref=f15e75]:
+          - generic [ref=f15e76]: Views
+          - button "Signal status & depth" [ref=f15e77] [cursor=pointer]
+          - generic [ref=f15e81]:
+            - button "BQ" [ref=f15e82] [cursor=pointer]
+            - button "FS" [ref=f15e83] [cursor=pointer]
+            - button "fd" [ref=f15e84] [cursor=pointer]
+          - button "New signals Claude report" [ref=f15e85] [cursor=pointer]:
+            - generic [ref=f15e87]:
+              - generic [ref=f15e88]: New signals
+              - generic [ref=f15e89]: Claude report
+          - button "Portfolio positions held + conviction" [ref=f15e90] [cursor=pointer]:
+            - generic [ref=f15e92]:
+              - generic [ref=f15e93]: Portfolio positions
+              - generic [ref=f15e94]: held + conviction
+          - button "Contradictions quant vs conviction" [ref=f15e95] [cursor=pointer]:
+            - generic [ref=f15e97]:
+              - generic [ref=f15e98]: Contradictions
+              - generic [ref=f15e99]: quant vs conviction
+          - button "Safeguards & audit live store verification" [ref=f15e100] [cursor=pointer]:
+            - generic [ref=f15e102]:
+              - generic [ref=f15e103]: Safeguards & audit
+              - generic [ref=f15e104]: live store verification
+        - generic [ref=f15e105]:
+          - generic [ref=f15e106]: Engine Layers
+          - button "BQ Score 15 dims 7 auto + 8 manual" [ref=f15e107] [cursor=pointer]:
+            - generic [ref=f15e109]:
+              - generic [ref=f15e110]: BQ Score15 dims
+              - generic [ref=f15e111]: 7 auto + 8 manual
+          - button "Valuation Tax sector-calibrated" [ref=f15e112] [cursor=pointer]:
+            - generic [ref=f15e114]:
+              - generic [ref=f15e115]: Valuation Tax
+              - generic [ref=f15e116]: sector-calibrated
+          - button "FS Cap graduated sizing" [ref=f15e117] [cursor=pointer]:
+            - generic [ref=f15e119]:
+              - generic [ref=f15e120]: FS Cap
+              - generic [ref=f15e121]: graduated sizing
+          - button "Fundamental Direction 5-vote FD" [ref=f15e122] [cursor=pointer]:
+            - generic [ref=f15e124]:
+              - generic [ref=f15e125]: Fundamental Direction
+              - generic [ref=f15e126]: 5-vote FD
+          - button "Yield Trap 2-condition hard gate" [ref=f15e127] [cursor=pointer]:
+            - generic [ref=f15e129]:
+              - generic [ref=f15e130]: Yield Trap
+              - generic [ref=f15e131]: 2-condition hard gate
+        - generic [ref=f15e132]:
+          - generic [ref=f15e133]: Sizing Output
+          - generic [ref=f15e134]: ≥+8 → MAX 100%≥+5 → TACTICAL 75% (fd+ 85% / fd− 60%)≥+2 → REDUCED 40% (fd+ 50% / fd− 25%)<+2 → CANCEL 0%fd_direction modulates size within tier
+      - main [ref=f15e135]:
+        - heading "Conviction" [level=1] [ref=f15e136]
+        - generic [ref=f15e137]:
+          - generic [ref=f15e138]:
+            - strong [ref=f15e139]: 3 yield traps active
+            - generic [ref=f15e140]: PFE, T.TO, UPS
+            - generic [ref=f15e141]: Dividend yield exceeds threshold — BUY cancelled regardless of quant signal.
+          - generic [ref=f15e142]:
+            - generic [ref=f15e143]:
+              - generic [ref=f15e144]: Conviction breakdown
+              - generic [ref=f15e145]:
+                - generic [ref=f15e147]:
+                  - generic [ref=f15e148]: MAX (≥+8)
+                  - generic [ref=f15e149]: 0 · 0%
+                - generic [ref=f15e153]:
+                  - generic [ref=f15e154]: TACTICAL (≥+5)
+                  - generic [ref=f15e155]: 2 · 25%
+                - generic [ref=f15e159]:
+                  - generic [ref=f15e160]: REDUCED (≥+2)
+                  - generic [ref=f15e161]: 1 · 13%
+                - generic [ref=f15e165]:
+                  - generic [ref=f15e166]: CANCEL (<+2)
+                  - generic [ref=f15e167]: 5 · 63%
+            - generic [ref=f15e170]:
+              - generic [ref=f15e171]: Yield traps
+              - generic [ref=f15e172]: "3"
+              - generic [ref=f15e173]: PFE, T.TO, UPS — threshold breached
+            - generic [ref=f15e174]:
+              - generic [ref=f15e175]: Avg conviction
+              - generic [ref=f15e176]: "+2.6"
+              - generic [ref=f15e177]: "range: -12 to 12"
+            - generic [ref=f15e178]:
+              - generic [ref=f15e179]: Business types · 136 equities
+              - generic [ref=f15e180]:
+                - generic [ref=f15e181]:
+                  - generic [ref=f15e182]: high_margin_hardware
+                  - generic [ref=f15e184]: "4"
+                - generic [ref=f15e185]:
+                  - generic [ref=f15e186]: compounder
+                  - generic [ref=f15e188]: "66"
+                - generic [ref=f15e189]:
+                  - generic [ref=f15e190]: saas
+                  - generic [ref=f15e192]: "10"
+                - generic [ref=f15e193]:
+                  - generic [ref=f15e194]: cyclical
+                  - generic [ref=f15e196]: "17"
+                - generic [ref=f15e197]:
+                  - generic [ref=f15e198]: bank
+                  - generic [ref=f15e200]: "9"
+                - generic [ref=f15e201]:
+                  - generic [ref=f15e202]: income
+                  - generic [ref=f15e204]: "27"
+                - generic [ref=f15e205]:
+                  - generic [ref=f15e206]: unknown
+                  - generic [ref=f15e208]: "3"
+          - generic [ref=f15e213]:
+            - generic [ref=f15e214]: Click a row for BQ · FS · FD detail
+            - table [ref=f15e216]:
+              - rowgroup [ref=f15e217]:
+                - row [ref=f15e218]:
+                  - columnheader "Ticker" [ref=f15e219]
+                  - columnheader "Dir." [ref=f15e220]
+                  - columnheader "Function" [ref=f15e221]
+                  - columnheader "Signal date" [ref=f15e222]
+                  - columnheader "Conviction" [ref=f15e223]
+                  - columnheader "Verdict" [ref=f15e224]
+                  - columnheader "Size" [ref=f15e225]
+                  - columnheader "BQ" [ref=f15e226]
+                  - columnheader "FS class" [ref=f15e227]
+                  - columnheader "fd dir." [ref=f15e228]
+                  - columnheader "Yield trap" [ref=f15e229]
+                  - columnheader "Actions" [ref=f15e230]
+              - rowgroup [ref=f15e231]:
+                - row [ref=f15e232] [cursor=pointer]:
+                  - cell "MAR" [ref=f15e233]
+                  - cell "LONG" [ref=f15e235]
+                  - cell "TRENDPULSE" [ref=f15e236]
+                  - cell "2026-09-23" [ref=f15e237]
+                  - cell "+1" [ref=f15e238]
+                  - cell "CANCEL" [ref=f15e239]
+                  - cell "0%" [ref=f15e241]
+                  - cell "6" [ref=f15e242]
+                  - cell "moderate-high" [ref=f15e243]
+                  - cell "→ sta" [ref=f15e245]
+                  - cell "—" [ref=f15e246]
+                  - cell [ref=f15e247]:
+                    - generic [ref=f15e248]:
+                      - button "Open" [ref=f15e249]
+                      - button "FS →" [ref=f15e250]
+                - row [ref=f15e251] [cursor=pointer]:
+                  - cell "USCI" [ref=f15e252]
+                  - cell "LONG" [ref=f15e254]
+                  - cell "FRACTAL TRACK" [ref=f15e255]
+                  - cell "2026-09-23" [ref=f15e256]
+                  - cell "N/A" [ref=f15e257]
+                  - cell "N/A (ETF)" [ref=f15e258]
+                  - cell "—" [ref=f15e260]
+                  - cell "—" [ref=f15e261]
+                  - cell "moderate" [ref=f15e262]
+                  - cell "→ sta" [ref=f15e264]
+                  - cell "—" [ref=f15e265]
+                  - cell "non-equity" [ref=f15e266]
+                - row [ref=f15e267] [cursor=pointer]:
+                  - cell "ZM" [ref=f15e268]
+                  - cell "LONG" [ref=f15e270]
+                  - cell "FRACTAL TRACK" [ref=f15e271]
+                  - cell "2026-09-23" [ref=f15e272]
+                  - cell "+6" [ref=f15e273]
+                  - cell "TACTICAL" [ref=f15e274]
+                  - cell "75%" [ref=f15e276]
+                  - cell "11" [ref=f15e277]
+                  - cell "strong" [ref=f15e278]
+                  - cell "→ sta" [ref=f15e280]
+                  - cell "—" [ref=f15e281]
+                  - cell [ref=f15e282]:
+                    - generic [ref=f15e283]:
+                      - button "Open" [ref=f15e284]
+                      - button "FS →" [ref=f15e285]
+                - row [ref=f15e286] [cursor=pointer]:
+                  - cell "CVS" [ref=f15e287]
+                  - cell "LONG" [ref=f15e289]
+                  - cell "DELTADRIFT" [ref=f15e290]
+                  - cell "2026-09-23" [ref=f15e291]
+                  - cell "+2" [ref=f15e292]
+                  - cell "REDUCED" [ref=f15e293]
+                  - cell "40%" [ref=f15e295]
+                  - cell "2" [ref=f15e296]
+                  - cell "strong" [ref=f15e297]
+                  - cell "→ sta" [ref=f15e299]
+                  - cell "—" [ref=f15e300]
+                  - cell [ref=f15e301]:
+                    - generic [ref=f15e302]:
+                      - button "Open" [ref=f15e303]
+                      - button "FS →" [ref=f15e304]
+                - row [ref=f15e305] [cursor=pointer]:
+                  - cell "CSU.TO" [ref=f15e306]
+                  - cell "LONG" [ref=f15e308]
+                  - cell "DELTADRIFT" [ref=f15e309]
+                  - cell "2026-09-23" [ref=f15e310]
+                  - cell "+5" [ref=f15e311]
+                  - cell "TACTICAL" [ref=f15e312]
+                  - cell "75%" [ref=f15e314]
+                  - cell "10" [ref=f15e315]
+                  - cell "strong" [ref=f15e316]
+                  - cell "→ sta" [ref=f15e318]
+                  - cell "—" [ref=f15e319]
+                  - cell [ref=f15e320]:
+                    - generic [ref=f15e321]:
+                      - button "Open" [ref=f15e322]
+                      - button "FS →" [ref=f15e323]
+                - row [ref=f15e324] [cursor=pointer]:
+                  - cell "CSCO" [ref=f15e325]
+                  - cell "SHORT" [ref=f15e327]
+                  - cell "FRACTAL TRACK" [ref=f15e328]
+                  - cell "2026-09-23" [ref=f15e329]
+                  - cell "0" [ref=f15e330]
+                  - cell "CANCEL" [ref=f15e331]
+                  - cell "0%" [ref=f15e333]
+                  - cell "5" [ref=f15e334]
+                  - cell "moderate" [ref=f15e335]
+                  - cell "→ sta" [ref=f15e337]
+                  - cell "—" [ref=f15e338]
+                  - cell [ref=f15e339]:
+                    - generic [ref=f15e340]:
+                      - button "Open" [ref=f15e341]
+                      - button "FS →" [ref=f15e342]
+                - row [ref=f15e343] [cursor=pointer]:
+                  - cell "C6L.SI" [ref=f15e344]
+                  - cell "SHORT" [ref=f15e346]
+                  - cell "FRACTAL TRACK" [ref=f15e347]
+                  - cell "2026-09-23" [ref=f15e348]
+                  - cell "0" [ref=f15e349]
+                  - cell "CANCEL" [ref=f15e350]
+                  - cell "0%" [ref=f15e352]
+                  - cell "0" [ref=f15e353]
+                  - cell "moderate-high" [ref=f15e354]
+                  - cell "→ sta" [ref=f15e356]
+                  - cell "—" [ref=f15e357]
+                  - cell [ref=f15e358]:
+                    - generic [ref=f15e359]:
+                      - button "Open" [ref=f15e360]
+                      - button "FS →" [ref=f15e361]
+                - row [ref=f15e362] [cursor=pointer]:
+                  - cell "CNU.NZ" [ref=f15e363]
+                  - cell "SHORT" [ref=f15e365]
+                  - cell "FRACTAL TRACK" [ref=f15e366]
+                  - cell "2026-09-23" [ref=f15e367]
+                  - cell "-5" [ref=f15e368]
+                  - cell "CANCEL" [ref=f15e369]
+                  - cell "0%" [ref=f15e371]
+                  - cell "0" [ref=f15e372]
+                  - cell "moderate-high" [ref=f15e373]
+                  - cell "→ sta" [ref=f15e375]
+                  - cell "—" [ref=f15e376]
+                  - cell [ref=f15e377]:
+                    - generic [ref=f15e378]:
+                      - button "Open" [ref=f15e379]
+                      - button "FS →" [ref=f15e380]
+    - generic [ref=f15e381]:
+      - generic [ref=f15e382]: YIELD TRAP · PFE, T.TO, UPS
+      - generic [ref=f15e384]: AVG CONVICTION · +2.6
+  - generic:
+    - button "Open AI Analyst" [ref=f15e386] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f15e388]: 💬
+    - complementary "AI Analyst panel":
+      - generic:
+        - generic: 💬
+        - generic:
+          - generic: AI ANALYST
+          - generic: On-demand · signals · macro · web
+        - generic:
+          - button "Start new chat": +
+          - button "Close": ✕
+      - generic:
+        - button "CHAT"
+        - button "ALERTS (0)"
+        - button "SIGNALS"
+        - button "MACRO"
+        - button "SYSTEM"
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic: 💬
+              - generic: AI ANALYST
+              - generic: Ask about signals, macro regime, portfolio sizing, or any ticker. Deep research and web search when needed.
+              - generic:
+                - button "Summarize today's outstanding signals"
+                - button "What's the current macro regime?"
+                - button "Which functions are drifting?"
+                - button "Review AAPL open positions"
+          - generic:
+            - generic:
+              - textbox "Ask about signals, regime, portfolio..."
+              - button "Send message" [disabled]:
+                - generic: ↑
+            - generic: Enter to send · Shift+Enter for new line

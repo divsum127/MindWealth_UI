@@ -1,0 +1,82 @@
+[marketplaces.claude-cowork]
+source_type = "local"
+source = "/home/ubuntu/.codex/plugins/cache/claude-cowork"
+
+[plugins."anthropic-skills@claude-cowork"]
+enabled = true
+
+[plugins."frontier-scout@claude-cowork"]
+enabled = true
+
+[mcp_servers.alphaXiv]
+url = "https://api.alphaxiv.org/mcp/v1"
+
+[mcp_servers.Firecrawl]
+url = "https://mcp.firecrawl.dev/v2/mcp-oauth"
+
+[mcp_servers.gmail-filtered]
+command = "/home/ubuntu/.gmail-mcp/server/.venv/bin/gmail-mcp"
+env = { GMAIL_CREDENTIALS_PATH = "/home/ubuntu/.gmail_mcp/credentials.json", GMAIL_FILTER_CONFIG_PATH = "/home/ubuntu/.gmail-mcp/filters.yaml" }
+
+[mcp_servers.mindwealth-todos]
+command = "/home/ubuntu/.google-sheets-mcp/.venv/bin/mcp-google-sheets"
+args = ["--include-tools", "get_sheet_data,update_cells,batch_update_cells,list_sheets,find_in_spreadsheet,search_spreadsheets,get_multiple_sheet_data"]
+env = { CREDENTIALS_PATH = "/home/ubuntu/.google-sheets-mcp/credentials.json", TOKEN_PATH = "/home/ubuntu/.google-sheets-mcp/token.json", MINDWEALTH_TODOS_SPREADSHEET_ID = "1a60p0E4D1w4X3xayV65UOvk9dz4b2q9bKLBPPnrHQKg", MINDWEALTH_TODOS_TAB_GID = "1916178694" }
+
+[mcp_servers.context7]
+command = "npx"
+args = ["-y", "@upstash/context7-mcp"]
+
+[mcp_servers.github]
+url = "https://api.githubcopilot.com/mcp/"
+
+[mcp_servers.gitlab]
+url = "https://gitlab.com/api/v4/mcp"
+
+[mcp_servers.linear]
+url = "https://mcp.linear.app/mcp"
+
+[mcp_servers.firebase]
+command = "npx"
+args = ["-y", "firebase-tools@latest", "mcp"]
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["@playwright/mcp@latest"]
+
+[mcp_servers.serena]
+command = "uvx"
+args = ["--from", "git+https://github.com/oraios/serena", "serena", "start-mcp-server"]
+
+# Imported from Claude, but disabled until bun is installed on EC2.
+[mcp_servers.discord]
+enabled = false
+command = "bun"
+args = ["run", "--cwd", "/home/ubuntu/.claude/plugins/marketplaces/claude-plugins-official/external_plugins/discord", "--shell=bun", "--silent", "start"]
+
+[mcp_servers.fakechat]
+enabled = false
+command = "bun"
+args = ["run", "--cwd", "/home/ubuntu/.claude/plugins/marketplaces/claude-plugins-official/external_plugins/fakechat", "--shell=bun", "--silent", "start"]
+
+[mcp_servers.imessage]
+enabled = false
+command = "bun"
+args = ["run", "--cwd", "/home/ubuntu/.claude/plugins/marketplaces/claude-plugins-official/external_plugins/imessage", "--shell=bun", "--silent", "start"]
+
+[mcp_servers.telegram]
+enabled = false
+command = "bun"
+args = ["run", "--cwd", "/home/ubuntu/.claude/plugins/marketplaces/claude-plugins-official/external_plugins/telegram", "--shell=bun", "--silent", "start"]
+
+# Imported from Claude, but disabled until php/artisan is available in a Laravel project.
+[mcp_servers.laravel-boost]
+enabled = false
+command = "php"
+args = ["artisan", "boost:mcp"]
+
+# Imported from Claude, but disabled until TFE_TOKEN is configured for this host.
+[mcp_servers.terraform]
+enabled = false
+command = "docker"
+args = ["run", "-i", "--rm", "-e", "TFE_TOKEN=${TFE_TOKEN}", "hashicorp/terraform-mcp-server:0.4.0"]

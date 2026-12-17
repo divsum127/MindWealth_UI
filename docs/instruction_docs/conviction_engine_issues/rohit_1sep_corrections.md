@@ -97,3 +97,42 @@ statement comes back empty from the feed, which is 78 of 196 names.
 * **Specials classifier (C2).** Needs announcement text, same blocker as period labels.
 * **Capital-intensive telco and utility spec (gap 2).** He is writing it; the framework
   coverage flag covers the exposure meanwhile.
+
+---
+
+## WhatsApp follow-up, 1 Sep 2026 — resolved here so it is not re-asked
+
+Three messages from Rohit on WhatsApp, same day as the mail reply:
+
+* **12:03** — *"please share v6 you refer to in your conviction engine email reply
+  points. i dont seem to have it. and it appears u havent read this document…
+  based on ure reply…?"*
+  Then, minutes later: *"oh ok v6 is not a dpcument but some live engine"*.
+  He answered himself. Section 3 above is the standing position: **there is no v6
+  spec document**, v6 is the code. `ConvictionEngine_v6_Internal.pdf` in this folder
+  is our internal description, not a spec he holds. Never offer him "the v6 doc".
+
+* **13:14** — *"ok replied to one of your emails"* → that is
+  `msg:1a05bedfe8ea89a8`, "Re: checking your conviction engine implementation",
+  1 Sep 2026 00:44 PDT = 13:14 IST. Already read and worked through
+  (job status 2026-09-02, chat `claude --resume 88dac147`).
+
+* **The eleven-page document he attached on WhatsApp** is
+  `Conviction_Engine_Consolidated_Note_Divyanshu_2026-07-28.docx` — 11 pages,
+  5,603 words, Sections 0–13. It was **also attached to that email** (36,389 bytes,
+  byte-identical to the copy already sitting in this folder since 29 July), and it
+  has been read: Section 6 drove the XBRL Company Facts rewrite, Section 10 is the
+  twelve-item action list we scored ourselves against, Section 13 is the one-off
+  items appendix now encoded in `adjusted_eps_sources.py`. **Nothing to download,
+  nothing to ask him for.**
+
+* **13:17** — *"lets assess if this is worth doign ie JUTS for nz dividedn stuff…
+  if getting p/e usa names history may be wiorth it - ultimately paid api may be
+  only ay. see email"*
+  This is a **scoping instruction, not a question to us being answered**. It covers
+  the two blocked items at the bottom of this file — dividend period attribution /
+  specials classifier (C2) and the 20-year P/E percentile (D). His steer: the NZ
+  dividend use case alone probably does not justify it; a provider that *also*
+  carries trailing P/E history for the US names might. We owe him a provider
+  shortlist with prices and a recommendation before he commits. Tracked as open
+  questions 1 and 2 in `_HUB.md`.

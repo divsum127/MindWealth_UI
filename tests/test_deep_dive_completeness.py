@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from chatbot.outstanding_paths import resolve_all_signal_path
+from chatbot.outstanding_paths import resolve_all_signal_path, resolve_outstanding_signal_path
 from chatbot.smart_data_fetcher import (
     SmartDataFetcher,
     SYMBOL_SIGNAL_COMPOUND_COL,
@@ -21,6 +21,7 @@ def _open_keys_from_all_signal(asset: str) -> set:
     adf = SmartDataFetcher._filter_outstanding_open_rows(adf)
     adf = SmartDataFetcher._filter_df_by_assets(adf, [asset])
     adf = SmartDataFetcher._filter_confirmed_rows(adf)
+    adf = SmartDataFetcher._drop_exit_fired_rows(adf, resolve_outstanding_signal_path())
     return {SmartDataFetcher._entry_signal_identity_key(row) for _, row in adf.iterrows()}
 
 

@@ -11,8 +11,11 @@ Sources, and how each is read:
 
   local (this script, no help needed)
     ~/.claude/projects/<slug>/*.jsonl   every Claude Code session for this repo
+                                        (Codex chats land here via codex_import.py)
     docs/dev_to_prod_migration_todos.md dated blocks tagged [PENDING]/[DONE]/...
     docs/mindwealth_ui_job_status.md    dated DONE entries
+    docs/memory/conversations/*.md      calls / meetings / messages with Rohit:
+                                        action items + "where did he say X" mentions
 
   Gmail (--fetch-mail)
     scripts/gmail_fetch.py, run under the gmail-mcp virtualenv, which holds the
@@ -97,21 +100,32 @@ FEATURES = {
     "conviction_engine": {
         "dir": "conviction_engine_issues",
         "keywords": ["conviction", "adjusted eps", "yield trap", "dividend",
-                     "tier a", "tier b", "earnings multiple", "fundamental slice"],
+                     "tier a", "tier b", "earnings multiple", "fundamental slice",
+                     "fs score", "fs slice", "valuation tax", "pe percentile",
+                     "p/e percentile", "pe history", "p/e history", "sec edgar",
+                     "fundamentals", "framework coverage"],
         "paths": ["src/conviction_engine/", "api/services/conviction_service",
                   "tests/test_conviction"],
     },
     "macro_intelligence": {
         "dir": "macro_intelligence_docs",
         "keywords": ["macro", "runic", "regime", "cftc", "ssi", "fear greed",
-                     "naaim", "put/call", "put call", "mcclellan", "squeeze"],
+                     "naaim", "put/call", "put call", "mcclellan", "squeeze",
+                     "sentiment super index", "super index", "positioning",
+                     "chartstorm", "aaii", "vix", "nh/nl", "nh-nl", "breadth",
+                     "sentiment ui", "sentiment page", "liquidity exit", "margin debt", "skew",
+                     "cot history", "drift alert", "steepening", "combo a",
+                     "combo b", "combo c", "combo g", "rbsa", "fast money"],
         "paths": ["macro_intelligence/", "api/services/macro", "tests/test_macro",
-                  "tests/test_ssi", "tests/test_cftc"],
+                  "tests/test_ssi", "tests/test_cftc", "src/sentiment_superindex/",
+                  "testing/ssi_th_exp", "testing/macro_th_exp",
+                  "docs/ssi_validation"],
     },
     "portfolio_page": {
         "dir": "portfolio_page",
         "keywords": ["portfolio", "nav", "four-book", "sizer", "eviction",
-                     "ahil", "book rules", "drawdown"],
+                     "ahil", "book rules", "drawdown", "ibkr", "ikbr",
+                     "virtual trading", "sleeve", "notional", "brokerage state"],
         "paths": ["src/portfolio_nav/", "api/services/portfolio_service",
                   "api/services/policy_service", "config/portfolio_",
                   "tests/test_portfolio"],
@@ -119,24 +133,34 @@ FEATURES = {
     "signals_master_spec": {
         "dir": "signals_master_spec",
         "keywords": ["masterspec", "master spec", "signal quality", "composite",
-                     "timeliness", "r:r", "risk reward", "reward remaining"],
+                     "timeliness", "r:r", "risk reward", "reward remaining",
+                     "signals page", "signals-page", "new signals", "short signal", "short position",
+                     "signal date", "signals kpi", "signals report", "signal surface",
+                     "addendum", "shortlist", "rebate", "excess return"],
         "paths": ["src/utils/signal_quality", "src/utils/quality_refresh",
                   "api/services/signal_enrichment", "tests/test_quality",
                   "tests/test_signals"],
     },
     "ai_analyst": {
         "dir": "ai_analyst",
-        "keywords": ["ai analyst", "analyst page", "chatbot answer", "prompt version"],
+        "keywords": ["ai analyst", "analyst page", "analyst panel", "chatbot answer",
+                     "prompt version", "chatbot", "chat bot", "deep dive",
+                     "could not reach the analyst", "chat history", "overwatch"],
         "paths": ["prompts/", "chatbot/", "api/services/analyst"],
     },
     "ssi_and_conviction": {
         "dir": "ssi_and_conviction_updates",
-        "keywords": ["fundamental agent", "ssi update", "exclusion label"],
+        "keywords": ["fundamental agent", "fundamentals_enriched", "insufficient_20y",
+                     "insufficient history", "pe_history_meta", "ssi update",
+                     "exclusion label", "fundamental sub agent", "fundamentals agent",
+                     "fundamental agent update"],
         "paths": ["src/conviction_engine/fundamentals"],
     },
     "chat_ques": {
         "dir": "chat_ques",
-        "keywords": ["chat question", "digest", "feedback and priorities"],
+        "keywords": ["chat question", "digest", "feedback and priorities",
+                     "consolidated feedback", "feedback email", "review specs",
+                     "todos sheet", "v2_todos", "truth audit", "sheet reply"],
         "paths": [],
     },
 }
@@ -189,7 +213,8 @@ def load_index() -> dict[tuple[str, str], dict]:
 
 def save_index(records: dict[tuple[str, str], dict]) -> None:
     MEMORY_DIR.mkdir(parents=True, exist_ok=True)
-    order = {"thread": 0, "message": 1, "session": 2, "job": 3, "migration": 4, "link": 5}
+    order = {"thread": 0, "message": 1, "session": 2, "job": 3, "migration": 4,
+             "conversation": 5, "action": 6, "mention": 7, "link": 8}
     rows = sorted(records.values(), key=lambda r: (order.get(r["type"], 9), r["id"]))
     with INDEX_PATH.open("w", encoding="utf-8") as fh:
         for rec in rows:
@@ -298,6 +323,7 @@ def scan_sessions() -> list[dict]:
         prompts = 0
         timestamps: list[str] = []
         branch = cwd = ""
+        from_codex = False
         touched: set[str] = set()
 
         with path.open(encoding="utf-8", errors="replace") as fh:
@@ -312,6 +338,7 @@ def scan_sessions() -> list[dict]:
 
                 cwd = rec.get("cwd") or cwd
                 branch = rec.get("gitBranch") or branch
+                from_codex = from_codex or rec.get("entrypoint") == "codex-import"
                 if rec.get("timestamp"):
                     timestamps.append(rec["timestamp"])
 
@@ -330,6 +357,8 @@ def scan_sessions() -> list[dict]:
 
         title = scrub(" ".join(first_prompt.split()))[:90] or "(no human prompt)"
         feature, conf = guess_feature(title, paths=touched)
+        if from_codex:  # imported by scripts/codex_import.py
+            title = "[Codex] " + title
 
         out.append({
             "type": "session",
@@ -344,6 +373,7 @@ def scan_sessions() -> list[dict]:
             "touched": sorted(touched)[:25],
             "transcript": str(path),
             "resume": f"claude --resume {session_id}",
+            "source": "codex" if from_codex else "claude",
         })
     return out
 
@@ -541,8 +571,83 @@ def _mail_date(raw: str) -> str:
 
 
 # --------------------------------------------------------------------------
+# Source 5 — calls, meetings and messages (docs/memory/conversations/*.md)
+#
+# One hand-curated file per conversation with Rohit: frontmatter, an
+# "Action items" table and a "Mentions" table. Mentions are the point — they
+# answer "where did Rohit say X?" with a date, channel and transcript anchor.
+# The files are the source of truth, so their records are rebuilt from disk
+# every sync and anything deleted from a file drops out of the index.
+# --------------------------------------------------------------------------
+
+CONVERSATIONS_DIR = MEMORY_DIR / "conversations"
+CONVERSATION_TYPES = ("conversation", "mention", "action")
+
+
+def _md_table(text: str, heading: str) -> list[dict]:
+    """Rows of the first pipe table under `## heading`, keyed by header cell."""
+    m = re.search(rf"^##\s+{re.escape(heading)}\s*$(.*?)(?=^##\s|\Z)", text, re.M | re.S)
+    if not m:
+        return []
+    lines = [ln.strip() for ln in m.group(1).splitlines() if ln.strip().startswith("|")]
+    if len(lines) < 3:
+        return []
+    split = lambda ln: [c.strip() for c in re.split(r"(?<!\\)\|", ln.strip().strip("|"))]
+    head = [h.lower() for h in split(lines[0])]
+    return [dict(zip(head, split(ln))) for ln in lines[2:] if any(split(ln))]
+
+
+def parse_conversations() -> list[dict]:
+    out: list[dict] = []
+    if not CONVERSATIONS_DIR.is_dir():
+        return out
+    for path in sorted(CONVERSATIONS_DIR.glob("*.md")):
+        if path.name == "README.md":
+            continue
+        text = path.read_text(encoding="utf-8")
+        fm = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+        if not fm:
+            continue
+        meta = dict(ln.split(":", 1) for ln in fm.group(1).splitlines() if ":" in ln)
+        meta = {k.strip(): v.strip() for k, v in meta.items()}
+        conv_id = meta.get("id") or path.stem
+        rel = str(path.relative_to(BASE_DIR))
+        base = {"conv": conv_id, "date": meta.get("date", ""),
+                "channel": meta.get("channel", ""), "path": rel}
+        split_list = lambda v: [x.strip() for x in (v or "").split(",") if x.strip()]
+
+        actions = _md_table(text, "Action items")
+        for a in actions:
+            if not a.get("id"):
+                continue
+            out.append({"type": "action", "id": a["id"], **base,
+                        "item": scrub(a.get("action", "")), "owner": a.get("owner", ""),
+                        "feature": a.get("feature") or UNASSIGNED,
+                        "anchor": a.get("anchor", ""), "status": a.get("status", "")})
+        for m in _md_table(text, "Mentions"):
+            if not m.get("id"):
+                continue
+            out.append({"type": "mention", "id": m["id"], **base,
+                        "topic": m.get("topic", ""), "feature": m.get("feature") or UNASSIGNED,
+                        "said": scrub(m.get("what rohit said", "")), "anchor": m.get("anchor", "")})
+
+        threads = split_list(meta.get("threads"))
+        out.append({"type": "conversation", "id": conv_id, **base,
+                    "title": scrub(meta.get("title", path.stem)),
+                    "participants": meta.get("participants", ""),
+                    "source": meta.get("source", ""), "threads": threads,
+                    "features": split_list(meta.get("features")),
+                    "actions": len(actions),
+                    "open": sum(1 for a in actions
+                                if not a.get("status", "").upper().startswith(("DONE", "ANSWERED")))})
+        out += [make_link(f"conversation:{conv_id}", f"thread:{t}", "discusses", conf="explicit")
+                for t in threads]
+    return out
+
+
+# --------------------------------------------------------------------------
 # Link inference. Everything here is conf="inferred" and is rendered as such;
-# only /link-thread writes conf="explicit".
+# only /link-thread and conversation frontmatter write conf="explicit".
 # --------------------------------------------------------------------------
 
 STOPWORDS = {"the", "and", "for", "with", "your", "you", "our", "from", "this",
@@ -614,6 +719,33 @@ BANNER = ("<!-- GENERATED by scripts/memory_sync.py — do not hand-edit. "
 
 def _by_type(records: dict, kind: str) -> list[dict]:
     return [r for r in records.values() if r["type"] == kind]
+
+
+def reclassify(records: dict) -> int:
+    """Re-run the feature guess over records already in the index.
+
+    Sessions, jobs and migrations are rebuilt from disk on every sync, so they
+    pick up a keyword change for free. Mail threads do not — their snippets are
+    read once and dropped, so a widened keyword list would never reach them
+    without this pass. Subject-only is a thinner signal than subject+snippet;
+    a later `--fetch-mail` sync refines whatever this leaves unassigned.
+
+    Anything stamped by hand (`feature_conf == "explicit"`) is left alone.
+    """
+    moved = 0
+    for (kind, _id), rec in records.items():
+        if kind != "thread" or rec.get("feature_conf") == "explicit":
+            continue
+        feature, conf = guess_feature(rec.get("subject", ""))
+        # A thread was first classified on subject + snippets, and the snippets
+        # are gone. A subject-only miss is therefore no evidence at all, so it
+        # must never demote a thread that already has a feature.
+        if feature == UNASSIGNED and rec.get("feature") not in (None, UNASSIGNED):
+            continue
+        if feature != rec.get("feature"):
+            rec["feature"], rec["feature_conf"] = feature, conf
+            moved += 1
+    return moved
 
 
 def render_map(records: dict) -> str:
@@ -707,19 +839,22 @@ def render_features_index(records: dict) -> str:
     sessions = _by_type(records, "session")
     jobs = _by_type(records, "job")
     migrations = _by_type(records, "migration")
+    convs = _by_type(records, "conversation")
 
     out = [BANNER, "# Feature index\n",
-           "| Feature | Hub | Threads | Chats | Jobs done | Prod pending |",
-           "|---|---|---|---|---|---|"]
+           "| Feature | Hub | Threads | Chats | Calls/msgs | Jobs done | Prod pending |",
+           "|---|---|---|---|---|---|---|"]
 
     names = sorted(set(FEATURES) | {UNASSIGNED})
     for name in names:
         spec = FEATURES.get(name)
-        hub = (f"`docs/instruction_docs/{spec['dir']}/_HUB.md`" if spec else "—")
+        hub = (f"`docs/instruction_docs/{spec['dir']}/_HUB.md`" if spec
+               else "`docs/memory/UNASSIGNED.md`")
         out.append(
             f"| {name} | {hub} "
             f"| {sum(1 for r in threads if r.get('feature') == name)} "
             f"| {sum(1 for r in sessions if r.get('feature') == name)} "
+            f"| {sum(1 for r in convs if name in r.get('features', []))} "
             f"| {sum(1 for r in jobs if r.get('feature') == name)} "
             f"| {sum(1 for r in migrations if r.get('feature') == name and r['status'] == 'PENDING')} |"
         )
@@ -727,6 +862,139 @@ def render_features_index(records: dict) -> str:
 
 
 # --------------------------------------------------------------------------
+
+
+# --------------------------------------------------------------------------
+# Conversations view — "where did Rohit say X?"
+# --------------------------------------------------------------------------
+
+def render_conversations(records: dict) -> str:
+    convs = sorted(_by_type(records, "conversation"), key=lambda r: r["date"], reverse=True)
+    actions = _by_type(records, "action")
+    mentions = _by_type(records, "mention")
+    conv_by_id = {c["id"]: c for c in convs}
+
+    def where(r: dict) -> str:
+        c = conv_by_id.get(r["conv"], {})
+        return f"[{r['date']} {r['channel']}]({Path(c.get('path', '')).name}) {r['anchor']}"
+
+    out = [BANNER, "# Calls, meetings & messages with Rohit\n",
+           "Find where something was said: search this page, then open the record.",
+           "Records live in `docs/memory/conversations/` (one file each; how-to in its README).",
+           "Verbatim transcripts are gitignored under `conversations/raw/`. WhatsApp",
+           "messages are tracked row-by-row in the `wtssp replies` sheet tab; log a",
+           "WhatsApp batch here too when it carries decisions.\n",
+           "## Conversations\n"]
+    if convs:
+        out += ["| Date | Channel | Record | Features | Mail threads | Open actions |",
+                "|---|---|---|---|---|---|"]
+        for c in convs:
+            thr = ", ".join(f"[{t[:8]}]({GMAIL_THREAD_URL.format(t)})" for t in c.get("threads", []))
+            out.append(f"| {c['date']} | {c['channel']} | [{c['title'][:70]}](conversations/{Path(c['path']).name}) "
+                       f"| {', '.join(c.get('features', []))} | {thr} | {c['open']}/{c['actions']} |")
+    else:
+        out.append("_No conversations recorded yet._")
+
+    open_actions = sorted((a for a in actions
+                           if not a["status"].upper().startswith(("DONE", "ANSWERED"))),
+                          key=lambda a: (a["date"], a["id"]), reverse=True)
+    out.append(f"\n## Open action items ({len(open_actions)})\n")
+    if open_actions:
+        out += ["| ID | Feature | Action | Owner | Status | Said in |", "|---|---|---|---|---|---|"]
+        for a in open_actions:
+            out.append(f"| {a['id']} | {a['feature']} | {a['item'][:110]} | {a['owner']} "
+                       f"| {a['status'][:60]} | {where(a).replace('](', '](conversations/')} |")
+
+    out.append("\n## What Rohit said, by feature\n")
+    by_feature: dict[str, list[dict]] = defaultdict(list)
+    for m in mentions:
+        by_feature[m["feature"]].append(m)
+    for feature in sorted(by_feature):
+        out += [f"### {feature}\n", "| Topic | What he said | Where |", "|---|---|---|"]
+        for m in sorted(by_feature[feature], key=lambda m: (m["date"], m["id"]), reverse=True):
+            out.append(f"| {m['topic']} | {m['said'][:160]} | {where(m).replace('](', '](conversations/')} |")
+        out.append("")
+    return "\n".join(out) + "\n"
+
+# --------------------------------------------------------------------------
+# Unassigned hub. Everything the classifier could not place still has to be
+# reachable from somewhere, or a whole bucket of mail, chats and prod debt is
+# invisible to the next reader. This view is the honest residue: mostly harness
+# and ops work that genuinely belongs to no product feature.
+# --------------------------------------------------------------------------
+
+def render_unassigned(records: dict) -> str:
+    threads = sorted((r for r in _by_type(records, "thread")
+                      if r.get("feature") == UNASSIGNED),
+                     key=lambda r: r.get("last", ""), reverse=True)
+    sessions = sorted((r for r in _by_type(records, "session")
+                       if r.get("feature") == UNASSIGNED),
+                      key=lambda r: r.get("start", ""), reverse=True)
+    jobs = sorted((r for r in _by_type(records, "job")
+                   if r.get("feature") == UNASSIGNED),
+                  key=lambda r: r.get("date", ""), reverse=True)
+    migrations = sorted((r for r in _by_type(records, "migration")
+                         if r.get("feature") == UNASSIGNED
+                         and r["status"] == "PENDING"),
+                        key=lambda r: r.get("age_days", 0), reverse=True)
+
+    out = [BANNER, "# Unassigned — everything no feature claimed\n",
+           "Records the keyword/path classifier in `scripts/memory_sync.py` could",
+           "not place under one of the seven features. Most of this is real work —",
+           "harness and memory-layer plumbing, deploys, repo surgery, sheet audits —",
+           "that simply is not a product feature. It is listed here so no thread,",
+           "chat, job or prod block is reachable from nowhere.\n",
+           "If a row below clearly belongs to a feature, widen that feature's",
+           "`keywords` in `scripts/memory_sync.py` and re-sync, or stamp an explicit",
+           "link with `/link-thread`.\n",
+           f"**{len(threads)} threads · {len(sessions)} chats · {len(jobs)} job "
+           f"entries · {len(migrations)} prod blocks pending**\n"]
+
+    out.append("## Owed to prod\n")
+    if migrations:
+        out.append("| Age | Block | Anchor |")
+        out.append("|---|---|---|")
+        for m in migrations:
+            flag = " ⚠ DEV-ONLY" if m.get("dev_only") else ""
+            out.append(f"| {m['age_days']}d | {m['title'][:70]}{flag} | `{m['anchor']}` |")
+    else:
+        out.append("_Nothing pending._")
+
+    out.append("\n## Mail threads\n")
+    if threads:
+        out.append("| Thread | First | Last | Msgs |")
+        out.append("|---|---|---|---|")
+        for t in threads:
+            out.append(f"| [{t['subject'][:70]}]({t['url']}) "
+                       f"| {t.get('first', '')} | {t.get('last', '')} "
+                       f"| {t.get('msg_count', 0)} |")
+    else:
+        out.append("_None._")
+
+    out.append("\n## Claude chats\n")
+    if sessions:
+        out.append("| Started | Chat | Prompts | Resume |")
+        out.append("|---|---|---|---|")
+        for s_ in sessions:
+            out.append(f"| {s_.get('start', '')[:10]} | {s_['title'][:60]} "
+                       f"| {s_.get('prompts', 0)} | `claude --resume {s_['id'][:8]}` |")
+    else:
+        out.append("_None._")
+
+    out.append(f"\n## Job status entries ({len(jobs)})\n")
+    if jobs:
+        out.append("| Date | Status | Entry | Anchor |")
+        out.append("|---|---|---|---|")
+        for j in jobs[:40]:
+            out.append(f"| {j['date']} | {j['status']} | {j['title'][:70]} | `{j['anchor']}` |")
+        if len(jobs) > 40:
+            out.append(f"\n_{len(jobs) - 40} older entries — see "
+                       "`docs/mindwealth_ui_job_status.md`._")
+    else:
+        out.append("_None._")
+
+    return "\n".join(out) + "\n"
+
 
 # --------------------------------------------------------------------------
 # Feature hubs. Half generated, half yours.
@@ -827,6 +1095,25 @@ def render_hub_generated(feature: str, records: dict) -> str:
     else:
         out.append("_No chats classified into this feature yet._")
 
+    convs = sorted((c for c in _by_type(records, "conversation")
+                    if feature in c.get("features", [])),
+                   key=lambda c: c["date"], reverse=True)
+    out.append("\n## Calls, meetings & messages\n")
+    if convs:
+        out.append("| Date | Channel | Record | Open actions here | Mentions here |")
+        out.append("|---|---|---|---|---|")
+        for c in convs:
+            acts = [a for a in _by_type(records, "action")
+                    if a["conv"] == c["id"] and a["feature"] == feature
+                    and not a["status"].upper().startswith(("DONE", "ANSWERED"))]
+            ments = [m for m in _by_type(records, "mention")
+                     if m["conv"] == c["id"] and m["feature"] == feature]
+            out.append(f"| {c['date']} | {c['channel']} | `{c['path']}` "
+                       f"| {', '.join(a['id'] for a in acts) or '—'} | {len(ments)} |")
+        out.append("\n_Full list and quotes: `docs/memory/CONVERSATIONS.md`._")
+    else:
+        out.append("_No calls or messages recorded for this feature._")
+
     out.append("\n## Owed to prod\n")
     if migrations:
         out.append("| Age | Block | Anchor |")
@@ -920,6 +1207,9 @@ def main() -> None:
                     help="merge an existing Gmail dump instead of fetching one")
     ap.add_argument("--render-only", action="store_true",
                     help="regenerate the views from the existing index, scrape nothing")
+    ap.add_argument("--reclassify", action="store_true",
+                    help="re-run the feature guess over stored mail threads "
+                         "(use after widening a feature's keywords)")
     ap.add_argument("--link", nargs=2, metavar=("SESSION", "THREAD"),
                     help="stamp an explicit chat<->thread link (accepts id prefixes)")
     args = ap.parse_args()
@@ -934,6 +1224,7 @@ def main() -> None:
                                    ts=datetime.now(timezone.utc).date().isoformat())])
         save_index(records)
         (MEMORY_DIR / "MAP.md").write_text(render_map(records), encoding="utf-8")
+        (MEMORY_DIR / "UNASSIGNED.md").write_text(render_unassigned(records), encoding="utf-8")
         write_hubs(records)
         print(f"linked chat {session['id'][:8]} ({session['title'][:50]})\n"
               f"    -> thread {thread['id']} ({thread['subject'][:50]})")
@@ -941,6 +1232,18 @@ def main() -> None:
 
     MEMORY_DIR.mkdir(parents=True, exist_ok=True)
     records = load_index()
+
+    if args.reclassify:
+        print(f"reclassified {reclassify(records):4d} mail threads")
+
+    # Conversation files are the source of truth: drop and re-read every run,
+    # so a row deleted from a file leaves the index too.
+    for key in [k for k, r in records.items() if r["type"] in CONVERSATION_TYPES
+                or (r["type"] == "link" and r.get("rel") == "discusses")]:
+        del records[key]
+    conversations = parse_conversations()
+    upsert(records, conversations)
+    print(f"convo recs {len(conversations):4d}")
 
     if not args.render_only:
         sessions = scan_sessions()
@@ -967,15 +1270,18 @@ def main() -> None:
             "last_sync": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "commit": git_sha(),
             "counts": {k: len(_by_type(records, k))
-                       for k in ("thread", "message", "session", "job", "migration", "link")},
+                       for k in ("thread", "message", "session", "job", "migration",
+                                 "conversation", "mention", "action", "link")},
         }, indent=2) + "\n", encoding="utf-8")
 
     save_index(records)
     (MEMORY_DIR / "MAP.md").write_text(render_map(records), encoding="utf-8")
     (MEMORY_DIR / "PROD_QUEUE.md").write_text(render_prod_queue(records), encoding="utf-8")
     (MEMORY_DIR / "features_index.md").write_text(render_features_index(records), encoding="utf-8")
+    (MEMORY_DIR / "UNASSIGNED.md").write_text(render_unassigned(records), encoding="utf-8")
+    (MEMORY_DIR / "CONVERSATIONS.md").write_text(render_conversations(records), encoding="utf-8")
     hubs = write_hubs(records)
-    print(f"\nwrote {INDEX_PATH.relative_to(BASE_DIR)} + 3 views + {hubs} feature hubs")
+    print(f"\nwrote {INDEX_PATH.relative_to(BASE_DIR)} + 5 views + {hubs} feature hubs")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,13 @@
+[2026-12-10 05:45:03 UTC] STALE
+Expected data for the 2026-12-09 US session. Found:
+- Claude signals report lists failed groups (signals not covered)
+- Claude signals report is cut off: <surface_json> has no closing tag
+alert emailed to ['divyanshusuman45@gmail.com']
+[2026-12-11 05:45:03 UTC] OK: data current for 2026-12-10
+[2026-12-12 05:45:03 UTC] OK: data current for 2026-12-11
+[2026-12-15 05:45:02 UTC] STALE
+Expected data for the 2026-12-14 US session. Found:
+- Claude PDF front page shows no analysed row count
+alert emailed to ['divyanshusuman45@gmail.com']
+[2026-12-16 05:45:02 UTC] OK: data current for 2026-12-15
+[2026-12-17 05:45:05 UTC] OK: data current for 2026-12-16

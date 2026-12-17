@@ -1,0 +1,99 @@
+[    6270ms] [LOG] %cssr:success%c Vite server hmr 12 files 
+      background: #2ecc71;
+      border-radius: 0.5em;
+      color: white;
+      font-weight: bold;
+      padding: 2px 0.5em;
+      in 147.316ms 
+  at vite_node_entry_default (node_modules/@nuxt/vite-builder/dist/vite-node-entry.mjs)
+  at process.processTicksAndRejections (node:internal/process/task_queues)
+  at async Object.renderToString (node_modules/vue-bundle-renderer/dist/runtime.mjs)
+ @ http://127.0.0.1:3000/_nuxt/node_modules/consola/dist/browser.mjs?v=9d6bea60:47
+[    6284ms] [WARNING] [Vue warn]: onMounted is called when there is no active component instance to be associated with. Lifecycle injection APIs can only be used during execution of setup(). If you are using async setup(), make sure to register lifecycle hooks before the first await statement. @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:49
+[    6370ms] [INFO] <Suspense> is an experimental feature and its API will likely change. @ http://127.0.0.1:3000/_nuxt/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js?v=9d6bea60:7244
+[    6907ms] [LOG] ✨ %cNuxt DevTools %c Press Shift + Alt + D to open DevTools color: black; border-radius: 3px 0 0 3px; padding: 2px 2px 1px 10px; background: #00DC82 border-radius: 0 3px 3px 0; padding: 2px 10px 1px 2px; background: #00DC8220  @ http://127.0.0.1:3000/_nuxt/node_modules/@nuxt/devtools/dist/runtime/plugins/devtools.client.js?v=9d6bea60:51
+[  168227ms] [LOG] [vite] server connection lost. Polling for restart... @ http://127.0.0.1:3000/_nuxt/@vite/client:864
+[  187088ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  187091ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  187137ms] FetchError: [GET] "/api/overwatch": <no response> Failed to fetch
+    at async $fetchRaw2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:286:14)
+    at async $fetch2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:332:15)
+    at async poll (http://127.0.0.1:3000/_nuxt/composables/useOverwatch.ts:124:20)
+[  247088ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  247093ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  247150ms] FetchError: [GET] "/api/overwatch": <no response> Failed to fetch
+    at async $fetchRaw2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:286:14)
+    at async $fetch2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:332:15)
+    at async poll (http://127.0.0.1:3000/_nuxt/composables/useOverwatch.ts:124:20)
+[  307070ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  307076ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  307107ms] FetchError: [GET] "/api/overwatch": <no response> Failed to fetch
+    at async $fetchRaw2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:286:14)
+    at async $fetch2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:332:15)
+    at async poll (http://127.0.0.1:3000/_nuxt/composables/useOverwatch.ts:124:20)
+[  367104ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  367107ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  367166ms] FetchError: [GET] "/api/overwatch": <no response> Failed to fetch
+    at async $fetchRaw2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:286:14)
+    at async $fetch2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:332:15)
+    at async poll (http://127.0.0.1:3000/_nuxt/composables/useOverwatch.ts:124:20)
+[  427143ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  427146ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  427250ms] FetchError: [GET] "/api/overwatch": <no response> Failed to fetch
+    at async $fetchRaw2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:286:14)
+    at async $fetch2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:332:15)
+    at async poll (http://127.0.0.1:3000/_nuxt/composables/useOverwatch.ts:124:20)
+[  487101ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  487105ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  487164ms] FetchError: [GET] "/api/overwatch": <no response> Failed to fetch
+    at async $fetchRaw2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:286:14)
+    at async $fetch2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:332:15)
+    at async poll (http://127.0.0.1:3000/_nuxt/composables/useOverwatch.ts:124:20)
+[  547090ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  547094ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  547141ms] FetchError: [GET] "/api/overwatch": <no response> Failed to fetch
+    at async $fetchRaw2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:286:14)
+    at async $fetch2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:332:15)
+    at async poll (http://127.0.0.1:3000/_nuxt/composables/useOverwatch.ts:124:20)
+[  607136ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  607140ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  607243ms] FetchError: [GET] "/api/overwatch": <no response> Failed to fetch
+    at async $fetchRaw2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:286:14)
+    at async $fetch2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:332:15)
+    at async poll (http://127.0.0.1:3000/_nuxt/composables/useOverwatch.ts:124:20)
+[  667088ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  667091ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  667137ms] FetchError: [GET] "/api/overwatch": <no response> Failed to fetch
+    at async $fetchRaw2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:286:14)
+    at async $fetch2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:332:15)
+    at async poll (http://127.0.0.1:3000/_nuxt/composables/useOverwatch.ts:124:20)
+[  727085ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  727089ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  727145ms] FetchError: [GET] "/api/overwatch": <no response> Failed to fetch
+    at async $fetchRaw2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:286:14)
+    at async $fetch2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:332:15)
+    at async poll (http://127.0.0.1:3000/_nuxt/composables/useOverwatch.ts:124:20)
+[  787077ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  787080ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  787116ms] FetchError: [GET] "/api/overwatch": <no response> Failed to fetch
+    at async $fetchRaw2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:286:14)
+    at async $fetch2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:332:15)
+    at async poll (http://127.0.0.1:3000/_nuxt/composables/useOverwatch.ts:124:20)
+[  847077ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  847079ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  847116ms] FetchError: [GET] "/api/overwatch": <no response> Failed to fetch
+    at async $fetchRaw2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:286:14)
+    at async $fetch2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:332:15)
+    at async poll (http://127.0.0.1:3000/_nuxt/composables/useOverwatch.ts:124:20)
+[  907070ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  907072ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  907103ms] FetchError: [GET] "/api/overwatch": <no response> Failed to fetch
+    at async $fetchRaw2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:286:14)
+    at async $fetch2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:332:15)
+    at async poll (http://127.0.0.1:3000/_nuxt/composables/useOverwatch.ts:124:20)
+[  967087ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  967090ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:3000/api/overwatch:0
+[  967136ms] FetchError: [GET] "/api/overwatch": <no response> Failed to fetch
+    at async $fetchRaw2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:286:14)
+    at async $fetch2 (http://127.0.0.1:3000/_nuxt/node_modules/ofetch/dist/shared/ofetch.CWycOUEr.mjs?v=9d6bea60:332:15)
+    at async poll (http://127.0.0.1:3000/_nuxt/composables/useOverwatch.ts:124:20)

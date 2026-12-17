@@ -4,7 +4,7 @@
 
 Built from `docs/dev_to_prod_migration_todos.md`.
 
-**25 pending** · **1 carries a DEV-ONLY revert** · oldest **16d**
+**76 pending** · **2 carry a DEV-ONLY revert** · oldest **121d**
 
 
 ## ⚠ Blocks carrying a DEV-ONLY revert
@@ -13,37 +13,89 @@ These hold a deliberate dev shortcut that must be undone at cutover.
 
 | Age | Block | Feature | Anchor |
 |---|---|---|---|
-| 16d | Chat history endpoint 500 (pandas metadata) + India health check casin | unassigned | `docs/dev_to_prod_migration_todos.md#L1172` |
+| 121d | Chat history endpoint 500 (pandas metadata) + India health check casin | ai_analyst | `docs/dev_to_prod_migration_todos.md#L2067` |
+| 27d | Slack task bot (`slackbot/`, systemd `mindwealth-slackbot`) | unassigned | `docs/dev_to_prod_migration_todos.md#L131` |
 
 ## All pending
 
 | Age | Date | Block | Feature | Anchor |
 |---|---|---|---|---|
-| 16d | 2026-08-17 | `MindwealthUI_Vue` `ui-dev` synced + pushed; public-repo API key expos | unassigned | `docs/dev_to_prod_migration_todos.md#L991` |
-| 16d | 2026-08-17 | Dead Claude model id + permanent "CPI pending" flag | unassigned | `docs/dev_to_prod_migration_todos.md#L1137` |
-| 16d | 2026-08-17 | SSI threshold experiments: analysis doc + CSV value exports | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L912` |
-| 16d | 2026-08-17 | Chat history endpoint 500 (pandas metadata) + India health check casin | unassigned | `docs/dev_to_prod_migration_todos.md#L1172` |
-| 16d | 2026-08-17 | "Could not reach the analyst" — permanent fix, **two repos, ship toget | unassigned | `docs/dev_to_prod_migration_todos.md#L1102` |
-| 16d | 2026-08-17 | `pytest` clobbers the live `runic_output.json` (macro page date rollba | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L867` |
-| 16d | 2026-08-17 | Rohit 21 Jul email audit: three live prod defects found | unassigned | `docs/dev_to_prod_migration_todos.md#L1026` |
-| 16d | 2026-08-17 | Nuxt frontend: prod and dev share ONE build dir; `www.mindwealth.co` o | unassigned | `docs/dev_to_prod_migration_todos.md#L957` |
-| 15d | 2026-08-18 | AI Analyst panel wiring audit: defects found, **nothing fixed yet** | ai_analyst | `docs/dev_to_prod_migration_todos.md#L736` |
-| 15d | 2026-08-18 | Chatbot vocabulary + macro data (audit gaps 5, 6, 8) | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L1075` |
-| 15d | 2026-08-18 | `POST /macro/run-nightly` could clobber the live snapshot (API 1.10.9) | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L790` |
-| 15d | 2026-08-18 | AI Analyst panel: audit defects FIXED on dev, awaiting prod cutover | ai_analyst | `docs/dev_to_prod_migration_todos.md#L641` |
-| 13d | 2026-08-20 | CFTC six-point close-out: date-parse fix, FOMC calendar fix, placehold | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L301` |
-| 13d | 2026-08-20 | Claude v3 Addendum §1 follow-ups: 9H schema parity + NaN conviction gu | conviction_engine | `docs/dev_to_prod_migration_todos.md#L409` |
-| 13d | 2026-08-20 | Claude v3 Addendum §1 hard rule in the live signals prompt | unassigned | `docs/dev_to_prod_migration_todos.md#L519` |
-| 13d | 2026-08-20 | Short-signal alpha benchmark corrected (Claude v3 Addendum Q4) | unassigned | `docs/dev_to_prod_migration_todos.md#L580` |
-| 13d | 2026-08-20 | Claude v3 Addendum §3: closed seven-case tier-override list + regime s | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L392` |
-| 13d | 2026-08-20 | SSI truth-telling fixes (partial score, exclusion labels, CNN crypto r | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L334` |
-| 7d | 2026-08-26 | Claude v3 Addendum §2 mechanical consistency checks (CC1/CC2/CC3) | unassigned | `docs/dev_to_prod_migration_todos.md#L474` |
-| 7d | 2026-08-26 | Design-review Section I fixes + exit_fired / tier bugs | conviction_engine | `docs/dev_to_prod_migration_todos.md#L424` |
-| 6d | 2026-08-27 | Nuxt frontend: shortlist rows no longer relabelled Tier A | conviction_engine | `docs/dev_to_prod_migration_todos.md#L133` |
-| 6d | 2026-08-27 | Rohit's 26 Aug go-ahead items + the four empty annualisation columns | unassigned | `docs/dev_to_prod_migration_todos.md#L241` |
-| 6d | 2026-08-27 | Conviction engine: adjusted-EPS coverage, yield-trap dividend basis, t | conviction_engine | `docs/dev_to_prod_migration_todos.md#L157` |
-| 6d | 2026-08-27 | Stale quality columns served beside a live price (R:R, timeliness, rew | signals_master_spec | `docs/dev_to_prod_migration_todos.md#L83` |
-| 0d | 2026-09-02 | `instruction_docs/` nested under `docs/` + harness memory layer | unassigned | `docs/dev_to_prod_migration_todos.md#L24` |
+| 121d | 2026-08-17 | `MindwealthUI_Vue` `ui-dev` synced + pushed; public-repo API key expos | unassigned | `docs/dev_to_prod_migration_todos.md#L1886` |
+| 121d | 2026-08-17 | Dead Claude model id + permanent "CPI pending" flag | unassigned | `docs/dev_to_prod_migration_todos.md#L2032` |
+| 121d | 2026-08-17 | SSI threshold experiments: analysis doc + CSV value exports | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L1807` |
+| 121d | 2026-08-17 | Chat history endpoint 500 (pandas metadata) + India health check casin | ai_analyst | `docs/dev_to_prod_migration_todos.md#L2067` |
+| 121d | 2026-08-17 | "Could not reach the analyst" — permanent fix, **two repos, ship toget | ai_analyst | `docs/dev_to_prod_migration_todos.md#L1997` |
+| 121d | 2026-08-17 | `pytest` clobbers the live `runic_output.json` (macro page date rollba | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L1762` |
+| 121d | 2026-08-17 | Rohit 21 Jul email audit: three live prod defects found | unassigned | `docs/dev_to_prod_migration_todos.md#L1921` |
+| 121d | 2026-08-17 | Nuxt frontend: prod and dev share ONE build dir; `www.mindwealth.co` o | unassigned | `docs/dev_to_prod_migration_todos.md#L1852` |
+| 120d | 2026-08-18 | AI Analyst panel wiring audit: defects found, **nothing fixed yet** | ai_analyst | `docs/dev_to_prod_migration_todos.md#L1631` |
+| 120d | 2026-08-18 | Chatbot vocabulary + macro data (audit gaps 5, 6, 8) | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L1970` |
+| 120d | 2026-08-18 | `POST /macro/run-nightly` could clobber the live snapshot (API 1.10.9) | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L1685` |
+| 120d | 2026-08-18 | AI Analyst panel: audit defects FIXED on dev, awaiting prod cutover | ai_analyst | `docs/dev_to_prod_migration_todos.md#L1536` |
+| 118d | 2026-08-20 | CFTC six-point close-out: date-parse fix, FOMC calendar fix, placehold | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L1196` |
+| 118d | 2026-08-20 | Claude v3 Addendum §1 follow-ups: 9H schema parity + NaN conviction gu | conviction_engine | `docs/dev_to_prod_migration_todos.md#L1304` |
+| 118d | 2026-08-20 | Claude v3 Addendum §1 hard rule in the live signals prompt | signals_master_spec | `docs/dev_to_prod_migration_todos.md#L1414` |
+| 118d | 2026-08-20 | Short-signal alpha benchmark corrected (Claude v3 Addendum Q4) | signals_master_spec | `docs/dev_to_prod_migration_todos.md#L1475` |
+| 118d | 2026-08-20 | Claude v3 Addendum §3: closed seven-case tier-override list + regime s | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L1287` |
+| 118d | 2026-08-20 | SSI truth-telling fixes (partial score, exclusion labels, CNN crypto r | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L1229` |
+| 112d | 2026-08-26 | Claude v3 Addendum §2 mechanical consistency checks (CC1/CC2/CC3) | signals_master_spec | `docs/dev_to_prod_migration_todos.md#L1369` |
+| 112d | 2026-08-26 | Design-review Section I fixes + exit_fired / tier bugs | conviction_engine | `docs/dev_to_prod_migration_todos.md#L1319` |
+| 111d | 2026-08-27 | Nuxt frontend: shortlist rows no longer relabelled Tier A | conviction_engine | `docs/dev_to_prod_migration_todos.md#L1028` |
+| 111d | 2026-08-27 | Rohit's 26 Aug go-ahead items + the four empty annualisation columns | unassigned | `docs/dev_to_prod_migration_todos.md#L1136` |
+| 111d | 2026-08-27 | Conviction engine: adjusted-EPS coverage, yield-trap dividend basis, t | conviction_engine | `docs/dev_to_prod_migration_todos.md#L1052` |
+| 111d | 2026-08-27 | Stale quality columns served beside a live price (R:R, timeliness, rew | signals_master_spec | `docs/dev_to_prod_migration_todos.md#L978` |
+| 105d | 2026-09-02 | Conviction: agentic dimension provenance, issuer adjusted EPS, dividen | conviction_engine | `docs/dev_to_prod_migration_todos.md#L217` |
+| 105d | 2026-09-02 | `instruction_docs/` nested under `docs/` + harness memory layer | unassigned | `docs/dev_to_prod_migration_todos.md#L909` |
+| 104d | 2026-09-03 | SSI data on prod is wrong in three ways (audit finding, no code change | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L873` |
+| 104d | 2026-09-03 | SSI dev remediation: breadth backfill, history endpoint, margin-debt q | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L808` |
+| 92d | 2026-09-15 | Macro Runic overview and Combo E/F/SSI semantics | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L758` |
+| 90d | 2026-09-17 | Conviction Engine approval gates, confidence hardening and audit prove | conviction_engine | `docs/dev_to_prod_migration_todos.md#L712` |
+| 88d | 2026-09-19 | Conviction Engine live audit API and Nuxt verification view | conviction_engine | `docs/dev_to_prod_migration_todos.md#L661` |
+| 85d | 2026-09-22 | Conviction audit semantics and provenance, API 1.17.0 | conviction_engine | `docs/dev_to_prod_migration_todos.md#L623` |
+| 82d | 2026-09-25 | Signals audit fixes and regression suite | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L545` |
+| 82d | 2026-09-25 | Dashboard audit fixes and regression suite | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L582` |
+| 74d | 2026-10-03 | SSI sign, weights and normalized CTA RBSA | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L508` |
+| 70d | 2026-10-07 | R:R flag-only tiering and shortlist payload tiers | signals_master_spec | `docs/dev_to_prod_migration_todos.md#L415` |
+| 64d | 2026-10-13 | SSI Rohit 12 Oct: RM directional, missed-release staleness, capped red | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L389` |
+| 62d | 2026-10-15 | Macro Runic 14 Oct mail: engine, API and CPI data fixes | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L330` |
+| 62d | 2026-10-15 | Rohit WhatsApp 15 Oct: web Nightly Brief formatting, RARE/EXTREME flag | conviction_engine | `docs/dev_to_prod_migration_todos.md#L359` |
+| 53d | 2026-10-24 | Macro Runic `macro_tasks` not-started rows (dev) | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L245` |
+| 52d | 2026-10-25 | Conviction Engine: Rohit 21/24 Sep decisions, dividend specials, P/E t | conviction_engine | `docs/dev_to_prod_migration_todos.md#L226` |
+| 42d | 2026-11-04 | Macro Runic: Rohit 29 Oct decisions (CFTC net/OI, WTI spot, A+, incide | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L208` |
+| 41d | 2026-11-05 | Chatbot target % precompute (KRW/JPY/INR high-price fix) | ai_analyst | `docs/dev_to_prod_migration_todos.md#L201` |
+| 41d | 2026-11-05 | 16 Oct call tasks: Runic/SSI/signals display fixes + layer-crossing al | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L150` |
+| 41d | 2026-11-05 | Chatbot: exited trades no longer served as open + serve-time repricing | ai_analyst | `docs/dev_to_prod_migration_todos.md#L192` |
+| 41d | 2026-11-05 | Conviction on-demand research (agents + Tavily) | conviction_engine | `docs/dev_to_prod_migration_todos.md#L157` |
+| 41d | 2026-11-05 | Combo C live-state guard (`persist_state`) | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L145` |
+| 41d | 2026-11-05 | SSI: daily / weekly / total scores + CBOE SKEW information-only | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L179` |
+| 41d | 2026-11-05 | Nightly PDF signals table headers + Fwd/Target/Stop (core repo) | unassigned | `docs/dev_to_prod_migration_todos.md#L187` |
+| 41d | 2026-11-05 | Conviction FD votes: SEC quarterly depth, margin in bp, buyback label | conviction_engine | `docs/dev_to_prod_migration_todos.md#L165` |
+| 39d | 2026-11-07 | Rules a-e: 3-episode floor + low-n flag (Runic combos, CFTC studies) | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L172` |
+| 27d | 2026-11-19 | Chatbot SOURCE C: entry list labelled Long/Short, not "BUY candidates" | ai_analyst | `docs/dev_to_prod_migration_todos.md#L139` |
+| 27d | 2026-11-19 | Slack task bot (`slackbot/`, systemd `mindwealth-slackbot`) | unassigned | `docs/dev_to_prod_migration_todos.md#L131` |
+| 23d | 2026-11-23 | SSI: StockCharts NAAIM/AAII, NAAIM restored, macro SSI multiplier = ga | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L124` |
+| 23d | 2026-11-23 | [W38] SSI block in the Claude nightly report (core repo) | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L119` |
+| 23d | 2026-11-23 | U10 New Signals Surface chart on phones (Nuxt only) | signals_master_spec | `docs/dev_to_prod_migration_todos.md#L4782` |
+| 23d | 2026-11-23 | Macro daily close, CAPE refresh, CURRENT units, percentile labels, ale | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L111` |
+| 22d | 2026-11-24 | SSI Q1 HYG/LQD 4-week change + Q2 plain z for CNN F&G and VIX/VIX3M +  | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L103` |
+| 22d | 2026-11-24 | [W49] NVDA relative-value speed watch (extends W40) | unassigned | `docs/dev_to_prod_migration_todos.md#L4834` |
+| 22d | 2026-11-24 | Chatbot live price check: system price vs market price ([W59]) | ai_analyst | `docs/dev_to_prod_migration_todos.md#L95` |
+| 22d | 2026-11-24 | Chatbot false "I fabricated" confession + battery fixes (Rohit WhatsAp | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L4797` |
+| 22d | 2026-11-24 | Runic macro backlog now in git (prerequisite for every macro block) | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L4816` |
+| 22d | 2026-11-24 | mindwealth.co domain / alert link (host change, no git files yet) | unassigned | `docs/dev_to_prod_migration_todos.md#L4790` |
+| 22d | 2026-11-24 | [W40] Runic proactive scan: nightly step, scan_findings, /macro/findin | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L4823` |
+| 21d | 2026-11-25 | Claude report: exits never reinforce entries (core repo, nightly send_ | unassigned | `docs/dev_to_prod_migration_todos.md#L4843` |
+| 19d | 2026-11-27 | Chatbot macro variable history + intraday beside close ([W63]) | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L4850` |
+| 15d | 2026-12-01 | Runic Yahoo closes: early-close settle cutoff, holiday VIX bar, source | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L4859` |
+| 15d | 2026-12-01 | Tier alert percentile label shows each variable's real window (CAPE "s | conviction_engine | `docs/dev_to_prod_migration_todos.md#L80` |
+| 15d | 2026-12-01 | [W64] CEG, VST, BE, TLN, NEE, GEV, CAT added to the asset universe (co | unassigned | `docs/dev_to_prod_migration_todos.md#L73` |
+| 15d | 2026-12-01 | Retired Claude model id -> claude-sonnet-5-5 | unassigned | `docs/dev_to_prod_migration_todos.md#L87` |
+| 14d | 2026-12-02 | SSI VIX ratio is VXTS (VIX3M ÷ VIX) | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L66` |
+| 13d | 2026-12-03 | Rohit 30 Nov Macro Runic email (NFCI tiers, CFTC card, D/D_CONF, G1/G2 | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L58` |
+| 11d | 2026-12-05 | Deep-dive completeness check ignores exit_fired rows | unassigned | `docs/dev_to_prod_migration_todos.md#L4870` |
+| 10d | 2026-12-06 | SSI rows stamped with their close, COT release calendar, CNN pre-open  | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L41` |
+| 10d | 2026-12-06 | SSI Sentiment page display-only fixes (template rows, Liquidity Exit H | macro_intelligence | `docs/dev_to_prod_migration_todos.md#L49` |
+| 8d | 2026-12-08 | Sentiment VXTS row in Rohit's 30 Nov wording | unassigned | `docs/dev_to_prod_migration_todos.md#L24` |
 
 0 block(s) marked DONE.
 

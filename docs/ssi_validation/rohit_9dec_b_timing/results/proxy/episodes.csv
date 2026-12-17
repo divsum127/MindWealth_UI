@@ -1,0 +1,368 @@
+variant,first_fire,last_fire,fire_days,cftc_basis,spx_3m_pct,T1,T2
+live | no CFTC | 2009-06 on | HY same-day,2015-08-21,2015-09-29,14,none,5.6,TOO EARLY,11 of 14
+live | no CFTC | 2009-06 on | HY same-day,2016-01-08,2016-02-12,11,none,6.2,TIMELY,11 of 11
+live | no CFTC | 2009-06 on | HY same-day,2016-06-24,2016-06-24,1,none,6.2,TIMELY,1 of 1
+live | no CFTC | 2009-06 on | HY same-day,2019-01-03,2019-01-03,1,none,17.6,TIMELY,1 of 1
+live | no CFTC | 2009-06 on | HY same-day,2020-02-25,2020-11-03,135,none,-4.4,TOO EARLY,107 of 135
+live | no CFTC | 2009-06 on | HY same-day,2022-06-16,2022-06-30,6,none,5.6,TIMELY,4 of 6
+live | no CFTC | 2009-06 on | HY same-day,2022-09-26,2022-10-13,9,none,5.2,TIMELY,9 of 9
+live | no CFTC | 2009-06 on | HY same-day,2025-04-07,2025-04-07,1,none,23.7,TIMELY,1 of 1
+live | no CFTC | 1997 on | HY same-day,1998-08-21,1999-02-10,100,none,6.6,TOO EARLY,80 of 100
+live | no CFTC | 1997 on | HY same-day,1999-09-24,1999-09-24,1,none,14.2,TIMELY,1 of 1
+live | no CFTC | 1997 on | HY same-day,2000-04-05,2000-05-11,12,none,-2.1,TOO EARLY,8 of 12
+live | no CFTC | 1997 on | HY same-day,2000-10-12,2001-01-09,23,none,-0.8,TOO EARLY,0 of 23
+live | no CFTC | 1997 on | HY same-day,2001-02-28,2001-04-24,26,none,0.7,TOO EARLY,17 of 26
+live | no CFTC | 1997 on | HY same-day,2001-09-06,2001-11-08,42,none,2.7,TOO EARLY,32 of 42
+live | no CFTC | 1997 on | HY same-day,2002-06-25,2002-12-30,101,none,-16.1,TOO EARLY,13 of 101
+live | no CFTC | 1997 on | HY same-day,2007-08-03,2007-09-17,16,none,5.3,TOO EARLY,13 of 16
+live | no CFTC | 1997 on | HY same-day,2007-11-07,2007-11-27,12,none,-9.8,TOO EARLY,0 of 12
+live | no CFTC | 1997 on | HY same-day,2008-01-08,2008-03-31,42,none,-2.6,TOO EARLY,24 of 42
+live | no CFTC | 1997 on | HY same-day,2008-07-02,2008-07-17,9,none,-8.0,TOO EARLY,0 of 9
+live | no CFTC | 1997 on | HY same-day,2008-09-09,2009-05-01,161,none,-25.7,TOO EARLY,43 of 161
+live | no CFTC | 1997 on | HY same-day,2015-08-21,2015-09-29,14,none,5.6,TOO EARLY,11 of 14
+live | no CFTC | 1997 on | HY same-day,2016-01-08,2016-02-12,11,none,6.2,TIMELY,11 of 11
+live | no CFTC | 1997 on | HY same-day,2016-06-24,2016-06-24,1,none,6.2,TIMELY,1 of 1
+live | no CFTC | 1997 on | HY same-day,2019-01-03,2019-01-03,1,none,17.6,TIMELY,1 of 1
+live | no CFTC | 1997 on | HY same-day,2020-02-25,2020-11-03,135,none,-4.4,TOO EARLY,107 of 135
+live | no CFTC | 1997 on | HY same-day,2022-06-16,2022-06-30,6,none,5.6,TIMELY,4 of 6
+live | no CFTC | 1997 on | HY same-day,2022-09-26,2022-10-13,9,none,5.2,TIMELY,9 of 9
+live | no CFTC | 1997 on | HY same-day,2025-04-07,2025-04-07,1,none,23.7,TIMELY,1 of 1
+live | no CFTC | 1997 to Jun 2009 | HY same-day,1998-08-21,1999-02-10,100,none,6.6,TOO EARLY,80 of 100
+live | no CFTC | 1997 to Jun 2009 | HY same-day,1999-09-24,1999-09-24,1,none,14.2,TIMELY,1 of 1
+live | no CFTC | 1997 to Jun 2009 | HY same-day,2000-04-05,2000-05-11,12,none,-2.1,TOO EARLY,8 of 12
+live | no CFTC | 1997 to Jun 2009 | HY same-day,2000-10-12,2001-01-09,23,none,-0.8,TOO EARLY,0 of 23
+live | no CFTC | 1997 to Jun 2009 | HY same-day,2001-02-28,2001-04-24,26,none,0.7,TOO EARLY,17 of 26
+live | no CFTC | 1997 to Jun 2009 | HY same-day,2001-09-06,2001-11-08,42,none,2.7,TOO EARLY,32 of 42
+live | no CFTC | 1997 to Jun 2009 | HY same-day,2002-06-25,2002-12-30,101,none,-16.1,TOO EARLY,13 of 101
+live | no CFTC | 1997 to Jun 2009 | HY same-day,2007-08-03,2007-09-17,16,none,5.3,TOO EARLY,13 of 16
+live | no CFTC | 1997 to Jun 2009 | HY same-day,2007-11-07,2007-11-27,12,none,-9.8,TOO EARLY,0 of 12
+live | no CFTC | 1997 to Jun 2009 | HY same-day,2008-01-08,2008-03-31,42,none,-2.6,TOO EARLY,24 of 42
+live | no CFTC | 1997 to Jun 2009 | HY same-day,2008-07-02,2008-07-17,9,none,-8.0,TOO EARLY,0 of 9
+live | no CFTC | 1997 to Jun 2009 | HY same-day,2008-09-09,2009-05-01,161,none,-25.7,TOO EARLY,43 of 161
+live | CFTC real | 2009-06 on | HY same-day,2015-09-28,2015-09-29,2,real,9.3,TIMELY,2 of 2
+live | CFTC real | 2009-06 on | HY same-day,2020-05-22,2020-09-11,50,real,14.9,LATE,42 of 50
+live | CFTC real | 2009-06 on | HY same-day,2022-06-16,2022-06-16,1,real,5.6,TIMELY,1 of 1
+live | CFTC real | 2009-06 on | HY same-day,2022-09-26,2022-10-13,9,real,5.2,TIMELY,9 of 9
+live | CFTC proxy+real (combined) | 1997 on | HY same-day,1998-09-14,1998-12-18,40,PROXY,13.3,TOO EARLY,27 of 40
+live | CFTC proxy+real (combined) | 1997 on | HY same-day,1999-09-24,1999-09-24,1,PROXY,14.2,TIMELY,1 of 1
+live | CFTC proxy+real (combined) | 1997 on | HY same-day,2002-08-16,2002-12-27,46,PROXY,-2.6,TOO EARLY,6 of 46
+live | CFTC proxy+real (combined) | 1997 on | HY same-day,2007-08-03,2007-09-17,16,PROXY,5.3,TOO EARLY,13 of 16
+live | CFTC proxy+real (combined) | 1997 on | HY same-day,2007-11-07,2007-11-27,12,PROXY,-9.8,TOO EARLY,0 of 12
+live | CFTC proxy+real (combined) | 1997 on | HY same-day,2008-03-14,2008-03-20,5,PROXY,5.6,TOO EARLY,5 of 5
+live | CFTC proxy+real (combined) | 1997 on | HY same-day,2015-09-28,2015-09-29,2,real,9.3,TIMELY,2 of 2
+live | CFTC proxy+real (combined) | 1997 on | HY same-day,2020-05-22,2020-09-11,50,real,14.9,LATE,42 of 50
+live | CFTC proxy+real (combined) | 1997 on | HY same-day,2022-06-16,2022-06-16,1,real,5.6,TIMELY,1 of 1
+live | CFTC proxy+real (combined) | 1997 on | HY same-day,2022-09-26,2022-10-13,9,real,5.2,TIMELY,9 of 9
+live | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY same-day,1998-09-14,1998-12-18,40,PROXY,13.3,TOO EARLY,27 of 40
+live | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY same-day,1999-09-24,1999-09-24,1,PROXY,14.2,TIMELY,1 of 1
+live | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY same-day,2002-08-16,2002-12-27,46,PROXY,-2.6,TOO EARLY,6 of 46
+live | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY same-day,2007-08-03,2007-09-17,16,PROXY,5.3,TOO EARLY,13 of 16
+live | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY same-day,2007-11-07,2007-11-27,12,PROXY,-9.8,TOO EARLY,0 of 12
+live | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY same-day,2008-03-14,2008-03-20,5,PROXY,5.6,TOO EARLY,5 of 5
+live | CFTC proxy+real (big_only) | 1997 on | HY same-day,1998-09-14,1998-12-10,39,PROXY,13.3,TOO EARLY,26 of 39
+live | CFTC proxy+real (big_only) | 1997 on | HY same-day,1999-09-24,1999-09-24,1,PROXY,14.2,TIMELY,1 of 1
+live | CFTC proxy+real (big_only) | 1997 on | HY same-day,2002-06-25,2002-06-26,2,PROXY,-16.1,TOO EARLY,0 of 2
+live | CFTC proxy+real (big_only) | 1997 on | HY same-day,2002-08-09,2002-09-12,19,PROXY,-0.7,TOO EARLY,0 of 19
+live | CFTC proxy+real (big_only) | 1997 on | HY same-day,2002-12-09,2002-12-27,2,PROXY,-9.8,TOO EARLY,0 of 2
+live | CFTC proxy+real (big_only) | 1997 on | HY same-day,2007-08-03,2007-09-17,16,PROXY,5.3,TOO EARLY,13 of 16
+live | CFTC proxy+real (big_only) | 1997 on | HY same-day,2007-11-07,2007-11-23,10,PROXY,-9.8,TOO EARLY,0 of 10
+live | CFTC proxy+real (big_only) | 1997 on | HY same-day,2009-02-23,2009-03-26,19,PROXY,19.3,TOO EARLY,14 of 19
+live | CFTC proxy+real (big_only) | 1997 on | HY same-day,2015-09-28,2015-09-29,2,real,9.3,TIMELY,2 of 2
+live | CFTC proxy+real (big_only) | 1997 on | HY same-day,2020-05-22,2020-09-11,50,real,14.9,LATE,42 of 50
+live | CFTC proxy+real (big_only) | 1997 on | HY same-day,2022-06-16,2022-06-16,1,real,5.6,TIMELY,1 of 1
+live | CFTC proxy+real (big_only) | 1997 on | HY same-day,2022-09-26,2022-10-13,9,real,5.2,TIMELY,9 of 9
+live | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY same-day,1998-09-14,1998-12-10,39,PROXY,13.3,TOO EARLY,26 of 39
+live | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY same-day,1999-09-24,1999-09-24,1,PROXY,14.2,TIMELY,1 of 1
+live | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY same-day,2002-06-25,2002-06-26,2,PROXY,-16.1,TOO EARLY,0 of 2
+live | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY same-day,2002-08-09,2002-09-12,19,PROXY,-0.7,TOO EARLY,0 of 19
+live | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY same-day,2002-12-09,2002-12-27,2,PROXY,-9.8,TOO EARLY,0 of 2
+live | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY same-day,2007-08-03,2007-09-17,16,PROXY,5.3,TOO EARLY,13 of 16
+live | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY same-day,2007-11-07,2007-11-23,10,PROXY,-9.8,TOO EARLY,0 of 10
+live | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY same-day,2009-02-23,2009-03-26,19,PROXY,19.3,TOO EARLY,14 of 19
+text | no CFTC | 2009-06 on | HY same-day,2010-05-07,2010-06-07,6,none,1.0,TOO EARLY,2 of 6
+text | no CFTC | 2009-06 on | HY same-day,2011-08-08,2011-11-09,18,none,11.9,TIMELY,12 of 18
+text | no CFTC | 2009-06 on | HY same-day,2015-08-21,2015-09-01,6,none,5.6,TOO EARLY,5 of 6
+text | no CFTC | 2009-06 on | HY same-day,2016-02-11,2016-02-11,1,none,12.8,TIMELY,1 of 1
+text | no CFTC | 2009-06 on | HY same-day,2018-12-20,2018-12-28,6,none,13.4,TIMELY,6 of 6
+text | no CFTC | 2009-06 on | HY same-day,2020-02-27,2020-07-16,82,none,1.7,TOO EARLY,64 of 82
+text | no CFTC | 2009-06 on | HY same-day,2020-09-03,2020-11-04,21,none,6.1,TOO EARLY,17 of 21
+text | no CFTC | 2009-06 on | HY same-day,2022-03-07,2022-03-15,6,none,-1.9,TOO EARLY,0 of 6
+text | no CFTC | 2009-06 on | HY same-day,2022-05-02,2022-06-30,23,none,-1.5,TOO EARLY,7 of 23
+text | no CFTC | 2009-06 on | HY same-day,2022-09-23,2022-10-24,21,none,3.5,TIMELY,20 of 21
+text | no CFTC | 2009-06 on | HY same-day,2025-04-03,2025-04-21,12,none,15.4,TOO EARLY,10 of 12
+text | no CFTC | 2009-06 on | HY same-day,2026-11-05,2026-11-25,4,none,,not matured,0 of 0
+text | no CFTC | 1997 on | HY same-day,1997-10-31,1998-01-12,9,none,10.0,TIMELY,9 of 9
+text | no CFTC | 1997 on | HY same-day,1998-08-04,1999-03-03,99,none,3.7,TOO EARLY,67 of 99
+text | no CFTC | 1997 on | HY same-day,1999-05-25,1999-05-27,2,none,6.2,TIMELY,2 of 2
+text | no CFTC | 1997 on | HY same-day,1999-08-10,1999-08-10,1,none,7.5,TIMELY,1 of 1
+text | no CFTC | 1997 on | HY same-day,1999-10-15,1999-10-18,2,none,17.5,TIMELY,2 of 2
+text | no CFTC | 1997 on | HY same-day,2000-04-05,2000-05-10,11,none,-2.1,TOO EARLY,7 of 11
+text | no CFTC | 1997 on | HY same-day,2000-10-12,2001-01-08,13,none,-0.8,TOO EARLY,0 of 13
+text | no CFTC | 1997 on | HY same-day,2001-02-28,2001-04-24,25,none,0.7,TOO EARLY,17 of 25
+text | no CFTC | 1997 on | HY same-day,2001-09-06,2001-11-08,42,none,2.7,TOO EARLY,32 of 42
+text | no CFTC | 1997 on | HY same-day,2002-06-26,2003-03-19,133,none,-13.8,TOO EARLY,35 of 133
+text | no CFTC | 1997 on | HY same-day,2007-08-10,2007-08-17,4,none,1.5,TOO EARLY,4 of 4
+text | no CFTC | 1997 on | HY same-day,2007-11-09,2007-11-26,4,none,-7.2,TOO EARLY,0 of 4
+text | no CFTC | 1997 on | HY same-day,2008-01-17,2008-03-19,11,none,4.3,TOO EARLY,11 of 11
+text | no CFTC | 1997 on | HY same-day,2008-07-14,2008-07-15,2,none,-26.8,TOO EARLY,0 of 2
+text | no CFTC | 1997 on | HY same-day,2008-09-15,2009-05-01,159,none,-26.2,TOO EARLY,43 of 159
+text | no CFTC | 1997 on | HY same-day,2010-05-07,2010-06-07,6,none,1.0,TOO EARLY,2 of 6
+text | no CFTC | 1997 on | HY same-day,2011-08-08,2011-11-09,18,none,11.9,TIMELY,12 of 18
+text | no CFTC | 1997 on | HY same-day,2015-08-21,2015-09-01,6,none,5.6,TOO EARLY,5 of 6
+text | no CFTC | 1997 on | HY same-day,2016-02-11,2016-02-11,1,none,12.8,TIMELY,1 of 1
+text | no CFTC | 1997 on | HY same-day,2018-12-20,2018-12-28,6,none,13.4,TIMELY,6 of 6
+text | no CFTC | 1997 on | HY same-day,2020-02-27,2020-07-16,82,none,1.7,TOO EARLY,64 of 82
+text | no CFTC | 1997 on | HY same-day,2020-09-03,2020-11-04,21,none,6.1,TOO EARLY,17 of 21
+text | no CFTC | 1997 on | HY same-day,2022-03-07,2022-03-15,6,none,-1.9,TOO EARLY,0 of 6
+text | no CFTC | 1997 on | HY same-day,2022-05-02,2022-06-30,23,none,-1.5,TOO EARLY,7 of 23
+text | no CFTC | 1997 on | HY same-day,2022-09-23,2022-10-24,21,none,3.5,TIMELY,20 of 21
+text | no CFTC | 1997 on | HY same-day,2025-04-03,2025-04-21,12,none,15.4,TOO EARLY,10 of 12
+text | no CFTC | 1997 on | HY same-day,2026-11-05,2026-11-25,4,none,,not matured,0 of 0
+text | no CFTC | 1997 to Jun 2009 | HY same-day,1997-10-31,1998-01-12,9,none,10.0,TIMELY,9 of 9
+text | no CFTC | 1997 to Jun 2009 | HY same-day,1998-08-04,1999-03-03,99,none,3.7,TOO EARLY,67 of 99
+text | no CFTC | 1997 to Jun 2009 | HY same-day,1999-05-25,1999-05-27,2,none,6.2,TIMELY,2 of 2
+text | no CFTC | 1997 to Jun 2009 | HY same-day,1999-08-10,1999-08-10,1,none,7.5,TIMELY,1 of 1
+text | no CFTC | 1997 to Jun 2009 | HY same-day,1999-10-15,1999-10-18,2,none,17.5,TIMELY,2 of 2
+text | no CFTC | 1997 to Jun 2009 | HY same-day,2000-04-05,2000-05-10,11,none,-2.1,TOO EARLY,7 of 11
+text | no CFTC | 1997 to Jun 2009 | HY same-day,2000-10-12,2001-01-08,13,none,-0.8,TOO EARLY,0 of 13
+text | no CFTC | 1997 to Jun 2009 | HY same-day,2001-02-28,2001-04-24,25,none,0.7,TOO EARLY,17 of 25
+text | no CFTC | 1997 to Jun 2009 | HY same-day,2001-09-06,2001-11-08,42,none,2.7,TOO EARLY,32 of 42
+text | no CFTC | 1997 to Jun 2009 | HY same-day,2002-06-26,2003-03-19,133,none,-13.8,TOO EARLY,35 of 133
+text | no CFTC | 1997 to Jun 2009 | HY same-day,2007-08-10,2007-08-17,4,none,1.5,TOO EARLY,4 of 4
+text | no CFTC | 1997 to Jun 2009 | HY same-day,2007-11-09,2007-11-26,4,none,-7.2,TOO EARLY,0 of 4
+text | no CFTC | 1997 to Jun 2009 | HY same-day,2008-01-17,2008-03-19,11,none,4.3,TOO EARLY,11 of 11
+text | no CFTC | 1997 to Jun 2009 | HY same-day,2008-07-14,2008-07-15,2,none,-26.8,TOO EARLY,0 of 2
+text | no CFTC | 1997 to Jun 2009 | HY same-day,2008-09-15,2009-05-01,159,none,-26.2,TOO EARLY,43 of 159
+text | CFTC real | 2009-06 on | HY same-day,2010-05-07,2010-05-07,1,real,1.0,TOO EARLY,0 of 1
+text | CFTC real | 2009-06 on | HY same-day,2011-09-09,2011-09-29,5,real,6.9,TIMELY,3 of 5
+text | CFTC real | 2009-06 on | HY same-day,2020-05-22,2020-07-16,25,real,14.9,LATE,25 of 25
+text | CFTC real | 2009-06 on | HY same-day,2020-09-03,2020-09-10,5,real,6.1,TOO EARLY,3 of 5
+text | CFTC real | 2009-06 on | HY same-day,2020-10-19,2020-10-22,4,real,12.4,LATE,2 of 4
+text | CFTC real | 2009-06 on | HY same-day,2022-06-13,2022-06-16,4,real,4.9,TIMELY,4 of 4
+text | CFTC real | 2009-06 on | HY same-day,2022-09-23,2022-10-24,21,real,3.5,TIMELY,20 of 21
+text | CFTC proxy+real (combined) | 1997 on | HY same-day,1998-09-14,1998-11-16,31,PROXY,13.3,TOO EARLY,18 of 31
+text | CFTC proxy+real (combined) | 1997 on | HY same-day,1999-08-10,1999-08-10,1,PROXY,7.5,TIMELY,1 of 1
+text | CFTC proxy+real (combined) | 1997 on | HY same-day,1999-10-15,1999-10-18,2,PROXY,17.5,TIMELY,2 of 2
+text | CFTC proxy+real (combined) | 1997 on | HY same-day,2002-08-16,2002-12-27,47,PROXY,-2.6,TOO EARLY,6 of 47
+text | CFTC proxy+real (combined) | 1997 on | HY same-day,2003-03-07,2003-03-19,8,PROXY,19.2,TIMELY,8 of 8
+text | CFTC proxy+real (combined) | 1997 on | HY same-day,2007-08-10,2007-08-17,4,PROXY,1.5,TOO EARLY,4 of 4
+text | CFTC proxy+real (combined) | 1997 on | HY same-day,2007-11-09,2007-11-26,4,PROXY,-7.2,TOO EARLY,0 of 4
+text | CFTC proxy+real (combined) | 1997 on | HY same-day,2008-03-14,2008-03-19,3,PROXY,5.6,TOO EARLY,3 of 3
+text | CFTC proxy+real (combined) | 1997 on | HY same-day,2010-05-07,2010-05-07,1,real,1.0,TOO EARLY,0 of 1
+text | CFTC proxy+real (combined) | 1997 on | HY same-day,2011-09-09,2011-09-29,5,real,6.9,TIMELY,3 of 5
+text | CFTC proxy+real (combined) | 1997 on | HY same-day,2020-05-22,2020-07-16,25,real,14.9,LATE,25 of 25
+text | CFTC proxy+real (combined) | 1997 on | HY same-day,2020-09-03,2020-09-10,5,real,6.1,TOO EARLY,3 of 5
+text | CFTC proxy+real (combined) | 1997 on | HY same-day,2020-10-19,2020-10-22,4,real,12.4,LATE,2 of 4
+text | CFTC proxy+real (combined) | 1997 on | HY same-day,2022-06-13,2022-06-16,4,real,4.9,TIMELY,4 of 4
+text | CFTC proxy+real (combined) | 1997 on | HY same-day,2022-09-23,2022-10-24,21,real,3.5,TIMELY,20 of 21
+text | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY same-day,1998-09-14,1998-11-16,31,PROXY,13.3,TOO EARLY,18 of 31
+text | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY same-day,1999-08-10,1999-08-10,1,PROXY,7.5,TIMELY,1 of 1
+text | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY same-day,1999-10-15,1999-10-18,2,PROXY,17.5,TIMELY,2 of 2
+text | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY same-day,2002-08-16,2002-12-27,47,PROXY,-2.6,TOO EARLY,6 of 47
+text | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY same-day,2003-03-07,2003-03-19,8,PROXY,19.2,TIMELY,8 of 8
+text | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY same-day,2007-08-10,2007-08-17,4,PROXY,1.5,TOO EARLY,4 of 4
+text | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY same-day,2007-11-09,2007-11-26,4,PROXY,-7.2,TOO EARLY,0 of 4
+text | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY same-day,2008-03-14,2008-03-19,3,PROXY,5.6,TOO EARLY,3 of 3
+text | CFTC proxy+real (big_only) | 1997 on | HY same-day,1998-08-14,1998-11-16,36,PROXY,5.2,TOO EARLY,18 of 36
+text | CFTC proxy+real (big_only) | 1997 on | HY same-day,1999-08-10,1999-08-10,1,PROXY,7.5,TIMELY,1 of 1
+text | CFTC proxy+real (big_only) | 1997 on | HY same-day,1999-10-15,1999-10-18,2,PROXY,17.5,TIMELY,2 of 2
+text | CFTC proxy+real (big_only) | 1997 on | HY same-day,2002-06-26,2002-06-26,1,PROXY,-13.8,TOO EARLY,0 of 1
+text | CFTC proxy+real (big_only) | 1997 on | HY same-day,2002-08-09,2002-09-12,18,PROXY,-0.7,TOO EARLY,0 of 18
+text | CFTC proxy+real (big_only) | 1997 on | HY same-day,2002-12-09,2002-12-27,2,PROXY,-9.8,TOO EARLY,0 of 2
+text | CFTC proxy+real (big_only) | 1997 on | HY same-day,2007-08-10,2007-08-17,4,PROXY,1.5,TOO EARLY,4 of 4
+text | CFTC proxy+real (big_only) | 1997 on | HY same-day,2007-11-09,2007-11-15,3,PROXY,-7.2,TOO EARLY,0 of 3
+text | CFTC proxy+real (big_only) | 1997 on | HY same-day,2009-02-23,2009-03-26,19,PROXY,19.3,TOO EARLY,14 of 19
+text | CFTC proxy+real (big_only) | 1997 on | HY same-day,2010-05-07,2010-05-07,1,real,1.0,TOO EARLY,0 of 1
+text | CFTC proxy+real (big_only) | 1997 on | HY same-day,2011-09-09,2011-09-29,5,real,6.9,TIMELY,3 of 5
+text | CFTC proxy+real (big_only) | 1997 on | HY same-day,2020-05-22,2020-07-16,25,real,14.9,LATE,25 of 25
+text | CFTC proxy+real (big_only) | 1997 on | HY same-day,2020-09-03,2020-09-10,5,real,6.1,TOO EARLY,3 of 5
+text | CFTC proxy+real (big_only) | 1997 on | HY same-day,2020-10-19,2020-10-22,4,real,12.4,LATE,2 of 4
+text | CFTC proxy+real (big_only) | 1997 on | HY same-day,2022-06-13,2022-06-16,4,real,4.9,TIMELY,4 of 4
+text | CFTC proxy+real (big_only) | 1997 on | HY same-day,2022-09-23,2022-10-24,21,real,3.5,TIMELY,20 of 21
+text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY same-day,1998-08-14,1998-11-16,36,PROXY,5.2,TOO EARLY,18 of 36
+text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY same-day,1999-08-10,1999-08-10,1,PROXY,7.5,TIMELY,1 of 1
+text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY same-day,1999-10-15,1999-10-18,2,PROXY,17.5,TIMELY,2 of 2
+text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY same-day,2002-06-26,2002-06-26,1,PROXY,-13.8,TOO EARLY,0 of 1
+text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY same-day,2002-08-09,2002-09-12,18,PROXY,-0.7,TOO EARLY,0 of 18
+text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY same-day,2002-12-09,2002-12-27,2,PROXY,-9.8,TOO EARLY,0 of 2
+text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY same-day,2007-08-10,2007-08-17,4,PROXY,1.5,TOO EARLY,4 of 4
+text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY same-day,2007-11-09,2007-11-15,3,PROXY,-7.2,TOO EARLY,0 of 3
+text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY same-day,2009-02-23,2009-03-26,19,PROXY,19.3,TOO EARLY,14 of 19
+live | no CFTC | 2009-06 on | HY lagged,2015-08-21,2015-09-29,14,none,5.6,TOO EARLY,11 of 14
+live | no CFTC | 2009-06 on | HY lagged,2016-01-08,2016-02-12,11,none,6.2,TIMELY,11 of 11
+live | no CFTC | 2009-06 on | HY lagged,2020-02-26,2020-11-04,135,none,-2.6,TOO EARLY,108 of 135
+live | no CFTC | 2009-06 on | HY lagged,2022-06-17,2022-06-30,5,none,6.1,TIMELY,3 of 5
+live | no CFTC | 2009-06 on | HY lagged,2022-09-27,2022-10-14,9,none,5.0,TIMELY,8 of 9
+live | no CFTC | 2009-06 on | HY lagged,2025-04-08,2025-04-08,1,none,26.0,TIMELY,1 of 1
+live | no CFTC | 1997 on | HY lagged,1998-08-24,1999-02-11,100,none,6.9,TOO EARLY,81 of 100
+live | no CFTC | 1997 on | HY lagged,2000-04-05,2000-05-11,12,none,-2.1,TOO EARLY,8 of 12
+live | no CFTC | 1997 on | HY lagged,2000-10-12,2001-01-09,23,none,-0.8,TOO EARLY,0 of 23
+live | no CFTC | 1997 on | HY lagged,2001-02-28,2001-04-24,26,none,0.7,TOO EARLY,17 of 26
+live | no CFTC | 1997 on | HY lagged,2001-09-06,2001-11-08,42,none,2.7,TOO EARLY,32 of 42
+live | no CFTC | 1997 on | HY lagged,2002-06-26,2002-11-13,97,none,-13.8,TOO EARLY,13 of 97
+live | no CFTC | 1997 on | HY lagged,2002-12-30,2002-12-30,1,none,-2.4,TOO EARLY,0 of 1
+live | no CFTC | 1997 on | HY lagged,2007-08-03,2007-09-17,15,none,5.3,TOO EARLY,12 of 15
+live | no CFTC | 1997 on | HY lagged,2007-11-07,2007-11-27,12,none,-9.8,TOO EARLY,0 of 12
+live | no CFTC | 1997 on | HY lagged,2008-01-08,2008-03-31,42,none,-2.6,TOO EARLY,24 of 42
+live | no CFTC | 1997 on | HY lagged,2008-07-02,2008-07-17,9,none,-8.0,TOO EARLY,0 of 9
+live | no CFTC | 1997 on | HY lagged,2008-09-09,2009-05-01,161,none,-25.7,TOO EARLY,43 of 161
+live | no CFTC | 1997 on | HY lagged,2015-08-21,2015-09-29,14,none,5.6,TOO EARLY,11 of 14
+live | no CFTC | 1997 on | HY lagged,2016-01-08,2016-02-12,11,none,6.2,TIMELY,11 of 11
+live | no CFTC | 1997 on | HY lagged,2020-02-26,2020-11-04,135,none,-2.6,TOO EARLY,108 of 135
+live | no CFTC | 1997 on | HY lagged,2022-06-17,2022-06-30,5,none,6.1,TIMELY,3 of 5
+live | no CFTC | 1997 on | HY lagged,2022-09-27,2022-10-14,9,none,5.0,TIMELY,8 of 9
+live | no CFTC | 1997 on | HY lagged,2025-04-08,2025-04-08,1,none,26.0,TIMELY,1 of 1
+live | no CFTC | 1997 to Jun 2009 | HY lagged,1998-08-24,1999-02-11,100,none,6.9,TOO EARLY,81 of 100
+live | no CFTC | 1997 to Jun 2009 | HY lagged,2000-04-05,2000-05-11,12,none,-2.1,TOO EARLY,8 of 12
+live | no CFTC | 1997 to Jun 2009 | HY lagged,2000-10-12,2001-01-09,23,none,-0.8,TOO EARLY,0 of 23
+live | no CFTC | 1997 to Jun 2009 | HY lagged,2001-02-28,2001-04-24,26,none,0.7,TOO EARLY,17 of 26
+live | no CFTC | 1997 to Jun 2009 | HY lagged,2001-09-06,2001-11-08,42,none,2.7,TOO EARLY,32 of 42
+live | no CFTC | 1997 to Jun 2009 | HY lagged,2002-06-26,2002-11-13,97,none,-13.8,TOO EARLY,13 of 97
+live | no CFTC | 1997 to Jun 2009 | HY lagged,2002-12-30,2002-12-30,1,none,-2.4,TOO EARLY,0 of 1
+live | no CFTC | 1997 to Jun 2009 | HY lagged,2007-08-03,2007-09-17,15,none,5.3,TOO EARLY,12 of 15
+live | no CFTC | 1997 to Jun 2009 | HY lagged,2007-11-07,2007-11-27,12,none,-9.8,TOO EARLY,0 of 12
+live | no CFTC | 1997 to Jun 2009 | HY lagged,2008-01-08,2008-03-31,42,none,-2.6,TOO EARLY,24 of 42
+live | no CFTC | 1997 to Jun 2009 | HY lagged,2008-07-02,2008-07-17,9,none,-8.0,TOO EARLY,0 of 9
+live | no CFTC | 1997 to Jun 2009 | HY lagged,2008-09-09,2009-05-01,161,none,-25.7,TOO EARLY,43 of 161
+live | CFTC real | 2009-06 on | HY lagged,2015-09-28,2015-09-29,2,real,9.3,TIMELY,2 of 2
+live | CFTC real | 2009-06 on | HY lagged,2020-05-22,2020-09-11,50,real,14.9,LATE,42 of 50
+live | CFTC real | 2009-06 on | HY lagged,2022-09-27,2022-10-14,9,real,5.0,TIMELY,8 of 9
+live | CFTC proxy+real (combined) | 1997 on | HY lagged,1998-09-14,1998-12-18,40,PROXY,13.3,TOO EARLY,27 of 40
+live | CFTC proxy+real (combined) | 1997 on | HY lagged,2002-08-16,2002-11-07,44,PROXY,-2.6,TOO EARLY,6 of 44
+live | CFTC proxy+real (combined) | 1997 on | HY lagged,2007-08-03,2007-09-17,15,PROXY,5.3,TOO EARLY,12 of 15
+live | CFTC proxy+real (combined) | 1997 on | HY lagged,2007-11-07,2007-11-27,12,PROXY,-9.8,TOO EARLY,0 of 12
+live | CFTC proxy+real (combined) | 1997 on | HY lagged,2008-03-14,2008-03-20,5,PROXY,5.6,TOO EARLY,5 of 5
+live | CFTC proxy+real (combined) | 1997 on | HY lagged,2015-09-28,2015-09-29,2,real,9.3,TIMELY,2 of 2
+live | CFTC proxy+real (combined) | 1997 on | HY lagged,2020-05-22,2020-09-11,50,real,14.9,LATE,42 of 50
+live | CFTC proxy+real (combined) | 1997 on | HY lagged,2022-09-27,2022-10-14,9,real,5.0,TIMELY,8 of 9
+live | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY lagged,1998-09-14,1998-12-18,40,PROXY,13.3,TOO EARLY,27 of 40
+live | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY lagged,2002-08-16,2002-11-07,44,PROXY,-2.6,TOO EARLY,6 of 44
+live | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY lagged,2007-08-03,2007-09-17,15,PROXY,5.3,TOO EARLY,12 of 15
+live | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY lagged,2007-11-07,2007-11-27,12,PROXY,-9.8,TOO EARLY,0 of 12
+live | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY lagged,2008-03-14,2008-03-20,5,PROXY,5.6,TOO EARLY,5 of 5
+live | CFTC proxy+real (big_only) | 1997 on | HY lagged,1998-09-14,1998-12-10,39,PROXY,13.3,TOO EARLY,26 of 39
+live | CFTC proxy+real (big_only) | 1997 on | HY lagged,2002-06-26,2002-06-26,1,PROXY,-13.8,TOO EARLY,0 of 1
+live | CFTC proxy+real (big_only) | 1997 on | HY lagged,2002-08-09,2002-09-12,19,PROXY,-0.7,TOO EARLY,0 of 19
+live | CFTC proxy+real (big_only) | 1997 on | HY lagged,2007-08-03,2007-09-17,15,PROXY,5.3,TOO EARLY,12 of 15
+live | CFTC proxy+real (big_only) | 1997 on | HY lagged,2007-11-07,2007-11-23,10,PROXY,-9.8,TOO EARLY,0 of 10
+live | CFTC proxy+real (big_only) | 1997 on | HY lagged,2009-02-23,2009-03-26,19,PROXY,19.3,TOO EARLY,14 of 19
+live | CFTC proxy+real (big_only) | 1997 on | HY lagged,2015-09-28,2015-09-29,2,real,9.3,TIMELY,2 of 2
+live | CFTC proxy+real (big_only) | 1997 on | HY lagged,2020-05-22,2020-09-11,50,real,14.9,LATE,42 of 50
+live | CFTC proxy+real (big_only) | 1997 on | HY lagged,2022-09-27,2022-10-14,9,real,5.0,TIMELY,8 of 9
+live | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY lagged,1998-09-14,1998-12-10,39,PROXY,13.3,TOO EARLY,26 of 39
+live | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY lagged,2002-06-26,2002-06-26,1,PROXY,-13.8,TOO EARLY,0 of 1
+live | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY lagged,2002-08-09,2002-09-12,19,PROXY,-0.7,TOO EARLY,0 of 19
+live | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY lagged,2007-08-03,2007-09-17,15,PROXY,5.3,TOO EARLY,12 of 15
+live | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY lagged,2007-11-07,2007-11-23,10,PROXY,-9.8,TOO EARLY,0 of 10
+live | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY lagged,2009-02-23,2009-03-26,19,PROXY,19.3,TOO EARLY,14 of 19
+text | no CFTC | 2009-06 on | HY lagged,2010-05-07,2010-06-07,6,none,1.0,TOO EARLY,2 of 6
+text | no CFTC | 2009-06 on | HY lagged,2011-08-08,2011-11-09,18,none,11.9,TIMELY,12 of 18
+text | no CFTC | 2009-06 on | HY lagged,2015-08-21,2015-09-01,6,none,5.6,TOO EARLY,5 of 6
+text | no CFTC | 2009-06 on | HY lagged,2016-02-11,2016-02-11,1,none,12.8,TIMELY,1 of 1
+text | no CFTC | 2009-06 on | HY lagged,2018-12-20,2018-12-28,6,none,13.4,TIMELY,6 of 6
+text | no CFTC | 2009-06 on | HY lagged,2020-02-27,2020-07-16,82,none,1.7,TOO EARLY,64 of 82
+text | no CFTC | 2009-06 on | HY lagged,2020-09-03,2020-11-04,21,none,6.1,TOO EARLY,17 of 21
+text | no CFTC | 2009-06 on | HY lagged,2022-03-08,2022-03-15,5,none,-0.2,TOO EARLY,0 of 5
+text | no CFTC | 2009-06 on | HY lagged,2022-05-03,2022-06-30,23,none,-0.5,TOO EARLY,7 of 23
+text | no CFTC | 2009-06 on | HY lagged,2022-09-23,2022-10-24,21,none,3.5,TIMELY,20 of 21
+text | no CFTC | 2009-06 on | HY lagged,2025-04-04,2025-04-22,12,none,22.7,TIMELY,11 of 12
+text | no CFTC | 2009-06 on | HY lagged,2026-11-05,2026-11-25,4,none,,not matured,0 of 0
+text | no CFTC | 1997 on | HY lagged,1997-11-03,1997-11-03,1,none,7.2,LATE,1 of 1
+text | no CFTC | 1997 on | HY lagged,1997-12-22,1998-01-12,6,none,15.5,LATE,6 of 6
+text | no CFTC | 1997 on | HY lagged,1998-08-04,1999-03-03,99,none,3.7,TOO EARLY,67 of 99
+text | no CFTC | 1997 on | HY lagged,1999-05-25,1999-05-27,2,none,6.2,TIMELY,2 of 2
+text | no CFTC | 1997 on | HY lagged,1999-08-10,1999-08-10,1,none,7.5,TIMELY,1 of 1
+text | no CFTC | 1997 on | HY lagged,1999-10-15,1999-10-18,2,none,17.5,TIMELY,2 of 2
+text | no CFTC | 1997 on | HY lagged,2000-04-05,2000-05-10,11,none,-2.1,TOO EARLY,7 of 11
+text | no CFTC | 1997 on | HY lagged,2000-10-12,2001-01-08,13,none,-0.8,TOO EARLY,0 of 13
+text | no CFTC | 1997 on | HY lagged,2001-02-28,2001-04-24,25,none,0.7,TOO EARLY,17 of 25
+text | no CFTC | 1997 on | HY lagged,2001-09-06,2001-11-08,42,none,2.7,TOO EARLY,32 of 42
+text | no CFTC | 1997 on | HY lagged,2002-06-26,2003-03-19,133,none,-13.8,TOO EARLY,35 of 133
+text | no CFTC | 1997 on | HY lagged,2007-08-10,2007-08-17,4,none,1.5,TOO EARLY,4 of 4
+text | no CFTC | 1997 on | HY lagged,2007-11-09,2007-11-26,4,none,-7.2,TOO EARLY,0 of 4
+text | no CFTC | 1997 on | HY lagged,2008-01-17,2008-03-19,11,none,4.3,TOO EARLY,11 of 11
+text | no CFTC | 1997 on | HY lagged,2008-07-14,2008-07-15,2,none,-26.8,TOO EARLY,0 of 2
+text | no CFTC | 1997 on | HY lagged,2008-09-15,2009-05-01,159,none,-26.2,TOO EARLY,43 of 159
+text | no CFTC | 1997 on | HY lagged,2010-05-07,2010-06-07,6,none,1.0,TOO EARLY,2 of 6
+text | no CFTC | 1997 on | HY lagged,2011-08-08,2011-11-09,18,none,11.9,TIMELY,12 of 18
+text | no CFTC | 1997 on | HY lagged,2015-08-21,2015-09-01,6,none,5.6,TOO EARLY,5 of 6
+text | no CFTC | 1997 on | HY lagged,2016-02-11,2016-02-11,1,none,12.8,TIMELY,1 of 1
+text | no CFTC | 1997 on | HY lagged,2018-12-20,2018-12-28,6,none,13.4,TIMELY,6 of 6
+text | no CFTC | 1997 on | HY lagged,2020-02-27,2020-07-16,82,none,1.7,TOO EARLY,64 of 82
+text | no CFTC | 1997 on | HY lagged,2020-09-03,2020-11-04,21,none,6.1,TOO EARLY,17 of 21
+text | no CFTC | 1997 on | HY lagged,2022-03-08,2022-03-15,5,none,-0.2,TOO EARLY,0 of 5
+text | no CFTC | 1997 on | HY lagged,2022-05-03,2022-06-30,23,none,-0.5,TOO EARLY,7 of 23
+text | no CFTC | 1997 on | HY lagged,2022-09-23,2022-10-24,21,none,3.5,TIMELY,20 of 21
+text | no CFTC | 1997 on | HY lagged,2025-04-04,2025-04-22,12,none,22.7,TIMELY,11 of 12
+text | no CFTC | 1997 on | HY lagged,2026-11-05,2026-11-25,4,none,,not matured,0 of 0
+text | no CFTC | 1997 to Jun 2009 | HY lagged,1997-11-03,1997-11-03,1,none,7.2,LATE,1 of 1
+text | no CFTC | 1997 to Jun 2009 | HY lagged,1997-12-22,1998-01-12,6,none,15.5,LATE,6 of 6
+text | no CFTC | 1997 to Jun 2009 | HY lagged,1998-08-04,1999-03-03,99,none,3.7,TOO EARLY,67 of 99
+text | no CFTC | 1997 to Jun 2009 | HY lagged,1999-05-25,1999-05-27,2,none,6.2,TIMELY,2 of 2
+text | no CFTC | 1997 to Jun 2009 | HY lagged,1999-08-10,1999-08-10,1,none,7.5,TIMELY,1 of 1
+text | no CFTC | 1997 to Jun 2009 | HY lagged,1999-10-15,1999-10-18,2,none,17.5,TIMELY,2 of 2
+text | no CFTC | 1997 to Jun 2009 | HY lagged,2000-04-05,2000-05-10,11,none,-2.1,TOO EARLY,7 of 11
+text | no CFTC | 1997 to Jun 2009 | HY lagged,2000-10-12,2001-01-08,13,none,-0.8,TOO EARLY,0 of 13
+text | no CFTC | 1997 to Jun 2009 | HY lagged,2001-02-28,2001-04-24,25,none,0.7,TOO EARLY,17 of 25
+text | no CFTC | 1997 to Jun 2009 | HY lagged,2001-09-06,2001-11-08,42,none,2.7,TOO EARLY,32 of 42
+text | no CFTC | 1997 to Jun 2009 | HY lagged,2002-06-26,2003-03-19,133,none,-13.8,TOO EARLY,35 of 133
+text | no CFTC | 1997 to Jun 2009 | HY lagged,2007-08-10,2007-08-17,4,none,1.5,TOO EARLY,4 of 4
+text | no CFTC | 1997 to Jun 2009 | HY lagged,2007-11-09,2007-11-26,4,none,-7.2,TOO EARLY,0 of 4
+text | no CFTC | 1997 to Jun 2009 | HY lagged,2008-01-17,2008-03-19,11,none,4.3,TOO EARLY,11 of 11
+text | no CFTC | 1997 to Jun 2009 | HY lagged,2008-07-14,2008-07-15,2,none,-26.8,TOO EARLY,0 of 2
+text | no CFTC | 1997 to Jun 2009 | HY lagged,2008-09-15,2009-05-01,159,none,-26.2,TOO EARLY,43 of 159
+text | CFTC real | 2009-06 on | HY lagged,2010-05-07,2010-05-07,1,real,1.0,TOO EARLY,0 of 1
+text | CFTC real | 2009-06 on | HY lagged,2011-09-09,2011-09-29,5,real,6.9,TIMELY,3 of 5
+text | CFTC real | 2009-06 on | HY lagged,2020-05-22,2020-07-16,25,real,14.9,LATE,25 of 25
+text | CFTC real | 2009-06 on | HY lagged,2020-09-03,2020-09-10,5,real,6.1,TOO EARLY,3 of 5
+text | CFTC real | 2009-06 on | HY lagged,2020-10-19,2020-10-22,4,real,12.4,LATE,2 of 4
+text | CFTC real | 2009-06 on | HY lagged,2022-06-13,2022-06-16,4,real,4.9,TIMELY,4 of 4
+text | CFTC real | 2009-06 on | HY lagged,2022-09-23,2022-10-24,21,real,3.5,TIMELY,20 of 21
+text | CFTC proxy+real (combined) | 1997 on | HY lagged,1998-09-14,1998-11-16,31,PROXY,13.3,TOO EARLY,18 of 31
+text | CFTC proxy+real (combined) | 1997 on | HY lagged,1999-08-10,1999-08-10,1,PROXY,7.5,TIMELY,1 of 1
+text | CFTC proxy+real (combined) | 1997 on | HY lagged,1999-10-15,1999-10-18,2,PROXY,17.5,TIMELY,2 of 2
+text | CFTC proxy+real (combined) | 1997 on | HY lagged,2002-08-16,2002-12-27,47,PROXY,-2.6,TOO EARLY,6 of 47
+text | CFTC proxy+real (combined) | 1997 on | HY lagged,2003-03-07,2003-03-19,8,PROXY,19.2,TIMELY,8 of 8
+text | CFTC proxy+real (combined) | 1997 on | HY lagged,2007-08-10,2007-08-17,4,PROXY,1.5,TOO EARLY,4 of 4
+text | CFTC proxy+real (combined) | 1997 on | HY lagged,2007-11-09,2007-11-26,4,PROXY,-7.2,TOO EARLY,0 of 4
+text | CFTC proxy+real (combined) | 1997 on | HY lagged,2008-03-14,2008-03-19,3,PROXY,5.6,TOO EARLY,3 of 3
+text | CFTC proxy+real (combined) | 1997 on | HY lagged,2010-05-07,2010-05-07,1,real,1.0,TOO EARLY,0 of 1
+text | CFTC proxy+real (combined) | 1997 on | HY lagged,2011-09-09,2011-09-29,5,real,6.9,TIMELY,3 of 5
+text | CFTC proxy+real (combined) | 1997 on | HY lagged,2020-05-22,2020-07-16,25,real,14.9,LATE,25 of 25
+text | CFTC proxy+real (combined) | 1997 on | HY lagged,2020-09-03,2020-09-10,5,real,6.1,TOO EARLY,3 of 5
+text | CFTC proxy+real (combined) | 1997 on | HY lagged,2020-10-19,2020-10-22,4,real,12.4,LATE,2 of 4
+text | CFTC proxy+real (combined) | 1997 on | HY lagged,2022-06-13,2022-06-16,4,real,4.9,TIMELY,4 of 4
+text | CFTC proxy+real (combined) | 1997 on | HY lagged,2022-09-23,2022-10-24,21,real,3.5,TIMELY,20 of 21
+text | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY lagged,1998-09-14,1998-11-16,31,PROXY,13.3,TOO EARLY,18 of 31
+text | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY lagged,1999-08-10,1999-08-10,1,PROXY,7.5,TIMELY,1 of 1
+text | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY lagged,1999-10-15,1999-10-18,2,PROXY,17.5,TIMELY,2 of 2
+text | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY lagged,2002-08-16,2002-12-27,47,PROXY,-2.6,TOO EARLY,6 of 47
+text | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY lagged,2003-03-07,2003-03-19,8,PROXY,19.2,TIMELY,8 of 8
+text | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY lagged,2007-08-10,2007-08-17,4,PROXY,1.5,TOO EARLY,4 of 4
+text | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY lagged,2007-11-09,2007-11-26,4,PROXY,-7.2,TOO EARLY,0 of 4
+text | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY lagged,2008-03-14,2008-03-19,3,PROXY,5.6,TOO EARLY,3 of 3
+text | CFTC proxy+real (big_only) | 1997 on | HY lagged,1998-08-14,1998-11-16,36,PROXY,5.2,TOO EARLY,18 of 36
+text | CFTC proxy+real (big_only) | 1997 on | HY lagged,1999-08-10,1999-08-10,1,PROXY,7.5,TIMELY,1 of 1
+text | CFTC proxy+real (big_only) | 1997 on | HY lagged,1999-10-15,1999-10-18,2,PROXY,17.5,TIMELY,2 of 2
+text | CFTC proxy+real (big_only) | 1997 on | HY lagged,2002-06-26,2002-06-26,1,PROXY,-13.8,TOO EARLY,0 of 1
+text | CFTC proxy+real (big_only) | 1997 on | HY lagged,2002-08-09,2002-09-12,18,PROXY,-0.7,TOO EARLY,0 of 18
+text | CFTC proxy+real (big_only) | 1997 on | HY lagged,2002-12-09,2002-12-27,2,PROXY,-9.8,TOO EARLY,0 of 2
+text | CFTC proxy+real (big_only) | 1997 on | HY lagged,2007-08-10,2007-08-17,4,PROXY,1.5,TOO EARLY,4 of 4
+text | CFTC proxy+real (big_only) | 1997 on | HY lagged,2007-11-09,2007-11-15,3,PROXY,-7.2,TOO EARLY,0 of 3
+text | CFTC proxy+real (big_only) | 1997 on | HY lagged,2009-02-23,2009-03-26,19,PROXY,19.3,TOO EARLY,14 of 19
+text | CFTC proxy+real (big_only) | 1997 on | HY lagged,2010-05-07,2010-05-07,1,real,1.0,TOO EARLY,0 of 1
+text | CFTC proxy+real (big_only) | 1997 on | HY lagged,2011-09-09,2011-09-29,5,real,6.9,TIMELY,3 of 5
+text | CFTC proxy+real (big_only) | 1997 on | HY lagged,2020-05-22,2020-07-16,25,real,14.9,LATE,25 of 25
+text | CFTC proxy+real (big_only) | 1997 on | HY lagged,2020-09-03,2020-09-10,5,real,6.1,TOO EARLY,3 of 5
+text | CFTC proxy+real (big_only) | 1997 on | HY lagged,2020-10-19,2020-10-22,4,real,12.4,LATE,2 of 4
+text | CFTC proxy+real (big_only) | 1997 on | HY lagged,2022-06-13,2022-06-16,4,real,4.9,TIMELY,4 of 4
+text | CFTC proxy+real (big_only) | 1997 on | HY lagged,2022-09-23,2022-10-24,21,real,3.5,TIMELY,20 of 21
+text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY lagged,1998-08-14,1998-11-16,36,PROXY,5.2,TOO EARLY,18 of 36
+text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY lagged,1999-08-10,1999-08-10,1,PROXY,7.5,TIMELY,1 of 1
+text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY lagged,1999-10-15,1999-10-18,2,PROXY,17.5,TIMELY,2 of 2
+text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY lagged,2002-06-26,2002-06-26,1,PROXY,-13.8,TOO EARLY,0 of 1
+text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY lagged,2002-08-09,2002-09-12,18,PROXY,-0.7,TOO EARLY,0 of 18
+text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY lagged,2002-12-09,2002-12-27,2,PROXY,-9.8,TOO EARLY,0 of 2
+text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY lagged,2007-08-10,2007-08-17,4,PROXY,1.5,TOO EARLY,4 of 4
+text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY lagged,2007-11-09,2007-11-15,3,PROXY,-7.2,TOO EARLY,0 of 3
+text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY lagged,2009-02-23,2009-03-26,19,PROXY,19.3,TOO EARLY,14 of 19

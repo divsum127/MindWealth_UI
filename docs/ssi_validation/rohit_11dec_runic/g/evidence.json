@@ -1,0 +1,90 @@
+{
+ "g1_evidence": {
+  "episodes": 12,
+  "hits": 6,
+  "hit_rate": 0.5,
+  "base_rate": 0.366120218579235,
+  "p_value": 0.24953035324694303,
+  "measure": "SPX fell 5% before rising 5% within 12M",
+  "hy_timing": "known at decision time",
+  "first_fires": [
+   "2007-03-06",
+   "2007-06-26",
+   "2014-02-04",
+   "2014-07-31",
+   "2014-10-09",
+   "2015-07-08",
+   "2015-08-20",
+   "2016-11-07",
+   "2018-02-15",
+   "2018-11-06",
+   "2019-06-03",
+   "2020-01-31"
+  ],
+  "sample_start": "2007-01-03",
+  "sample_end": "2026-12-02"
+ },
+ "g2_evidence": {
+  "episodes": 6,
+  "hits": 4,
+  "hit_rate": 0.6666666666666666,
+  "base_rate": 0.30425880425880425,
+  "p_value": 0.07390219495158123,
+  "measure": "SPX fell 7% before rising 7% within 6M",
+  "base_days": 4884,
+  "unmatured_episodes": 1,
+  "sample_start": "2007-01-03",
+  "sample_end": "2026-12-02"
+ },
+ "g2_cards": [
+  {
+   "trigger": "2007-07-11",
+   "result": "fell",
+   "date": "2007-08-15",
+   "days": 35,
+   "card_outcome": "CONFIRMED"
+  },
+  {
+   "trigger": "2011-06-13",
+   "result": "fell",
+   "date": "2011-08-08",
+   "days": 56,
+   "card_outcome": "CONFIRMED"
+  },
+  {
+   "trigger": "2014-08-01",
+   "result": "rose",
+   "date": "2014-11-21",
+   "days": 112,
+   "card_outcome": "FAILED"
+  },
+  {
+   "trigger": "2014-12-10",
+   "result": "neither",
+   "date": null,
+   "days": null,
+   "card_outcome": "EXPIRED"
+  },
+  {
+   "trigger": "2018-11-15",
+   "result": "fell",
+   "date": "2018-12-19",
+   "days": 34,
+   "card_outcome": "CONFIRMED"
+  },
+  {
+   "trigger": "2025-03-19",
+   "result": "fell",
+   "date": "2025-04-04",
+   "days": 16,
+   "card_outcome": "CONFIRMED"
+  },
+  {
+   "trigger": "2026-10-16",
+   "result": "fell",
+   "date": "2026-11-20",
+   "days": 35,
+   "card_outcome": "STILL LIT"
+  }
+ ]
+}

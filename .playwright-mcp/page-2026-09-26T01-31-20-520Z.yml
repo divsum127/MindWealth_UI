@@ -1,0 +1,211 @@
+- generic [ref=f20e3]:
+  - generic [ref=f20e4]:
+    - generic [ref=f20e5]:
+      - link "MindWealth" [ref=f20e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f20e8]:
+          - generic [ref=f20e9]: M
+          - generic [ref=f20e12]: i
+          - generic [ref=f20e15]: "n"
+          - generic [ref=f20e18]: d
+          - generic [ref=f20e21]: W
+          - generic [ref=f20e24]: e
+          - generic [ref=f20e27]: a
+          - generic [ref=f20e30]: l
+          - generic [ref=f20e33]: t
+          - generic [ref=f20e36]: h
+      - generic [ref=f20e39]:
+        - link "DASHBOARD" [ref=f20e40] [cursor=pointer]:
+          - /url: /dashboard
+        - link "SIGNALS · 104" [ref=f20e41] [cursor=pointer]:
+          - /url: /signals
+        - link "MACRO · RUNIC" [ref=f20e42] [cursor=pointer]:
+          - /url: /macro
+        - link "SUPER SENTIMENT" [ref=f20e43] [cursor=pointer]:
+          - /url: /sentiment
+        - link "CONVICTION" [ref=f20e44] [cursor=pointer]:
+          - /url: /conviction
+        - link "PORTFOLIO" [ref=f20e45] [cursor=pointer]:
+          - /url: /portfolio
+        - link "OVERWATCH" [ref=f20e46] [cursor=pointer]:
+          - /url: /overwatch
+      - generic [ref=f20e47]:
+        - generic [ref=f20e48]: CONVICTION ENGINE
+        - button "Refresh engine data" [ref=f20e50] [cursor=pointer]
+        - generic [ref=f20e52]: Sep 24, 04:00 PM EDT
+        - button "admin Signed in" [ref=f20e54] [cursor=pointer]:
+          - generic [ref=f20e55]: admin
+          - generic "Signed in" [ref=f20e56]
+    - generic [ref=f20e59]:
+      - generic [ref=f20e61]: CONVICTION ENGINE v5
+      - generic [ref=f20e63]:
+        - text: MAR
+        - generic [ref=f20e64]: +1 · CANCEL
+      - generic [ref=f20e66]:
+        - text: ZM
+        - generic [ref=f20e67]: +6 · TACTICAL
+      - generic [ref=f20e69]:
+        - text: CVS
+        - generic [ref=f20e70]: +2 · REDUCED
+      - generic [ref=f20e71]: SOURCE conviction_store live · as of 2026-09-24
+    - generic [ref=f20e73]:
+      - generic [ref=f20e74]:
+        - generic [ref=f20e75]:
+          - generic [ref=f20e76]: Views
+          - button "Signal status & depth" [ref=f20e77] [cursor=pointer]
+          - generic [ref=f20e81]:
+            - button "BQ" [ref=f20e82] [cursor=pointer]
+            - button "FS" [ref=f20e83] [cursor=pointer]
+            - button "fd" [ref=f20e84] [cursor=pointer]
+          - button "New signals Claude report" [ref=f20e85] [cursor=pointer]:
+            - generic [ref=f20e87]:
+              - generic [ref=f20e88]: New signals
+              - generic [ref=f20e89]: Claude report
+          - button "Portfolio positions held + conviction" [ref=f20e90] [cursor=pointer]:
+            - generic [ref=f20e92]:
+              - generic [ref=f20e93]: Portfolio positions
+              - generic [ref=f20e94]: held + conviction
+          - button "Contradictions quant vs conviction" [ref=f20e95] [cursor=pointer]:
+            - generic [ref=f20e97]:
+              - generic [ref=f20e98]: Contradictions
+              - generic [ref=f20e99]: quant vs conviction
+          - button "Safeguards & audit live store verification" [ref=f20e100] [cursor=pointer]:
+            - generic [ref=f20e102]:
+              - generic [ref=f20e103]: Safeguards & audit
+              - generic [ref=f20e104]: live store verification
+        - generic [ref=f20e105]:
+          - generic [ref=f20e106]: Engine Layers
+          - button "BQ Score 15 dims 7 auto + 8 manual" [ref=f20e107] [cursor=pointer]:
+            - generic [ref=f20e109]:
+              - generic [ref=f20e110]: BQ Score15 dims
+              - generic [ref=f20e111]: 7 auto + 8 manual
+          - button "Valuation Tax sector-calibrated" [ref=f20e112] [cursor=pointer]:
+            - generic [ref=f20e114]:
+              - generic [ref=f20e115]: Valuation Tax
+              - generic [ref=f20e116]: sector-calibrated
+          - button "FS Cap graduated sizing" [ref=f20e117] [cursor=pointer]:
+            - generic [ref=f20e119]:
+              - generic [ref=f20e120]: FS Cap
+              - generic [ref=f20e121]: graduated sizing
+          - button "Fundamental Direction 5-vote FD" [ref=f20e122] [cursor=pointer]:
+            - generic [ref=f20e124]:
+              - generic [ref=f20e125]: Fundamental Direction
+              - generic [ref=f20e126]: 5-vote FD
+          - button "Yield Trap 2-condition hard gate" [ref=f20e127] [cursor=pointer]:
+            - generic [ref=f20e129]:
+              - generic [ref=f20e130]: Yield Trap
+              - generic [ref=f20e131]: 2-condition hard gate
+        - generic [ref=f20e132]:
+          - generic [ref=f20e133]: Sizing Output
+          - generic [ref=f20e134]: ≥+8 → MAX 100%≥+5 → TACTICAL 75% (fd+ 85% / fd− 60%)≥+2 → REDUCED 40% (fd+ 50% / fd− 25%)<+2 → CANCEL 0%fd_direction modulates size within tier
+      - main [ref=f20e135]:
+        - heading "Conviction Detail" [level=1] [ref=f20e626]
+        - generic [ref=f20e627]:
+          - generic [ref=f20e628]:
+            - link "← Back to breadth" [ref=f20e629] [cursor=pointer]:
+              - /url: /conviction?ticker=MAR
+            - generic [ref=f20e630]: Full conviction depth · MAR
+          - generic [ref=f20e631]:
+            - generic [ref=f20e632]: Signal status
+            - generic [ref=f20e633]:
+              - button "MAR CANCEL +1" [ref=f20e634] [cursor=pointer]:
+                - generic [ref=f20e635]: MAR
+                - generic [ref=f20e636]: CANCEL
+                - generic [ref=f20e637]: "+1"
+              - button "ZM TACTICAL +6" [ref=f20e638] [cursor=pointer]:
+                - generic [ref=f20e639]: ZM
+                - generic [ref=f20e640]: TACTICAL
+                - generic [ref=f20e641]: "+6"
+              - button "CVS REDUCED +2" [ref=f20e642] [cursor=pointer]:
+                - generic [ref=f20e643]: CVS
+                - generic [ref=f20e644]: REDUCED
+                - generic [ref=f20e645]: "+2"
+              - button "CSU.TO TACTICAL +5" [ref=f20e646] [cursor=pointer]:
+                - generic [ref=f20e647]: CSU.TO
+                - generic [ref=f20e648]: TACTICAL
+                - generic [ref=f20e649]: "+5"
+              - button "CSCO CANCEL 0" [ref=f20e650] [cursor=pointer]:
+                - generic [ref=f20e651]: CSCO
+                - generic [ref=f20e652]: CANCEL
+                - generic [ref=f20e653]: "0"
+              - button "C6L.SI CANCEL 0" [ref=f20e654] [cursor=pointer]:
+                - generic [ref=f20e655]: C6L.SI
+                - generic [ref=f20e656]: CANCEL
+                - generic [ref=f20e657]: "0"
+              - button "CNU.NZ CANCEL -5" [ref=f20e658] [cursor=pointer]:
+                - generic [ref=f20e659]: CNU.NZ
+                - generic [ref=f20e660]: CANCEL
+                - generic [ref=f20e661]: "-5"
+          - generic [ref=f20e662]:
+            - generic [ref=f20e664]:
+              - generic [ref=f20e665]:
+                - generic [ref=f20e666]: Financial strength
+                - heading "MAR" [level=3] [ref=f20e667]
+                - generic [ref=f20e668]: compounder
+              - generic [ref=f20e669]:
+                - generic [ref=f20e670]: "+1"
+                - generic [ref=f20e671]: conviction
+            - generic [ref=f20e672]:
+              - generic [ref=f20e673]:
+                - generic [ref=f20e674]: BQ
+                - generic [ref=f20e675]: "+6"
+              - generic [ref=f20e676]:
+                - generic [ref=f20e677]: Tax
+                - generic [ref=f20e678]: "-5"
+              - generic [ref=f20e679]:
+                - generic [ref=f20e680]: FS
+                - generic [ref=f20e681]: moderate-high
+              - generic [ref=f20e682]:
+                - generic [ref=f20e683]: FD
+                - generic [ref=f20e684]: → sta
+            - generic [ref=f20e686]:
+              - generic [ref=f20e687]:
+                - generic [ref=f20e688]: FS class
+                - text: moderate high
+                - generic [ref=f20e689]: none
+              - generic [ref=f20e690]:
+                - generic [ref=f20e691]: OEY
+                - text: 3.4%
+              - generic [ref=f20e692]:
+                - generic [ref=f20e693]: PE percentile (20Y)
+                - generic [ref=f20e694]: 76.03th
+                - generic [ref=f20e699]: PE 36.3285× trailing
+    - generic [ref=f20e210]:
+      - generic [ref=f20e211]: YIELD TRAP · PFE, T.TO, UPS
+      - generic [ref=f20e213]: AVG CONVICTION · +2.6
+  - generic:
+    - button "Open AI Analyst" [ref=f20e215] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f20e217]: 💬
+    - complementary "AI Analyst panel":
+      - generic:
+        - generic: 💬
+        - generic:
+          - generic: AI ANALYST
+          - generic: On-demand · signals · macro · web
+        - generic:
+          - button "Start new chat": +
+          - button "Close": ✕
+      - generic:
+        - button "CHAT"
+        - button "ALERTS (433)"
+        - button "SIGNALS"
+        - button "MACRO"
+        - button "SYSTEM"
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic: 💬
+              - generic: AI ANALYST
+              - generic: Ask about signals, macro regime, portfolio sizing, or any ticker. Deep research and web search when needed.
+              - generic:
+                - button "Summarize today's outstanding signals"
+                - button "What's the current macro regime?"
+                - button "Which functions are drifting?"
+                - button "Review AAPL open positions"
+          - generic:
+            - generic:
+              - textbox "Ask about signals, regime, portfolio..."
+              - button "Send message" [disabled]:
+                - generic: ↑
+            - generic: Enter to send · Shift+Enter for new line

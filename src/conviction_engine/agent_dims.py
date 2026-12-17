@@ -11,6 +11,7 @@ from typing import Any
 logger = logging.getLogger(__name__)
 
 _AGENT_SEMAPHORE = threading.Semaphore(4)
+_USAGE_LOCAL = threading.local()
 # Keep the model configurable so the request-only pilot (Rohit 24 Sep 2026: NVDA and
 # GOOGL, hard USD 5 cap) can compare candidates without a code change. The previous
 # default, claude-sonnet-4-5-20250929, passed its retirement window on 29 Sep 2026.
@@ -164,7 +165,22 @@ def _call_claude_web_search(
             getattr(server_tool_use, "web_search_requests", 0) or 0
         ),
     }
+    # Some compute_* functions rebuild their result dict and drop the keys above (CEO
+    # quality does), so also keep a per-thread tally the caller can drain. On-demand
+    # research needs it to enforce its USD cap.
+    if getattr(_USAGE_LOCAL, "calls", None) is not None:
+        _USAGE_LOCAL.calls.append((result["_api_model"], dict(result["_api_usage"])))
     return result
+
+
+def start_usage_tally() -> None:
+    _USAGE_LOCAL.calls = []
+
+
+def drain_usage_tally() -> list[tuple[str, dict[str, int]]]:
+    calls = getattr(_USAGE_LOCAL, "calls", None) or []
+    _USAGE_LOCAL.calls = []
+    return calls
 
 
 def _apply_confidence_rules(result: dict[str, Any], *, default_score: int = 0) -> dict[str, Any]:

@@ -181,12 +181,6 @@ def test_every_layer2_vote_publishes_the_basis_it_voted_on() -> None:
 # ─────────────────────────────────────────────────────────────────────────────
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="The configured liquidity_exit rule has silently lost its RM leg: CONFIG.yaml has "
-    "`{fm_pctile_min: 80}` with no RM condition, while every spec and mail describes it as "
-    "RM<30 AND FM>60. Needs Rohit sir's respec, not a threshold tweak. Pending item B3.",
-)
 def test_liquidity_exit_config_matches_its_specification() -> None:
     """The rule in code is not the rule anyone agreed, and this test found that out.
 

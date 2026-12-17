@@ -2,13 +2,13 @@
 
 # Feature index
 
-| Feature | Hub | Threads | Chats | Jobs done | Prod pending |
-|---|---|---|---|---|---|
-| ai_analyst | `docs/instruction_docs/ai_analyst/_HUB.md` | 4 | 4 | 4 | 2 |
-| chat_ques | `docs/instruction_docs/chat_ques/_HUB.md` | 0 | 0 | 2 | 0 |
-| conviction_engine | `docs/instruction_docs/conviction_engine_issues/_HUB.md` | 9 | 3 | 13 | 4 |
-| macro_intelligence | `docs/instruction_docs/macro_intelligence_docs/_HUB.md` | 28 | 16 | 123 | 7 |
-| portfolio_page | `docs/instruction_docs/portfolio_page/_HUB.md` | 29 | 1 | 19 | 0 |
-| signals_master_spec | `docs/instruction_docs/signals_master_spec/_HUB.md` | 2 | 10 | 4 | 1 |
-| ssi_and_conviction | `docs/instruction_docs/ssi_and_conviction_updates/_HUB.md` | 0 | 0 | 0 | 0 |
-| unassigned | — | 23 | 14 | 127 | 11 |
+| Feature | Hub | Threads | Chats | Calls/msgs | Jobs done | Prod pending |
+|---|---|---|---|---|---|---|
+| ai_analyst | `docs/instruction_docs/ai_analyst/_HUB.md` | 9 | 11 | 0 | 26 | 8 |
+| chat_ques | `docs/instruction_docs/chat_ques/_HUB.md` | 0 | 0 | 0 | 6 | 0 |
+| conviction_engine | `docs/instruction_docs/conviction_engine_issues/_HUB.md` | 17 | 14 | 1 | 45 | 13 |
+| macro_intelligence | `docs/instruction_docs/macro_intelligence_docs/_HUB.md` | 44 | 91 | 4 | 294 | 34 |
+| portfolio_page | `docs/instruction_docs/portfolio_page/_HUB.md` | 26 | 2 | 1 | 22 | 0 |
+| signals_master_spec | `docs/instruction_docs/signals_master_spec/_HUB.md` | 14 | 13 | 1 | 24 | 6 |
+| ssi_and_conviction | `docs/instruction_docs/ssi_and_conviction_updates/_HUB.md` | 0 | 0 | 1 | 1 | 0 |
+| unassigned | `docs/memory/UNASSIGNED.md` | 12 | 50 | 0 | 171 | 15 |

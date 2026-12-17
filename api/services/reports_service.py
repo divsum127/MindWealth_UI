@@ -686,19 +686,19 @@ def _layer3_flags(cftc: dict[str, Any]) -> dict[str, Any]:
     if not cftc:
         return {}
     from src.sentiment_superindex.data.cftc_patterns import (
+        pattern_published,
         pattern_signoff_block,
         patterns_signed_off,
+        published_pattern,
     )
 
     signed_off = patterns_signed_off()
     return {
         "squeeze_setup": bool(cftc.get("squeeze_setup")) if signed_off else None,
-        "liquidity_exit": bool(cftc.get("liquidity_exit")) if signed_off else None,
+        "liquidity_exit": bool(cftc.get("liquidity_exit")) if pattern_published("liquidity_exit") else None,
         "gross_net_divergence_active": bool(cftc.get("gross_net_divergence_active")),
-        "positioning_pattern": cftc.get("positioning_pattern") if signed_off else None,
-        "pattern_label": (
-            cftc.get("pattern_label") if signed_off else "Not published - sign-off held"
-        ),
+        "positioning_pattern": published_pattern(cftc)[0],
+        "pattern_label": published_pattern(cftc)[1],
         "plain_english": (
             (cftc.get("plain_english") or cftc.get("gross_net_divergence_label"))
             if signed_off
@@ -767,6 +767,66 @@ def _build_spark_data(days: int = 60) -> dict[str, Any]:
     }
 
 
+def _vxts_macro_context() -> dict[str, Any] | None:
+    """The Macro card's own VXTS wording, so the Sentiment row reads the same (Rohit 30 Nov).
+
+    Rohit's 30 Nov email: VXTS is "a fixed ratio (VIX3M / VIX); the percentile is context only",
+    tiers RARE <= 0.95 / >= 1.10, EXTREME <= 0.85 / >= 1.20, and INVERTED/STEEP instead of UP/DOWN.
+    The test 6 edge text ("context, no edge" etc.) lives on the Runic variable; it is passed
+    through, not re-worded, so the two pages cannot drift.
+    """
+    try:
+        from api.services.macro_service import _load_runic
+
+        runic = _load_runic() or {}
+    except Exception:
+        return None
+    for v in runic.get("variables_dashboard") or []:
+        if str(v.get("variable", "")).strip().upper() == "VXTS":
+            return {
+                key: v.get(key)
+                for key in (
+                    "current",
+                    "tier",
+                    "tier_basis",
+                    "edge_text",
+                    "pctile_3yr",
+                    "direction_label",
+                    "source_date",
+                )
+            }
+    return None
+
+
+def _cot_comparison(positioning: dict[str, Any]) -> dict[str, Any] | None:
+    """SSI with and without COT for the page's row (Rohit 2 Dec). Display only."""
+    import logging
+
+    from src.sentiment_superindex.engine.without_cot import without_cot_figures
+
+    try:
+        return without_cot_figures(positioning.get("date"))
+    except Exception:  # a comparison line must never take the Sentiment page down
+        logging.getLogger(__name__).warning("with/without-COT comparison failed", exc_info=True)
+        return None
+
+
+def _row_dates(positioning: dict[str, Any]) -> dict[str, Any]:
+    """Data / published / picked-up dates per input (Rohit 17 Dec item 7). Never breaks the page."""
+    if not positioning:
+        return {}
+    try:
+        from src.sentiment_superindex.config import db_path
+        from src.sentiment_superindex.engine.row_dates import row_dates
+
+        return row_dates(positioning, db_path())
+    except Exception:
+        import logging
+
+        logging.getLogger(__name__).warning("row_dates unavailable", exc_info=True)
+        return {}
+
+
 def sentiment_layers() -> dict[str, Any]:
     positioning = load_positioning() if SSI_POSITIONING_JSON.exists() else {}
     signals = latest_sentiment_signals()
@@ -803,6 +863,10 @@ def sentiment_layers() -> dict[str, Any]:
         or positioning.get("layer2_gate_direction"),
         "layer2_gate_label": layer_inputs.get("layer2_gate_label") or positioning.get("layer2_gate_label"),
         "staleness_policy": positioning.get("staleness_policy") or {},
+        "vxts_macro_context": _vxts_macro_context(),
+        "cot_comparison": _cot_comparison(positioning),
+        "row_dates": _row_dates(positioning),
+        "rbsa_detail": positioning.get("rbsa_detail"),
         "signal_rows": signals.get("records", []),
         "signal_report_date": signals.get("report_date"),
     }

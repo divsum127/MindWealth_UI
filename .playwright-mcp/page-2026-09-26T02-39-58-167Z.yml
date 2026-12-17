@@ -1,0 +1,202 @@
+- generic [ref=f29e4]:
+  - generic [ref=f29e5]:
+    - link "MindWealth" [ref=f29e6] [cursor=pointer]:
+      - /url: /
+      - generic [ref=f29e8]:
+        - generic [ref=f29e9]: M
+        - generic [ref=f29e12]: i
+        - generic [ref=f29e15]: "n"
+        - generic [ref=f29e18]: d
+        - generic [ref=f29e21]: W
+        - generic [ref=f29e24]: e
+        - generic [ref=f29e27]: a
+        - generic [ref=f29e30]: l
+        - generic [ref=f29e33]: t
+        - generic [ref=f29e36]: h
+    - generic [ref=f29e39]:
+      - link "DASHBOARD" [ref=f29e40] [cursor=pointer]:
+        - /url: /dashboard
+      - link "SIGNALS · 104" [ref=f29e41] [cursor=pointer]:
+        - /url: /signals
+      - link "MACRO · RUNIC" [ref=f29e42] [cursor=pointer]:
+        - /url: /macro
+      - link "SUPER SENTIMENT" [ref=f29e43] [cursor=pointer]:
+        - /url: /sentiment
+      - link "CONVICTION" [ref=f29e44] [cursor=pointer]:
+        - /url: /conviction
+      - link "PORTFOLIO" [ref=f29e45] [cursor=pointer]:
+        - /url: /portfolio
+      - link "OVERWATCH" [ref=f29e46] [cursor=pointer]:
+        - /url: /overwatch
+    - generic [ref=f29e47]:
+      - generic [ref=f29e48]: 8 ALERTS
+      - button "Refresh engine data" [ref=f29e50] [cursor=pointer]
+      - generic [ref=f29e52]: Sep 24, 04:00 PM EDT
+      - button "admin Signed in" [ref=f29e54] [cursor=pointer]:
+        - generic [ref=f29e55]: admin
+        - generic "Signed in" [ref=f29e56]
+  - generic [ref=f29e59]:
+    - generic [ref=f29e61]: 8 DRIFT ALERTS
+    - generic [ref=f29e63]:
+      - text: TOP ALERT
+      - generic [ref=f29e64]: DELTADRIFT long degradation
+    - generic [ref=f29e66]:
+      - text: BT WR
+      - generic [ref=f29e67]: 88.3%
+    - generic [ref=f29e69]:
+      - text: FWD WR
+      - generic [ref=f29e70]: 80%
+    - generic [ref=f29e71]: LAYER 1 · PERFORMANCE · LAYER 2 · SYSTEM
+  - generic [ref=f29e73]:
+    - generic [ref=f29e74]:
+      - generic [ref=f29e75]:
+        - generic [ref=f29e76]: Layer 1 · Performance
+        - button "Function Health BT vs FWD" [ref=f29e77] [cursor=pointer]:
+          - generic [ref=f29e79]:
+            - generic [ref=f29e80]: Function Health
+            - generic [ref=f29e81]: BT vs FWD
+        - button "Degradation Alerts 8 active" [active] [ref=f29e82] [cursor=pointer]:
+          - generic [ref=f29e84]:
+            - generic [ref=f29e85]: Degradation Alerts
+            - generic [ref=f29e86]: 8 active
+      - generic [ref=f29e87]:
+        - generic [ref=f29e88]: Layer 2 · System
+        - button "Data Pipeline" [ref=f29e89] [cursor=pointer]
+        - button "Auto-Correction Log" [ref=f29e93] [cursor=pointer]
+        - button "Version Monitor" [ref=f29e97] [cursor=pointer]
+    - main [ref=f29e101]:
+      - heading "Overwatch" [level=1] [ref=f29e102]
+      - generic [ref=f29e103]:
+        - generic [ref=f29e104]:
+          - generic [ref=f29e105]:
+            - generic [ref=f29e106]: BACKTEST WR
+            - generic [ref=f29e107]: 88.3%
+            - generic [ref=f29e108]: trained period
+          - generic [ref=f29e109]:
+            - generic [ref=f29e110]: FORWARD TEST WR
+            - generic [ref=f29e111]: 80%
+            - generic [ref=f29e112]: forward testing · above 60% threshold
+          - generic [ref=f29e113]:
+            - generic [ref=f29e114]: DRIFT ALERTS
+            - generic [ref=f29e115]: "8"
+            - generic [ref=f29e116]: DELTADRIFT long degradation
+        - generic [ref=f29e780]:
+          - generic [ref=f29e781]:
+            - generic [ref=f29e782]:
+              - generic [ref=f29e783]: LAYER 1 · PERFORMANCE
+              - heading "DEGRADATION ALERTS" [level=2] [ref=f29e784]
+            - generic [ref=f29e785]: 8 current
+          - generic [ref=f29e786]:
+            - article [ref=f29e787]:
+              - generic [ref=f29e788]:
+                - strong [ref=f29e789]: DELTADRIFT · Daily
+                - generic [ref=f29e790]: Long
+              - generic [ref=f29e791]:
+                - generic [ref=f29e792]:
+                  - generic [ref=f29e793]: 60%
+                  - generic [ref=f29e794]: FWD WR
+                - generic [ref=f29e795]:
+                  - generic [ref=f29e796]: 92.9%
+                  - generic [ref=f29e797]: BACKTEST WR
+                - generic [ref=f29e798]:
+                  - generic [ref=f29e799]: "-32.9pp"
+                  - generic [ref=f29e800]: GAP
+            - article [ref=f29e801]:
+              - generic [ref=f29e802]:
+                - strong [ref=f29e803]: DELTADRIFT · Daily
+                - generic [ref=f29e804]: Long
+              - generic [ref=f29e805]:
+                - generic [ref=f29e806]:
+                  - generic [ref=f29e807]: 50%
+                  - generic [ref=f29e808]: FWD WR
+                - generic [ref=f29e809]:
+                  - generic [ref=f29e810]: 77.8%
+                  - generic [ref=f29e811]: BACKTEST WR
+                - generic [ref=f29e812]:
+                  - generic [ref=f29e813]: "-27.8pp"
+                  - generic [ref=f29e814]: GAP
+            - article [ref=f29e815]:
+              - generic [ref=f29e816]:
+                - strong [ref=f29e817]: SIGMASHELL · Daily
+                - generic [ref=f29e818]: Long
+              - generic [ref=f29e819]:
+                - generic [ref=f29e820]:
+                  - generic [ref=f29e821]: 42.9%
+                  - generic [ref=f29e822]: FWD WR
+                - generic [ref=f29e823]:
+                  - generic [ref=f29e824]: 100%
+                  - generic [ref=f29e825]: BACKTEST WR
+                - generic [ref=f29e826]:
+                  - generic [ref=f29e827]: "-57.1pp"
+                  - generic [ref=f29e828]: GAP
+            - article [ref=f29e829]:
+              - generic [ref=f29e830]:
+                - strong [ref=f29e831]: TRENDPULSE · Daily
+                - generic [ref=f29e832]: Long
+              - generic [ref=f29e833]:
+                - generic [ref=f29e834]:
+                  - generic [ref=f29e835]: 40%
+                  - generic [ref=f29e836]: FWD WR
+                - generic [ref=f29e837]:
+                  - generic [ref=f29e838]: 92.3%
+                  - generic [ref=f29e839]: BACKTEST WR
+                - generic [ref=f29e840]:
+                  - generic [ref=f29e841]: "-52.3pp"
+                  - generic [ref=f29e842]: GAP
+            - article [ref=f29e843]:
+              - generic [ref=f29e844]:
+                - strong [ref=f29e845]: TRENDPULSE · Daily
+                - generic [ref=f29e846]: Long
+              - generic [ref=f29e847]:
+                - generic [ref=f29e848]:
+                  - generic [ref=f29e849]: 43.8%
+                  - generic [ref=f29e850]: FWD WR
+                - generic [ref=f29e851]:
+                  - generic [ref=f29e852]: 96.9%
+                  - generic [ref=f29e853]: BACKTEST WR
+                - generic [ref=f29e854]:
+                  - generic [ref=f29e855]: "-53.1pp"
+                  - generic [ref=f29e856]: GAP
+            - article [ref=f29e857]:
+              - generic [ref=f29e858]:
+                - strong [ref=f29e859]: TRENDPULSE · Daily
+                - generic [ref=f29e860]: Long
+              - generic [ref=f29e861]:
+                - generic [ref=f29e862]:
+                  - generic [ref=f29e863]: 40%
+                  - generic [ref=f29e864]: FWD WR
+                - generic [ref=f29e865]:
+                  - generic [ref=f29e866]: 100%
+                  - generic [ref=f29e867]: BACKTEST WR
+                - generic [ref=f29e868]:
+                  - generic [ref=f29e869]: "-60.0pp"
+                  - generic [ref=f29e870]: GAP
+            - article [ref=f29e871]:
+              - generic [ref=f29e872]:
+                - strong [ref=f29e873]: TRENDPULSE · Weekly
+                - generic [ref=f29e874]: Short
+              - generic [ref=f29e875]:
+                - generic [ref=f29e876]:
+                  - generic [ref=f29e877]: 33.3%
+                  - generic [ref=f29e878]: FWD WR
+                - generic [ref=f29e879]:
+                  - generic [ref=f29e880]: 100%
+                  - generic [ref=f29e881]: BACKTEST WR
+                - generic [ref=f29e882]:
+                  - generic [ref=f29e883]: "-66.7pp"
+                  - generic [ref=f29e884]: GAP
+            - article [ref=f29e885]:
+              - generic [ref=f29e886]:
+                - strong [ref=f29e887]: TRENDPULSE · Daily
+                - generic [ref=f29e888]: Long
+              - generic [ref=f29e889]:
+                - generic [ref=f29e890]:
+                  - generic [ref=f29e891]: 53.3%
+                  - generic [ref=f29e892]: FWD WR
+                - generic [ref=f29e893]:
+                  - generic [ref=f29e894]: 79.4%
+                  - generic [ref=f29e895]: BACKTEST WR
+                - generic [ref=f29e896]:
+                  - generic [ref=f29e897]: "-26.1pp"
+                  - generic [ref=f29e898]: GAP
+  - generic [ref=f29e325]: DELTADRIFT long degradation

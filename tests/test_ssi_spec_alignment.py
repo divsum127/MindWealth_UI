@@ -109,8 +109,10 @@ def test_layer3_divergence_is_rm_percentile_minus_fm_percentile(monkeypatch) -> 
     idx = pd.date_range("2025-01-03", periods=5, freq="7D")
     fm = pd.Series([50.0, 40.0, 30.0, 20.0, 10.0], index=idx)
     rm = pd.Series([10.0, 20.0, 30.0, 40.0, 50.0], index=idx)
-    monkeypatch.setattr(cftc_ssi, "fetch_cftc_fast_money_net", lambda: fm)
-    monkeypatch.setattr(cftc_ssi, "fetch_cftc_asset_manager_net", lambda: rm)
+    # Net / OI since Rohit 17 Dec 3d; the arithmetic is the same rank difference.
+    monkeypatch.setattr(
+        cftc_ssi, "fetch_cftc_net_oi", lambda asset_manager=False: rm if asset_manager else fm
+    )
     divergence = cftc_ssi.rm_fm_divergence_series(window=5)
     assert divergence.iloc[-1] == 80.0  # RM 100th percentile minus FM 20th percentile.
     assert normalize_component("rm_fm_div", 80.0, pd.Series(range(100)), 3.0) < 0

@@ -31,6 +31,13 @@ Drop `--fetch-mail` to rebuild from local sources only (much faster, no
 network). Use `--render-only` to regenerate the views from the existing index
 without re-scraping anything.
 
+Add `--reclassify` after widening a feature's `keywords` in
+`scripts/memory_sync.py`. Sessions, jobs and migrations are rebuilt from disk on
+every run so they pick up a keyword change for free; **mail threads do not** —
+their snippets are read once and dropped, so only this flag re-runs the guess
+over stored threads. It classifies on the subject alone and will never demote a
+thread that already has a feature, so it can be run safely.
+
 ---
 
 ## Then report what actually changed
@@ -48,16 +55,25 @@ reading:
    and let the user confirm.
 3. **Prod queue drift.** Report the pending count, the oldest block's age, and
    any block carrying a DEV-ONLY revert, from `docs/memory/PROD_QUEUE.md`.
-4. **Unlinked chats.** If `MAP.md` shows chats with no thread linked and one
+4. **The unassigned residue.** `docs/memory/UNASSIGNED.md` holds everything no
+   feature claimed. If a row there clearly belongs to a feature, widen that
+   feature's `keywords` and re-run with `--reclassify` rather than leaving it
+   invisible. Most of what stays is genuine harness, ops and admin work.
+5. **Unlinked chats.** If `MAP.md` shows chats with no thread linked and one
    obviously belongs to a thread, suggest the `/link-thread` call rather than
    guessing — heuristic links render in italics precisely so nobody mistakes
    them for confirmed ones.
+6. **Calls and messages.** `docs/memory/CONVERSATIONS.md` lists every recorded
+   call/meeting/WhatsApp batch and its open action items. Report how many are
+   still open and the oldest. If the user mentions a call that has no record in
+   `docs/memory/conversations/`, offer `/log-conversation`.
 
 ---
 
 ## What not to do
 
-- Do not hand-edit `MAP.md`, `PROD_QUEUE.md`, `features_index.md` or anything
+- Do not hand-edit `MAP.md`, `PROD_QUEUE.md`, `features_index.md`, `UNASSIGNED.md`,
+  `CONVERSATIONS.md` or anything
   between the `MEMORY:BEGIN generated` markers in a hub. They are rebuilt on
   every run and your edit will vanish.
 - Do not commit `docs/memory/.mail_cache.json`. It holds raw unscrubbed

@@ -105,7 +105,7 @@ def combo_hit_rate_stats(letter: str) -> dict[str, Any]:
         return {
             "show_hit_rate": True,
             "publication_status": "PROVISIONAL",
-            "publication_reason": "Combo A is two-way; BRAVE and FEARFUL are scored separately and are provisional.",
+            "publication_reason": "Combo A is two-way; BRAVE and FEARFUL are scored separately.",
             "insufficient_episodes": False,
             "primary_horizon": primary,
             "primary_label": horizon_display_label(primary),
@@ -221,7 +221,7 @@ def hit_rate_reason_clause(stats: dict[str, Any]) -> str:
     if stats.get("publication_status") == "PENDING":
         return "Hit-rate publication pending validation."
     if stats.get("publication_status") == "PROVISIONAL" and "split" in stats:
-        return "Scored separately as BRAVE and FEARFUL; provisional, not validated."
+        return "Scored separately as BRAVE and FEARFUL; each side has its own record."
     if stats.get("insufficient_episodes"):
         n_obs = stats.get("n_obs_primary") or 0
         min_n = stats.get("min_episodes_required", MIN_EPISODES_HIT_RATE_DEFAULT)
@@ -232,7 +232,7 @@ def hit_rate_reason_clause(stats: dict[str, Any]) -> str:
     if hr is None or n_obs == 0:
         return f"No mature hit-rate data at {label} horizon."
     if stats.get("publication_status") == "PROVISIONAL":
-        return f"{hr * 100:.0f}% {label} hit rate (provisional, n={n_obs} episodes)."
+        return f"{hr * 100:.0f}% {label} hit rate (n={n_obs} episodes)."
     return f"{hr * 100:.0f}% {label} hit rate."
 
 
@@ -243,7 +243,7 @@ def hit_rate_reason_short(stats: dict[str, Any]) -> str | None:
     if stats.get("publication_status") == "PENDING":
         return "pending validation"
     if stats.get("publication_status") == "PROVISIONAL" and "split" in stats:
-        return "provisional BRAVE/FEARFUL split"
+        return "BRAVE and FEARFUL scored separately"
     if stats.get("insufficient_episodes"):
         return "insufficient episodes"
     hr = stats.get("hit_rate_primary")
@@ -312,7 +312,7 @@ def format_hit_rate_display(stats: dict[str, Any]) -> tuple[str, str]:
     if stats.get("publication_status") == "PENDING":
         return "pending", "pending"
     if stats.get("publication_status") == "PROVISIONAL" and "split" in stats:
-        return "provisional split", "provisional split"
+        return "BRAVE / FEARFUL", "see each side"
     if stats.get("insufficient_episodes"):
         return "insufficient episodes", "—"
     hr = stats.get("hit_rate_primary")
@@ -320,7 +320,7 @@ def format_hit_rate_display(stats: dict[str, Any]) -> tuple[str, str]:
     label = stats.get("primary_label", "3M")
     hr_txt = f"{hr * 100:.1f}% ({label})" if hr is not None else "—"
     if hr is not None and stats.get("publication_status") == "PROVISIONAL" and "split" not in stats:
-        hr_txt += f" provisional n={stats.get('n_obs_primary')}"
+        hr_txt += f" n={stats.get('n_obs_primary')}"
     if avg is not None:
         avg_txt = f"{avg:+.1f}% ({label})"
     else:

@@ -112,6 +112,12 @@ coverage:
 
 ssi_score:
   history_years: 5
+  # Rohit 17 Dec 2026, 3b-3d: the COT inputs are ranked and z-scored as net / open interest over
+  # 3 years (156 weeks), the measure and window the CFTC card, Macro and combos B and D use.
+  history_years_by_input:
+    cftc_fm_net: 3
+    cftc_rm_net: 3
+    rm_fm_div: 3
   design_percentile: 20  # ~20th percentile of 5y distribution by design intent
   zscore_clip: 3.0
   layer_weights:

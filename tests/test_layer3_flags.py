@@ -25,9 +25,22 @@ class TestLayer3Flags(unittest.TestCase):
             "pattern_label": "Liquidity Exit",
             "plain_english": "Real money exiting; fast money still crowded long",
         })
+        # Updated 2026-09-03. These used to assert the flags came through as booleans. Sign-off
+        # on both patterns has been held since 2026-08-04 (sheet row 74), so while
+        # `cftc.positioning_patterns_signoff` is `held` the API publishes None with the reason
+        # attached rather than a verdict computed at thresholds Rohit sir rejected. None rather
+        # than False on purpose: `False` asserts "no liquidity exit today", which is a claim an
+        # unapproved threshold cannot support.
+        # Rohit 17 Dec 3g: liquidity exit is published PROVISIONAL; squeeze stays held.
         self.assertTrue(flags["liquidity_exit"])
-        self.assertFalse(flags["squeeze_setup"])
+        self.assertIsNone(flags["squeeze_setup"])
         self.assertEqual(flags["positioning_pattern"], "liquidity_exit")
+        self.assertEqual(flags["pattern_signoff"]["status"], "HELD")
+        self.assertEqual(flags["pattern_signoff"]["per_pattern"]["liquidity_exit"], "PROVISIONAL")
+        self.assertEqual(flags["pattern_label"], "Liquidity Exit (provisional)")
+        # The percentiles are facts, not a pattern claim, so they still come through.
+        self.assertEqual(flags["fm_pctile"], 93.0)
+        self.assertEqual(flags["rm_pctile"], 28.0)
 
     @patch("api.services.reports_service.load_positioning")
     @patch("api.services.reports_service.latest_sentiment_signals")
@@ -48,7 +61,9 @@ class TestLayer3Flags(unittest.TestCase):
             },
         }
         out = sentiment_layers()
-        self.assertTrue(out["layer3_flags"]["liquidity_exit"])
+        # Suppressed while sign-off is held — see the note above.
+        self.assertTrue(out["layer3_flags"]["liquidity_exit"])  # provisional since 17 Dec
+        self.assertEqual(out["layer3_flags"]["pattern_signoff"]["status"], "HELD")
         self.assertEqual(out["layer3_flags"]["fm_pctile"], 93.0)
 
 

@@ -74,24 +74,53 @@ def _governing_cpi_print(as_of: str) -> dict[str, Any] | None:
     }
 
 
+def _ppi_actual_only(as_of: str) -> dict[str, Any] | None:
+    end = pd.Timestamp(as_of)
+    start = (end - pd.Timedelta(days=6)).strftime("%Y-%m-%d")
+    with get_connection() as conn:
+        row = conn.execute(
+            """SELECT release_date, actual FROM pending_releases
+               WHERE release_type='PPI' AND release_date BETWEEN ? AND ? AND actual IS NOT NULL
+               ORDER BY release_date DESC LIMIT 1""",
+            (start, end.strftime("%Y-%m-%d")),
+        ).fetchone()
+        if not row:
+            return None
+        prior = [float(r["actual"]) for r in conn.execute(
+            """SELECT actual FROM pending_releases WHERE release_type='PPI' AND actual IS NOT NULL
+               AND release_date < ? ORDER BY release_date DESC LIMIT 3""", (row["release_date"],))]
+    avg = round(sum(prior) / 3, 2) if len(prior) == 3 else None
+    return {"release_type": "PPI", "release_date": row["release_date"], "actual": float(row["actual"]),
+            "consensus": None, "surprise_pp": None, "prior_3m_avg": avg}
+
+
 def data_leg_for_check(as_of: str) -> tuple[bool, dict[str, Any]]:
     """Cancel data leg for the check dated ``as_of`` (Named Combos v2 steps 1-6).
 
     CPI released in the check's week governs (not hot = actual <= consensus); else PPI released that
     week governs on the same rule; else the data leg passes by default and WTI alone decides.
-    PPI prints are not ingested anywhere today (pending_releases has no PPI rows), so the PPI step
-    can only pass through; ``basis`` says so.
+    PPI (``data/ppi_pull.py``) is judged on the surprise against Trading Economics' consensus; without
+    one, on the change against its own prior 3-month average (Rohit 11 Dec point 4).
     """
     cpi = _release_in_window("CPI", as_of)
     if cpi:
         return cpi["actual"] <= cpi["consensus"], {**cpi, "basis": "CPI released this week"}
     ppi = _release_in_window("PPI", as_of)
     if ppi:
-        return ppi["actual"] <= ppi["consensus"], {**ppi, "basis": "no CPI this week; PPI released this week"}
+        return ppi["actual"] <= ppi["consensus"], {**ppi, "basis": "no CPI this week; PPI surprise vs Trading Economics consensus"}
+    ppi_only = _ppi_actual_only(as_of)
+    if ppi_only:
+        # Rohit 11 Dec point 4: with no forecast, PPI is hot when its m/m change is 0.2 points or more
+        # above its own average of the prior 3 months.
+        label = f"PPI m/m {ppi_only['actual']:+.1f}% (no forecast available, so this is the change, not a surprise)"
+        avg, hot_pp = ppi_only["prior_3m_avg"], float(load_config().get("ppi_release", {}).get("hot_vs_3m_avg_pp", 0.2))
+        hot = avg is not None and round(ppi_only["actual"] - avg, 4) >= hot_pp
+        vs = f"{'hot' if hot else 'not hot'} vs the prior 3-month average {avg:+.2f}%" if avg is not None \
+            else "no 3-month average yet, WTI leg governs"
+        return not hot, {**ppi_only, "label": label, "basis": f"no CPI this week; {label}: {vs}"}
     return True, {
         "release_type": None,
-        "basis": "no CPI or PPI released this week: data leg passes, WTI leg alone governs "
-                 "(PPI is not ingested yet, so a PPI week cannot block)",
+        "basis": "no CPI or PPI released this week: data leg passes, WTI leg alone governs",
     }
 
 

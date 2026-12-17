@@ -835,11 +835,14 @@ def fetch_cftc_asset_manager_net(start_year: int = 2006) -> pd.Series:
 
 
 def persist_cftc_snapshot(as_of: str) -> CftcSnapshot | None:
-    fm = fetch_cftc_fast_money_net()
-    rm = fetch_cftc_asset_manager_net()
-    if fm.empty:
-        return None
+    from src.macro_intelligence.data.cot_release import public_as_of
+
     ts = pd.Timestamp(as_of)
+    # Rohit 30 Nov decision 6: only reports public at this close (release-date rule).
+    fm = public_as_of(fetch_cftc_fast_money_net(), ts)
+    rm = public_as_of(fetch_cftc_asset_manager_net(), ts)
+    if fm is None or fm.empty:
+        return None
     fm_hist = fm.loc[:ts].dropna()
     if fm_hist.empty:
         return None
@@ -848,8 +851,8 @@ def persist_cftc_snapshot(as_of: str) -> CftcSnapshot | None:
     rm_net = float(rm_hist.iloc[-1]) if not rm_hist.empty else None
     weeks = load_config().get("cftc", {}).get("pctile_window_weeks", 156)
     # Ranked on net / open interest (Rohit 29 Oct); raw net only if the OI series is missing.
-    fm_ratio = fetch_cftc_net_oi()
-    rm_ratio = fetch_cftc_net_oi(asset_manager=True)
+    fm_ratio = public_as_of(fetch_cftc_net_oi(), ts)
+    rm_ratio = public_as_of(fetch_cftc_net_oi(asset_manager=True), ts)
     fm_pct = _rolling_pctile(fm_ratio if not fm_ratio.empty else fm, ts, weeks)
     rm_pct = (
         _rolling_pctile(rm_ratio if not rm_ratio.empty else rm, ts, weeks) if rm_net is not None else None

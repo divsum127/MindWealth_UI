@@ -155,6 +155,14 @@ def main() -> None:
             _saved_argv = sys.argv[:]
             sys.argv = sys.argv[:1]  # hide --start flag from MindWealth argparse
             try:
+                # initialize_data() must run first: it declares the module global df_stake, which
+                # is NOT defined at data.py's top level. Without it the first load_stake() raises
+                # NameError, and because the per-date loop below catches Exception, every symbol
+                # silently returns nothing -- which is exactly how the 2026-08-12 Test 15 run
+                # produced n=0 short entries and it was recorded as a real result.
+                # Every other MindWealth entry point (app.py, backtest_report.py,
+                # regen_claude_report.py) calls it in this order too.
+                _mw_data.initialize_data()
                 _mw_data.initialise_arguments()
             finally:
                 sys.argv = _saved_argv
@@ -164,6 +172,8 @@ def main() -> None:
             from constant import BREADTH_INDICATOR_SBI_PERCENTILE_TRIGGER
 
             trigger = BREADTH_INDICATOR_SBI_PERCENTILE_TRIGGER
+            scanned_ok = 0
+            scan_errors = 0
             end = pd.Timestamp(args.end) if args.end else pd.Timestamp.now()
             dates = pd.date_range(args.start, end, freq=args.freq)
             with _mindwealth_quiet():
@@ -179,7 +189,19 @@ def main() -> None:
                         sp_val = float(str(sp).replace("%", "")) if sp not in (None, "", "NA") else None
                         if sp_val is not None and sp_val <= trigger:
                             short_dates.append(d)
-                    except Exception:
+                        scanned_ok += 1
+                    except Exception as exc:
+                        # Never swallow this silently. A systematic failure here (wrong
+                        # interpreter, uninitialised data module) looks identical to "no short
+                        # signal fired" once the counts are aggregated, and that is precisely how
+                        # the 2026-08-12 run was misread as a real n=0 result.
+                        scan_errors += 1
+                        if scan_errors <= 5 or scan_errors % 25 == 0:
+                            print(
+                                f"[SBI] scan error #{scan_errors} on {d}: "
+                                f"{type(exc).__name__}: {exc}",
+                                file=sys.stderr,
+                            )
                         continue
                     if cache_path:
                         cache_path.write_text(
@@ -187,6 +209,25 @@ def main() -> None:
                         )
         except ImportError as e:
             print(json.dumps({"test_id": "15_sbi_short", "error": str(e)}))
+            return
+
+        print(
+            f"[SBI] scan finished: {scanned_ok} dates evaluated, {scan_errors} errored, "
+            f"{len(short_dates)} short entries",
+            file=sys.stderr,
+        )
+        if scanned_ok == 0:
+            # Refuse to write a "complete" cache off a scan where nothing evaluated. n=0 short
+            # entries is only a result if dates were actually scored.
+            print(
+                json.dumps(
+                    {
+                        "test_id": "15_sbi_short",
+                        "error": "scan evaluated 0 dates -- every date errored; not a real n=0",
+                        "scan_errors": scan_errors,
+                    }
+                )
+            )
             return
 
         if cache_path:

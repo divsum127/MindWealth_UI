@@ -22,9 +22,9 @@ CRON_FILE=$(mktemp)
     printf '%s\n' "$PRESERVED"
   fi
   echo "0 8 * * 1-5 cd ${REPO_ROOT} && ${PY} scripts/run_ssi_daily.py >> macro_intelligence/logs/ssi_daily.log 2>&1"
-  echo "30 17 * * 5 cd ${REPO_ROOT} && ${PY} scripts/run_macro_friday_pull.py >> macro_intelligence/logs/friday_pull.log 2>&1"
-  echo "0 18 * * 1-5 cd ${REPO_ROOT} && ${PY} scripts/run_macro_nightly.py >> macro_intelligence/logs/nightly.log 2>&1"
-  echo "15 18 * * 1-5 cd ${REPO_ROOT} && ${PY} scripts/run_emission_vectors_daily.py >> macro_intelligence/logs/emission_vectors_daily.log 2>&1"
+  echo "45 22 * * 5 cd ${REPO_ROOT} && ${PY} scripts/run_macro_friday_pull.py >> macro_intelligence/logs/friday_pull.log 2>&1"
+  echo "30 20,21 * * 1-5 cd ${REPO_ROOT} && ${PY} scripts/run_macro_nightly.py --at-et 16:30 >> macro_intelligence/logs/nightly.log 2>&1"
+  echo "45 21 * * 1-5 cd ${REPO_ROOT} && ${PY} scripts/run_emission_vectors_daily.py >> macro_intelligence/logs/emission_vectors_daily.log 2>&1"
   echo "5 19 * * 1-5 cd ${REPO_ROOT} && ${PY} scripts/run_portfolio_book_snapshot_daily.py >> portfolio_store/logs/book_snapshot_daily.log 2>&1"
   echo "10 19 * * 1-5 cd ${REPO_ROOT} && ${PY} scripts/run_personal_book_snapshot_daily.py >> portfolio_store/logs/personal_book_snapshot_daily.log 2>&1"
 } > "$CRON_FILE"

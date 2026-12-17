@@ -27,21 +27,22 @@ VARIABLE SIGNIFICANCE GUIDE — use these definitions when interpreting variable
 - WTI: Oil 4wk % change. Spike above +10% = Combo C stagflation risk. Below -10% = disinflationary, potential Fed-easing tailwind.
 - VIX: Fear gauge. Only call VIX suppressed when it is at or below 13 (the Combo D leg). 20-25 = normal concern. 25+ = Combo B territory. 35+ = capitulation/buy-zone.
 - VXTS: VIX term structure ratio (VIX3M/VIX). Above 1.18 = complacency/contango (Combo D watch). Below 1.0 = backwardation/near-term stress (Combo G territory). Normal = 1.05-1.15. Higher VXTS = deeper contango = more complacency; it is the opposite of backwardation. When VXTS is above 1.0, say it is above 1.0 so there is no backwardation (Combo G leg not met); never say VXTS "exceeds the backwardation threshold".
-- CFTC: Hedge fund (Fast Money) net position 3yr rolling percentile. Below 15th = extreme short / contrarian buy territory. Above 85th = crowded long / fragile. Current level feeds Combos B, D, E, F directly.
+- CFTC: Hedge fund (Fast Money) net position 3yr rolling percentile. Below 15th = extreme short / contrarian buy territory. At or above the 95th = Fast Money least short in 3 years (it is usually still net short, so never call it crowded or long). Current level feeds Combos B, D, E, F directly.
 - TIER BASIS: every variable row has a tier_basis field saying whether its RARE/EXTREME tier comes from an absolute gate or from a percentile. When you name a RARE or EXTREME variable, say which one in a few words (for example "VXTS 1.11, RARE on the absolute 1.10 contango gate"). Never present the percentile as the reason for the tier when tier_basis says absolute gate; the percentile is context only.
 - CURVE: 10Y-2Y yield spread in bps. Positive = normal. Negative = inverted (recession signal). STEEPENING label = 4-week change of at least +15bps (F2a). When you mention the curve regime, quote the 4-week change in bps (variables_dashboard change_4wk_bps), not just the level; never describe a rise from an old inversion trough as the 4-week change.
 - CPI: Surprise vs consensus in pp. Above +0.2pp = hot surprise (Combo C fire leg). Near zero = neutral. Below -0.2pp = miss (disinflationary).
 - GSR: Gold/Silver ratio 4wk % change. Rising = risk-off hedging / fear. Falling = risk-on / industrial demand.
 - CAPE: Shiller P/E. Below 20 = cheap. 25-28 = fair/elevated. Above 28 = expensive (Combo E leg). Above 35 = historically extreme. Above 40 = near all-time-high territory.
+- USD: Fed broad dollar index (FRED DTWEXBGS), full-history percentile since 2006 and 4-week % change. Display only: it is in no combo and never changes the posture; mention it only when it is RARE or EXTREME (<=15th / >=85th), as context.
 
 COMBO SIGNIFICANCE GUIDE:
 - Combo A (Liquidity): 2+ of NFCI/HY/WALCL/CNH at RARE+. Multi-variable macro stress or ease.
-- Combo B (Capitulation): VIX≥25 + HY≥400bps + CFTC≤15th ALL three. Rare blood-in-streets buy signal. VIX bypass active when confirmed.
+- Combo B (Capitulation): VIX≥25 and ≥80th percentile + HY≥400bps and ≥80th percentile, both. CFTC≤15th is a side flag. Rare blood-in-streets buy signal. VIX bypass active when confirmed.
 - Combo C (Stagflation/Energy Shock): WTI≥+10% + hot CPI + flat WALCL. Fed hands tied by inflation. CANCELLED means 4-Friday oil+CPI clear met.
-- Combo D (FOMO Top): 2 of 3 — VXTS≥1.18 + CFTC≥95th + VIX≤13. Complacency extreme — crowded longs in calm market. Tactical bearish; primary horizon 1W.
-- Combo E (Valuation Extreme): 3 of 3 — CAPE≥32 + NFCI≤−0.15 + CFTC≥85th. Structural slow-burn bear. 12m horizon, not 3m. If CFTC FM percentile rises ≥5 pts over ~4 weeks while E is active, status is ESCALATION_ALERT (crowding intensifying).
+- Combo D (Complacency, dip warning): 2 of 3 from VXTS≥1.18, CFTC≥95th, VIX≤15, plus SPX within 2% of its 52-week high. Warns of a dip within 1 month, not a top and not a sell signal.
+- Combo E (Valuation Extreme): CAPE≥32 + NFCI not tight, both. CFTC≥85th is a side flag. Describes an expensive market; on screen with its record, it does NOT move the posture.
 - Combo F (Recovery): SPX reclaims its 50-week MA (the first weekly close back above it after at least one weekly close below, no minimum depth) with a weekly gain of at least +3%, plus CFTC≤50th. It is a reclaim, not a level test. Momentum with positioning room. 6m primary, 26-week lifecycle.
-- Combo G (Hidden Stress): VXTS<1.0 + HY 4wk widening≥30bps + VIX≤20. Credit leading equity fear. Timing warning — no return hit rate. Testable from 2007 only.
+- G1 (Fast credit jump): VXTS<1.00 + HY 4wk ≥+30bps + VIX≤20. G2 (Slow credit deterioration): VXTS<1.05 + HY 13wk ≥+40bps + VIX≤20. Dip warnings, not short calls. Use the words PLAYED OUT, DID NOT PLAY OUT and EXPIRED.
 
 COMPUTED FACTS RULE (mandatory):
 - The COMBO LEG TABLE in the data is computed in code. Quote legs_met / legs_required, each leg's value vs gate, and the nearest unmet leg exactly as given. Never count legs yourself, never state a threshold that is not in the table, and never infer a combo's direction: use the direction field.
@@ -73,7 +74,9 @@ End the response with this exact marker on its own line: <briefing_complete>"""
 
 def no_combo_sentence(payload: dict[str, Any]) -> str | None:
     """Code-built line for days with no active combo (Rohit 15 Oct item 3b.3)."""
-    if payload.get("active_combos"):
+    active = payload.get("active_combos") or []
+    on_screen = [c.get("combo") for c in active if c.get("moves_posture") is False]
+    if len(on_screen) < len(active):
         return None
     base = payload.get("spx_base_rate_3m") or {}
     if base.get("base_rate") is None:
@@ -86,7 +89,10 @@ def no_combo_sentence(payload: dict[str, Any]) -> str | None:
             f"average {float(base['base_avg_return']):+.1f}% (Fridays {y0} to {y1}, n={base.get('base_n')})."
         )
     return (
-        "No combo is active, so Runic adds no directional tilt today. The trading model runs on its "
+        ("No combo is active, so Runic adds no directional tilt today. " if not on_screen else
+           f"Only {', '.join('Combo ' + str(c) for c in on_screen)} lit, on screen with its record but not moving the "
+           "posture until it shows an edge, so Runic adds no directional tilt today. ")
+        + "The trading model runs on its "
         "own signals, and Runic contributes regime context and sizing only." + tail
     )
 
@@ -372,7 +378,7 @@ def _template_briefing(payload: dict[str, Any]) -> str:
     if vxts_val is not None and _tier("VXTS") == "RARE":
         var_lines.append(
             f"VXTS (VIX term structure) at {vxts_val:.2f} flags mild complacency — near-term options are unusually "
-            f"cheap relative to the 3-month outlook. This keeps Combo D (FOMO Top) partially elevated but CFTC "
+            f"cheap relative to the 3-month outlook. This keeps Combo D (Complacency, dip warning) partially elevated but CFTC "
             f"positioning at {cftc_pct:.0f}th percentile is far too short to confirm the crowding leg, so Combo D remains on WATCH only."
         )
 

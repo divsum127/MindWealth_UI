@@ -1,0 +1,48 @@
+- generic [ref=f19e3]:
+  - main [ref=f19e663]:
+    - generic [ref=f19e665]:
+      - heading "Sign in" [level=1] [ref=f19e666]
+      - paragraph [ref=f19e667]: Invite-only access. Contact your admin if you need an account.
+      - generic [ref=f19e668]:
+        - generic [ref=f19e669]:
+          - text: Email
+          - textbox "Email" [ref=f19e670]
+        - generic [ref=f19e671]:
+          - text: Password
+          - textbox "Password" [ref=f19e672]
+        - button "Sign in" [ref=f19e673] [cursor=pointer]
+  - generic:
+    - button "Open AI Analyst" [ref=f19e386] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f19e388]: 💬
+    - complementary "AI Analyst panel":
+      - generic:
+        - generic: 💬
+        - generic:
+          - generic: AI ANALYST
+          - generic: On-demand · signals · macro · web
+        - generic:
+          - button "Start new chat": +
+          - button "Close": ✕
+      - generic:
+        - button "CHAT"
+        - button "ALERTS (433)"
+        - button "SIGNALS"
+        - button "MACRO"
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic: 💬
+              - generic: AI ANALYST
+              - generic: Ask about signals, macro regime, portfolio sizing, or any ticker. Deep research and web search when needed.
+              - generic:
+                - button "Summarize today's outstanding signals"
+                - button "What's the current macro regime?"
+                - button "Which functions are drifting?"
+                - button "Review AAPL open positions"
+          - generic:
+            - generic:
+              - textbox "Ask about signals, regime, portfolio..."
+              - button "Send message" [disabled]:
+                - generic: ↑
+            - generic: Enter to send · Shift+Enter for new line

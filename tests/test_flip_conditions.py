@@ -6,6 +6,18 @@ from src.macro_intelligence.engine.combo_detector import evaluate_combo_f_at_dat
 from src.macro_intelligence.engine.combo_legs import build_flip_conditions, posture_side
 
 
+import pytest  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _every_combo_can_set_the_posture(monkeypatch):
+    """These tests cover the ranking / flip logic itself. CONFIG's no_posture list (Rohit 11 Dec
+    points 18-20: C, E, A FEARFUL) is covered by tests/test_no_posture_combos.py."""
+    monkeypatch.setattr("src.macro_intelligence.engine.dominant.no_posture_set", lambda: set())
+
+
+
+
 def _row(combo, status, met, req, legs=None):
     legs = legs or [{"leg": f"{combo}-leg", "value": 1, "gate": "g", "met": False, "distance_to_gate": 2.0, "unit": ""}]
     return {"combo": combo, "status": status, "legs_met": met, "legs_required": req, "legs": legs,

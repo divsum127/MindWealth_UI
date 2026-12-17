@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# MindWealth pre-commit: fast regression tier (deterministic, no network, < 1 min).
+# Emergency skip (say why in the commit message):  SKIP_REGRESSION=1 git commit ...
+#                                              or:  git commit --no-verify
+[ "${SKIP_REGRESSION:-0}" = "1" ] && { echo "pre-commit: regression check skipped (SKIP_REGRESSION=1)"; exit 0; }
+# Only when Python under chatbot/, api/, prompts/, src/ or tests/ is staged.
+if ! git diff --cached --name-only | grep -qE '^(chatbot|api|prompts|src|tests)/.*\.py$'; then
+  exit 0
+fi
+exec "$(git rev-parse --show-toplevel)/scripts/regression_check.sh" fast

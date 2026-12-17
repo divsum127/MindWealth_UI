@@ -76,9 +76,10 @@ def test_message_lists_events_and_all_flags():
     msg = build_tier_alert_message(
         report_date="2026-10-14", events=tier_alert_events(flags[:1], {}), flags=flags, settings=SETTINGS,
     )
-    assert "CAPE EXTREME" in msg["Subject"]
+    assert "US stocks expensive, CAPE" in msg["Subject"] and "[EXTREME]" in msg["Subject"]
     text = msg.get_body(preferencelist=("plain",)).get_content()
-    assert "VXTS 1.11 · RARE UP" in text and "GSR +7.93% 4wk" in text
+    # Rohit 30 Nov check 1: HIGH/LOW wording (VXTS STEEP/INVERTED), never UP/DOWN.
+    assert "VXTS 1.11 · RARE STEEP" in text and "GSR +7.93% 4wk" in text
 
 
 # --- HY chip: show which leg of the OR gate fired (Rohit 5 Nov) -------------------------------
@@ -180,6 +181,67 @@ def test_yahoo_drops_unfinished_bar_before_close():
     assert len(drop_unfinished_bar(s, datetime(2026, 11, 22, 13, 0, tzinfo=et))) == 3  # Sunday
 
 
+def test_yahoo_keeps_half_day_close_after_early_settle():
+    """27 Nov 2026 closed at 13:00 ET: the bar settles at 13:20 ET, not 16:20 ET."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    import pandas as pd
+
+    from src.macro_intelligence.data.yahoo_pull import drop_unfinished_bar
+
+    s = pd.Series([0.9293, 1.0004], index=pd.to_datetime(["2026-11-25", "2026-11-27"]))
+    et = ZoneInfo("America/New_York")
+    # 13:01 ET: VIX still finalising (13:15) -> drop today's bar
+    assert drop_unfinished_bar(s, datetime(2026, 11, 27, 13, 1, tzinfo=et)).index[-1] == pd.Timestamp("2026-11-25")
+    # 13:30 ET and later on the half day: keep the 27 Nov close
+    for hh, mm in ((13, 30), (15, 0), (16, 30)):
+        kept = drop_unfinished_bar(s, datetime(2026, 11, 27, hh, mm, tzinfo=et))
+        assert kept.index[-1] == pd.Timestamp("2026-11-27") and kept.iloc[-1] == 1.0004
+    # A normal day at 15:00 ET still drops today's bar
+    n = pd.Series([1.0, 2.0], index=pd.to_datetime(["2026-11-24", "2026-11-25"]))
+    assert len(drop_unfinished_bar(n, datetime(2026, 11, 25, 15, 0, tzinfo=et))) == 1
+    # 24 Dec 2026 is also an early close
+    x = pd.Series([1.0, 2.0], index=pd.to_datetime(["2026-12-23", "2026-12-24"]))
+    assert len(drop_unfinished_bar(x, datetime(2026, 12, 24, 14, 0, tzinfo=et))) == 2
+
+
+def test_yahoo_drops_nyse_holiday_index_bars():
+    """Yahoo printed a ^VIX bar on Thanksgiving 2026 (26.80); it is not a settled close."""
+    import pandas as pd
+
+    from src.macro_intelligence.data.yahoo_pull import drop_holiday_bars
+
+    s = pd.Series([28.29, 26.80, 23.81], index=pd.to_datetime(["2026-11-25", "2026-11-26", "2026-11-27"]))
+    out = drop_holiday_bars(s)
+    assert list(out.index.strftime("%Y-%m-%d")) == ["2026-11-25", "2026-11-27"]
+
+
+def test_nyse_calendar_close_times():
+    from datetime import date, time
+
+    from src.macro_intelligence.data.us_market_calendar import nyse_close_time
+
+    assert nyse_close_time(date(2026, 11, 27)) == time(13, 0)
+    assert nyse_close_time(date(2026, 11, 30)) == time(16, 0)
+    assert nyse_close_time(date(2026, 11, 26)) is None  # Thanksgiving
+    assert nyse_close_time(date(2026, 11, 28)) is None  # Saturday
+
+
+def test_yahoo_variables_carry_source_date():
+    """Runic rows are keyed by run date; Yahoo variables say which session close they hold."""
+    import pandas as pd
+
+    from src.macro_intelligence.data import pull_all
+
+    s = pd.Series([0.9662, 0.9293], index=pd.to_datetime(["2026-11-24", "2026-11-25"]))
+    r = pull_all._reading_for_var("VXTS", {"id": "VXTS"}, {"VXTS": s}, "2026-11-27", None)
+    import json
+
+    meta = r["meta_json"] if isinstance(r.get("meta_json"), dict) else json.loads(r.get("meta_json") or "{}")
+    assert meta.get("source_date") == "2026-11-25"
+
+
 def test_alert_link_points_at_reachable_app_not_wordpress(monkeypatch):
     """macro_tasks [22]: www.mindwealth.co/macro gave 404 (old WordPress site)."""
     from src.macro_intelligence.output.tier_alerts import DEFAULT_MACRO_PAGE_URL, macro_page_url
@@ -188,3 +250,21 @@ def test_alert_link_points_at_reachable_app_not_wordpress(monkeypatch):
     assert macro_page_url() == DEFAULT_MACRO_PAGE_URL == "http://51.20.53.218:8514/macro"
     monkeypatch.setenv("MACRO_SITE_URL", "https://www.mindwealth.co/macro")
     assert macro_page_url() == "https://www.mindwealth.co/macro"
+
+
+def test_pctile_label_uses_each_variables_window_rohit_1dec():
+    # Rohit 26 Nov / 1 Dec: "CAPE 38.21 · EXTREME UP · 98th pctile 3yr" was wrong, CAPE ranks on
+    # full history; CFTC ranks net / open interest, not the contracts number shown.
+    from src.macro_intelligence.output.tier_alerts import tier_flags
+
+    runic = {"variables_dashboard": [
+        {"variable": "CAPE", "current": 38.21, "tier": "EXTREME", "direction": "UP", "pctile_3yr": 97.7},
+        {"variable": "CFTC", "current": -216621.7, "tier": "EXTREME", "direction": "UP", "pctile_3yr": 95.5},
+        {"variable": "VIX", "current": 28.29, "tier": "RARE", "direction": "UP", "pctile_3yr": 97.0},
+    ]}
+    labels = {f["variable"]: f["pctile_label"] for f in tier_flags(runic)}
+    assert labels["CAPE"].startswith("98th pctile full history since 18")
+    assert "3yr" not in labels["CAPE"]
+    # Verifier 3 Dec: one decimal for CFTC so 95.5 (EXTREME) never reads as a rounded 96th.
+    assert labels["CFTC"] == "95.5th pctile 3yr (net/OI)"
+    assert labels["VIX"] == "97th pctile 3yr"

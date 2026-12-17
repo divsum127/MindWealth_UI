@@ -82,42 +82,45 @@ def run_smoke_tests() -> dict[str, Any]:
         )
     )
 
-    # 4. API macro_service path (no HTTP server required)
+    # 4-5. API detail and list agree on one record. Since 16 Dec (Rohit 11 Dec pts 6, 12) both serve
+    # the combo card's tested record (C: 14 of 55 down at 6M, "No better than normal", 2009+ replay);
+    # the stored-fire stats checked in 1-3 stay "insufficient" (C has 0 matured live episodes) and are
+    # kept in detail["hit_rate_stats"] for reference only.
     try:
         from api.services import macro_service as msvc
 
         detail = msvc.get_combo_detail("C")
         hr = detail.get("hit_rate_stats") or {}
-        api_ok = (
-            hr.get("insufficient_episodes") is True
-            and hr.get("hit_rate_primary") is None
-            and detail.get("hit_rate_primary") is None
-        )
-        results.append(
-            _check(
-                "api_get_combo_detail_c",
-                api_ok,
-                f"insufficient={hr.get('insufficient_episodes')}, n={hr.get('n_obs_primary')}",
+        all_combos = msvc.get_all_combos()
+        c_entry = next((c for c in all_combos.get("combos", []) if c.get("combo") == "C"), None) or {}
+        card = (all_combos.get("combo_cards") or {}).get("C") or {}
+        ev_d, ev_l = detail.get("evidence") or {}, c_entry.get("evidence") or {}
+        if card.get("hit_rate") is not None:
+            api_ok = (
+                detail.get("hit_rate_source") == "combo_card"
+                and detail.get("hit_rate_primary") == card["hit_rate"]
+                and ev_d.get("n") == card.get("episodes")
+                and hr.get("insufficient_episodes") is True
             )
-        )
+            list_ok = (
+                c_entry.get("hit_rate_primary") == detail.get("hit_rate_primary")
+                and ev_l.get("n") == ev_d.get("n")
+                and ev_l.get("status") == ev_d.get("status") == "TESTED"
+            )
+        else:  # no card record: both fall back to the stored-fire "insufficient" display
+            api_ok = hr.get("insufficient_episodes") is True and detail.get("hit_rate_primary") is None
+            list_ok = c_entry.get("hit_rate_primary") is None or bool(c_entry.get("insufficient_episodes"))
+        results.append(_check(
+            "api_get_combo_detail_c", api_ok,
+            f"source={detail.get('hit_rate_source')}, hit={detail.get('hit_rate_primary')}, n={ev_d.get('n')}, "
+            f"stored insufficient={hr.get('insufficient_episodes')}",
+        ))
+        results.append(_check(
+            "api_list_named_combos_c", list_ok,
+            f"list hit={c_entry.get('hit_rate_primary')} n={ev_l.get('n')} vs detail hit={detail.get('hit_rate_primary')} n={ev_d.get('n')}",
+        ))
     except Exception as exc:
         results.append(_check("api_get_combo_detail_c", False, f"exception: {exc}"))
-
-    # 5. list_named_combos includes C with insufficient display
-    try:
-        from api.services import macro_service as msvc
-
-        all_combos = msvc.get_all_combos()
-        c_entry = next((c for c in all_combos.get("combos", []) if c.get("combo") == "C"), None)
-        results.append(
-            _check(
-                "api_list_named_combos_c",
-                c_entry is not None
-                and (c_entry.get("hit_rate_primary") is None or c_entry.get("insufficient_episodes")),
-                f"hit_rate_primary={c_entry.get('hit_rate_primary') if c_entry else None}",
-            )
-        )
-    except Exception as exc:
         results.append(_check("api_list_named_combos_c", False, f"exception: {exc}"))
 
     # 6. FM slice: no PIVOTING bucket after analytics collapse

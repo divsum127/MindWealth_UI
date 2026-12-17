@@ -1,0 +1,160 @@
+- generic [ref=f10e3]:
+  - generic [ref=f10e4]:
+    - generic [ref=f10e5]:
+      - link "MindWealth" [ref=f10e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f10e8]:
+          - generic [ref=f10e9]: M
+          - generic [ref=f10e12]: i
+          - generic [ref=f10e15]: "n"
+          - generic [ref=f10e18]: d
+          - generic [ref=f10e21]: W
+          - generic [ref=f10e24]: e
+          - generic [ref=f10e27]: a
+          - generic [ref=f10e30]: l
+          - generic [ref=f10e33]: t
+          - generic [ref=f10e36]: h
+      - generic [ref=f10e39]:
+        - link "DASHBOARD" [ref=f10e40] [cursor=pointer]:
+          - /url: /dashboard
+        - link "SIGNALS · 104" [ref=f10e41] [cursor=pointer]:
+          - /url: /signals
+        - link "MACRO · RUNIC" [ref=f10e42] [cursor=pointer]:
+          - /url: /macro
+        - link "SUPER SENTIMENT" [ref=f10e43] [cursor=pointer]:
+          - /url: /sentiment
+        - link "CONVICTION" [ref=f10e44] [cursor=pointer]:
+          - /url: /conviction
+        - link "PORTFOLIO" [ref=f10e45] [cursor=pointer]:
+          - /url: /portfolio
+        - link "OVERWATCH" [ref=f10e46] [cursor=pointer]:
+          - /url: /overwatch
+      - generic [ref=f10e47]:
+        - generic [ref=f10e48]: SSI · 13 SIGNALS
+        - button "Refresh engine data" [ref=f10e50] [cursor=pointer]
+        - generic [ref=f10e52]: Sep 24, 04:00 PM EDT
+        - button "admin Signed in" [ref=f10e54] [cursor=pointer]:
+          - generic [ref=f10e55]: admin
+          - generic "Signed in" [ref=f10e56]
+    - generic [ref=f10e59]:
+      - generic [ref=f10e61]: MIXED AS-OF DATES ON THIS PAGE
+      - generic [ref=f10e63]:
+        - text: L3 FLAG
+        - generic [ref=f10e64]: MIXED AS-OF DATES ON THIS PAGE
+      - generic [ref=f10e66]:
+        - text: SCORE
+        - generic [ref=f10e67]: "+0.116 · SSI 48th pctile 5y · L2: 2 long / 3 short of 6 - contested · 1× size"
+      - generic [ref=f10e69]:
+        - text: LONG TRIGGER
+        - generic [ref=f10e70]: < −0.60
+      - generic [ref=f10e72]:
+        - text: SHORT TRIGGER
+        - generic [ref=f10e73]: "> +0.60"
+    - generic [ref=f10e74]:
+      - generic [ref=f10e76]:
+        - generic [ref=f10e77]: SSI Layers
+        - button [ref=f10e78] [cursor=pointer]:
+          - generic [ref=f10e80]:
+            - generic [ref=f10e81]: Layer 1Weekly Pulse
+            - generic [ref=f10e82]: 40%AAII/NAAIM/P:C/CNN
+        - button [ref=f10e83] [cursor=pointer]:
+          - generic [ref=f10e85]:
+            - generic [ref=f10e86]: Layer 2Daily Timing
+            - generic [ref=f10e87]: 35%6 signals≥2 gate
+        - button [ref=f10e88] [cursor=pointer]:
+          - generic [ref=f10e90]:
+            - generic [ref=f10e91]: Layer 3COT Positioning
+            - generic [ref=f10e92]: 25%Real vs Fast Money
+        - button [ref=f10e93] [cursor=pointer]:
+          - generic [ref=f10e95]:
+            - generic [ref=f10e96]: Layer 4Regime Multiplier
+            - generic [ref=f10e97]: VIX/trend/creditnot a signal
+      - main [ref=f10e98]:
+        - heading "Sentiment · SSI" [level=1] [ref=f10e99]
+        - generic [ref=f10e100]:
+          - generic [ref=f10e102]:
+            - generic [ref=f10e103]: MIXED AS-OF DATES ON THIS PAGE
+            - generic [ref=f10e104]: SSI computed 2026-09-25 · signal tables as of 2026-09-24. The SSI job runs at 04:00 ET and the signal batch after the close, so the two legitimately differ intraday.
+          - generic [ref=f10e105]:
+            - generic [ref=f10e106]:
+              - generic [ref=f10e107]: SSI COMPOSITE SCORE
+              - generic [ref=f10e108]: "+0.116"
+              - generic [ref=f10e109]: "SSI 48th pctile 5y · L2: 2 long / 3 short of 6 - contested · 1× size"
+            - generic [ref=f10e110]:
+              - generic [ref=f10e111]: LAYER 1 · WEEKLY
+              - generic [ref=f10e112]: "-0.137"
+              - generic [ref=f10e113]: 40% weighted z-score · 3 of 4 signals · weights renormalised
+            - generic [ref=f10e114]:
+              - generic [ref=f10e115]: LAYER 2 · DAILY
+              - generic [ref=f10e116]: "-0.254"
+              - generic [ref=f10e117]: 35% weighted z-score · 2 long / 3 short of 6 - contested
+            - generic [ref=f10e118]:
+              - generic [ref=f10e119]: LAYER 3 · POSITIONING
+              - generic [ref=f10e120]: "+1.038"
+              - generic [ref=f10e121]: 25% weighted z-score · PARTIAL
+          - generic [ref=f10e122]:
+            - generic [ref=f10e123]:
+              - generic [ref=f10e124]:
+                - generic [ref=f10e125]: Layer 1 · Weekly Pulse · 40%
+                - generic [ref=f10e126]: Running on 3 of 4 signals · weights renormalised
+              - generic [ref=f10e127]: "-0.137"
+            - generic [ref=f10e128]:
+              - generic [ref=f10e129]: 60-day layer score
+              - img "60-day score trend" [ref=f10e130]
+            - generic [ref=f10e132]: 40% weighted z-score · 3 of 4 signals · weights renormalised
+            - generic [ref=f10e133]:
+              - generic [ref=f10e134]:
+                - generic [ref=f10e135]: AAII Bull-Bear Spread
+                - generic [ref=f10e136]: "-15.38"
+                - generic [ref=f10e137]: as of Thu 24 Sept
+                - generic [ref=f10e138]: Weekly (Thu) · analytics/sentiment/layers · z -0.68 · 46.2% weight · -0.315 to layer
+              - generic [ref=f10e139]:
+                - generic [ref=f10e140]: NAAIM Exposure
+                - generic [ref=f10e141]: unavailable
+                - generic [ref=f10e142]: as of Wed 29 Jul
+                - generic [ref=f10e143]: Weekly (Wed) · analytics/sentiment/layers
+              - generic [ref=f10e144]:
+                - generic [ref=f10e145]: CBOE Put/Call Ratio (10-week EMA)
+                - generic [ref=f10e146]: "0.74"
+                - generic [ref=f10e147]: Daily · analytics/sentiment/layers · z +0.37 · 30.8% weight · +0.114 to layer
+              - generic [ref=f10e148]:
+                - generic [ref=f10e149]: CNN Fear & Greed
+                - generic [ref=f10e150]: "+36.00"
+                - generic [ref=f10e151]: Daily · analytics/sentiment/layers · z +0.28 · 23.1% weight · +0.065 to layer
+    - generic [ref=f10e152]: SSI +0.116
+  - generic:
+    - button "Open AI Analyst" [ref=f10e155] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f10e157]: 💬
+    - complementary "AI Analyst panel":
+      - generic:
+        - generic: 💬
+        - generic:
+          - generic: AI ANALYST
+          - generic: On-demand · signals · macro · web
+        - generic:
+          - button "Start new chat": +
+          - button "Close": ✕
+      - generic:
+        - button "CHAT"
+        - button "ALERTS (433)"
+        - button "SIGNALS"
+        - button "MACRO"
+        - button "SYSTEM"
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic: 💬
+              - generic: AI ANALYST
+              - generic: Ask about signals, macro regime, portfolio sizing, or any ticker. Deep research and web search when needed.
+              - generic:
+                - button "Summarize today's outstanding signals"
+                - button "What's the current macro regime?"
+                - button "Which functions are drifting?"
+                - button "Review AAPL open positions"
+          - generic:
+            - generic:
+              - textbox "Ask about signals, regime, portfolio..."
+              - button "Send message" [disabled]:
+                - generic: ↑
+            - generic: Enter to send · Shift+Enter for new line

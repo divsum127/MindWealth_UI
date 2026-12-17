@@ -108,6 +108,8 @@ _PLATFORM_VOCAB_RE = re.compile(
 _MACRO_QUERY_RE = re.compile(
     r"\b(macro\s+(regime|backdrop|picture|view)|current\s+regime|regime\b)"
     r"|\bcombo\s*[a-g]?\b|\brunic\b"
+    r"|\b(g\s*[12]|g[- ]?signals?|d[- _]?conf(irmed)?|fast\s+credit\s+jump|slow\s+credit\s+deterioration)\b"
+    r"|\b(since\s+the\s+trigger|past\s+episodes?|dip\s+warning|intraday\s+flash)\b"
     r"|\b(ssi|super\s*sentiment|sentiment\s+(index|layer|regime))\b"
     r"|\b(fear\s*(and|&|/)?\s*greed|naaim|aaii|put[- ]?call)\b"
     r"|\b(market\s+breadth|breadth)\b"
@@ -381,6 +383,24 @@ class LLMRouter:
             reasoning = (
                 f"{reasoning.strip()} + override: names MindWealth's own data — "
                 "demoted from conversational to internal."
+            ).strip()
+
+        # Same for macro / recommendation / level questions. The overrides below
+        # only ran when the router had NOT chosen conversational, so in a session
+        # with history "what is the macro regime?" stayed CONVERSATIONAL and got
+        # "I don't have access to MindWealth's macro regime data" (dev
+        # conversation suite, 24 Nov 2026): a data question answered from
+        # stripped history, the same class as the MSFT/META false confession.
+        if conv and (
+            _MACRO_QUERY_RE.search(um)
+            or _RECOMMENDATION_QUERY_RE.search(um)
+            or _INTERNAL_LEVEL_QUERY_RE.search(um)
+        ):
+            conv = False
+            internal = True
+            reasoning = (
+                f"{reasoning.strip()} + override: macro / recommendation / level "
+                "question needs MindWealth data — demoted from conversational to internal."
             ).strip()
 
         if not conv:

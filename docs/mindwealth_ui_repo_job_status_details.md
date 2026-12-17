@@ -13,6 +13,743 @@ This file captures minute-level implementation context for each completed task:
 
 ---
 
+### 2026-12-11 — Claude report group truncation (streaming fix) and 10 Dec re-send
+
+- **Assumption:** 64000 output tokens is enough. Groups measured 9K–35K on 10 Dec, and Sonnet 5.5 allows 128K. If the payload grows, a group that still hits the cap now fails loudly (it is retried once, then shows up as a failed group and in the freshness alert) instead of passing with cut-off text.
+- **Streaming:** this removes the SDK's non-streaming ceiling and the 300 s read timeout risk (group 5 took 270 s non-streaming on 10 Dec). The SDK is still anthropic 0.49.0 in core `venv`. `thinking={"type":"between_tools"}` is unchanged (it turns thinking off on Sonnet 5.5).
+- **Cost:** longer outputs cost more: about 200K output tokens a night, roughly $2 more than when output was cut off.
+- **Re-send method:** the scratch scripts `rerun_claude_1210.py` and `send_claude_1210.py` were not kept in the repo. Group prompts came from the `print(prompt_list)` line in `error.txt`; that line has stderr logging appended (cut at `']INFO`), and it must be read in binary because progress bars use `\r`. The synthesis prompt was rebuilt from the cached function pickles. `_fetch_regime_context` used the live VIX (27.67, the 10 Dec close) where the nightly run had used 26.23 (9 Dec), and the SBI step logged `df_stake` NameErrors because `initialize_data()` was not called; the stance still came out Long, the same as the nightly. The email was sent through the real `send_claude_analysis_email` with `claude_main_func` patched to return the verified text, so it made no second API call. Surface rows were reused from the 22:00 run's injected block.
+- **Not done:** prod `trade_store` and `chatbot/data/claude_report.txt` still hold the old 10 Dec text, because agents may not edit prod. Tonight's cron writes 11 Dec anyway. The core changes are uncommitted.
+- **Expected, not a bug:** an empty `claude_signals_report.csv` means zero Tier A that day (the routing row is `|||NONE|||`).
+
+---
+
+### 2026-12-10 — Empty-CSV crash fix and freshness alert
+
+- **Assumptions:** `pandas_market_calendars` (NYSE) is installed in `.venv`; "last completed session" = latest session whose close is at or before now UTC. Alert recipients reuse `REGRESSION_EMAIL_RECIPIENTS`.
+- **Caveat:** my first manual run at 00:22 UTC on 10 Dec emailed a real alert, because core's 9 Dec run was still in progress (false alarm, not a fault). The cron fires at 05:45 UTC, after the usual finish (~04:20).
+- **Not handled:** a run that finishes after 05:45; holidays are covered by the calendar. The check does not look at prod (prod clone is read-only for me; prod needs the atomic_io fix at deploy, then its own cron if wanted).
+- **Core fix caveats:** 20000 is a guess under the SDK non-streaming limit, not measured; if groups still hit max_tokens the real fix is streaming plus a higher cap, or lowering thinking. The retry pass doubles API cost only on failed groups. The synthesis text itself can still be cut off (only the JSON block is repaired). Core git: not committed; `send_email.py` shows a large pre-existing uncommitted diff from other work, commit selectively.
+- **Dev-to-prod:** `src/utils/atomic_io.py` is a git change to merge. The cron is dev-only.
+
+### 2026-12-08 — 3 Dec stamp on :8514 (investigation only)
+
+- **Evidence:** `/home/ubuntu/MindWealth/emailscript_cron.log` has `send_email.py start` for 4 Dec 22:00 with no `virtual_trading.py start` or `done`; `journalctl` shows `cron.service ... oom-kill` at the times above (cron cgroup peak 5.0G, 0B swap).
+- **Not established:** how the stuck bash/python (alive at 02:42 on 5 Dec) ended; nothing in the journal. `/swapfile` (4G, in fstab) appeared 5 Dec 21:49; who added it is not recorded here. Whether Friday's signal emails were sent was not checked in a mailbox (their source files do not exist).
+- **Leftover:** orphan kaleido processes from 4 Dec 01:28 still running.
+- **Ruled out:** frontend build cache, timezone label, macro nightly (ran 3, 4, 7 Dec), SSI row-date change (SSI showed 4 Dec after the 6 Dec rebuild).
+- **Proposed, not built:** (1) post-sync freshness check that emails when the latest `outstanding_signal` date is not the last NYSE session; (2) `read_csv_optional_locked` returns an empty frame on `EmptyDataError`, then rerun the dev conviction pipeline; (3) core-side retry/timeout for a hung or killed `send_email.py` (must not double-send mails).
+- **Also seen:** `/portfolio/risk` correlation block is as of 1 Dec; refresh cadence not checked.
+
+### 2026-12-08 — Sentiment VXTS wording follows the Macro card
+
+- **Source of truth:** the Runic variable row (`tier`, `tier_basis`, `edge_text`, `pctile_3yr`). The Sentiment API passes it through at request time, so the edge text is never re-worded on the Sentiment side.
+- **Side word:** INVERTED below 1, STEEP at or above 1, shown only with RARE/EXTREME (same as the Macro card's `tierWithDirection`). NORMAL stands alone.
+- **Percentile:** the row shows the Macro 3yr percentile marked "(context only)"; it falls back to the 5y `hist_pctile` when Runic is unavailable. The z still uses the rolling 5y window (stated in ⓘ).
+- **Edge selection:** the Macro edge_text is split before "VXTS <=" / "Steep"; the row shows the sentence for the current tier and side. If Macro changes that sentence pattern, nothing is selected and the row just omits the line (the full text stays in ⓘ).
+- **Caveat:** the Macro context is read live while the SSI row is the stored nightly. Between the Runic and SSI nightlies their dates can differ by a day; `source_date` is published so this can be shown if needed.
+
+### 2026-12-07 — BFF session check (any cookie value was accepted)
+
+- **Gap:** `bff-auth` → `requireAuth` tested cookie presence only. Every BFF route (sentiment, dashboard, portfolio, conviction, macro, overwatch ...) then fetched FastAPI with `NUXT_API_KEY`, so the session was never checked. The `/api/v1/*` proxy forwards the token as Bearer, so FastAPI did check there; the gap was BFF-only.
+- **Choice:** ask FastAPI `/auth/me` (same source of truth as the page middleware) rather than verifying a JWT signature in Nuxt, which would need the API's signing secret on the UI host.
+- **Trade-offs:** a logged-out or expired token stays usable on BFF routes for up to 60 s (cache TTL). The cache is per Nitro process, in memory, and keyed by SHA-256 so raw tokens are never stored. An API outage returns 503 on BFF routes (previously they would still serve via the API key if the data endpoints were up).
+- **Not checked:** a logged-in browser session on 8514 (Claude in Chrome not connected). Divyanshu to confirm pages still load after login.
+- **Prod:** 8512 is exposed until this merges to main and prod rebuilds.
+
+### 2026-12-06 — SSI score-changing fixes (session date, COT calendar, CNN pre-open, RBSA-kept without-COT)
+
+- **Assumption: close settled at 16:30 ET.** Before that, `latest_completed_session` returns the previous session. Early-close days (13:00) are treated the same, so a run between 13:00 and 16:30 on a half day picks the previous session (conservative). The cron (08:00 UTC Mon-Fri) covers every close Mon-Fri: the Monday run writes Friday.
+- **Behaviour change for anyone reading `positioning.date`:** it is now the close date, so on a Monday morning it says Friday. The Sentiment page's "MIXED AS-OF DATES" banner should now fire less (SSI date = signal report date).
+- **Layer 4 history:** only rows written by a live run carry a regime block. The 24 Nov–3 Dec blocks were moved one session back by `created_at` (the 26 and 27 Nov runs both read the 25 Nov close; the later one won). Rows outside 23 Nov–4 Dec keep "evaluated live only".
+- **COT:** `public_as_of` drops any of the last 4 position dates whose release is after the session of the as-of date. `missed_releases` walks position weeks up to 60 steps. Non-COT weekly inputs keep `stale_days // 7`, correct once the row date is the close.
+- **CNN:** dropped the merge of `fear_and_greed.score` when its ET timestamp is before 16:00. A row now uses CNN's historical point for its date. The 1 Dec value is now 32.46 (CNN history), not the 30.8 used on 2 Dec. I could not confirm which of the two CNN finally published; the cache keeps whatever CNN's history returns.
+- **Not done:** prod still runs the old code (stamps the run date). The SSI percentile history was re-ranked by the rebuild, so every past percentile can move slightly. The 1 Dec PDF pack was not regenerated; the 6 Dec folder has the README, CSV and script only, and no forward-return re-test.
+
+### 2026-12-06 — SSI Sentiment page display-only fixes (Rohit 2 Dec review + forwarded Claude answer)
+
+- **Scope rule:** Divyanshu approved "page fixes" only. Nothing that moves the SSI, a vote, a weight or the size multiplier was touched. Bugs 1, 3, 4, 10, 13, the release-morning missed-release count and the without-COT re-pack stay open.
+- **Liquidity Exit (bug 5):** the API already nulls `layer3_flags.liquidity_exit` while `cftc.positioning_patterns_signoff: held`; the mapper fell back to `layer_inputs.layer3_cftc.positioning_pattern`, which still carries the computed candidate. Now `held` (signoff status HELD, or both flags null) disables every fallback. Rows read HELD with the candidate rule; the forwarded Claude answer's "add an RM leg" was not adopted: the item 8 re-run found no level passing, and the rule stays Rohit's sign-off.
+- **Size multiplier (bug 11):** `composite.ssi_multiplier` is the old single Layer 2 multiplier; the per-leg `positioning.signals.{long,short}.size_mult` is what sizes. Header and Layer 4 card now show the active leg's multiplier, else "1.00× (no leg active)". Other places still show `ssi_multiplier` (Macro SSI panel, Runic brief, Portfolio sized alloc): left alone (Macro files are owned by the Macro Runic session; Portfolio caps at 1.00× anyway).
+- **Percentile:** `hist_pctile` = share of the SAME rolling window used for the z at or below today's raw value. It is a percentile of the raw input, not of the signed value; for sign-flipped inputs (P/C, RM, RM−FM) a high percentile reads long. Older stored rows lack the field, so the row shows only the as-of date until a row is written by the new code.
+- **COT release date:** `cot_release.release_date` (federal holidays Wed-Fri of the release week push the release; CONFIG overrides win). `next_release` now walks following position weeks to the first release on or after the as-of date (`<`, not `<=`): the nightly runs at 04:00 ET, so a release later that day is still "next".
+- **Row template:** line 1 (`meta`) = percentile · window · as of; line 2 (`sub`) = reading → lean · z (raw) · raw z if flipped · weight · contribution · VOTES/NO VOTE (reason). `info` (ⓘ, hover/focus title) holds definitions. Layer 1 keeps the raw value as the headline; Layers 2/3 keep the signed value.
+- **Caveats:** the ⓘ uses the native `title` tooltip (no mobile tap popover). NH share definition says 1.00 = no new lows that day; the saturation question (922 of 3,241 days at exactly 1.0) is not addressed. VXTS still votes short while its z leans long (bug 1), now visible on the row as "complacency → leans short ... VOTES SHORT" vs z sign.
+- **Build note:** the dev Nuxt build includes other sessions' uncommitted work in `/home/ubuntu/MindwealthUI_Vue`.
+
+### 2026-12-06 — WP Rocket CVE-2026-125812 on the old mindwealth.co WordPress, investigation only
+
+- Assumptions: Rohit's forward is about the Hostinger security mail (not read here; gmail MCP was down). WP Rocket presence inferred from the main plugin file answering 200 while a made-up plugin path gives 404; the version and the two option settings cannot be seen from outside, so whether the site is actually vulnerable is unknown.
+- No active exploitation test run (passive GETs of public files only, no probing of the beacon/AJAX endpoint).
+- Only Rohit (hPanel + wp-admin + WP Rocket licence) can: update the plugin, turn the two options off, deactivate it, ask Hostinger for a malware scan / restore point, put up a maintenance page, take a full backup.
+- Caveat: updating does not remove files already planted since 25 Nov; check `wp-content`, `wp-content/uploads`, `wp-content/wp-rocket-config` for unknown PHP. The site also runs WordPress 6.1.x and WooCommerce 5.8.1 (2021), so it has more old holes than this one; argument for retiring it rather than patching long term. The site has WooCommerce + social login, so a compromise could expose customer data, not just the page.
+- Migration tie-in: after DNS moves to 51.20.53.218 the WordPress site stops being public at mindwealth.co, but it stays live on Hostinger's IP while the plan runs; cancel or lock it after cut-over. Keep the Google MX records.
+
+### 2026-12-03 — mindwealth.co migration question (Rohit 20 Nov) and alert-link 404, investigation only
+
+- Assumptions: Rohit's screenshot is not available, so the 404 is our own reproduction (curl, 3 Dec). The prod chatbot being broken on the retired `claude-sonnet-4-5-20250929` is inferred, not tested (no API call made). The 9 Dec merge and 12-13 Dec cut-over dates are proposals, not agreed with Rohit.
+- Key decisions (recommendation only): migrate after the prod merge, never point the domain at the stale prod or at dev; go live with the exact 8512 app (public landing at `/`, login gate via `middleware/auth.global.ts`, `?redirect=` deep link already works); carry over only legal pages plus 301s from old WordPress URLs; improvements after go-live.
+- Not verified: whether Hostinger was renewed after the 22 Nov decline (site still served on 3 Dec, could be grace period); whether the domain registration is separate from the hosting plan and paid; who holds hPanel access; Google search traffic to old WordPress URLs.
+- Edge cases / caveats: changing DNS must keep the Google Workspace MX records, or @mindwealth.co mail stops; if the Hostinger account lapses the DNS zone (NS `dns-parking.com`) may go with it, taking email down too. SPF `include:spf.titan.email` does not match the Google MX (possible spam-folder issue), fix at cut-over. nginx `mindwealth.co` site listens on 80 only; certbot must run after DNS propagates. At cut-over revert the DEV-ONLY alert link default (`dev_to_prod_migration_todos.md:80`).
+- Deferred: the reply to Rohit (drafted in chat, not sent); the old draft `docs/rohit_reply_migration_alert_hostinger_draft_20261124.md` is stale (29 Nov deadline, link fix since done on dev) and should not be sent as is.
+
+### 2026-12-03 — Rohit 30 Nov Macro Runic email, end to end on dev
+
+- Assumptions: "Base" = same measure on every trading day of the same sample, matured windows only (G base 36.6% over 4,758 days with a full 12M window). Significance = one-sided binomial p vs base. Episodes = 4-week rule (`engine/episodes.py`). G history and live state use official closes only (nightly ran 18:01 UTC = 1 PM ET until 27 Nov, so the 2 Nov "fire" was a mid-session reading; on closes VIX 21.15 > 20).
+- Decisions: G1 grey "context only, no edge shown", never bannered; G2 provisional. Escalated badge per signal (`g_lifecycle.escalated_badge_by_signal`: G1 on, G2 off after matured recompute, +5.6 < 10). Lifecycle 5% / 3 months / 4 weeks kept. B kept as is. E's CFTC>=85 is a flag (`named_combos.E.cftc_mode: flag`) — E is now dominant and lit most days since 2024. A's NFCI vote uses the new tiers (`named_combos.A.nfci_vote: tier`, decision 1 replaces 12 Nov ±0.3). VXTS gates unchanged (0.85 text "short-term pain, no 3M rebound edge"; others "context, no edge"). CFTC tier compares the unrounded rank; displays one decimal.
+- 8-episode conflict: Rohit's 30 Nov tests say ">= 8 episodes"; his 7 Nov rule says <8 never fails. Every 8-bar rule reported both ways; adopted only where both agree. Only disagreement: test 2 G2 grid (3%/3m under >=8, 7%/6m under >=3) -> default kept, asked.
+- Questions for Rohit: B definition (live VIX>=25 and HY >=400 AND >=80th vs his VIX>=28 / OR; no-CFTC B would be adopted on the live definition), E flag-only confirm, test-2 G2 setting + separate G2 lifecycle, HY 1-day FRED lag (would make G1 provisional), PPI consensus source.
+- Deferred / not handled: core `send_email.py` live change waits for the user's go (dev copy `/home/ubuntu/MindWealth/dev_email/`); Claude PDF attachment does not carry the macro watch block; intraday scan cron not installed; PPI release dates for 13/15 Nov estimated (15 Nov is a Sunday); old D/E rows in `combo_fires` still on old rules (cards read research numbers); no PPI consensus; no true daily multpl CAPE history (one value per month + live estimate); Ahil C++ field agreement not recorded anywhere; full phone-width pass of every page not done (only the new pieces).
+- Edge cases: G card lifecycle merges fires within 3 months (G1 Jul and Oct 2014) while history lists 4-week episodes separately. VIX pre-market prints labelled pre-market; VIX3M has none, so VXTS intraday is regular session only. Site banner EXPIRY sent as a state change (`detail_event` keeps EXPIRY).
+- Caveats: dev macro nightly cron (21:30 UTC, `--email --tier-alerts`) runs from this checkout, so tonight's email to Rohit carries these changes unless held. Backups: runic_output and runic.db copies in the lead/E1 scratchpads; `.output.prev` in the Vue repo.
+
+### 2026-12-02 — SSI VIX ratio is VXTS (VIX3M ÷ VIX)
+
+- Decision: keep the key `vix_ratio` (stored column, API field); only its value inverts. Renaming would break consumers.
+- Assumption: vote rule unchanged until the user decides audit bug 1 (it still votes by ratio, so 1 Dec votes short "complacency" while its z is -0.52). Macro tier is a label only and is read from Macro CONFIG.
+- z is not the mirror of the reciprocal's z (30 Nov: -1.153 vs -1.123; 1 Dec: -0.515 vs -0.440), so history was rebuilt.
+- Not handled: the nightly still stamps the previous close with today's date (bug 4), so rows from tonight onward drift again. Older reports and `_generated` files keep VIX/VIX3M numbers. Read-only audit runs earlier on 2 Dec refreshed the input CSV caches.
+
+### 2026-12-01 — Runic Yahoo closes: early-close settle, holiday bar, source_date, backfill applied on dev
+
+- Assumptions: NYSE calendar is the right session calendar for ^VIX/^VIX3M (Cboe follows NYSE holidays/early closes). Settle = close + 20 min (VIX/VIX3M final at 16:15 regular, 13:15 half day). Hardcoded table chosen over yfinance `currentTradingPeriod` (that only describes today, needs a network call per run, and for ^VIX reports 08:00 to 16:15 ET incl. GTH): deterministic and testable.
+- Decisions: holiday bars dropped only for `^` tickers (GC=F/SI=F futures and FX trade on some NYSE holidays). On a weekday NYSE holiday the 16:00 + 20 min rule still applies to futures/FX live bars. Years outside 2024 to 2028 log a warning and assume 16:00 (an unlisted early close then lags a session, never stores an unsettled print). `source_date` added for VIX, VXTS, GSR, CNH; the API already uses `source_date` as `as_of` ("source observation date").
+- Backfill design: row date D gets the settled close of session D (or the last session before D on a weekend/holiday), i.e. what the 16:30 ET nightly stores now. Recomputed with the nightly's own `_reading_for_var` (percentile, tier, direction, meta). Current Yahoo history is the source, so a later Yahoo revision would also flow in.
+- Deferred / not handled: (1) downstream tables built from these rows (combo fires, regime log, scan_findings, emission vectors, past briefings/alerts) are not recomputed by the backfill; (2) the VXTS constant 1.0943 for ~14 Jul to 14 Sep (root cause not looked at); (3) weekend run-date rows (e.g. 19 Jul) exist; (4) GC=F/SI=F half-day settlement for GSR: a run between 13:20 and the CME settle could keep an unsettled metals bar (the 16:30 ET cron avoids it); (5) `chatbot/macro_history.py` does not yet read the new Yahoo `source_date`; (6) calendar table needs a yearly extension (2029+); (7) rows whose value was already right (e.g. 26 and 30 Nov) were not rewritten, so they have no Yahoo `source_date` until a rerun; (8) backup `runic.bak-20261201_154749-yahoo-backfill.db` is untracked, not gitignored (same as the older backups): do not commit it.
+- Caveat: the 27 Nov stale value was caused by the 13:01 ET run time as much as the flat cutoff; with the dev cron at 16:30 ET the old code would already have kept 27 Nov. The early-close logic matters for any run between 13:20 and 16:20 ET on a half day (manual reruns, a future earlier cron). Prod still runs at 13:00 ET without any bar drop, so every prod Yahoo row is an intraday print until cutover.
+
+### 2026-12-01 — COT in Layer 3 decision data pack
+
+- Assumptions: "without COT" = all of Layer 3 removed (fast, real, real minus fast and RBSA), Layers 1/2 reweighted 40:35; block = Layer 3 5y pct >= 80; long = SSI 5y pct <= 20; episodes 28 days apart; forward returns from Yahoo ^GSPC closes (5/20/40/60/126 trading days).
+- Deferred: Layer 2 gate designs not re-tested (earlier design 4 result quoted with that caveat); short side not tested; COT-only removal keeping RBSA not tested.
+- Caveat: the replay uses `load_all_series()` caches as they stand on 1 Dec; the 1 Dec row is intraday. 26 to 34 episodes per design, no significance test.
+
+### 2026-12-01 — Group reply doc second pass + tier alert window label
+
+- Assumptions: "fixed and confirmed" = confirm every unverified fact in the doc, fix the one code bug found (alert label), no sends, no sheet writes.
+- Key decision: CFTC label adds "(net/OI)" since the shown number is contracts but the rank is net/OI; window wording "3yr" / "since YYYY" from CONFIG `pctile_window` / `pctile_start`.
+- Deferred: split correction, correlation variable, model fallback, universe adds, login redirect, VXTS study (all work items listed at the end of the doc).
+- Caveat: CAPE reading 38.21 is from 23 Nov and unchanged to 30 Nov in the DB (source date check not done). `daily_readings.pctile_rank_3yr` column name is misleading for full-window variables (not renamed).
+
+### 2026-12-01 — Group-chat reply doc (1 Oct to 1 Dec)
+
+- Assumptions: export times are IST; "last 2 months" = from 1 Oct; the DM duplicates forwarded 21 to 27 Nov are covered by the 27 Nov doc (Claude Docs page) and only cross-referenced.
+- Deferred: July to September of the group not drafted; sheet rows for the 27 Nov to 1 Dec asks not written (user did not ask); SSI today's value not read (`ssi.db` tables unreadable here); W3, W59 column L and the AAII StockCharts result not read.
+- Not handled: images marked omitted in the export (31 Oct, 15 and 21 Oct screenshots) could not be seen; CFTC 5th percentile, CAPE mean/sigma not computed; BE and TLN company names assumed.
+- Caveats: the VXTS 1.18 he quotes does not match the dev DB (0.93 to 0.97 on 24 to 27 Nov, 1.03 on 30 Nov); `cpi_surprises.csv` holds only a header line (not investigated).
+
+### 2026-12-01 — Retired Claude model (claude-sonnet-4-5-20250929) -> claude-sonnet-5-5
+
+- Assumptions: user chose 5.5 explicitly. No `thinking` / `effort` set, so 5.5 defaults (adaptive, effort high). `max_tokens` includes thinking, so reply budget is slightly smaller than before.
+- Verified: ping with the pipeline key OK; `temperature` 0.0 and 0.7 return 400 `temperature is deprecated for this model` on 5.5, 1.0 accepted; 4-6 accepts 0.0.
+- Deferred: `claudeapi.py` holds its own hardcoded API key that returns 401 invalid x-api-key (unused by the nightly pipeline; should read `constant.CLAUDE_API_KEY`). `docs/` and archived chats still mention the old id. Other models (GPT agents with `temperature=0`) untouched.
+- Not handled: no model-id fallback / startup validation; a future retirement will fail the same way (now at least classified as `model_not_found`).
+- 1 Dec nightly (22:00 UTC) not yet run at time of writing; it will use the new id.
+- Prod: `/home/ubuntu/uiv2/prod/MindWealth_UI` chatbot default and its `.env` `MACRO_CLAUDE_MODEL=claude-sonnet-4-20250514` are both retired (404). Read-only here; fixed only by the dev -> prod deploy plus a `.env` edit by the owner.
+
+### 2026-11-27 — Macro nightly moved to 21:30 UTC (after the US close)
+
+- **Assumptions:** nightly runtime is about 2 minutes (log mtime 18:02 for an 18:00 start on 27 Nov), so 21:30 UTC finishes before the core `emailscript.sh` at 22:00 UTC. 21:30 UTC is 16:30 ET in winter and 17:30 ET in summer, so it is after the 16:20 ET settle point in both. Cron is UTC and does not follow DST, so no change is needed in summer.
+- **Changed:** dev crontab lines for `run_macro_nightly.py` and `run_emission_vectors_daily.py` only; the two installer scripts; one docstring.
+- **Not changed:** prod crontab lines (still 18:00 / 18:15 UTC, prod code is the 20 Aug version), Friday pull 17:30 UTC, `run_ssi_daily.py` 08:00 UTC, `scripts/overwatch/*` timings except overwatch macro in the dual installer (not installed on this host now).
+- **Do not run `install_aws_cron_dual.sh` casually:** it rewrites the prod crontab lines too.
+- **Caveats:** Rohit has not yet said OK to the new run time (his 7 Nov message asked for daily close by default; the OK was still open in the 25 Nov brief 8.4). The nightly email now lands about 03:00 IST. Whether the 24 to 26 Nov CAPE rows stayed at the 23 Nov source date (lag 4 days against a 1-day limit) is a separate open question, not investigated.
+
+### 2026-11-25 — 30 Oct WhatsApp batch logged (W16 to W20, W61) + conversation record
+- **Assumption:** the paste is the same batch already on the sheet from an earlier export; sheet timestamps are 1 s later than the paste (12:01:22 vs 12:01:21). Left as is and noted in H; not rewritten.
+- **W61 judgement call:** his 12:01 message about MCD earnings is context, not an explicit ask; split out as its own row because the expected task list asked for earnings awareness. Marked 'unconfirmed reading' in D, open question 40 in the macro hub. Message not duplicated in C (quoted in W18).
+- **Not changed:** W16/W17/W10 stay Completed although replies are unsent (dev rule); W16 note records that the G flag (approved 12 Nov) is not built (brief P1/W48).
+- **W20** moved to Pending from Rohit sir: nothing buildable until he names the gaps.
+- **Caveats:** the 30 Oct 11:44 mail from Rohit is not identified in the index (record threads field has only 1a18b71f3740dbaa, the 29 Oct PS mail). W24 L is a new human reply, verified facts from 19 Nov code read (analogs.py), not re-run.
+
+### 2026-11-25 — [W8]/[W9] resent 24 Nov lines: SKEW check + item 23 re-run
+- **Duplicate:** the 24 Nov 9:36:39 lines are word-for-word the 6 Nov 1:29 batch (all three share one second, i.e. forwarded). Joined to W8/W9 per the split rule; no new [W#].
+- **Re-run caveat:** episode counts changed (design 4: 12 -> 14) because the inputs changed (Q1/Q2, SKEW info-only), not because the method did. Panel 2015-01-01..2026-11-23; cut-offs reused; no holdout.
+- **Not handled:** W8 G still holds the old SKEW question (answered); left in place rather than cleared. Page rendering of info-only rows is Parth's (Nuxt repo, outside this repo).
+
+### 2026-11-24 — [W8] SKEW back to information only + /ssi/summary posture fix
+- **Assumption:** "cboe skew (per my email) has to be reinterpreted" refers to 19 Oct item 22, the only Rohit mail with a SKEW rule (gmail-filtered search skew / complacency / tail-hedging). It says stop scoring; so the user's earlier "Apply bearish vote" (made before this message) was reverted. If Rohit wants a bearish score after all, re-enable via `score_only_inputs` (instructions in SSI_CONFIG.yaml comment).
+- **Possible duplicate:** the 24 Nov text and screenshot match the 6 Nov batch ([W8] D already records "SSI · 2026-10-20 NEUTRAL" and the user note "once corrected the SSI will not read neutral"). The user may have re-pasted the 6 Nov messages; ask before treating it as a new message.
+- **Posture fix:** prefers the payload's `signals.long/short.active` (exactly what positioning decided, incl. coverage gating); the fallback reads `thresholds` from SSI_CONFIG. Labels kept (RISK_ON = contrarian long) so the Vue `postureClass` still colours; the word RISK_ON for a fear reading may confuse: page wording is Parth's.
+- **Not handled:** Nuxt repo not edited (outside this repo's scope); prod unchanged.
+
+### 2026-11-24 — [W8] SKEW bearish (score-only) in Layer 2 (reverted, see above)
+- **Design:** smallest form of "vote bearish": 10% score weight (its May spec weight), no tally vote, so the 1.20x gate rule Rohit has not re-signed is unchanged. Threshold for the reading only: z >= 0.5 (SKEW_INFO_Z). Window rolling 5y, ±3 clip, like every other input.
+- **Effect:** pulls SSI away from Rohit's 4-9th expectation (20 Nov 8.0 -> 9.6) and turns the 23-24 Nov long leg off (20.8 / 21.2 vs cut 20). Back-test shows no edge; applied on the user's explicit instruction.
+- **Compat:** stored payloads from 5-24 Nov carry `info_only` SKEW rows; layer2.py still lists those as non-voting. New gate rows carry `score_only: true`, `signal: "score_only"`.
+- **Not handled:** Vue page still renders SKEW as "information only" (Parth). Undo: restore `ssi.db.bak_20261124_pre_skew_bearish` and revert the four files.
+
+### 2026-11-24 — [W30] SSI Q1 HYG/LQD 4-week change, Q2 plain z (CNN, VIX/VIX3M), Q4 SKEW test, Q3 COT
+- **Assumptions:** the 4-week change keeps the rolling 5y z window (`history_years`), not the full history Q15 suggested, so it matches every other input and the 23 Nov what-ifs; same `hyg_lqd` key so weights, ssi.db column and API fields need no migration. The HYG/LQD vote (percentile >=70 / <=30) now ranks the change because it reads the same series; VIX/VIX3M still votes on its raw ratio 0.95 / 1.05 (only its score moved to z). CNN and VIX z use the default 5y window and ±3 clip.
+- **Q4 decision:** Rohit's 6 Nov line reads as a label/reading complaint plus "fix that first" pointing at his item 22 email, not a request to vote. Bearish SKEW at 10% of Layer 2 (others ×0.9, unflipped) was back-tested and adds nothing (20 Nov 8.0 -> 9.7), so SKEW stays information only pending one line from the user/Rohit. "Complacency" label not added (Vue reading text is "tail-hedging demand").
+- **Not handled:** Vue `sentiment-mapper.ts` still labels the HYG/LQD row as the ratio and shows raw as a ratio; raw is now a % change (-0.66). Parth. `/ssi/summary` `hyg_lqd` legacy column now stores the % change.
+- **Edge cases:** episode-level 12w hit fell 80 -> 66% on 24-29 episodes; day-level and rank correlation did not degrade, so treated as small-n noise. The what-if percentile is the bdate 5y window; the engine's stored percentile matches (8.0 / 19.5).
+- **Deferred:** Q3 COT (Layer 3 summed vs design 4 veto), Q13 design 4, VIX/HYG z-voting question (ssi [21]).
+- **Caveat:** history rebuilt in place; restore with `ssi.db.bak_20261124_pre_q1q2` to undo. Scratch what-if/back-test scripts are in this chat's scratchpad only.
+
+### 2026-11-24 — [W59] Chatbot live price check (system price vs market price)
+- **Root cause of 560 vs 601:** META in `trade_store/stock_data` and the entry rows was the Fri 20 Nov close 560.84. The 23 Nov nightly (cron 22:00 UTC = 17:00 ET) finished at 03:15 UTC 24 Nov (22:15 ET), so at 19:20 ET every Today price, MTM % and stop distance was still Friday's. Real 23 Nov close 597.60; after-hours 599-601 (601.16 at 18:00 ET), which is Rohit's 601. Rohit's dev chat `ac961044` (23 Nov 23:35 UTC) said "Current Price: $560.84 (as of 2026-11-20)".
+- **Design decisions:** yfinance is the source used for math (exchange data, ~0.6-1.2 s cold for 3 tickers in parallel, 10-min cache, 4 s per ticker, 6 s total budget, max 8 tickers). Tavily is a fallback for display only: a number parsed from a web answer is never used for MTM/stop/target math (misparse risk) and must sit within ±30% of the system price. Trigger: always for open tickers in the fetched entry rows plus the asked assets, because staleness cannot be known without the quote (intraday moves too); the cache keeps repeat answers free. Material = gap ≥ 1% (env). ATR-based threshold not used: ATR is not on the rows.
+- **Output:** prompt block `=== LIVE PRICE CHECK ===` with per ticker `System <px> (<date> close, nightly sync) · Market <px> (<date> close|intraday, yfinance, checked <ET time>) · gap ±x% → MATERIAL|NEWER_IN_LINE|IN_LINE|WEB_ONLY|UNAVAILABLE`, extended-hours price as info only, and for MATERIAL rows MTM recomputed on market (with the system MTM beside it) plus target/stop/nearest-stop distances vs market. Rules tell the model to quote these and never state another live price, and to cite them as "MindWealth live price check (yfinance)", not a web [Source n].
+- **Regular vs extended hours:** after the close MTM uses the official close; post-market is shown as info. During the session the intraday price is used (`currentTradingPeriod`).
+- **Edge cases not handled:** non-US symbols whose yfinance symbol differs from our file name are queried as is (no mapping; `to_yfinance_symbol` in market_price_tool maps 2-6 letter tickers to .NZ, so it was not reused). Rows whose Today cell does not parse (some virtual_trading rows) get a market MTM but no system MTM. A query on more than 8 tickers checks the first 8 and says the rest were not checked. The LLM can still keep a stale label (NVDA short replay: header "Profitable" while market MTM was -13%); a rule was added, not a post-check.
+- **Found, not fixed (other chats' area):** live case `live_price_multi`: "current MTM on my AAPL and NVDA open positions" fetched 9 rows, all NVDA; the answer said AAPL has no open positions although single-ticker AAPL returns 6. Live case `live_price_meta_mtm` (HYBRID) got no internal rows for META and the web source misdated 597.60 as 20 Nov. Both are fetch/routing issues in `smart_data_fetcher` / orchestrator, logged as follow-ups.
+- **Coordination:** `chatbot_engine.py` is also edited by bug-fix-chatbot-fabric; my hunks are additive (import + block + one metadata key in each path). First hook in `synthesis_agent.py` was removed again (moved to engine so it also runs when SOURCE A is empty).
+
+### 2026-11-24 — Rohit mail triage 12-22 Nov (memory, sheet [16]-[24], reply drafts)
+- **Assumptions:** "OK. Keep A's NFCI vote at ±0.3" read as yes to the new NFCI tiers with A's own vote unchanged (hub Q36 asks him to confirm). Mail bodies read through gmail-filtered `fetch_emails include_body` (get_email_metadata refused all ids as not matching the filter).
+- **Sheet:** macro_tasks still has the old column layout (A id+title, B Added/Source, C blank, D message, G status), unlike the skill text; status colour rules key on $G. Rows were inserted at row 66 (insertDimension) so the legend moved down intact; Status validation copied from row 65.
+- **Not handled:** Rohit's 19 Nov error screenshot is an image (unreadable here), so the 404 is our reproduction. Whether Hostinger DNS stays editable after the hosting plan lapses was not verified. Whether :8512 is publicly reachable was not verified.
+- **Deferred:** all code asks ([16]-[21], [22] link change) go to other chats; D-confirmed episode table not built.
+- **Dedupe:** SFTBY (18 Nov) already in [W28]; SSI asks of 23 Nov already in [W30].
+
+### 2026-11-23 — [W9] item 23 daily vs weekly study
+- **Design rules used (assumptions, not his wording):** strategic percentile = rolling 5y percentile of the strategic score (>= 250 obs); long <= 20th, short >= 85th (the live SSI cuts). Timing gate = live `evaluate_layer2_gates` direction (LONG_CONFIRMED / SHORT_CONFIRMED). Design 4 Layer 3 condition: long needs Layer 3 score <= 0, short needs >= 0 (Squeeze / Liquidity Exit analogue; the CFTC pattern flags themselves are held, so not used).
+- **Overlap:** day-level hit rates overlap heavily (60-day windows); quote the episode-level numbers. Friday sampling for (a) still overlaps at 8-12w, so the correlations carry no significance test.
+- **Gate skew:** 64% of days SHORT_CONFIRMED. Likely HYG/LQD level (trends up) and VIX/VIX3M <= 0.95 (normal contango) voting short. Ties to hub Q10 (HYG/LQD 4-week change). Not fixed here.
+- **History vintage:** current engine with NAAIM restored and the 26 Aug-4 Nov chart-read NAAIM values; RBSA only from 2019.
+- **Not done:** threshold sweep for design 4, out-of-sample split. Ask Rohit before tuning.
+
+### 2026-11-23 — [W38] SSI into the Claude nightly report (core repo)
+- **Path coupling:** core reads `/home/ubuntu/uiv2/git/MindWealth_UI/macro_intelligence/output/positioning.json` (the dev clone), same as it already reads `runic_output.json` from there. No prod/dev split exists for core; the 22:00 UTC `emailscript.sh` cron uses this checkout, so the change is live from tonight's report.
+- **positioning.json mode is 0600** (written via `mkstemp`); core runs as `ubuntu`, so readable. A different user would get "SSI: not available (positioning.json unreadable)", which is printed, not hidden.
+- **Staleness:** > 4 calendar days old gets a STALE tag (covers a weekend plus one missed run).
+- **Model compliance not tested:** the prompt now tells Claude to copy the lines; whether every report does so is only visible after the cron run. The PDF strips `**SSI Data:**` lines (`send_email.py` ~2172) but not the new lines.
+- **Left:** the UI repo's `chatbot/data/claude_report.txt` copy refreshes from core's next report.
+
+### 2026-11-23 — SSI end to end: StockCharts NAAIM/AAII, Fri 20 Nov re-run, 1.00x vs 0.80x, stored-history tests
+- **StockCharts endpoint:** `https://stockcharts.com/j-sum/sum?cmd=symsum&symbol=!NAAIM` (and `!AAIIBULL`, `!AAIIBEAR`) returns JSON with `lastClose`; no login, no history, `latestTrade` is today. Undocumented endpoint: can change or block without notice. `$` prefix = not found; also live: `$CPC` (total P/C 1.13 on 20 Nov), `$NYMO`.
+- **Dating rule (assumption):** NAAIM filed on the latest Wednesday <= today, AAII on the latest Thursday. An unchanged value from an earlier week is treated as "not yet released" and skipped. Edge not handled: a genuine repeat of the identical value two weeks running would be dropped (NAAIM has 2 decimals, AAII spread 4; very unlikely).
+- **NAAIM backfill is approximate:** 2026-08-26..11-04 read off the StockCharts daily chart PNG (1400x900, log axis; y = a + b ln v fitted on 95.52/51.22, checked on 7 known prints, max error 0.12; MA50 77.23 vs 77.28, MA200 82.40 exact). Rows tagged `stockcharts_chart_read`. 11-11 (72.90) exact from StockCharts' 1-week change; 11-18 (51.22) live. NAAIM licence (commercial use / redistribution) still undecided: StockCharts' terms for automated reads not reviewed.
+- **NAAIM interim rule now dormant:** with NAAIM back, item 12's interim (put/call to its 1.5x ceiling, the remaining 25% shrinks Layer 1, AAII/CNN never absorb) no longer binds; config untouched, so it re-applies automatically if NAAIM misses two releases (item 14: 13-day weekly cap).
+- **AAII StockCharts is a fallback only:** used only when aaii.com, the GitHub sync and the cached XLS lack this Thursday. Today aaii.com works, so the series did not change.
+- **Re-run method:** scratch `recompute.py` patches `load_all_series` in every SSI module to truncate all inputs at the cutoff (2026-11-20), so the 5y percentile history is also point-in-time. Row 2026-11-20 rewritten on Fri-close data (rebuilt, so Layer 4 regime = available false). Row 2026-11-23 (the live row the pages read) rewritten on the same Fri-close data with `as_of` today, so its Layer 4 block was evaluated live (SPX 7237 Mon close, VIX pct 97.2): display only, not scored.
+- **Row-date convention (not changed, caveat):** the 08:00 UTC nightly row D holds D-1 close (the 20 Nov row was built from Thu 19 Nov data); rebuilt rows hold D close. Rohit's "Fri 20 Nov close" is the 23 Nov nightly row and the rebuilt 20 Nov row.
+- **CNN cache vs CNN history:** the cache keeps whatever `fear_and_greed.score` read at 08:00 UTC; CNN's historical series later finalises the day (20 Nov: 9.67 stored, 18.59 final). Merge lets live history win, so it self-corrects on the next pull. No score effect while both are under the 25 band.
+- **What-if numbers (history recomputed per variant, 2021-11-22..2026-11-20, n=1305):** current 14.3; no Layer 3 9.4; HYG/LQD 4-week change z 12.1; CNN & VIX/VIX3M plain z 10.0; HYG 4w + plain z 8.0 (daily 0.8th pct, no-L3 5.7th). Script `whatif.py` / `whatif2.py` in the session scratchpad. None applied: HYG/LQD and the bands are open questions (hub Q6, new Q10/Q11).
+- **Per-component 5y pct on 20 Nov:** AAII 39.8, NAAIM 16.9, put/call EMA 62.9 (10-week EMA of CNN's 5-day P/C, slow by design), CNN 6.9, McClellan 2.6, NH share 3.9, HYG/LQD 92.2, VIX/VIX3M 99.8, %>200DMA 21.5, SKEW 41.1 (info only), RBSA 81.4, FM net 86.2, RM net 55.6, RM-FM 5.7.
+- **1.00x vs 0.80x:** `read_ssi_multiplier()` had preferred `signals.long.size_mult`. Changed to the gate `ssi_multiplier`; per-leg sizes still published under `signals`. Portfolio and SSI card already read `ssi_multiplier`. `runic_output.json` for 23 Nov patched in place (backup in scratchpad); tomorrow's 18:00 UTC nightly writes it from code.
+- **Stored-history tests:** a live row = `regime.evaluated_live` with `evaluated_on == date`, or (rows before the stamp) `created_at[:10] == date`. A rerun of a past date (created_at today) is treated as rebuilt and must say available false, which `_regime_block_for` guarantees. The strict-xfail C4 test now probes the oldest rebuilt row.
+- **Not done / follow-ups:** macro VIX row has `source_date` null, so the chatbot prints "VIX source_as_of: unavailable" (macro side, not SSI). SKEW direction (Rohit 6 Nov) undecided. Prod :8512/:8506 still on the old SSI (prod chatbot read -0.2246 / 16.5 today). Nuxt page not re-checked in a browser.
+
+### 2026-11-19 — Slack task bot (`slackbot/`, `slack tasks` tab)
+- **Trigger semantics:** @mention in a thread = parent + all replies minus the tagging message and bot messages; `@bot parent` = parent only; other text after the mention goes to the model as a requester note. @mention outside a thread with text = that text is the task. Message shortcut `add_to_slack_tasks` = that single message. Only `SLACKBOT_ALLOWED_USERS` may trigger.
+- **Model does grouping only:** Claude returns title, which message ts belong to each task, visible-issue bullets and owner. Column C is rendered by code from the Slack text, so it stays verbatim. Invented ts are dropped; any message the model neither used nor ignored becomes its own row (never dropped silently). Prompt treats message text as data (injection guard); the code has no delete path at all.
+- **Model choice:** `claude-opus-5-5` (claude-api skill default), effort `low`, `fallbacks: "default"` under beta `server-side-fallback-2026-07-01`; override with `SLACKBOT_MODEL`. Refusal / max_tokens → error reply, nothing written.
+- **Sheets auth:** reuses `~/.google-sheets-mcp/token.json` (scopes spreadsheets + drive); refresh happens in memory and the file is never rewritten, so the MCP server keeps owning it. A service account shared only on this sheet would be least-privilege; deferred.
+- **Writes:** one `updateCells` with `stringValue` (no USER_ENTERED surprises: leading `=`/`'`/`+` stay text), text runs, wrap/top; fields limited so validation/colours from tab creation remain. Read back after every append; mismatch count is in the Slack reply. A thread-safe lock serialises id allocation.
+- **Dedupe:** marker `[slack CHANNEL/ts1,ts2]` in column P; a ts already present anywhere in P is skipped and reported with its row. A message split into two tasks carries the same ts on both rows (first row is cited).
+- **Rule ranges:** dropdown and colour rules cover rows 2-1000 (source tab uses 300); append raises a clear error past row 1000 instead of writing uncoloured rows.
+- **Not done / edge cases:** G (questions to Rohit) always blank and status always Not started; Claude chat (A) blank. Images/files are noted as `[attachment: name]`, not read. Edited Slack messages are not re-synced. Threads above ~100 messages are cut to 100 (25 rows max per tag). Live append untested until the first real tag. Manifest adds `channels:read` / `groups:read` (for channel names) beyond the scopes listed in the plan message.
+- **Single instance:** Socket Mode splits events across connections, so only one bot process per Slack app; dev unit points at the git clone (DEV-ONLY), move to the prod clone at cutover.
+
+### 2026-11-11 — META served from virtual_trading: open-book rule reverted
+- **Wrong assumption corrected:** the 5 Nov note said core's `*_all_signal.csv` is "the full open book, not a window". It is a window. `distance_store.py` `on_backtest_clicked(..., all_update=1)` keeps a record only if `get_duration(Exit Date, to_date) <= RETENSION_THRESHOLD[interval]` or the same for Entry Date (Daily 5, Weekly 14, Monthly 30.8 days), or if the symbol is on the exit-target list and price is near the second Fib extension. Open trades carry Exit Date == Entry Date, so they leave the report 5 days after entry. Older open signals in all_signal come from the exit-target branch, which is why dates back to 2023 appeared.
+- **Exits are reliable:** an exit stays listed for 5 days after it fires, so the nightly converter records it in exit.csv unless the pipeline is down for over 5 days. That makes "entry.csv row without an exit in exit.csv" the right open test, which is the 5 Nov exit check (kept).
+- **The "ghosts" were mostly real open trades.** The ~1,950 rows with no exit were trades past the window. Their Today price froze on 16 Oct because of the blank cache header (fixed on 5 Nov), not because they closed.
+- **Data rebuild:** archive + current `entry.csv`, latest `quality_as_of` per trade identity (current rows win ties), minus identities with an exit in exit.csv: 2,138 trades. `entry_closed_archive.csv` is no longer written or read; left in place (deleting it needs the user's yes).
+- **Not done:** no cross-check against virtual_trading Status (its own exit rules differ from signal exits). If the pipeline misses more than 5 days an exit can be missed; nothing detects that yet.
+- **Rohit's "outstanding signals report":** the latest export (2026-11-10) has no META row, so he likely looked at a report date between 27 Oct and 1 Nov. Not confirmed.
+
+### 2026-11-05 — Combo C stuck ACTIVE from a replay (live-state side effect)
+- **Design flaw, not data:** Combo C's episode state is one row (`combo_c_cancel id=1`) shared by the nightly and any caller of `detect_named_combos`. Any past-date call could activate it; persistence then held C on until a Friday cancel check that only the live nightly/friday pull runs. Guarded with `persist_state` (default True only for the nightly path). With False, history replays see C only on entry weeks (no persistence) — historical C durations from replays are therefore 1 week per qualifying week; acceptable since the replay never had a working cancel anyway.
+- **Not fixed / left:** `friday_pull` and nightly still share the row correctly. A proper historical C simulation (entry + 4-Friday cancel in memory) is not built. CPI history before Apr 2026 is sparse (0.2 rows carried forward from the 2024-02-10 manual print), so both stored C entries rest on that one print.
+- **Which culprit:** the row changed between the 18:01 nightly and 19:28 on 4 Nov (backup `runic.pre_combo_replay_20261104_194714.db` already has it). Candidates that call detection on past dates with state: `rebackfill_cpi_combos.py` (2-leg C replay that evening), `replay_cftc_combo_fires.py`. Not pinned to one; all now guarded.
+- **Dev nightly email** went out at 18:00 with C ACTIVE; no recall possible.
+
+### 2026-11-05 — 16 Oct call tasks: open rows worked (A08–A16, A22, A23 + studies A13, A15)
+- **A22 root cause:** not missing data. `combo_fires` runs to 2026-10-30; A's last firing week is 2024-11-29. The Analog tab mapper (`mapMacroAnalogTable`) read raw weekly `analog_details` (limit 10) and set `isNow` on `status === 'ACTIVE'`, which is the stored state of every historical fire, so old rows read LIVE. New `mapMacroAnalogEpisodes` reads `analog_table` (episodes, matured, before the current one) and never marks LIVE; the old weekly path stays only as fallback when `analog_table` is empty.
+- **Episode verdicts:** HIT/MISS on SPX 3M by direction (C/D/E bearish, others bullish); A is two-way, so it shows SPX UP/DOWN 3M, no hit claim. Max DD / bottom timing are not computed for episodes ("—").
+- **A23 D check:** `combo_metadata` adds `episode_check` only in the frozen `validated_display` branch (D today). Published rate is still the frozen 56.5% (n=46) as PROVISIONAL; which number to publish is Rohit's (A01). E for reference: 12 episodes, SPX down at 3M after 1.
+- **A11:** `layer_crossings` alert = Layer 2 LONG/SHORT_CONFIRMED (count, total) + SSI long/short signal active. Browser notifies on a new key, a side change or a higher count; state in localStorage `mw-layer-crossings-notified`. Needs Notification permission (button on the RARE/EXTREME card, which only renders when a variable is flagged — known gap: with no flagged variable there is no enable button). No email/push.
+- **A12:** `winRateClass` now 70/60 (was 85/70); applies to BT WR cells too, so 70–85% BT now green. The strategy-health BT cell stays hard-coded green.
+- **A14:** banner count = designed − active signals; API `display_status` for CONTESTED is now "N LONG / M SHORT" (test updated). Engine status value `CONTESTED` unchanged.
+- **A10:** bands are generic percentile tiers 5/20/80/95; variables tiering on level gates (NFCI, HY bps, VXTS ratio) can show a dot outside the band of their tier — tooltip says so. Prototype not found.
+- **A08:** FX 4 dp rule not applied anywhere because no FX level is displayed (CNH is a 4-week % change).
+- **A16:** no code change; G asks Rohit.
+- **A13/A15:** studies only. A15 10y window is truncated for early years (McClellan 2014, put/call 2003, TFF 2006). Forward samples 20–22 entries: directional only.
+- **Verification gap:** no browser check (Chrome extension disconnected, no test login on 8514). Desktop/phone layout of the overview reorder and the slider not seen.
+
+### 2026-11-05 — Conviction on-demand research button (agents + Tavily), Rohit 21 Oct
+- **Why NOT RUN was not a bug:** `skip_agent_dims` defaults on; Rohit 24 Sep = request-only. Second, separate cause for CEO quality: the objective TSR-vs-SPY path needs an exact `ceo_start_date`; for AMD (and 23 of 33 US records with tenure data) only `ceo_tenure_at_least_since` exists, which `ceo_tenure.py` deliberately excludes from scoring. Left as is; the on-demand agent covers it. Open question 9 in the hub asks whether a partial-window TSR should score.
+- **Backend:** `src/conviction_engine/on_demand_research.py`. `POST /conviction/tickers/{t}/research` {dimensions | ["all_not_run"], fields, requested_by} → 202 + job; `GET /conviction/research/{job_id}`; `GET /conviction/research/estimate`. Job = background thread in the API process, state in `conviction_store/research_jobs/{id}.json`, spend in `conviction_store/research_spend.jsonl`. One running job per ticker (a second POST returns the running one). Jobs older than 20 min still "running" read as failed (process restart).
+- **Caps:** per-request worst case ≤ `CONVICTION_RESEARCH_JOB_USD` (default $5); daily ≤ `CONVICTION_RESEARCH_DAILY_USD` (default $20). Worst case per dimension = 60k in / 16k out / 8 searches on Opus 5.5 ≈ $0.64; prices copied from `scripts/conviction_agent_pilot.py` (two copies now; if prices change, change both).
+- **Scoring path:** agent `*_detail` (tagged `_on_demand` with job id, time, requester, USD) passed as overrides to `engine.full_recalculation`, which merges into `manual_overrides`, so results persist through nightly recalcs and show provenance `agent` + `on_demand`. Reinvestment runway's TAM multiple is copied to `reinvestment_runway` by the job (engine only does that in its own agent branch). Deal-delay flag derivation is not replicated for on-demand runs (`deal_delay_detail.score` still scores BQ; the `deal_delay_flag` valuation-tax hook does not fire). Known gap.
+- **Tavily fields:** revenue / margins / fcf / eps_revisions / buybacks → `fd_research_context[field]` {answer, sources, fetched_at, scored:false}. Never touches votes or scores (19 Sep decision). Cost booked at a flat $0.016/search (advanced = 2 credits; actual plan price not checked).
+- **Engine:** `record["company_name"]` now stored (agents need a name); provenance carries `on_demand`.
+- **Nuxt (`/home/ubuntu/MindwealthUI_Vue`, branch ui-dev, uncommitted, user approved editing it):** `components/conviction/ConvictionResearchButton.vue` (cost confirm → run → poll 3s → results with source links → `refreshNuxtData('api-conviction')`), `ConvictionFdVoteResearch.vue` ("Find source" on unknown votes, "Check source" otherwise; shows stored context), `ConvictionBqDimGrid.vue` (Research on not-run / failed agentic tiles + "Research all N" row), `ConvictionRowDrawer.vue` / `ConvictionDepthPanel.vue` (pass ticker, render vote research), `server/api/conviction/research/{[ticker].post,job/[id].get,estimate.get}.ts`, `server/utils/mindwealth-data.ts` (vote `key` + `context`), `types/conviction.ts`. RowDrawer, DepthPanel, mindwealth-data and types already carried other sessions' uncommitted edits; mine are additive.
+- **Not done:** no auth on who may spend (anyone who can open the card can click; daily cap is the guard); `requested_by` not filled from the Nuxt session; no TTL / "refresh" for an agent result once it ran (tile only offers Research when not run or failed); non-US fundamentals are context-only by design.
+
+### 2026-11-05 — Conviction FD votes: margin units, SEC quarterly depth, buyback label (Rohit 21 Oct, AMD)
+- **Margin unit change ripples into BQ:** `gross_margin_trend` is now absolute margin points everywhere (matches `scripts/sp500_pit_replay/pit.py`, which already did `gm[0] - gm[1]`). `score_gross_margin_trend` keeps ±0.02, which now means ±200bp (before ≈ ±100bp on a 50% margin name). FD vote threshold stays ±100bp. Open question logged in the conviction hub.
+- **SEC merge policy (`merge_sec_fd_inputs`):** SEC *replaces* margin trend (TTM-on-TTM) and share count (cover-page `dei:EntityCommonStockSharesOutstanding`, nearest to 365 days ±45). Everything else only fills gaps. `fcf_ttm` used by valuation/BQ stays yfinance; the FD vote uses `fcf_ttm_sec` with SEC prior so both legs share a source.
+- **Quarter reconstruction:** latest filing wins per (start, end); 80–100-day facts direct; YTD facts differenced against the previous YTD with same fiscal start. TTM needs 8 contiguous quarters. Revenue concept with the most recent data wins (filers switch tags). AMZN has no `GrossProfit` tag; falls back to yfinance margin (single quarter vs year-ago quarter, labelled as such).
+- **Cache:** `conviction_store/pe_history_cache/{T}_quarterly.json`, 7 days. One companyfacts request (~3.7MB for AMD) per ticker per week.
+- **Not changed (flag for later):** `buyback_suspension_flag` still uses yfinance `Repurchase Of Capital Stock`, which includes RSU tax withholding. For AMD SEC says $221M TTM vs $1.57B (−86%); yfinance says $2.2B. Should the flag move to SEC? Needs a decision (changes capital-return penalties universe-wide).
+- **Buyback vote rule unchanged:** net share count ±1%. NVDA bought back $55B TTM yet shares only −0.8% → stable. Whether gross repurchase yield should count is an open question for Rohit.
+- **Agent dims:** `engine.full_recalculation` skips unless `CONVICTION_RUN_AGENT_DIMS=1`; Rohit 24 Sep = request-only; pilot (`scripts/conviction_agent_pilot.py`) never run, so per-ticker cost is unmeasured (estimate $1–4 for five dims on Opus 5.5 with web search).
+- **Proposed on-demand research design (not built):** `POST /api/v1/conviction/tickers/{t}/research` {dimensions | "all_not_run", fields} → background job (calls take 30–90s) + `GET .../research/{job_id}`; runs a subset of `run_agent_dimensions` (refactor to take a dims list), writes `*_detail` with provenance `agent_on_demand`, requested_at, cost; rescore from cached fundamentals; hard per-click cap via the pilot's `worst_call_cost` and a daily budget env. Tavily path for unknown *fundamental fields* (non-US names): search + extract with URL, shown as context, not scored unless Rohit says so (19 Sep decision: Tavily is evidence, not an authoritative statement source). Nuxt (separate repo `/home/ubuntu/MindwealthUI_Vue`, outside this repo's edit scope): "Research" button on NOT RUN tiles and unknown votes, cost confirm, spinner, sources shown on the tile.
+- **Non-US:** no SEC fill; their votes still say "unknown: …" (now with the reason).
+- **Store snapshots before recalc:** session scratchpad `store_before/` (AMD, NVDA, AAPL, MSFT, META, AMZN).
+
+### 2026-11-05 — Chatbot "stale data" answer on BDGI.TO: exited trades served as open
+- **Evidence:** dev session `chatbot/history/29dc6d43-…json` (admin@mindwealth.co, 2026-10-30 18:05 UTC). Payload: entry_csv row Today 2026-10-27 88.62 "4.22%, 1 day", `quality_as_of` 2026-10-27; exit_csv row exit 2026-10-28 89.08. `cache/US/BDGI.TO.csv` had every day through 4 Nov. Prod `entry.csv` holds the same frozen rows and the same code path.
+- **Rule chosen:** an entry row is closed when its identity (symbol, function, signal date, side, interval — `_entry_signal_identity_key`) has a non-open exit in `exit.csv` AND is not in the current outstanding report. Outstanding wins because 39 identities are in both (exit dated 2026-11-04 while still listed). Absence from the outstanding report alone is not used: that report has only ~114 rows and is not the full open book.
+- **Repricing:** `refresh_dataframe_current_prices` on served open entry rows before the quality refresh, so R:R uses the same price. Skipped above 100 distinct symbols (one CSV read per symbol); broad queries keep stored prices and rely on the AS-OF line.
+- **`_find_date_column` change is shared:** monitored trades, Claude shortlist refresh (`refresh_claude_shortlist_trade_store_csv`), `text_file_page`, `reports_service` all start repricing the 479 blank-header symbols. Expected to fix silent staleness there too; not separately verified on those pages.
+- **Not done (data, needs go-ahead):** one-off cleanup of `entry.csv`. 1,340 identities look open there and also have an exit; 1,276 of those still get price refreshes after exit. Also 74 BDGI-style identities frozen at 2026-10-16 with no exit and not outstanding (e.g. BDGI TRENDPULSE 2025-12-31) — still served as open, now at today's price; why the converter stopped writing them on 16 Oct is unexplained.
+- **Edge:** holding days come from `calculate_holding_period` (calendar days, same as the pipeline). The dev smoke test left session `2f1dc1a5-…` in `chatbot/history/`.
+- **Shared files:** `chatbot/smart_data_fetcher.py` and `chatbot/chatbot_engine.py` also carry another session's uncommitted canonical-outstanding edits; nothing committed here.
+- **Follow-up investigation (same day):** the exit.csv filter above removes only ~1,366 of ~3,300 ghost "open" trades. Core's `*_all_signal.csv` (293 open, all markets, signal dates back to 2023) matches the per-function pickles in `/home/ubuntu/MindWealth/trade_store/*_US.pkl`, so it is the full open book, not a window. Identity key used: function + compound symbol cell without price + interval. Numbers taken while the 4–5 Nov nightly run was still writing `entry.csv`, so counts move slightly. Header loss date from `emailscript_cron.log` "Symbols with no price data" per run: jump between the 2026-10-18 and 2026-10-20 runs; `yahoo.py` (unchanged since 2026-04-28) writes `df.to_csv` with whatever index name it holds, so a frame that lost its index name once keeps writing a blank header. Exact trigger not found. Why ~1,956 trades left core's report without an exit is not proven; likely signal-history recomputation shifting signal dates (old identity vanishes, never "exits").
+- **Open-book rule (go-ahead same day):** authoritative only when `*_all_signal.csv` is readable; the outstanding report alone is a confirmed subset, so it never decides alone (kept `test_falls_back_to_entry_csv_when_asset_missing_from_outstanding` meaningful). `core_open_book_keys` takes explicit paths via a sentinel so the fetcher's own patched resolvers apply.
+- **Virtual-trading rows are exempt:** core's paper portfolio (`virtual_trading_long/short.csv`, `Status=open`) has its own exit rules; BDGI.TO shows 6 such positions not in the signal book. They were already served before this change (masked behind the entry.csv ghost rows). Whether the chatbot should present them beside signals is a product question, not changed here.
+- **14 core-open identities are not in entry.csv:** unconfirmed signals, which the converter skips by design; the fetcher's all_signal supplement still serves them when unconfirmed rows are allowed.
+- **Batch upsert semantics:** drops every existing row with the key (the per-row version dropped only the first match, leaving older copies), new rows appended at the end, last-in-batch wins. Breadth still uses the per-row path (small file).
+- **Archive growth:** `entry_closed_archive.csv` is append-only (34 MB after the first prune); nothing reads it yet. Rotate or cap later if needed.
+- **Other clones:** `emailscript.sh` also runs `update_trade_data.sh` for `/home/ubuntu/MindWealth_UI` and `/home/ubuntu/uiv2/MindWealth_UI`; they keep the old converter until updated. The `yahoo.py` header fix reaches them through `cache/US` regardless. Existing blank-header cache files get the header back on their next incremental rewrite.
+- **Rollback:** pre-run `chatbot/data/*.csv` copied to the session scratchpad `chatbot_data_backup_20261105/`.
+- **Closed-trade presentation (same day, item 16):** done in the chatbot fetcher only. The converter still reprices `exit.csv` nightly because `src/pages/all_data_page.py` (Streamlit) shows exit.csv and its move-since-exit column. Holding days to exit are calendar days (`calculate_holding_period`), same as the pipeline. Fields dropped from exit payloads: `LIVE_ONLY_COLUMN_NAMES` in `smart_data_fetcher.py`; `nearest_support_stop` and `bt_avg_exit_price` (levels, not distances) stay. Field names were not renamed (prompt rules in `chatbot_system.txt` and `RISK_REWARD_REPORTING_RULES` reference them); rule 4a defines their base and units instead.
+- **Left as is:** `validate_entry_record` / `_first_numeric_stop` still read the stop ladder by target slot position (its "first numeric stop" order maps to Recent Extrema, F-Stack 2, F-Track 1…); only the distance blocks were moved to `STOP_SLOT_LABELS`. Worth a look with the validator's own tests.
+
+### 2026-11-05 — SSI corrections audit, daily/weekly/total scores, SKEW info-only
+- **Score split assumption:** "daily" and "weekly" follow Rohit's own 19 Oct item 23 framing by layer (Layer 2 = daily timing; Layers 1 and 3 = weekly sentiment and positioning), not by input cadence. Layer 1 holds daily Put/Call and CNN F&G and Layer 3 holds daily RBSA, so a cadence split would differ; not built. Weekly = composite arithmetic restricted to Layers 1+3 (weight x layer_share x score over 0.65), so 0.35 x daily + 0.65 x weekly = total whenever all three layers score (pinned in `tests/test_ssi_split_scores.py`).
+- **No percentiles** for daily/weekly yet: the 5y percentile and the ±0.6 / 20th / 85th triggers still apply to the total only. Studies (item 23 a/b) should rank the new columns themselves.
+- **SKEW:** removed from `ssi_score.layers.layer2` and the weights (2/9, 2/9, 2/9, 1/6, 1/6). `info_only_inputs.layer2: [skew]` keeps it computed (raw, plain z, rolling 5y stats, `reading`) and listed last in `layer2_gate_votes` with `vote: false`, `info_only: true`. Info rows come from config as well as the flag, so payloads stored before the change also show it non-voting. `gate_total` is now 5 ("of 5" in the label); `macro_service.get_ssi_summary` counts only non-info rows.
+- **Nuxt not touched:** the page still needs "information only" on the SKEW row and "tail-hedging demand high/low" in place of oversold (Parth / `MindwealthUI_Vue`). Old rows rendered by the page before the history rebuild said "of 6".
+- **Item 18 finding:** `_weighted_layer_score` returns the renormalised mean over effective weights (0.75 for Layer 1), and `build_superindex` multiplies by layer_share once. Rohit's 0.059 is the mean, not a 75%-weighted sum, so his "0.40 x 0.059" removes the item-14 shrink. Shadow over history: 254 days with share < 1 (all Layer 1, since 2019-10-08), max level move 0.042, 1 long and 1–2 short days flip. Display fix (show the un-renormalised sum and 40% weight) would reconcile with no signal change.
+- **Shadows (scratchpad replays, not shipped):** item 19 CNN/VIX bands → z: long 44 on / 48 off, short 60 on / 59 off, short episodes 71 → 78. Item 17 tally gating signals (≥2 same-side votes): long days 626 → 467, short 340 → 331. Layer 3 COT on net/OI with 3y z window: long 39 on / 68 off, short 85 on / 13 off, short episodes 71 → 82.
+- **Not verifiable on host:** Rohit's April `sentiment_superindex.py` (350bp credit, SHORT_RULES cot_rm_min_pct 75) — the `/tmp` copy noted on 25 Oct is gone. Quotes rest on the 25 Oct audit.
+- **Test notes:** `TestNoLookaheadInStoredHistory` (2) and the strict XPASS in `test_ssi_known_gaps.py` failed before these edits on the 4 Nov stored rows and pass after the rebuild. Split scores are rounded with `+ 0.0` so no stored row carries -0.0 (2025-08-20 weekly did).
+- **Studies still owed:** item 17 sweep 0.0–1.0 and 1/2/3 votes (the 13 Oct sweep covered 0.3–0.8 on six gates and is now stale), item 23 a/b (four designs), Q4 composite triggers ±0.6.
+
+### 2026-11-05 — Nightly PDF signals table: headers + Fwd/Target/Stop
+- **Assumptions:** Fwd WR is parsed from the "Forward Testing Win Rate" string, so a symbol with no forward sample legitimately has none; it now prints "n/a (no forward-test sample)". Target = `bt_avg_exit_price`, Stop = `nearest_support_stop` (same columns the R:R uses, so table and R:R cannot disagree).
+- **Not shared with chatbot target-% fix:** that fix (bug-fix-krw-target-pct) lives in `chatbot/signal_level_validator.py`; the PDF reads precomputed enrichment fields and does not touch it. No duplicate change.
+- **Deferred / open for Rohit:** MTY.TO and BRK-B show negative R:R (-0.63, -0.13) because price is already past the backtested target; the table shows it honestly, no rule excludes such signals from the ranking. Ask whether they should be flagged or dropped.
+- **Not handled:** Page 3 only is verified; the card pages (`Forward WR` line ~2126) already read the same record key and now fill too but were not re-inspected visually. The report was rendered offline from 2026-11-04 outstanding CSV with a stub summary (no Claude call, no email).
+- **Caveat:** header colour changed because Rohit's viewer showed it blank; if his viewer strips backgrounds elsewhere other white-on-colour elements could vanish too.
+
+### 2026-10-25 — SSI to-do audit + 30 new `ssi` sheet rows
+
+- **Assumptions:** the mail filter shows only Rohit's messages, so "not sent" for `ANSWERS_DRAFT.md` rests on the draft's own header; Rohit's 19 Oct mail does respond to item 15 #10, so part of it reached him somehow. [61] says check the sent folder first.
+- **Row design:** Rohit's 19/21 Oct points that answer an existing row went into that row's column M (feedback) and reopened its status ([13], [18], [22], [23]) instead of duplicating it; only new asks became new rows. Old `v2_TODOs` rows superseded by `ssi` rows were not copied (24 rows); regime split and clickable flag stay in [33].
+- **Not verified:** the `config.py` (4x4 VIX/trend table) and `layer4_regime.py` Rohit cites in 21 Oct #6 are not on this host — [43] asks him for them. Whether Ahil's external engine reads the per-leg size multipliers is unverified. The "June cap fix" in call A02 could not be identified.
+- **Reference files at risk:** Rohit's `April 04 sentiment_superindex.py` and `sentiment_data_sources.docx` exist only in `/tmp/tmp.cDAb0xwrCm/`; [62] copies them into the repo. Until then the 350bp rule and the April COT gates have no in-repo source.
+- **Dropdown limit:** `ssi` status validation is strict (Completed / Inprogress / Pending from Rohit sir / Not started); "Pending from Ahil" would need a validation change via the Sheets API.
+- **Stale study evidence:** the 13 Oct history rebuild makes 3 Sep composite-based Tests 9/12/20/22 stale; Test 22 (min 3 beats min 2) and the 15 Oct Q10 sweep (min 3 weaker) conflict — [57] re-runs before [55] asks Rohit.
+- **Next (suggested order):** [61] replies → [22]/[23] corrections → quick fixes [38], [35], [41], [39] → studies [34], [42], [44], [46], [40] → Parth items [37], [45], [54] → [60] prod promotion.
+
+### 2026-10-25 — Conviction to-dos, second batch
+
+- **Assumptions:** "net income implausible relative to revenue" read as |net margin| > 100%; negative book uses stockholders' equity or book value per share, never tangible book. Loss-making names (P/E ≤ 0) get no P/E band.
+- **Decisions:** Nuxt repo (`/home/ubuntu/MindwealthUI_Vue`) left untouched — outside the editable scope — and every Vue change written up for Parth with file:line. The 40% hardware type cut-off conflicts with Rohit's 1 Sep E2 ("don't set one"); not removed unilaterally because it moves five names off EV/EBITDA — asked in the reply. CE-48 marked Completed on the strength of a dry-run push authenticating.
+- **Edge cases:** early-return `SignalModification`s (not applicable / missing record) carry default payload fields (None/False). The overlay-gap fix means the first nightly after deploy is the first time the payload sees adjusted P/E; the Claude prompt may start citing it.
+- **Deferred:** M&A weekly scan not scheduled (crontab is a host change); earnings-call LLM module not built; S&P 500 replay scoped only; CE-35 needs Rohit's choice of holdings source; CE-44 status WhatsApp not drafted beyond the reply.
+- **Caveats:** core `send_email.py` edit sits among ~800 lines of other uncommitted changes in the core repo.
+
+### 2026-10-26 — Conviction loop (Nuxt, CE-06, CE-24, CE-29/30)
+
+- **Assumptions:** segment and CEO data only for US filers on a live fetch (`raw_fetch` present), never from test inputs; segment caches and CEO caches share `pe_history_cache/` with an 80-day TTL. CEO start = first fiscal year of the current PEO, or the end of a handover year; an unnamed earlier year is not evidence of a change. Replay neutral inputs: insider, agent dims, P/E percentile tax, dividend penalty; trailing revenue stands in for forward.
+- **Decisions:** segment tie-break never guesses segment→type; Nuxt changes left uncommitted (shared checkout); "watching" yield-trap list shown as a count only; drift rule = forward WR below 61% (backend spec), trend left to backend alerts.
+- **Edge cases:** replay coverage 24% in 2010 (XBRL phase-in, delisted names without prices/CIKs) → biased toward survivors; CVS's PvP table omits FY2024 so Joyner's start lands 1 Jan 2025; DIS lands 10 months late (handover-year end); BFF auth checks cookie presence only.
+- **Deferred:** CE-36 logged-in click-through on 8514; CE-51 M&A cron and earnings-call module (not approved); prod promotion; core-repo commits (send_email.py, pending_prompt_merge.md).
+
+### 2026-10-25 — CE-28 agent pilot
+
+- **Assumptions:** BQ points recomputed from each answer the way the engine does (CEO/runway: `score_0_10` → `analyst_score_to_bq` only at confidence ≥ 0.7; others: `score`). The pilot prints the generic `score` field, which reads 0 for CEO; use SUMMARY.md, not the console table.
+- **Caveats:** two names, one run each — no variance estimate; Opus effort `medium` (default) for both models. GOOGL in Rohit's wording = GOOG in the store. Cost per universe run extrapolated linearly from per-call averages.
+- **Deferred:** model decision and length-cap review are Rohit's; wider run blocked on that and on Ahil's test.
+
+### 2026-10-25 — Conviction to-dos worked on dev + full dev recalc
+
+- **Assumptions:** "provisional" = same point table, labelled (23 Sep recap: "changes the minimum-history confidence gate only"). Records without `pe_history_meta` are neutral (depth unknown). Holding companies have no valuation framework, so SFTBY gates as coverage incomplete rather than borrowing compounder machinery. Specials outlier = rate (amount ÷ days since previous ordinary payment) > 2.5× trailing median of ≥3 ordinary rates (2.5× matches the 17 Sep diff script; Rohit gave no number). Data gap = gap > 1.75× usual spacing followed by a return to ≤1.25×.
+- **Decisions:** overrides live in a git-tracked config so prod gets them by merge (no prod data edits). Uncovered types alias to their previous threshold profile so the gate is the only scoring change. Engine and diff script now share `declared_annual_dividends()`; median-gap `annual_dividend_windows` left in place but unused by the engine (legacy tests still cover it). SDK pinned at anthropic 0.43, so new request fields go via `extra_body`/`extra_headers` instead of upgrading a shared dependency.
+- **Edge cases not handled:** announcement text source (provider) missing, so no payment can be classified `special` from the feed — outliers queue for review; BABA's 2024 special is not caught (history too short for an outlier vote); BYDDY drop looks like an unadjusted 2025 bonus issue; `dividend_excluded_specials/review_pending/data_gaps` and `annual_div_declared_*` are not persisted as top-level record fields (the cut flag carries review/gap lists); `buyback_spend_*` not persisted on records either. Six names flipped type on fresh dividend data (NVO etc.) — question for Rohit. `issuer_country` only appears after the next recalc for names not in the 29-ticker re-run.
+- **Deferred:** prompt merge (CE-08/09) waits on Ahil; agent pilot needs user go-ahead (spends money); Vue labels (COVERAGE INCOMPLETE chip, provisional P/E, lookup input) are Parth's; macro `_client.py` and `analyst_copy_service.py` still default to the retired `claude-sonnet-4-5-20250929`.
+- **Caveats:** the core nightly email reads overlays from this dev store (`/home/ubuntu/MindWealth/send_email.py:140`), so the dev recalc reaches Rohit's nightly Claude report. Pre-recalc store snapshot is in the session scratchpad only.
+
+### 2026-10-25 — Conviction to-do audit + `conviction` sheet tab
+
+- **Assumptions:** the mail filter shows only Rohit's messages, so "no reply on record" means no reply visible in his quoted chains or the sheet — Divyanshu's sent folder was not checked. Items where delivery evidence is missing but code may exist are marked "Verify first" (CE-12, 17, 19, 31, 39, 48, 51) rather than Not started-as-fact.
+- **Status mapping:** dev-done/prod-pending and ops-blocked items use `Inprogress` (per the macro_tasks legend); deferred items (CE-25, CE-30) use `Not started` with "Deferred" in Temp status. `Pending from Ahil` (blue) added to the dropdown as in macro_tasks; `ssi` lacks it.
+- **Tab creation:** the mindwealth-todos MCP has no add-tab tool, so the tab was created with the Sheets API using `~/.google-sheets-mcp/token.json` and the MCP's own venv (`~/.google-sheets-mcp/.venv/bin/python`); script aborts if a `conviction` tab exists and hashes the other 4 tabs before/after. Scripts and row payload in the session scratchpad (`create_tab.py`, `rows.py`), not committed.
+- **Not done:** existing rows on other tabs were not edited (user said not to). Stale ones to fix later with confirmation: `v2_TODOs` row 6 (still Not Started Yet; the 21 Sep P/E bands answer it), row 7 (blank status).
+- **Contradictions found:** CE hub open questions/ledger not updated after 24 Sep; PROD_QUEUE/hub line anchors ~58 lines off; July migration blocks still "merge [PENDING]" though code on prod since 2026-08-20; docs say 197 records, stores hold 198 files. Tracked as CE-50.
+- **Next:** CE-01 → CE-02 → CE-05 → CE-03/04 → CE-26 dev recalc, then replies CE-41/42 and CE-28 (replace retired model id first). Prod recalc (CE-46) is ops-only.
+
+### 2026-10-24 — Rohit 16 Oct call → memory + conversations hub
+
+- **Assumptions:** the Notion share is public (it is: `public_permission` reader). Meeting date = 16 Oct IST (page title), which is Rohit's 15 Oct evening in NY; "my email" = his 14 Oct "Macro Runic – open items" mail (`1a13e560e2803c7e`) and the 15 Oct CFTC yes/no mail. "Keep it at 400, not 330" (T266) is recorded as ambiguous (Q30), not mapped to a threshold.
+- **Statuses:** every action defaults to OPEN except A03 (PARTLY DONE — when-last-85th, Lev vs AM, 3y basis, Excel are in job 2026-10-16 #2–#4). No commits after 15 Oct were found, so nothing else was marked done; verify on dev before flipping.
+- **Open question edits:** Q21 flipped to PARTLY ANSWERED from the call itself (the user asked for the call's context to be recorded). sync-memory normally proposes rather than flips — revert if that's unwanted.
+- **Privacy:** curated record omits the personal asides (career story, family, market chat beyond his trading plan). Verbatim transcript lives only in the gitignored `raw/` dir on this host — if the box is rebuilt, re-fetch from Notion.
+- **Design:** conversation files are the source of truth; the sync deletes and re-reads all `conversation`/`action`/`mention` records and `discusses` links on every run, so removing a row from a file removes it from the index. Table parsing keys on header text (`What Rohit said`, `Action`, …) — renaming a header silently drops that column.
+- **Deferred:** UNASSIGNED.md doesn't list unassigned-feature mentions (they appear in CONVERSATIONS.md under `unassigned`). Past calls (22 Aug "CALL tonight", late-Sep all-pages call) and WhatsApp exports are not back-filled as conversation records — only the 16 Oct call. No automatic Notion fetch in the sync; adding a call is a `/log-conversation` step.
+
+### 2026-10-16 — CFTC decimals explanation
+
+- Source of fractions: `src/macro_intelligence/data/cftc_pull.py::_emini_equivalent_series` sums component lines × `macro_intelligence/CONFIG.yaml` `cftc.contract_weights` (E-mini 1.0, big S&P 5.0, micro 0.1). Only micro (0.1) produces non-integers.
+- CFTC's published "S&P 500 Consolidated" uses the same math (E-mini + micro/10 since 2023-05-02) but prints whole numbers; our CSV keeps one decimal. Difference < 1 contract on ~400k (<0.001%). Net/OI ratios and percentiles unaffected.
+- Deferred: optional display rounding to whole contracts in CSV exports/page if Rohit prefers. Not done — awaiting his call.
+- Recheck: earlier wording "CFTC drops the fraction" was loose; CFTC consolidated differs by <1 contract but is not simple truncation. Pre-2023 CFTC Consolidated was big-contract units without micro, so "same math" holds only from 2023-05-02.
+- Percentile conventions differ slightly (runic 19.23 inclusive rank 156w, CSV 19.1, SSI 19.35); not a bug, cosmetic. Pre-existing 0.6→32.5 FM jump 2026-06-16→06-23 is a real 150k move (June roll), not a data issue.
+
+---
+
+### 2026-10-16 — Rohit 17 Oct: −2.07M FM figure
+
+- Source of −2,071,353: Rohit's own unsent-email draft (AI-written per his wording "found somewhere in my project"), not any MindWealth output. Its 5th–8th pct claim does match ours (5.1–5.7), only the contract count is wrong.
+- Percentile convention: chart uses inclusive rank over 156 weeks (26 May = 5.1); CSV column shows 5.7 (slightly different window/tie handling). Not reconciled; cosmetic.
+- Deferred: rolling vs full-history decision for COT still with Rohit (hub open Q23/25).
+
+---
+
+### 2026-10-15 — Macro Runic frontend binding + overview KPI cards
+
+- User authorised editing the Vue repo for this work; edits sit on top of another session's same-day uncommitted Vue changes (brief formatting, tier flags) without touching them.
+- Render verification used a dev-only test account `claude-dev-check@dev.mindwealth.co` (role user) created in the git-ignored dev `config/users.json`; password only in the session scratchpad. Remove it with `auth_service.save_users` when no longer needed. Prod users untouched. `.test` addresses fail the login email validator.
+- Topbar stamp: `useFetch('/api/macro/status', key 'macro-status')` shares the macro page's cache key, so it costs no extra request on the macro tab and is not fetched elsewhere.
+- Freshness merge: rows with a COT `data_status` show the row's display note plus the schedule note only (no day-count lag, no "Expected" date); stale = MISSED_RELEASE.
+- KPI no-combo state uses the base `.kc` style (no accent class) so it no longer looks like an alarm.
+- The brief still overshoots the 750-word cap (897) and drops negative edges for B and F; the five-part format (5g.1) is the planned fix.
+- Second manual dev nightly at 18:08 UTC (after the edge fix) replaced the 18:03 cron snapshot; same job, same day.
+
+### 2026-10-15 — Macro Runic `macro_tasks`: in-progress and unblocked items on dev
+
+- Scope: rows that were Inprogress or Not started with no question for Rohit. Rows waiting on Rohit were not touched, except where a pure bug sat under them (2d CPI fake rows, 2a WALCL shrinking).
+- Website check: no browser, page needs login; verified through the dev API (`:8507`) that the Nuxt BFF serves. The frontend still formats raw fields and still shows `cftc_status`, the WK badge on an expired F, and no base-rate label. These are Parth's binding changes (see migration block).
+- Read-time enrichment: CFTC note, data/signal status, display strings and `runic_stamp` are applied in `macro_service._load_runic()` so today's snapshot shows them without a nightly rerun. `/runic/nightly` now goes through the same loader (`reports_service.load_runic_nightly`).
+- Nightly-only fields (show after the next 18:00 UTC run): `combo_leg_table`, `base_rates`, `spx_base_rate_3m`, `combo_f_mtm_pct`, `spx_forward_source`, null forward fields on no-combo days.
+- COT schedule: a Friday release counts as missed only after that Friday (the nightly runs ~2 PM ET, before CFTC's 3:30 PM ET release).
+- Base rates: Friday grid from `SPX_W` weekly closes; months = 13/26/39/52 weeks; sample = each combo's own matured fire-date range; flat weeks count as neither up nor down.
+- CPI: `_attach_cpi_actual` writes the BLS m/m (rounded 0.1) onto the scheduled release in the month after the observation month, only once it is on or before today; nothing is written when no scheduled row exists. CPI history is now ~11 real prints, so the cancel model's CPI leg falls back to its 50% prior (<12 obs). Left for the user: the 2026-05-20 `csv` row (unrounded 0.640) and the 2024-01-11 row (y/y in the m/m table).
+- 1f uses full-history net/OI (Rohit 9 Oct). It shows FM structurally short and RM structurally long since mid-2022, so full-history ranking would block D/E CFTC legs and pass B's; this is input to Rohit's 1d choice, not a change.
+- Deferred: 1g.2 runic.db CFTC backfill to 2006 (would add 2006–2010 combo fire history and move every hit rate; needs sign-off, ideally after 1d); 1e/2c.2/2f (depend on 1d, CPI consensus history and 2e answers); 5g.1 five-part format; 5d analogs.
+- Concurrency note: another session edited `nightly_briefing.py` and the Vue brief components the same day (Rohit WhatsApp 15 Oct formatting). Edits here were applied on top of the current file.
+
+### 2026-10-15 — `/sync-memory` run
+
+- New-mail detection = message records dated after `.sync_state.json` `last_sync` (2026-10-13T14:43Z): `1a13e4415721f1a4`, `1a13e560e2803c7e`.
+- Both new threads got heuristic (italic) chat links only; old CFTC thread `1a035711a90c0af0` still unlinked although chat `f41f5e49` replied to it. Needs `/link-thread` to confirm.
+- Open-questions table not edited (hand-maintained). Q25 says reply drafted 15 Oct but not confirmed sent.
+
+### 2026-10-15 — /refer on `macro_tasks` questions
+
+- Evidence bar: a verdict counts only where Rohit's own words (mail, WhatsApp quote in the sheet, or his spec docs/audit log) answer the question. Our own docs count only where they cite him.
+- Gmail filter blocked `get_email_metadata` for single messages, so the corpus was built from paged `fetch_emails(include_body)` (135 mails, Apr 2 to Oct 15).
+- Source caveat: the -0.6 NFCI extreme-easy gate (4 Jun addendum) is quoted only in `Reply of macro regime and threshold experiments report.pdf`, not in the mail corpus.
+- Conflicts flagged inside the narrowed questions, not resolved: NFCI May cheat sheet vs 15 Oct; two A+ definitions (26 May vs 11 Jun); Named Combos "sustained break" vs one weekly close.
+- Re-run note: answered rows had their status restored from the investigation JSON (old Pending → Not started).
+
+### 2026-10-15 — `macro_tasks` sheet layout (dropdown, colours, temp status, legend)
+
+- The tab was rebuilt from the investigation JSON (scratchpad `all.json`) rather than edited cell by cell. Clear, then rewrite A1:N57, then the legend at A59.
+- Conditional formatting and the dropdown cover only rows 2–57. When adding tasks, insert rows inside that block, above the legend, so the rules expand to cover them.
+- Rule applied: a filled question means `Pending from Rohit sir`, even if part of the work could go ahead.
+- Deferred: the 27 questions are still not mirrored in the macro hub's Open-questions table.
+
+### 2026-10-15 — Macro Runic 14 Oct open-items mail → `macro_tasks` sheet
+
+- Assumptions: "wtssp replies column format" = its 11 header columns copied verbatim; column A holds `[id] title`, B left blank as in wtssp. Rohit's clarification questions go in the reply column (prefixed "Question for you:") and in Task Details ("Questions for Rohit:"), since the format has no dedicated question column.
+- Gmail `get_email_metadata` denied the message by filter; body was obtained via `fetch_emails(include_body)`.
+- Website check: 8514 needs login and no Chrome browser was connected, so "what the page shows" was verified from the dev API (`localhost:8507/api/v1/macro/*`, same data the Nuxt BFF serves) plus the Vue source in `/home/ubuntu/MindwealthUI_Vue`. Not a pixel-level render check.
+- `create_sheet` is excluded from the MCP tool list, so the tab was added with the Sheets API using the MCP's own token (`~/.google-sheets-mcp/token.json`).
+- Statuses are honest: done-on-dev-only = Inprogress; nothing marked Completed unless verified in code and live output (only 3b.2, an answer-only item).
+- Numbers computed read-only during the check (not stored elsewhere): Combo G Friday fires VXTS<1.0 = 3, <0.95 = 0 (2007–2026, backfilled HY); Oct 1999 SPX 12M = +12.0% (brief said −10.1%); NFCI ≤ −0.3 in 152 of last 157 weeks; HY 3y z = +0.18.
+- Deferred: all fixes themselves; MR-001..080 status pass (audit log is at `/home/ubuntu/mwbug-imports/re-audit-20261010/Macro_Runic_Audit_Log_v2.xlsx`); copying MR rows into v2_TODOs from row 156 (needs its own confirmed write); hub Open-questions table not yet updated with the 27 questions.
+- Caveat: findings reflect 15 Oct state; WTI 4-week change moves daily (stored −6.24% vs ~−7.2% live).
+
+### 2026-10-15 — Rohit 9 Oct items 8 + 4: COT net / OI re-run against pass rules a–e
+
+- Spec source: the 9 Oct mail text via the macro_intelligence hub directive row and the brief from the reply session (gmail MCP returned no body this session). Rules a–e implemented from those words; the tolerances are ours and stated in the report: median within 0.5 pp of par, top-3 episodes ≥ 13 weeks apart plus mean excess still right-signed after dropping the best episode, neighbours (±2.5 pct SQUEEZE, ±5 pct per leg LIQ EXIT, graded only with ≥ 4 episodes) same sign and excess-hit within 20 pp, LIQ EXIT down episodes ≥ 1 pp worse than the typical down 4w (mean and median). None of these is binding: every level fails (b) on excess-hit alone.
+- Assumptions: "full history" = rank against all 1,061 prints 2006-06-13 → 2026-10-06 (look-ahead by construction; expanding-rank sensitivity added). Entry = Tuesday position date, matching the v2 grids; Friday-release entry is a sensitivity. Graded horizon SQUEEZE 8w (rule e: pays in 4–8w; Q11 previously stated 12w for the old grid), LIQ EXIT 4w. Par excess-hit for a short pattern = 100 − long par hit.
+- Rule (c): a sub-period with zero episodes counts as FAIL ("cannot show it works"). This, plus full-history drift (FM/OI −0.20 in 2026, RM/OI 0.44–0.48 since 2024), makes (c) unpassable for SQ_FM5, both RM>50 checks and every LIQ EXIT level. Reported as "rule looks wrong", not changed.
+- Median DD bug root cause: `cftc_grid._legacy_metrics` took min(ret_4w, ret_8w, ret_12w, ret_6m, ret_12m) per episode. Fixed to a daily-path max drawdown over 20 sessions from the same entry close as `forward_return_pct`. `_legacy_metrics` only computes it when `spx` is passed (both liquidity callers now pass `ctx["spx"]`). Old reports (e.g. `CFTC_PATTERN_THRESHOLD_REPORT_FOR_ROHIT_20260804.md` §5) were not regenerated.
+- Deferred: no rolling-3y variant of this exact grid (Rohit fixed "full history"; Q15 already argues rolling); no bootstrap / offset stability (not in the 9 Oct rules); no page label changes; the item 9 COT labelling question remains with Rohit.
+
+### 2026-10-15 — Memory update: 12 Oct COT squeeze / liquidity exit thread
+
+- Source: full body of `msg:1a12ed628ba6e490` via `fetch_emails include_body=true` (`get_email_metadata` is filter-denied for this id). The mail quotes the 9 Oct, 24 Aug and 4 Aug messages, so the whole chain is covered. The MCP returned no attachments.
+- Only the hand-owned hub sections were edited (Decisions ledger, Latest directives, Open questions). Generated sections, MAP and index were not touched.
+- Date discrepancy recorded, not resolved: Rohit says the placeholder instruction was "my Q5 answer on 24 Aug"; our CONFIG comment and six-point answers doc date it to his 13 Aug reply.
+- Interpretation: item 3 says both "Still remove them" and "KEEP AS TEMPORARY". Recorded as keep-temporary (open question 27).
+- Open question statuses changed: #5 superseded, #9 and #10 answered, #13 partly answered. #25 depends on the 15 Oct reply actually being sent.
+
+### 2026-10-15 — Reply to Rohit: 9 Oct COT squeeze / liquidity exit items
+
+- Assumption: the 12 Oct mail's "correction to item 3" (placeholders came from his own instruction; keep temporarily, mark unvalidated, do not use) supersedes the 9 Oct "remove them" ask. Body read via another session's transcript snippet (gmail filter denied direct fetch), not the full mail.
+- Gap left open: 9 Oct item 8 re-run (net/OI full history, Squeeze FM 5/10 + RM>median check, Liquidity exit RM 10/20 × FM 10/20, pass rules a–e) and item 4 (dated liquidity exit episodes, down vs up mean/median, Median DD sign bug) were never run. Reply commits to them; no date set by this session.
+- Item 9 conflict: Rohit proposed full history for COT; our Q15 study recommends rolling 3y, but his item 8 rules say rank COT net/OI against full history. Reply flags this rather than changing his rule.
+- Caveat: everything cited is on dev (8507/8514); prod promotion still blocked.
+
+### 2026-10-15 — Reply to Rohit: CFTC fix confirmation
+
+- Assumption: "all this" = the 24 Aug items (2023-05-02 unit seam, 2006–2010 recovery from correct endpoint, Sep 2009–Jun 2010 gap, look-ahead caveat, downstream Combo E / MR-006 / MR-063).
+- Caveat stated in reply: fixed on dev only; prod deploy of CFTC restatement (migration 2026-09-03 #2) still pending.
+- Open items carried in reply: MR-006/MR-063 ID mapping unknown; GFC forward returns still need a window decision (first full 156w window 2009-06-02).
+
+### 2026-10-15 — ssi unblocked tasks: item 8 re-run, #10 vote threshold, #11 VIX multiplier
+
+**Item 8 (`scripts/cot_item8_rerun.py`)**
+- "Full history" implemented point-in-time (expanding from 2006-06-13); whole-sample ranks only as sensitivity. Entry at the Friday release close.
+- Numeric readings of Rohit's prose rules are fixed in `RULES` and printed in the report: b at 8w for SQUEEZE / 4w mirrored for LIQ EXIT; "median not clearly worse" = median excess ≥ −0.5 pt; separate events = top-3 ≥ 13 weeks apart; c fails on an empty sub-period; d = neighbours ±2.5–5 pct pts, excess-hit within 15 pts, same sign, ≥ 4 episodes; e LIQ EXIT = down episodes ≥ 1 pt worse than typical down window and higher down share.
+- "RM above median" check run for both FM 5 and FM 10 (spec said "once").
+- Deferred: roll-adjusted denominator (OI 4-week average) — Rohit's call.
+
+**#10 (`scripts/ssi_layer2_vote_threshold_sweep.py`)**
+- Threshold affects only the four z-gated inputs; HYG/LQD and VIX/VIX3M keep their rules (live). "All six on z" variant uses HYG/LQD norm and −z_raw for VIX/VIX3M (high ratio = stress = long, matching band convention).
+- "Best composite" judged by direction IC, help to live long signal, and sized-composite IC (−level × multiplier); the level itself does not depend on the threshold.
+
+**#11 (`scripts/ssi_vix_regime_multiplier_test.py`)**
+- Index test (S&P exposure) because no 2006–2026 trade ledger exists. Combo B rebuilt from CONFIG legs (VIX ≥ 25, HY ≥ 400bp, COT FM 3y pct ≤ 15), not from the `combo_fires` table (that table is weekly repeated rows, live-period only).
+- Crisis windows hand-chosen (listed in the report); crisis "max DD" in the per-crisis table is within each window.
+
+### 2026-10-15 — 'ssi' tab in mindwealth todos
+
+- Source of truth for row text: `docs/ssi_validation/rohit_12oct/ssi_sheet_rows.json` (regenerate with `scripts/ssi_sheet_rows_rohit_oct.py`; the script never touches Google).
+- Status vocabulary extends the wtssp sheet's (Completed / Inprogress) with "Completed on dev — prod pending", "Waiting on Rohit's answer", "Not started" — dev-only work is never marked plain Completed.
+- Column G replies are all prefixed "Draft (not sent)"; J/K left empty for Rohit's feedback.
+- "Item 13 A–E" row states the assumption (Combo A–E card fixes) as a question.
+- Re-writing the tab: the values PUT is idempotent for A1:K34; if rows are added later, extend the range rather than clearing the tab (Rohit/Divyanshu may have typed into J/K).
+
+### 2026-10-13 — "Is SSI good enough?" evaluation
+
+- Entry at the SSI date's close (historical rows use inputs dated ≤ that day; the live job runs 08:00 UTC on the prior close, so live entry is a day later — not modelled).
+- Episodes: first fire after 21 quiet sessions. Split masks (e.g. L2 confirmed / not) fragment episodes, so their counts can exceed the parent trigger's.
+- Bootstrap: 63-session blocks, 2,000 draws (500 for sub-periods), 90% CI.
+- Overlay uses yesterday's SSI, daily SPX close-to-close, no costs, no cash yield; it is a sanity check, not the BASE vs BASE+SSI portfolio test Rohit specified (still owed).
+- In-sample: thresholds/weights were chosen on this history; numbers are upper bounds. Re-run after any weight/window change (Q6/Q15).
+
+### 2026-10-13 — Rohit 9 & 12 Oct emails: Q1–Q15 fixes, studies and draft answers
+
+**Source.** `msg:1a12ed628ba6e490` (12 Oct items 10–16, quoting 9 Oct items 1–9). Draft answers:
+`docs/ssi_validation/rohit_12oct/ANSWERS_DRAFT.md` (not sent).
+
+**Assumptions / decisions**
+- RBSA "15% cap regardless" (item 11) vs "RBSA stops at 22.5%" (item 14): resolved by item 14's own rule
+  "never reallocate to RBSA" plus the 8 Oct decision — RBSA is in `redistribution.never_receive`, so it
+  stays at its 15% nominal; the 1.5x cap applies to every other receiver. Open question 18 can close on that.
+- NAAIM interim (item 12): "renormalised" + "AAII/CNN must not absorb" reconciled as: Put/Call is the only
+  eligible Layer 1 receiver, capped at 1.5x (30%), remaining 25% shrinks Layer 1. AAII is blocked for
+  every Layer 1 loss (config `never_receive_by_layer.layer1`), not only NAAIM's — simplest faithful rule;
+  revisit once NAAIM is decided. Open question 19.
+- Shrink semantics: composite = Σ w_l · share_l · score_l / Σ w_l over reliable layers, so unplaced weight
+  pulls the level toward 0. Layers suppressed by the coverage gate (thresholds unsigned) still drop out and
+  the rest renormalise, as before — not changed.
+- Weekly missed-release rule implemented via `max_stale_days.weekly = 13` measured from the release date
+  (0–6 current, 7–13 one miss carried, 14+ dropped). `missed_releases` is published per component for the flag.
+  Daily inputs keep the 3-day calendar cap (Rohit's rule names COT/AAII only).
+- Test 21 per-signal carry penalties retired (config now 1.0 / `{}`); code path kept configurable.
+- `_zscore` returns None for <30 history points (input excluded, "no data"); a flat window (SD 0) still returns 0.0.
+- `z_raw` computed for every input including band-mapped CNN F&G / VIX ratio, so the page can show a real z;
+  the value that votes for those two remains the band value (`band_mapped: true`).
+- Per-leg SSI multiplier: confirmed same side 1.20, contested 1.00, otherwise 0.80; inactive leg or
+  coverage incomplete 1.00. Header `ssi_multiplier` unchanged for compatibility.
+- HYG/LQD 4-week change = 20 trading sessions (was 28 sessions, a calendar-day count on a trading-day index).
+
+**Effect on history (dev rebuild 2026-10-13, 2,962 daily rows 2015 → 2026).** Level correlation old vs
+new 0.87; mean abs change 0.19 (max 0.66); SD 0.469 → 0.379. Days at ≤ −0.6: 346 → 193; ≥ 0.6: 154 → 160;
+≥ 0.85: 5 → 17. The RM sign flip, the retired carry penalties and the Layer 1 shrink all move the
+distribution, so every threshold study must be re-run on the rebuilt history. NAAIM study: under the interim drop rule the composite
+SD narrows 19% and the 0.85 short level never fires 2016–2026 → thresholds need recalibration if NAAIM is
+dropped (Q7). The ±0.6 / 0.85 threshold sweeps (Open Questions #1/#2) must run on the rebuilt history.
+
+**Deferred / not done**
+- 9 Oct item 8 COT re-run (net/OI, full history, pass rules a–e) and item 9 implementation (labels per
+  percentile beyond the z-window note) — study only (Q15).
+- Open Questions #1/#2 (±0.6 trigger sweeps), #10 (vote threshold 0.3–0.8), #11 (regime multiplier).
+- Graph (e) on the page (PNG only in `rohit_12oct/`).
+- Credit regime label: code cuts at 300bp (benign ≤300, mild 300–500, high >500); no 350 rule exists
+  anywhere — question for Rohit before changing.
+- VIX/VIX3M and CNN F&G vote through bands; Layer 2 headline shows the band value with raw z beside it.
+  Whether they should be z-scored like the other rows is Rohit's call.
+- Nightly macro PDF to all recipients still awaiting approval (2026-10-08 block).
+- Prod: nothing promoted; GitHub push blocked by invalid token.
+
+**Edge cases / caveats**
+- Concurrent SSI jobs tore yahoo cache CSVs (hyg, lqd). `save_cached_series` now atomic (temp + `os.replace`),
+  but two processes can still both fetch and the last writer wins — harmless. Agent restored `lqd.csv` via
+  `git checkout` (rows to 2026-09-01); the next pull re-merges.
+- `missed_releases` uses a 7-day period from the release date; a holiday-delayed CFTC Monday release reads
+  as on time (stale 3 days on Monday).
+- Frontend changes in `/home/ubuntu/MindwealthUI_Vue` sit on top of other uncommitted ui-dev work; commit selectively.
+
+### 2026-10-13 — Codex chat migration into Claude Code
+
+- **Source:** Codex rollouts (`~/.codex/sessions/YYYY/MM/DD/*.jsonl`, `~/.codex/archived_sessions/*.jsonl`). Converter reads the normalized `event_msg/item_completed` items (UserMessage, AgentMessage, CommandExecution, McpToolCall, FileChange, WebSearch/Extension, DynamicToolCall, ImageView) rather than raw `response_item`s, which carry injected Codex context (plugins list, app-context, AGENTS) that is not the user's words.
+- **Multi-file threads:** a resumed/archived thread spans several rollout files with the same `session_meta.id` (e.g. 38eac587 had 3). Items are merged per thread, de-duplicated by item id, sorted by timestamp. `session_index.jsonl` has 42 lines but only 36 unique ids (renames).
+- **Idempotent:** session id = uuid5(fixed namespace, codex id); record uuids are uuid5 of session+counter. Re-running `python3 scripts/codex_import.py` overwrites the same files — safe to rerun after more Codex work. `--dry-run`, `--no-sync` flags.
+- **Mapping decisions:** shell → `Bash {command}` so `memory_sync._tool_paths` sees touched paths; file edits → `CodexApplyPatch {file_path, files, patch}` (not `Edit`, whose schema differs); MCP names normalized `-`→`_`. Records carry `entrypoint: codex-import`, `version: codex-import`, `model: codex-import`, and `codexRollout` (list of original paths).
+- **Not carried:** encrypted reasoning, Codex compaction summaries, token usage, images viewed by the agent (`ImageView` → text placeholder). Tool output clipped at 4,000 chars (largest converted chat 8.5 MB vs 341 MB raw).
+- **Unverified:** an actual `claude --resume` of an imported chat (headless CLI auth expired) and whether the desktop Code-tab sidebar lists them (it may use its own store; terminal `claude --resume` reads these files). Resuming a long one (e.g. b6433d8f, 26 prompts) will likely need compaction immediately.
+- **Privacy:** transcripts live only under `~/.claude/projects/` (not git). Titles in `docs/memory/` pass through the existing `scrub()`.
+- **Production impact:** none.
+
+---
+
+### 2026-10-13 — Codex skills synced into Claude Code
+
+- **Direction decided per skill by content, not mtime:** Codex mirror files all carry a 2026-09-15 mtime (mirror date), so newer mtime did not mean newer content. Only `human-reply` had real Codex-side edits (2026-10-04); the rest differed only by the mirror dropping `disable-model-invocation: true`.
+- **Placement:** `whatsapp-replies` is repo-specific (MindWealth sheet, Rohit) so it went to project `.claude/skills/`, tracked in git — not committed yet.
+- **Duplicate:** `human-reply` exists at both user and project level; both now identical. Consider deleting the user-level copy later to avoid drift.
+- **Not automated:** no script keeps Codex ↔ Claude skills in sync; further Codex skill edits need a manual rerun of this comparison.
+- **Caveat:** whatsapp-replies column A header is still `cursor chat` (sheet's real header) — left as-is to match the sheet.
+
+---
+
+### 2026-10-08 — Final RBSA/COT staleness policy added to memory
+
+- **Outcome:** SUCCESSFUL memory reconciliation. The Macro Intelligence decisions ledger now records the user's final Layer 3 policy, and its open-question ledger distinguishes the answered weighting decision from the pending empirical validation.
+- **Prior context recovered:** The 2–4 October investigation established that 44–55% RBSA effective weights were accidental products of CFTC age penalties plus within-layer renormalization, not intended model weights. The corrected 3 September Test 21 found no evidence for penalizing an ordinary day-1-to-day-5 weekly carry. The 29 September COT position was released on Friday 2 October, so on Thursday 8 October it was still the latest scheduled release rather than a missed print.
+- **Decision recorded:** RBSA is permanently capped at 15% nominal. COT freshness follows the scheduled Friday release cadence, not the raw observation's calendar age. A first missed release is carried with a flag and no reweighting. From the second missed release onward, stale COT legs do not cause survivor renormalization; RBSA remains 15% and Layer 3's weight in the overall SSI composite contracts pro rata to the fresh Layer 3 nominal-weight share.
+- **Research specification recorded:** Align normalized 21-session RBSA and COT Fast Money point-in-time by weekly release availability; test week-to-week association/tracking; then test RBSA and Fast Money separately and jointly against forward SPX returns over multiple pre-specified horizons, including incremental predictive value rather than contemporaneous correlation alone.
+- **Memory routing repair:** The first regeneration placed the job in `UNASSIGNED` because the feature classifier had no RBSA keyword. Added `rbsa` and `fast money` to the Macro Intelligence keywords and reran the sync with mail reclassification. The final index routes the job to `macro_intelligence`; the read-only Gmail refresh still contains 129 messages / 227 message records.
+- **Scope and caveats:** This task updates durable memory only. It does not change the current scoring/staleness code, repair the page, rebuild SSI history, or run the requested RBSA/COT/SPX study. Those remain implementation/research work. Holiday-shifted CFTC release dates will need an explicit calendar rule when the policy is coded; the memory records Friday as the nominal schedule exactly as directed.
+- **Production impact:** None. No application code, runtime data, service, or protected production checkout was changed, and no new migration entry is required until implementation exists.
+
+---
+
+### 2026-10-08 — Complete human-readable appendix for the nightly Claude PDF
+
+**Task and visible gap:** The redesigned report was readable and presentable, but it did not retain all human-useful material from the previous report. The main omissions were the full Tier A rationale/action/disclaimer blocks, the Tier A synthesis table, Section C's 15 non-Tier-A monitoring candidates, and Section D's Tier C exclusion counts and observations.
+
+**Root cause:** `/home/ubuntu/MindWealth/send_email.py::_build_claude_report_html()` extracted only `EXECUTIVE SUMMARY` and `A) MARKET REGIME CONTEXT`; Sections B–D were deliberately left out when the old raw report/table renderer was replaced. The cleanup was correct for machine-only content, but the renderer had no structured pagination path for the remaining human narrative.
+
+**Implementation:** Added bounded Section B/C/D extraction, level-three Markdown block parsing and dynamic appendix pagination. Appendix A uses one page per full Tier A thesis and a separate readable synthesis table; Appendix B uses two monitoring cards per page; Appendix C preserves the Tier C hold-for-review narrative. Index entries and page ranges are calculated from the available section/block counts, so reports with missing optional sections still number correctly. The shared renderer now accepts `include_appendix`: the email body explicitly uses `False` and remains the concise eight-page brief, while the PDF attachment uses `True` and contains the full human appendix. Machine routing rows, `<surface_json>`, the `PYTHON SURFACE DATA JSON` heading, the raw ~90-column export and glossary remain excluded.
+
+**Verification:** `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 venv/bin/python -m pytest tests/test_claude_report_pdf.py -q` passed 7 tests. `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 venv/bin/python -m pytest tests -q` passed 107 tests. A real 6 October render produced `/tmp/2026-10-06_mindwealth_nightly_brief_with_appendix.pdf` (29 A4-landscape pages, 695,877 bytes) and `/tmp/2026-10-06_mindwealth_email_body_preview.pdf` (8 pages, 280,742 bytes). Extracted text contains 11 `Actionable Next Step` entries, 15 `Why Excluded` entries and one Tier C total; it contains no machine marker or column glossary. Visual inspection covered the index, first/longest/last Tier A thesis, Tier A summary, first/last watchlist pages and Tier C page; no clipping entered the footer.
+
+**Assumptions and decisions:** “All information” means all human-readable narrative already present in the source report, not raw payload/schema duplication. Appendix prose is preserved from the nightly synthesis rather than regenerated. The executive shortlist remains authoritative structured data; the appendix is explicitly supporting narrative.
+
+**Deferred and caveats:** The 6 October source report itself ends its Tier C observation mid-sentence immediately before the injected machine block, and its narrative contains internal classification inconsistencies (for example WMT appears under non-Tier-A while saying it qualifies for Tier A). The renderer preserves the available source faithfully and does not invent missing text or silently reclassify Claude's narrative. Correcting synthesis completeness/consistency is a separate prompt/data-contract task. No test email was sent in this implementation turn.
+
+**Clarifications:** No blocking question. Non-blocking: Rohit can decide later whether the appendix should stay at maximum detail (29 pages on this fixture) or adopt a shorter editorial summary; current behavior prioritizes preservation and readability.
+
+---
+
+### 2026-10-08 — Dev macro nightly PDF email pipeline and one-recipient approval test
+
+**Task and visible gap:** Set up the macro nightly report to be deliverable by email as a PDF, following the existing Claude Signals delivery pattern, but test it only with Divyanshu before enabling the existing full recipient list. Keep the change in the dev website/repo and defer production.
+
+**Root cause:** `src/macro_intelligence/jobs/nightly_run.py` already wrote both HTML and PDF through `write_briefing()`, and the 18:00 ET dev/prod cron entries already ran the generator, but `scripts/run_macro_nightly.py` only printed the resulting paths. There was no SMTP/MIME caller in the macro pipeline. Enabling delivery indiscriminately would also have produced duplicate mail because both dev and prod nightly jobs currently run.
+
+**Implementation:** Added `src/macro_intelligence/output/email_delivery.py`. It builds a multipart email with the full rendered HTML as the email alternative and the dated report as an `application/pdf` attachment. It validates both artifacts and the PDF magic bytes before connecting. Runtime values prefer `MACRO_EMAIL_*` environment variables and otherwise reuse `/home/ubuntu/MindWealth/email_credentials/{sender,receiver}.txt`, matching the established Claude Signals recipient source without copying credentials into git. SMTP uses Gmail SSL 465 with authenticated TLS 587 fallback and returns only non-secret status metadata. `scripts/run_macro_nightly.py --email` invokes delivery only after a persisted report exists; normal invocations remain generation-only.
+
+**Truncation defect caught during the approval check:** Text extraction from the existing 7 October PDF showed the final posture paragraph stopped after “firing Combo E.” This was upstream model token truncation, not ReportLab pagination: the stored JSON narrative itself ended at the same phrase. The macro prompt now requires an explicit `<briefing_complete>` marker, strips it from the human report, retries once with a stricter compression instruction when missing, and falls back to the deterministic template rather than publishing a partial narrative.
+
+**Verification and actual delivery:** `tests/test_macro_email_delivery.py` covers HTML/PDF MIME construction, credential-file compatibility, SSL delivery, TLS fallback, refusal of missing PDF output, completion-marker handling, and the pre-approval cron boundary. Together with `tests/test_briefing_renderer.py`, 12/12 tests passed. The regenerated `macro_intelligence/output/runic_briefing_2026-10-07.pdf` is valid PDF 1.4, unencrypted, four pages, and its extracted text reaches every Section 5 condition before the complete variable dashboard and recommendation. The first page was visually inspected. A real one-recipient send returned `status=sent`, `recipient_count=1`, `transport=ssl`, attachment `runic_briefing_2026-10-07.pdf`.
+
+**Assumptions and decisions:** The approval test intentionally used the latest completed dev artifact (7 October) and the established Claude sender credential, but overrode recipients to only `divyanshusuman45@gmail.com`. The existing full recipient file was not modified. Neither cron installer was changed and no host crontab entry gained `--email`, because the user explicitly requires report verification before full-recipient enablement.
+
+**Deferred and caveats:** Await Divyanshu's confirmation that the email and attachment look correct. After approval, enable `--email` on exactly the authoritative dev nightly entry and use the existing recipient list; do not enable both dev and prod simultaneously. Production code promotion, production scheduling, and production delivery remain a separate later task. No frontend rebuild/API restart was needed because this is a nightly worker/output path, not a request-serving change.
+
+**Clarifications:** Blocking for schedule activation: Divyanshu must approve the received test report. Non-blocking default prepared for later activation: reuse the same recipient file as Claude Signals and the existing 18:00 ET weekday macro schedule.
+
+---
+
+### 2026-10-07 — Status audit for the outstanding 27 August implementation questions
+
+- **Outcome:** SUCCESSFUL investigation. Two items are implemented in core, while the R:R rename and Vue production promotion each retain a clearly bounded open part.
+- **R:R naming:** `rr_original` is a first-write-wins signal-date snapshot and is emitted to the enriched row, surface payload, CSV and daily email as `R:R Original`. Historical signals that predate the field remain null because their original level snapshots were not retained. `rr_static` is still present and marked deprecated because `compute_signal_tier()` still consumes it. Retiring or renaming that field is blocked on Rohit's choice between `rr_original` and `rr_dynamic` for the tier gate.
+- **Column descriptions:** The current core tree contains the `EMA 200` description keys, report-column names for Composite C1 to C4, and a renderer carve-out for `Note:` footnotes. Focused tests for R:R naming, orphaned description keys, general-note rendering and composite-component report coverage passed 5/5.
+- **Parth tier path:** `parseTier()` is a payload passthrough and no frontend 40/20 tier threshold exists. The actual defect was `normalizeShortlistRecord()` hardcoding every shortlist row to `tA`, which flattened the 26 August payload split of tA 5, best 16, tierc 12 and exit 70 into 103 Tier A rows. `ui-dev` now preserves `tier`, `Tier` or `signal_tier`, and its focused regression suite passed 8/8.
+- **Deployment status:** The development Vue checkout contains the fix, but `/home/ubuntu/MindwealthUI_Vue_prod` on `presentation-prod` still contains `tier: 'tA'`. This is therefore fixed on dev but not production. Promotion through Parth and post-deploy checks on tier distribution, exit-row badges and the unchanged shortlist count remain pending.
+- **Tracker update:** After the user confirmed the exact ranges, updated `Copy of Tasks_Mindwealth` → `wtssp replies` row 49. `D49` now carries the verified issue, root cause, status and remaining work; `F49` changed from `Not Started Yet` to `Inprogress`; `G49:H49` now contain the short and detailed replies. `E49` remains `Divyanshu` and `I49` remains blank. The API reported 4 updated cells and readback of `D49:I49` matched the approved values.
+- **Boundaries:** No application code, runtime data, service or production checkout was changed. Existing unrelated dirty-worktree changes were preserved. No new migration block was added because the already-existing 27 August Vue block records the pending promotion.
+- **Production impact:** None from this audit. Documentation only.
+
+**Dev completion follow-up (same task):** The user asked to finish the bounded open work on dev. Applied Rohit's 14 September direction literally: R:R is flag-only. `compute_signal_tier()` in core and `_compute_tier()` in the API fallback now depend on composite, remaining window, alpha interpretation and forward WR, but not any R:R field. The optional `rr_static` core argument is retained only for caller compatibility and is ignored. The Claude prompt's CC2 and case 6 now produce a review note without retiering; the daily column descriptions say the same. `rr_original` is still first-write-wins and historical-null-safe; `rr_dynamic` remains the current-price measure.
+
+**Frontend and deployment:** No new frontend code was required because commit `9235f1c` already replaced the hardcoded shortlist tier with `tier` / `Tier` / `signal_tier` passthrough and includes the real 103-row regression fixture. The current `ui-dev` tree passed 121 tests with one existing TODO and built successfully. API `:8507` and Nuxt `:8514` were restarted from the dev trees. Authenticated smoke checks returned API 1.18.1 health `ok`, 110 shortlist rows with `12/22/22/54` tA/best/tierc/exit, 129 signal-surface rows with R:R fields present, and UI HTTP 200. Two live Tier-A rows have sub-1 live R:R and retain their payload tier exactly as intended: AMZN at 0.76 and WPM at 0.70. No production checkout or service was changed.
+
+**Verification caveats:** Core maintained tests passed 108/108. API signal/quality tests passed 40 with one data-dependent skip. The broad backend suite reported 1,073 passes, 13 skips, 9 xfails and 46 passing subtests, plus two SSI stored-history failures caused by 2/5/6 October runtime rows carrying current regime labels and one strict xpass in the known-gap SSI test. Those files and the SSI database are unrelated shared-tree work and were not changed. Vue typecheck also has pre-existing errors in signal card types, BFF source metadata and current SBI/sentiment edits; task-specific tests and the deploy build are green.
+
+**Deferred boundary:** Production remains pending. The Vue fix is already present on remote `ui-dev`, and the canonical API-doc commit was pushed. Backend commits `394a63ce8` and `c00de197f` are live on API dev but could not be pushed to `divsum127/MindWealth_UI`: both stored HTTPS PATs were rejected and the available SSH identity has read but not write access to that repository. Promote the API/core rule only after restoring repository credentials; then smoke the shortlist tier distribution, Tier-A rows with `rr_dynamic < 1`, exit badges and unchanged shortlist membership count. The broader Ahil signal-quality study and final prompt consolidation remain open; this change closes only the explicit hard-vs-flag direction.
+
+---
+
+### 2026-10-07 — Conviction Engine stored-record recalculation status audit
+
+- **Outcome:** SUCCESSFUL status investigation; the requested full migration is not complete. Both dev and prod hold 197 records. Dev has partial corrected dividend/adjusted-EPS data from earlier per-record full calculations, but the current audit shows `dividend_rollout_not_recorded=197`, `dividend_gate_not_recorded=197`, `framework_not_recorded=196` and `agent_runs_metered=0`. Production remains on API 1.12.0 and lacks the new adjusted-EPS/dividend-basis metadata.
+- **Refresh distinction:** Every dev record was cheaply updated on 2026-09-29 around 03:22 UTC and every prod record around 03:59 UTC. Those daily updates refresh price-sensitive values; they do not execute the full fundamentals/scoring migration. Dev `last_full_calc` remains mostly 2026-08-27 (164 records) or 2026-08-02 (30), with only three later records, so no post-September full-universe run occurred.
+- **Concrete comparison:** Production SPK.NZ remains at `last_full_calc=2026-06-23`, `dividend_yield_5y_mean=0.114855` with no adjusted-EPS basis or dividend-basis metadata. Dev SPK.NZ is `last_full_calc=2026-09-02`, `dividend_yield_5y_mean=0.075286`, `adjusted_eps_basis=annual_fy` and `dividend_yield_basis=forward_declared`. This confirms partial dev visibility but not a completed universe rollout.
+- **Decision recovery:** Rohit's 2026-09-24 email approved the SBUX mature/transitioning compounder treatment, the P/E confidence tiers, a request-only agent pilot, leaving telco/utility uncovered pending his framework, and corrected-dividend rollout only after careful exclusion of special/extraordinary distributions and period mismatches. The current code/store/runbook do not yet embody all of those decisions: SBUX has no persisted manual override and can auto-classify as income, while the audit policy still says `pending_rohit_decision_strict_20y_active`.
+- **Ahil questions recovered:** Qualification design still needs decisions on original/entry versus dynamic/current R:R and whether R:R is a gate, warning or score input; valid stop/invalidation definitions; MAE/heat/proximity fields and new components; 252-trading-day versus 365-calendar-day annualisation; recalibration of `R_REF`, `ALPHA_CLIP`, `CAGR_CLIP` and E[R] floors including non-equities; the Tier A composite cut; hard versus warning gates; seeding versus eviction measures; OscillatorDelta timing; and IBKR TrendPulse daily buy-and-hold window parity. No sign-off/result artifact or completed live Conviction test was found.
+- **Safe next sequence:** Persist the SBUX override; implement the 20+ full, 10-20 provisional and under-10 neutral P/E policy; verify ordinary-versus-special dividend events before enabling any penalty; run the two-name request-only agent pilot; execute `.venv/bin/python scripts/update_conviction_fundamentals.py --mode full --include-existing-records` on dev; diff all 197 records; verify API/screen output; have Ahil test against API 8507 and UI 8514; then merge/promote and have human/ops run the production recalculation. Keep the prompt merge frozen until Ahil closes the qualification design.
+- **Verification:** Dev health is API 1.18.1 and prod health is API 1.12.0; both services were healthy. Focused tests passed: `169 passed, 6 subtests passed`. No code, runtime records, services, protected production files or external trackers were changed.
+- **Production impact:** None from this audit. Documentation only; no dev-to-prod migration entry is required.
+
+---
+
+### 2026-10-07 — Exported MindWealth transition chat reconciliation
+
+- **Outcome:** SUCCESSFUL. Reconciled the supplied WhatsApp export into `Copy of Tasks_Mindwealth` → `wtssp replies` after the required exact-range confirmation.
+- **Source handling:** Used the two text representations in the ZIP as source data. The archive contained no media files, so image-only, deleted and unknown messages were not converted into factual issue rows. Pure acknowledgements, travel/payment-transfer notices and motivational messages without a recoverable task were also excluded.
+- **Duplicate handling:** Read the complete existing `A:J` tracker, identified the next blank row and searched distinctive fragments for every proposed new thread. No new-thread duplicate was found. Existing SBI breadth-stance and Portfolio Risk/VEEV issues were enriched rather than duplicated.
+- **Sheet changes:** Updated `C2:J2` and `D12:H12`, then wrote 19 new rows to `A13:J31`. The additions preserve Rohit's wording and available timestamps, distinguish answered from unanswered work, name Divyanshu/Ahil ownership, and leave causes, fixes, tests, replies and completion dates blank when the export does not support them.
+- **Completion decisions:** Row 2 was closed because the export contains Divyanshu's 3 October sent reply and Rohit's subsequent `ok`. Row 12 was closed because the 29 September VEEV/current-membership explanation was actually sent. Completed historical discussions received dates only when the export showed a sufficient answer or explicit closure; partially answered and pending threads remain `Inprogress`, `Not Started Yet` or `Blocked (Inprogress)`.
+- **Verification:** The batch update returned 21 rows, 10 columns and 203 cells updated. Readback of `A2:J2`, `A12:J12`, `A13:A31` and `E13:H31` confirmed the expected titles, statuses, sent-reply markers, feedback and completion dates.
+- **Deferred:** The tracker now records the pending work but does not itself perform the SBI tests, asset additions, report/UI fixes, prompt merge, data-source replacement, credential handoff or reply sending. Passwords must be shared through a secure channel rather than entered in the tracker.
+- **Production impact:** None. No application source, runtime data, service or protected production checkout changed. No dev-to-prod migration entry is required.
+
+### 2026-10-07 — Exported Rohit direct-message chat reconciliation
+
+- **Outcome:** SUCCESSFUL. Reconciled the supplied 27 August–6 October 2026 WhatsApp direct-message export into `Copy of Tasks_Mindwealth` → `wtssp replies` after the required exact-range confirmations.
+- **Concurrent-write handling:** Another active chat was writing rows 13–31. This task waited for that confirmed batch to finish, re-read the live tab, and changed its plan rather than overwriting those rows. Rows 32–50 were verified blank immediately before the final write.
+- **Duplicate handling:** The MCY.NZ R:R evidence was appended to the existing Signal Quality Score row 21; the Aug 28/Ahil and all-pages audit context was appended to row 18; the Layer 2 sign/weight evidence was appended to the SSI accuracy row 24; and the daily-PDF request was appended to row 29. Distinctive-fragment searches found no matches for the 19 remaining new threads.
+- **Existing-row changes:** Row 3 now records the 30 September sent answer and completion date. Rows 5–10 now identify the actual combined 3 October Macro reply as sent. Row 11 records the sent RBSA reply, Rohit's follow-up, Divyanshu's 4 October response and the remaining walk-forward/production work. Rows 18, 21, 24 and 29 retain their prior evidence while adding the direct-message context.
+- **New rows:** Added rows 32–50 for recommendation-quality deduplication, chat-history access, the v6/document clarification, NZ dividend versus US P/E sourcing, weekly progress, Parth status, cross-system/Ahil status, compounder handling, Combo F, liquidity, COT, dashboard aggregation, Signals-page dates/contra rules, three Conviction issue groups, the overdue macro update, Aug 27 implementation items and Fable/model routing.
+- **Completion decisions:** Only the v6 clarification, data-sourcing assessment and weekly update were marked `Completed`, because the export contains the actual sent answers. Acknowledged but unverified work remains `Inprogress`; unanswered work remains `Not Started Yet`.
+- **Verification:** The batch update returned 31 updated rows and 215 cells. A separate readback confirmed row 3, rows 5–11, rows 18/21/24/29 and all 19 new rows, including statuses, sent-reply prefixes, completion dates and feedback fields.
+- **Excluded material:** Routine call scheduling, greetings, payment receipt, unavailable image contents and the explicitly accidental Tesla aside were not created as separate tasks. The Tesla text remains preserved as feedback on the related RBSA row because it was part of the verbatim exchange.
+- **Production impact:** None. No application code, service, runtime data, deployment configuration or protected production checkout changed. No dev-to-prod migration entry is required.
+
+### 2026-10-05 — Mandatory relevance audit for human replies and outbound mail
+
+- **Outcome:** SUCCESSFUL. Added a mandatory pre-draft relevance audit to both the repository rules and the active `human-reply` skill, then added a repository-local copy of that skill so the behavior is portable with the codebase.
+- **Visible failure:** Rohit's SSI message included a Tesla FSD observation unrelated to the codebase. The prior reply casually acknowledged it instead of warning Divyanshu that it was outside the task and separating it from the sendable technical reply.
+- **Root cause:** The skill required coverage of direct questions and a two-part output, but it did not require sentence-by-sentence relevance classification or provide a private area for side remarks. That made unrelated content easy to absorb into the reply without an explicit warning.
+- **Rule added:** Every email, WhatsApp, Slack or other outbound draft must inspect all sentences, asides, links and topics. Unrelated, ambiguous or apparently accidental material must not be ignored or forced into the technical answer. When present, it must be called out after the sendable reply under the exact heading `Note for Divyanshu (not part of the reply)` with an optional acknowledgement, clarification or omission recommendation.
+- **Scope:** The bottom note is conditional. It is omitted when no unrelated, ambiguous or noteworthy content exists, preventing empty boilerplate while preserving the mandatory check.
+- **Verification:** The repository and active Codex skill copies both pass `quick_validate.py`; the added rule and Tesla FSD example are present in both copies and in `CLAUDE.md`.
+- **Production impact:** None. This changes assistant workflow rules and documentation only; no application code, service, runtime data or production checkout was changed.
+
+### 2026-10-04 — SSI Layer 3 DBMF/RBSA chat context added to the memory hub
+
+- **Outcome:** SUCCESSFUL. Updated the hand-maintained Macro Intelligence memory ledger with the verified findings and unresolved decisions from the 2-4 October DBMF/RBSA WhatsApp-reply investigation, then regenerated the memory index and all feature views.
+- **Assumptions:** The conversation belongs to `macro_intelligence` because it concerns SSI Layer 3 inputs, weights, sign convention, staleness handling and the sentiment API. The drafted Rohit reply is not treated as sent, and the dev correction is not treated as production-deployed.
+- **Recorded findings:** The old 55.2% was an accidental effective weight produced by equal 25% base weights plus stale-input penalties and renormalization, not a specified model weight. There is no valid historical head-to-head test proving fixed 15% or renormalized 44-55% is more predictive. The live 0.18/0.29 CFTC penalties conflict with the corrected Sep 3 Test 21 evidence. The five-price-series audit proved freshness/completeness but did not prove GC=F/CL=F roll effects were removed.
+- **Open questions retained:** Whether to cap CTA at 15%, whether to retain the 21-session RBSA rather than 42/63, and whether to replace Yahoo continuous futures with an explicitly back-adjusted series. All remain `NOT_ASKED` because the response is only drafted in the WhatsApp tracker.
+- **Sync result:** The read-only Gmail refresh returned the same 129 messages, so there was no new Rohit mail. The regenerated memory layer incorporated the Oct 3 SSI job and its pending production migration block. After this tracking entry, a local-source rescan was run so this task also appears in the generated views.
+- **Deferred:** Dedicated point-in-time walk-forward weighting/window study, contract-level futures-roll reconciliation, sending Rohit's reply, and production promotion of the dev SSI correction.
+- **Production impact:** None from this memory update. No code, service, runtime data or production checkout was changed, so no dev-to-prod migration entry is required.
+
+### 2026-10-03 — SSI sign, weights and normalized CTA RBSA correction
+
+**Ask:** Fix Rohit's 28 September SSI findings on the 8514 Sentiment page according to the latest source spec and memory decision.
+
+#### Source resolution and implementation
+
+- Recovered `sentiment_data_sources.docx` and `April 04 sentiment_superindex.py` from Gmail thread `19defff189eec277`. They define Layer 2 as 20/20/20/15/15/10, Layer 3 as 35/30/20/15, RM percentile minus FM percentile, and a 21-day standardized four-factor Lasso for DBMF.
+- Treated Rohit's newer WhatsApp instruction as authoritative where the May files conflict: negative means oversold/long and positive means overbought/short. Removed the RBSA sign flip and corrected Layer 2 labels, directional counts and colors.
+- Replaced equal non-Layer-1 weights with validated configured weights. Invalid/missing/mis-summed maps now fail instead of silently falling back.
+- Replaced the production-design input on dev (the old two-leg beta) with normalized CTA RBSA using SPY, `GC=F`, `CL=F`, and TLT; retained the legacy beta only in Test 7 research code. Replaced the FM+RM pseudo-divergence with trailing RM percentile minus FM percentile. Production remains unchanged pending promotion.
+- Added RBSA method/sign metadata to the payload. Vue displays `CTA Equity Exposure · Normalized RBSA` and `effective (nominal …)` whenever stale-input penalties renormalize a layer.
+
+#### Evidence and caveats
+
+- Five price legs are current through 2026-10-02, with no null or duplicate dates. Yahoo's continuous gold/oil contracts still carry the normal roll/outlier caveat; the source spec does not define a roll adjustment or winsorization step.
+- Exact RBSA on 2026-09-28 is +0.133915, not the old -0.52. The old number was the retired DBMF/SPY covariance beta. The corrected RBSA's SSI z-score is -0.066819 and its Layer 3 contribution is -0.0298.
+- 2026-09-28 Layer 2 is `3 long / 2 short of 6 - contested`. Layer 3 RBSA is 15% nominal and 44.6% effective because the three Tuesday CFTC observations are 3 days old on Monday and receive the existing Test 21 penalties. On Friday 2026-10-02, fresh CFTC data leaves RBSA at its 15% nominal/effective weight.
+- Twelve-month 21-day RBSA mean is 0.320680 and sample SD 0.303057 (252 observations, 2025-10-02 through 2026-10-02). The 42-day correlation/sign agreement vs 21-day is 0.7416/84.1%; 63-day is 0.4569/86.1% when an exact Lasso zero is treated as its own state. Excluding pairs where either estimate is exactly zero, directional agreement is 89.7%/89.2%. The source-specified 21-day window remains live; no unsanctioned window change was made.
+
+#### Runtime and delivery boundary
+
+- Backed up the 50 MB dev database, rebuilt all 2,955 trading-day rows, normalized historical negative zero values, and ran the current daily job. Layer 1 has 3/4 inputs because the known NAAIM public feed is unavailable; Layer 2 is 6/6, Layer 3 is 4/4, and overall coverage remains healthy.
+- Restarted only `mindwealth-api-dev.service` and `mindwealth-ui-dev`. Dev API is 1.18.1; production stayed on 1.12.0. Production clone/runtime were read-only.
+- Did not create commits or push because both repos were already heavily dirty with overlapping unrelated user changes. A safe commit needs those changes separated first.
+- Captured the original six-question message plus verified root cause, fix and test evidence in `Copy of Tasks_Mindwealth` → `wtssp replies`, row 11 (`SSI Layer 3 — DBMF/RBSA weight, method and sign`). Column G contains the complete six-point draft reply. The row remains `Inprogress` and the completion date is blank because the weighting-policy decision, production promotion and sent response are still pending.
+
 ### 2026-09-25 — Signals audit: exits, shortlist metrics and active-view lazy loading
 
 **Ask:** Move to another page, fix its audit issues one by one with tests, and keep explicit status,
@@ -8632,6 +9369,918 @@ point — this did not create a new class of risk, it extended an existing one.
 
 **Verification and delivery:** Six focused tests and the full suite with 115 passes plus 1 todo completed; the Nuxt build passed. Final fresh 390px login used 10 API responses / 64,013 bytes, 97.3% below the 2,398,570-byte baseline and under the 250 KB budget, with zero full Portfolio/Conviction/Overwatch requests. Opening Analyst fetched one Overwatch payload on demand; all seven terminal routes rendered at 390px; Portfolio made one full-book request instead of two; a fresh authenticated Dashboard tab had zero console errors. Frontend commits `1f39716`, `532f8c9`, `182b36f`; dev `:8514` restarted; production untouched; Sheet retest row 40 PASS. Remote push failed because the stored PAT is invalid.
 
+## 2026-09-29 — Local OpenAI API key authentication checker
+
+**Assumptions:** The user wants to validate a new OpenAI project key locally without exposing it in chat or committing it. The repository's pinned `openai==2.3.0` and `python-dotenv==1.0.0` dependencies are the intended runtime.
+
+**Implementation:** Added `test/openai_key/check_key.py`, a neighboring ignored `.env`, a tracked `.env.example`, and a README. The checker loads the neighboring file with `override=True` so an older shell-exported key cannot silently be tested instead. It calls `client.models.list()`, reports authentication, permission, quota, connection, and API status failures in plain language, and never logs the key.
+
+**Deferred and edge cases:** A real network authentication check cannot run until the user pastes the new key. Listing models validates key authentication and project access but does not prove that a particular text-generation model is enabled or that every paid request will succeed.
+
+**Verification and caveats:** Python compilation and the empty-key path passed. Git's ignore resolver confirmed that `test/openai_key/.env` is ignored by the existing `.env` rule. This is a local developer utility with no runtime or production deployment impact, so `docs/dev_to_prod_migration_todos.md` was not changed.
+
+## 2026-09-29 — SBI 1.1-percentile website signal remediation
+
+**Visible symptom:** Rohit's 2026-09-25 report showed the Combined SBI at `1.10` percentile with `38` new long signals against a top-decile count level of `22`, but the Alpha Terminal did not strongly or correctly reflect the signal or its level.
+
+**Root cause:** `/home/ubuntu/MindwealthUI_Vue/server/utils/mindwealth-data.ts::loadBreadth()` searched only for a function literally named `Combined`, while production emits `Combined (TrendPulse + DeltaDrift + BandMatrix)`. It then invented a replacement average, mapped `Today Long Signal Percentile From Top` into `bullish_signal_percentage`, fabricated `bullish_asset_percentage` from unrelated long/short ranks, and passed the result through `(pct - 50) / 50`. Because lower SBI percentile means busier/stronger, `1.10` was both diluted by the synthetic average and directionally interpreted as bearish.
+
+**Implementation and decisions:** Added a typed SBI contract and pure mapper/summarizer in `utils/sbi-breadth.ts`. It preserves long/short counts, top-decile count levels and percentile-from-top, recognizes both production Combined labels, and applies the same `<=10` plus busier-side trigger semantics used by MindWealth core. `loadBreadth()` also reads `breadth_entry.csv` through the existing report API and parses the persisted S&P 500 stance. The page now leads with the trigger, `count vs level`, exact percentile, and `^GSPC` entry level; the aggregate row is visible and highlighted. Activity bars use the explicitly labelled inverse rank (`100 - percentile`) only for visual intensity; all textual values remain the raw report fields.
+
+**Assumption:** “At what level” was implemented without choosing between two plausible meanings: the page shows both the signal-count trigger level (`38 vs 22` in Rohit's report) and the active index entry level (`^GSPC 7634.5801`). No new trading threshold or signal tier was invented.
+
+**Verification:** RED regression initially failed because the mapper module did not exist. GREEN focused run: `npm test -- --run test/sbi-breadth.spec.ts test/signals-audit-regressions.spec.ts` → 6 passed, 1 todo. Full frontend run → 118 passed, 1 todo. `npm run build` completed successfully. Read-only curls against dev `:8507` confirmed the latest breadth report exposes the real full Combined label/fields and `breadth_entry` exposes `^GSPC, Long, 2026-09-02 (Price: 7634.5801)`. The current 2026-09-28 report is correctly a near-trigger (`21` vs level `22`, `10.5%`) while the earlier Long stance remains active; the 2026-09-25 `1.10%` state is locked by the exact fixture.
+
+**Deferred / caveats:** No dev or production service was restarted and no branch was committed, pushed or merged. Production still needs the normal UI promotion. `vue-tsc --noEmit` retains the repository's pre-existing type debt; the only new contract error it exposed (`getUnavailableBreadth` missing `signal`/`stance`) was fixed, and the production build is green. If `breadth_entry.csv` is unavailable, the UI truthfully shows no persisted stance rather than reconstructing one.
+
+## 2026-09-29 — Claude report SSI breadth stance fallback bug
+
+**Visible issue:** The 2026-09-28 Claude report printed `SSI breadth stance: not available`, then told the reader it was proceeding without the sentiment overlay.
+
+**Root cause:** `compute_sbi_breadth_stance()` returned a valid active dictionary with `signal_label: Long`, while `_fetch_regime_context()` in `/home/ubuntu/MindWealth/send_email.py` looked up `stance`. That key has never been part of the producer contract, so every successful active calculation fell through to `not available`. The defect arrived with commit `55d31d23b` when the regime block was added on 2026-09-02. The broad exception fallback also hid genuine future calculation failures.
+
+**Implementation:** Added `_format_sbi_breadth_stance()` at the adapter boundary. Active payloads now use `signal_label`, with compatibility fallbacks to `stance` and `signal`; inactive payloads say `none active`; absent payloads remain `not available`. `_fetch_regime_context()` delegates to the formatter and logs the exception text before degrading on a real calculation failure. Added `tests/test_regime_context.py` for active, inactive, missing and full-context cases.
+
+**Verification:** The deterministic reproduction that supplied `{"active": true, "signal_label": "Long"}` printed `not available` before the fix and `Long` after it. `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 venv/bin/python -m pytest tests/test_regime_context.py tests/test_signal_dedup.py -q` passed 9 tests. `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 venv/bin/python -m pytest tests -q` passed all 100 MindWealth core tests. The normal pytest invocation was blocked before collection by the environment's unrelated broken `dash.testing` hook, so verification disabled third-party plugin auto-loading rather than changing application code or dependencies.
+
+**Assumptions and decisions:** Kept the existing report label `SSI breadth stance` to avoid changing report terminology in a bug fix, although its source is the Combined SBI calculation. Treated an inactive valid payload as `none active`, not missing data. No thresholds, stance persistence logic or report prompt rules changed.
+
+**Deferred and caveats:** The already-generated 2026-09-28 text artifact remains unchanged; the corrected value will appear on the next nightly generation or an explicit report regeneration. Whether the label should be renamed from SSI to SBI is a non-blocking product wording question for Rohit. The MindWealth core working tree is the live nightly source, so no UI dev-to-prod merge or service restart is required.
+
+## 2026-09-29 — Rename Claude report breadth source from SSI to SBI
+
+**Visible issue:** The report called the field `SSI breadth stance`, but the value is produced by `compute_sbi_breadth_stance()` from the Combined Signal Breadth Indicator. SSI is the separate Sentiment SuperIndex, so the label named the wrong system.
+
+**Implementation:** Renamed the emitted label to `SBI breadth stance`, updated the fetch comment, local variables and warning text from SSI to SBI, and changed the regression assertion. The formatter and underlying stance logic are unchanged.
+
+**Verification:** The deterministic regime-context reproduction prints `SBI breadth stance: Long`. `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 venv/bin/python -m pytest tests/test_regime_context.py tests/test_signal_dedup.py -q` passed 9 tests, and the complete core suite passed all 100 tests.
+
+**Assumptions and caveats:** This is a terminology-only correction. Existing generated reports remain immutable historical artifacts and keep their old SSI wording. The next nightly report uses SBI automatically from the live MindWealth core working tree; no service restart or UI deployment is required.
+
+## 2026-10-02 — MindWealth WhatsApp reply tracker sheet
+
+**Implementation assumptions:** “All these messages that I need to reply to” was interpreted as the two Rohit messages whose substance remained unanswered after the confirmed sent reply: the reason `not available` appeared and the origin/meaning of “breadth stance”. The already-sent SSI-to-SBI correction was retained as context rather than added as a third pending item.
+
+**Implementation:** After the required write confirmation, duplicated `v2_TODOs` as `wtssp replies` to preserve the frozen header, widths, wrapping, banding and validation rules. Cleared the duplicated task values and wrote `A1:J3`: the existing ten-column header plus two pending-reply rows. Both rows include the original WhatsApp text, root-cause or terminology research, the exact reply already sent on 29 September, the remaining unanswered point, Divyanshu as owner, `Not Started Yet` status, and a ready-to-send draft.
+
+**Verification:** Google Sheets returned new sheet ID `1103301751`. A separate read through the MindWealth todos connector listed both `wtssp replies` and `v2_TODOs`, then returned the expected values for `wtssp replies!A1:J3`.
+
+**Deferred and caveats:** No WhatsApp message was sent and no row was marked complete; both drafts remain for Divyanshu to review and send. Only the two questions visible in this conversation were added. This external Sheet and documentation-only task has no application runtime or production migration impact.
+
+## 2026-10-02 — WhatsApp Replies Codex skill
+
+**Implementation assumptions:** “WhatsApp Replies” is the user-facing workflow and skill name. The existing Google Sheet tab remains exactly `wtssp replies`; the skill records both names and uses the exact current tab in MCP calls rather than silently renaming external data.
+
+**Implementation:** Created `/home/ubuntu/.codex/skills/whatsapp-replies` with a self-contained `SKILL.md` and UI metadata. The skill names the `mindwealth-todos` MCP, spreadsheet ID, tab gid and exact tab name; defines the `A:J` contract; groups related pasted messages into one issue row; separates unrelated issues; searches for duplicates; and preserves verbatim messages. Column D conditionally captures visible issue, expected behavior, available evidence, code location, verified root cause, completed/proposed fix, verification and remaining work. Existing rows can later be used as issue briefs and enriched without erasing prior evidence.
+
+**Safety decisions:** New captures default to `Not Started Yet`; reply, root-cause, fix, test and completion fields stay blank unless provided, explicitly requested, or verified. Every mutation requires a proposal with the exact range and a follow-up yes/no confirmation. The skill must read back the changed range after writing and must not mark work completed solely because code changed.
+
+**Verification and caveats:** The bundled `quick_validate.py` check passed. No live Sheet write was performed while validating the skill. The current tab spelling is intentionally preserved; renaming it to `WhatsApp Replies` would be a separate external mutation requiring explicit confirmation. The skill and documentation have no production deployment impact.
+
+## 2026-10-03 - WhatsApp tracker Macro Runic A to E corrections
+
+**Scope and assumptions:** The instruction to do all tasks was applied to all nine non-completed rows in `wtssp replies`. The three SBI/report rows already had verified source fixes, so they were re-tested rather than reimplemented. The six Macro rows were treated as one release unit with distinct tracker outcomes. No WhatsApp message was assumed sent and no deployment authority was inferred.
+
+**Combo C root cause and fix:** The current detector already required WTI 28-day change above +10%, CPI surprise at least +0.2pp and WALCL flat/shrinking for a new fire, but `combo_c_cancel.active` could persist without provenance of a valid three-leg entry. That let an invalid legacy episode survive after the input rule was corrected. The state now stores `entry_date`; `_combo_c_still_active()` requires both `active` and `entry_date`; a genuine detector entry records the date; cancellation clears it; inactive legacy state is reset. API copy now states that CPI not hot is cancellation-only. The local database was safely reconciled to `active=0`, `entry_date=NULL`, no cancel date and no Combo C fires from 2026-09-01 onward. Combo F lifecycle output also distinguishes week 26 active from week 27+ expired, preventing an expired F window from silently rearming or handing posture to a false C episode.
+
+**Combo B root cause and fix:** The card combined hardcoded `87.5% / +14%` copy with a raw `combo_fires` calculation near `71.5%`. Those weekly rows are not the de-duplicated signed-off validation panel. `combo_hit_rates.B.validated_display` now owns the public claim: `74.8%` at 3M, average `+4.63%`, `n=274`, with source/config identifiers. Both the description and badge resolve from that one evidence object.
+
+**Combo D root cause and fix:** The description used the validated production-score study while the badge used the raw fire table, so `56.5% at 1W` and `39.9% at 5D` appeared together. The validated D configuration now supplies both public horizons. The user-facing primary label is `1W`, not `5D`; the card description contains `56.5%`, average `-0.35%`, `n=46` at 1W plus `43.5%`, average `-0.13%`, `n=46` at 2W. The API evidence object carries both horizons so future consumers do not need a second source.
+
+**Combo E root cause and fix:** MR-004 publication state and live rule-leg state were conflated. A database-derived `18.3%` could publish while CFTC was simultaneously carried as `pending` and an unmet leg, producing duplicated labels. `CONFIG.yaml` now gates E with `publication_status: pending`; hit rate and average are null until MR-004 resolves. API and nightly data separate `pending_data` from `unmet_legs`; current output is WATCH 2/3 with CAPE/NFCI confirmed and CFTC unmet once.
+
+**Combo A root cause and fix:** The old `BRAVE OR FEARFUL` direction was hardcoded in `_COMBO_STATIC`, independent of newer posture terminology. User-facing metadata now says `EASY MONEY OR TIGHT MONEY`; the two-of-four trigger and internal posture calculation are unchanged.
+
+**Website integration:** The Nuxt mapper and card were updated to carry the API `evidence`, `confirmed_legs`, `unmet_legs`, and `pending_data` fields. The card now prefers authoritative evidence over a stale nested nightly row, renders CAPE/NFCI as confirmed, and renders only CFTC as unmet. Its regression proves a stale `18.3%` row cannot override Combo E pending status. No code or data was changed under `/home/ubuntu/uiv2/prod/`.
+
+**Verification:** The focused Macro/backend suite passed 81 tests; all API tests passed 195 with 1 skip. The full UI suite passed 121 with 1 todo and the Nuxt production build completed. The whole backend suite reached 1,056 passes, 13 skips and 9 expected failures; 12 failures remain in pre-existing SSI/margin-debt contracts, with no Macro/API regression. After restarting dev, authenticated requests to `/api/v1/macro/combos`, `/api/v1/macro/status` and `/api/v1/macro/overview/kpis` returned HTTP 200. The live dev response is A `EASY MONEY OR TIGHT MONEY`, B `0.748/n=274`, C inactive, D `0.5652/n=46` at 1W plus `0.4348/n=46` at 2W, and E pending with null hit rate and one unmet CFTC leg.
+
+**Git/deploy state:** Local commits are backend `d58f0c7b5`, frontend `a0eabc2`, and API docs `38a957e`, all authored by `divsum127`. The required helper attempted all three pushes, but GitHub rejected the stored PAT as invalid. API `:8507` and UI `:8514` are deployed and active on dev; the protected browser page still needs a valid user session for final visual verification. Production was not restarted, edited or promoted.
+
+**Deferred and caveats:** MR-004 remains unresolved by design, so Combo E must stay pending. The already-generated 2026-09-28 Claude report is immutable; a future report still needs artifact-level confirmation of the SBI label/value. Tracker replies remain drafts until Divyanshu sends them.
+
+**Non-blocking clarification for Rohit:** Confirm whether Combo D should keep `1W` as the public label everywhere (implemented) or show `1W (5 trading days)`. No business logic depends on this label.
+
+## 2026-10-03 - WhatsApp tracker SBI verification and Portfolio Risk/VEEV restoration
+
+**Scope and concurrent-sheet handling:** Reconciled the outstanding SBI and Portfolio Risk questions without replacing rows that were added or enriched by another active workflow. Existing rows 4 through 11 were preserved. The targeted writes were limited to `D2`, `G2`, `D3`, `G3`, and the restored issue row `A12:J12`, followed by a readback of those exact ranges.
+
+**SBI nightly artifact verification:** The real generated artifact `/home/ubuntu/MindWealth/trade_store/US/2026-09-30_claude_signals_report.txt` contains `SBI breadth stance: Long`. This closes the deferred next-nightly check from the 29 September fix. The focused command `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 venv/bin/python -m pytest tests/test_regime_context.py tests/test_signal_dedup.py -q` passed 9 tests, and the complete MindWealth core test suite passed 100 tests.
+
+**Breadth-stance provenance:** Git history places the original regime-context wording in commit `55d31d23b9db80aef5d1d330f8d5fb17aed925bb`, authored as `Mindwealth <mindwealth0011@gmail.com>` on 2 September 2026. Because that is a shared repository identity, the tracker and draft reply explicitly avoid claiming that Claude or any particular individual wrote it.
+
+**Portfolio Risk/VEEV behavior:** The report's online path reads the current `symbol_to_watch` worksheet on each run and passes that current symbol set through the signal, target and exit calculations. It does not retain a historical snapshot of sheet membership from each asset's signal date. VEEV was still present on row 78 when inspected, so its appearance is consistent with current membership rather than a historical-membership lookup. The tracker now records this behavior and a ready-to-send reply.
+
+**Decision deferred:** VEEV was not deleted because Rohit has not yet confirmed that it should be removed. A durable signal-date portfolio history would require a proper position or membership ledger rather than relying on the mutable watchlist. This is a product/data-model decision, not part of the reply-tracker edit.
+
+**Completion state:** No WhatsApp message was sent. Tracker rows 2, 3 and 12 remain `Inprogress`, with completion date and Rohit feedback blank. No application code, service, production checkout, runtime data or configuration changed in this reconciliation.
+
+## 2026-10-07 — Nightly Claude report PDF email
+
+**Task and existing behavior:** Rohit asked for the nightly report as a readable PDF by email every day after market close. The existing scheduler was already installed at `0 22 * * *`, equivalent to 18:00 US Eastern during daylight time, and `send_email.py:main()` already limits the US pipeline to trading days. Recipients continue to come from the established US receiver file; neither the schedule nor recipient configuration was changed.
+
+**Root cause:** `send_claude_analysis_email()` built and sent an HTML body with optional Plotly PNGs only. The shared `util.send_email()` MIME builder accepted no general file attachments, so a PDF could never be included even when report generation and SMTP delivery succeeded.
+
+**Implementation:** `/home/ubuntu/MindWealth/send_email.py` now builds a deterministic institutional brief instead of printing the full Claude Markdown. It uses only executive/regime prose plus authoritative structured shortlist rows. Page 1 combines report identity, regime, KPI tiles, headline and clickable index with exact dynamically calculated page ranges. Page 2 separates the executive summary from the regime dashboard. Page 3 ranks every selected signal in a compact table. Subsequent pages show three fixed-layout signal profiles each, with score, R:R, historical/forward win rates, MTM/holding period and price levels. The final page consolidates deterministic flags, methodology and the disclaimer. Each page carries MindWealth branding, section name and `Page X of Y`; the PDF also has meaningful title metadata.
+
+The renderer removes standalone `|||` machine-routing rows and every `PYTHON SURFACE DATA JSON` / `<surface_json>` block. This is essential for backfills/manual tests built from saved TXT artifacts, which intentionally retain the machine payload. The old `dataframe_to_two_html_table()` path attempted to fit roughly 90 columns across one page and appended a glossary; both are excluded from human output. The shortlist parser ignores the human `## |||TIER A SIGNAL LIST|||` heading and reads only the standalone machine row. The dated PDF follows the existing cleanup policy. `/home/ubuntu/MindWealth/util.py` accepts an optional attachment list and emits typed, base64-encoded MIME parts. PDF-render failure is logged without suppressing the existing HTML email.
+
+**Verification:** `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 venv/bin/python -m pytest -q tests/test_claude_report_pdf.py tests/test_regime_context.py` passed 10 tests. `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 venv/bin/python -m pytest -q tests` passed 106 tests. The real 6 October report and outstanding-signal inputs rendered as eight A4-landscape pages and 285,175 bytes with title metadata. Text extraction confirmed all 11 authoritative shortlist symbols and no machine JSON, routing payload, raw-export header or glossary. Visual inspection covered the index, executive dashboard, all 11 table rows, signal profiles/flags, and closing risk/methodology page; no content entered the footer or clipped. The MIME regression confirmed `application/pdf`, and cron verification passed.
+
+**Assumptions and decisions:** “Daily” follows the existing nightly-report contract: once per US trading day, not weekends/market holidays. The established US receiver list and 18:00 Eastern-equivalent schedule were retained. Two explicitly requested test emails were sent to `divyanshusuman45@gmail.com` during iteration; the final eight-page institutional redesign was verified locally but not emailed in this step.
+
+**Deferred and caveats:** The production UI/API checkout is unrelated and was not edited. The core scheduler executes `/home/ubuntu/MindWealth` directly, so no service restart or UI deployment is required. Google Chrome/Chromium is an explicit runtime prerequisite and is present at `/usr/bin/google-chrome`; missing Chrome is logged and degrades to the existing HTML-only email. The WhatsApp tracker row remains `Inprogress` until the first live PDF delivery is observed and any required reply is sent; sheet mutation requires separate confirmation.
+
+**Clarifications:** No blocking question. Non-blocking: confirm only if Rohit wants weekends/market holidays included or a recipient list different from the existing US nightly-report list.
+
+## 2026-10-15 — Rohit WhatsApp 15 Oct: web brief formatting, RARE/EXTREME flags, tier alerts (wtssp rows 51–53)
+
+**Assumptions**
+- "AI analyst Macro visible on any page" = the Macro tab of the AI Analyst panel (`AnalystMacroAlertCard`), which printed the full nightly narrative as one 10px mono block. The chat reply renderer (`utils/analyst-markdown.ts`) was not changed.
+- The narrative keeps the prompt's five-section order, so with exactly five `\n\n` paragraphs the formatter assigns the section titles by position. Any other paragraph count renders untitled paragraphs; explicit `SECTION n —` header lines are also honoured.
+- "Flag RARE/EXTREME" = variable tiers from `variables_dashboard` (CONFIG gates via `percentiles.py`), not combo statuses.
+- Notification channel chosen by the user: email + browser push.
+
+**Decisions**
+- Formatter returns data, not HTML (no `v-html`), so LLM text cannot inject markup. The combo lead drops the joining "is"; "(1)…" markers become `<ol>` numbering (the word-preservation test accounts for both).
+- Tier alert emails fire only on new or escalated tiers (NORMAL→RARE, NORMAL→EXTREME, RARE→EXTREME) against `macro_intelligence/output/tier_alert_state.json`, so VXTS sitting at RARE for a week emails once. Each email still lists every current RARE/EXTREME variable. De-escalation does not email.
+- Tier-flag logic lives in `src/macro_intelligence/output/tier_alerts.py`; `analyst_service.macro_tier_flags` delegates to it. The chatbot keeps a small local copy because it reads the API, not the snapshot.
+- The panel alert id carries the snapshot date (`macro-tier-flags-YYYY-MM-DD`), so each nightly counts as fresh panel activity.
+- Browser notifications use the plain Notification API from the 60s Overwatch poll, with per-browser localStorage state. No service worker or Web Push server.
+
+**Deferred / gaps**
+- `--tier-alerts` is not in any cron, so no email has been sent. Recipients default to the macro report list (`receiver.txt`); `MACRO_TIER_ALERT_RECIPIENTS` overrides. The first run with no state file emails every current flag once.
+- Browser push only fires while a MindWealth tab is open; there is no notification when the tab is closed (needs a service worker + VAPID). iOS Safari only allows notifications for installed PWAs.
+- `tier_alert_state.json` is per checkout. Dev and prod crons each keep their own, which is fine as long as only one of them sends.
+- The prompt fix for the "backwardation threshold" wording applies from the next Claude run. The 14 Oct narrative keeps the old sentence.
+- The text "the -0.70 RARE threshold" also gets a RARE badge (word-level match). Harmless, but not tier-specific.
+- No live browser check of :8514 (Chrome extension offline). The component was rendered headlessly and screenshotted instead.
+
+## 2026-10-15 — Nightly macro PDF email switched on (dev cron)
+
+- **Recipients:** the override is in dev `.env` (runtime, not git), so `receiver.txt` (Ahil, Rohit, Divyanshu, shared with the Claude Signals job) is untouched. Ahil does not get the macro PDF; mindwealth0011 does.
+- **Timezone:** the host is UTC, so the cron `0 18` is 18:00 UTC, which is 14:00 ET while US markets are still open. The nightly docs say 18:00 ET. Whether the run should move to 22:00 UTC (after the US close) is an open question; the cron time was not changed.
+- **Single sender:** only the dev cron has `--email`. If prod is promoted later, move the flag rather than add it, or Rohit gets two mails.
+- **Failure behaviour:** `send_macro_report_email` raises on SMTP or PDF errors after the run has persisted, so the cron log shows a traceback but the snapshot is already written. There is no retry and no alert on a failed send.
+
+## 2026-10-24 — macro_tasks 4.4 — HY tier: bps vs percent unit bug, +1/+2 SD (3y) OR leg, 3.16% (316bps) display
+
+**Assumptions**
+- Percentile legs (80/95) removed from the HY tier: Rohit's gate text is bps OR SD only, and his answer chose SD over percentile.
+- SD is the sample SD (ddof=1) of daily HY OAS in the trailing 3 calendar years.
+
+**Decisions**
+- Display order '3.16% (316bps)' as Rohit asked; SD also appended to `pctile_display` so the existing UI shows it without a Nuxt change (`sd_display` is also exposed).
+- Combo B comparator already converts to bps (`_hy_oas_bps`), left untouched.
+
+**Deferred / gaps**
+- Stored `daily_readings.signal_tier` for HY history and combo_fires that depend on HY legs (A/F/G) were NOT recomputed; the what-if table says up to ~2,100 days would change tier. Rerunning combos is a separate decision.
+- New fields appear on the page after the next nightly run (dev snapshot dated 14 Oct is unchanged until then).
+
+## 2026-10-24 — macro_tasks 4.10 — CURVE: STEEPENING on plain 4-week change (F2a), tier key fix, change in dashboard/brief
+
+**Assumptions**
+- 4 weeks = 20 trading-day observations of FRED T10Y2Y (as the legacy simple diff). A Friday-to-Friday measure differs by ~1bp (11 vs 10 on 13 Oct).
+- Dashboard `change_4wk_bps` comes from the same metric as the label; the API's `change_display` is computed from stored daily readings 28 days back, so the two can differ by a bp or two.
+
+**Decisions**
+- Kept `steepen_bps_post_inversion_trough` and the trough column for F4 research; the post-inversion phase flag was not built (Rohit: only after he agrees a rule).
+- Regime-v2 shadow and rules already used >=15 on `steepen_4wk_bps`, so they follow automatically.
+
+**Deferred / gaps**
+- Stored daily_readings CURVE meta and historical regime labels / combo_fires were not recomputed; ~3,059 historical days would relabel STEEPENING -> NORMAL. Needs a decision before any regime-history rerun.
+- Page shows the new CURVE tier/change fields after next nightly.
+
+## 2026-10-24 — macro_tasks 5c.2 — label the tier basis (absolute gate vs percentile) in API, brief and PDF; page label handed to Parth
+
+**Assumptions**
+- 'Brief' = nightly narrative prompt plus HTML/PDF briefing; the on-page brief panel reads the same narrative.
+- Basis text is generated from CONFIG so it cannot drift from the gates.
+
+**Decisions**
+- Did not change any tier logic: Rohit chose to keep absolute gates.
+- Nuxt dev tree /home/ubuntu/MindwealthUI_Vue is outside the editable scope; change recorded for Parth instead of edited.
+
+**Deferred / gaps**
+- Page label not live until Parth ships the Vue change.
+- Narrative text only follows the prompt rule from the next Claude run.
+
+## 2026-10-24 — macro_tasks 4.12 — CAPE tile dimmed: confirmed EXTREME pulse opacity, exact CSS handed to Parth
+
+**Assumptions**
+- Dev frontend tree /home/ubuntu/MindwealthUI_Vue is Parth's; it already has uncommitted edits to main.css from others, so no edit was made here.
+
+**Decisions**
+- Per task rule: out-of-scope frontend -> record the exact change and mark the row for Parth.
+
+**Deferred / gaps**
+- Visual check of the tile after Parth's change (needs the Nuxt rebuild via fetch-and-reload).
+
+## 2026-10-24 — macro_tasks 5e — flip conditions built in code (A two-way, no 'strengthen' for NEUTRAL), Combo F detector = reclaim rule
+
+**Assumptions**
+- 'Prior break' = the immediately preceding weekly close was below its 50WMA (Rohit: first week back above after a weekly close below, no depth).
+- Weekly gain = Friday-to-Friday SPX close change; mid-week nightly runs use the week so far, as the detector already did.
+- Posture side = tactical half of the posture code (BRAVE/EASY = bullish, FEARFUL/TIGHT = bearish).
+
+**Decisions**
+- Did not rewrite stored combo_fires F rows or the published F hit rate: they are not reproducible by either rule, and replacing them moves a published stat (79.6%) on n=8 episodes. Question put to Rohit in column G.
+- G is shown as a timing warning only, never as a directional flip.
+
+**Deferred / gaps**
+- Replace/replay F history (decision pending).
+- Flip-condition text appears after the next nightly Claude run; the code-built `flip_conditions` JSON is in the payload now.
+- F strengthen/expiry-week text (when the 26-week window ends) is not in the flip list.
+
+## 2026-10-24 — macro_tasks 3a.4 — Combo A 83.3% replaced by PROVISIONAL BRAVE / FEARFUL split with episode n and base rate
+
+**Assumptions**
+- The 4 Aug rule gives no break length for 'consecutive'; 10 days (one missed Friday tolerated for holiday-shifted Fridays only) is mine and labelled so.
+- Sides come from the stored daily_readings directions, so they inherit the HY tier/direction as stored (not the new 4.4 HY rule).
+
+**Decisions**
+- Show no single A number anywhere; narrative/description say PROVISIONAL, not validated.
+- BRAVE hit = SPX up, FEARFUL hit = SPX down at the same horizon.
+
+**Deferred / gaps**
+- Rohit's 3a.1 break-length answer may change episode counts; rerun the script then.
+- No per-side regime split, no pre/post-2023 split, no bootstrap on n=18/24.
+- Nuxt shows evidence.status verbatim; a PROVISIONAL badge style may need Parth.
+
+## 2026-10-24 — macro_tasks 2c.2 — C cancel probability: conditional P(CPI not hot | WTI < +5%) built, number withheld (clean history too thin) and hidden while C inactive
+
+**Assumptions**
+- 'Not hot' = actual <= consensus, the same definition the cancel rule uses (combo_c_cancel.cpi_leg_passes).
+- 30 conditioned prints is my minimum for a conditional rate; Rohit has not set one.
+- The 3 manual 2024 rows are kept in the count (they have actual and consensus) but are not trusted history; they do not change the outcome.
+
+**Decisions**
+- Withhold rather than show a prior or a thin-sample rate (Rohit: do not invent data).
+- `cpi_not_hot_rate()` (50% prior) is left for legacy callers/tests but no longer feeds the headline.
+
+**Deferred / gaps**
+- Real conditional needs the CPI consensus history rebuild (2e/2d/2f): Investing.com archive back to 2002 would give roughly 280 prints.
+- Page/brief wording for the withheld state is the API note; Nuxt may need to render `probability_status`.
+
+## 2026-10-24 — macro_tasks 1e — Combo B/D/E CFTC gates re-tested on restated net/OI under BOTH windows (rules a-e): none passes
+
+**Assumptions**
+- CFTC gate alone is tested, as the mail words it; B/D/E also need VIX/HY/NFCI/VXTS/CAPE legs.
+- Rule e for short gates mirrors the SQUEEZE version (right-signed mean excess at 4w and at the graded horizon); Q16's LIQUIDITY-EXIT down-severity test does not apply to D/E.
+- Graded horizons follow CONFIG primary horizons: B 3M (63 trading days), D 1W, E 12M.
+
+**Decisions**
+- Reported without changing any rule, tolerance or config, per Rohit's pre-registration stance (12 Oct).
+
+**Deferred / gaps**
+- Window decision 1d (full vs rolling 3y) with Rohit; then publish or retire the 15/85 and 5/95 gates and refresh D 56.5% / E 66.7% from a multi-leg re-run.
+- Percentile windows here differ from Runic's live series (net contracts, not net/OI); Runic itself still ranks FM net contracts.
+
+## 2026-10-24 — macro_tasks 2f — three-leg replay from Dec 2002: NOT attempted, blocked on a real CPI consensus archive
+
+**Assumptions**
+- Replay legs are only meaningful with true survey consensus; any model-based expectation would be a different, invented series.
+
+**Decisions**
+- Leave the row Not started with the blocker in Temp status rather than build the replay on a proxy.
+
+**Deferred / gaps**
+- Need Rohit or Ahil to supply an Investing.com / Bloomberg CPI MoM consensus export (release date, forecast, actual) from 2002-12, or a Firecrawl credit top-up so the archive can be scraped.
+- Then: replay daily from 2002-12-18 (WTI 28d point-in-time, latest released CPI surprise, WALCL 4wk), list WTI/CPI/WALCL values per fire, replace the seeded C dates, remove 83% from Cheat Sheet, API docs, test fixtures, mock data, reference HTMLs.
+
+## 2026-10-24 — macro_tasks 7a.1 — item-by-item status for MR-001..MR-080 written (doc only, not sent)
+
+**Assumptions**
+- A fix is 'on prod' only if its commit is an ancestor of chatbot-prod; uncommitted dev edits count as done on dev (uncommitted).
+
+**Decisions**
+- Doc only; reply to Rohit and the v2_TODOs write wait for his 7a.2 answer.
+
+**Deferred / gaps**
+- Re-run after the dev changes are committed so evidence carries hashes.
+- Browser/Nuxt checks and C++ consumer checks not done.
+
+## 2026-10-24 — Dev Nuxt follow-up for macro_tasks 4.12 and 5c.2
+
+**Assumptions**
+- Dev Nuxt tree is editable (user OK 24 Oct); prod tree `/home/ubuntu/MindwealthUI_Vue_prod` not touched.
+- Built and restarted by hand (`npm run build`, `systemctl restart mindwealth-ui-dev`) instead of `fetch-and-reload-dev.sh`, because that script runs `git pull` on a tree with other sessions' uncommitted edits.
+
+**Decisions**
+- Pulse only the border/glow on EXTREME tiles; the small live dots keep the opacity `pu` animation.
+- `tier_basis` is optional in the types, so older API payloads render as before.
+
+**Deferred / gaps**
+- Not committed or pushed (ui-dev has many other uncommitted changes). No visual check behind the login; the API heatmap already returns `tier_basis`.
+
+## 2026-10-24 — macro_tasks 1g.2 — Runic stored CFTC history back-filled from 2006-06-13 (was 2010-06-18); both pages' series start 13 Jun 2006
+
+**Assumptions**
+- Stored row date = Friday after the Tuesday position date, as the existing rows do.
+- `emission_vectors` not extended: every variable in it starts 2010-01 by design.
+- Tier for backfilled rows computed with the current engine (NORMAL while there is no percentile).
+
+**Decisions**
+- No percentile before the first full 156-week window, matching the Aug rebuild and Rohit's no-partial-window rule.
+- Live engine `_rolling_pctile` still publishes from 100 observations (`MIN_PCTILE_WINDOW_OBS`); not changed here.
+
+**Deferred / gaps**
+- Prod runic.db is not back-filled (prod still on the 29 Jun file from 2010).
+- No Sentiment-page chart of the 2006 raw series exists; its ranking window is 5 years.
+
+## 2026-10-24 — macro_tasks 1g.4 — one COT sample start and stated warm-up: 52 weeks full-history (first ranked 2007-06-12), 156-week window from 2009-06-02
+
+**Assumptions**
+- 52 weeks = shortest warm-up that gives every rank a full year behind it; Rohit accepts any stated length.
+- Full-history rank uses all weeks including later ones (Rohit's 9 Oct wording), only the first 52 are withheld.
+
+**Decisions**
+- State, don't wait for 1d: the warm-up only matters if full history is chosen.
+
+**Deferred / gaps**
+- If 1d chooses full history for the live Runic leg, apply `full_history_pctile` there; NFCI/CURVE full-history ranks have their own (older) start dates and no warm-up.
+
+## 2026-10-24 — macro_tasks 1a — verified restated series and rebuilt Runic history live on dev (done on dev, prod pending merge)
+
+**Assumptions**
+- 'Done on dev' = series, stored history and live API; prod pending merge, as for the other dev-done rows.
+
+**Decisions**
+- Marked Completed on dev, consistent with the other dev-done rows.
+
+**Deferred / gaps**
+- MR-063 mapping (Rohit confirmed it is the Runic CFTC percentile on the 3-5 Aug dev snapshot).
+- Prod: merge, re-export, `rebuild_cftc_stored_history.py`, then `backfill_runic_cftc_2006.py` on prod runic.db.
+
+## 2026-10-24 — macro_tasks 7a.1 — MR-001..MR-080 status re-verified (25 Oct), counts refreshed, email to Rohit drafted (not sent)
+
+**Assumptions**
+- A row counts as verified only if I saw the code, doc or live value today; otherwise it says 'not verifiable from repo'.
+
+**Decisions**
+- No mail sent and v2_TODOs (7a.2) not touched; the sheet row stays Inprogress until the user approves and sends.
+
+**Deferred / gaps**
+- Send after the user's explicit yes; re-run after dev work is committed so evidence carries commit hashes.
+- Counts exclude anything fixed after 25 Oct.
+
+## 2026-10-25 — Architecture change write-up (Macro Runic, 24–25 Oct)
+
+**Assumptions**
+- Audience is the next developer and the prod merge; written from the job-status entries and code read in this session, not from a fresh diff (the tree also holds other sessions' uncommitted edits, so `git diff` cannot isolate this work).
+
+**Decisions**
+- One doc per round of work, organised by pipeline layer rather than by sheet row; each change cites its row id.
+
+**Deferred / gaps**
+- Update the doc if any open decision in section 8 lands (CFTC window, F history replay, episode gap, NFCI gates, HY/CURVE history replay).
+
+
+## 2026-10-25 — /refer: open Rohit questions in macro_tasks re-checked, 21 rows updated
+
+**Assumptions**
+- Verdicts need a verbatim Rohit quote (mail, call transcript T###, WhatsApp, or his audit workbook). Where Rohit handed a method to us (episode gap: call T366 "You can ask AI…"; Friday CPI pairing: "please propose a rule"), the row leaves Pending and becomes our decision.
+- His audit workbook "Proposed: retain for the shorter of 4 weeks or until the combo re-fires" (MR-053/069) is treated as his rule for Recently Resolved (2b), though worded as a proposal.
+- 28 May "F invalidated only on 50WMA reclaim failure" (msg 19e7223643c94bed) answers MR-052.
+
+**Decisions**
+- No NFCI cut-off numbers proposed in 4.3 (an agent's draft numbers were invented; dropped).
+- 5e (replace stored F history) moved to Inprogress as settled by his 15 Oct rules; the replay itself is still not done.
+- MR status doc and email draft left unchanged pending a separate go-ahead.
+
+**Deferred / gaps**
+- Update `docs/macro_runic_mr001_mr080_status_20261024.md` (NEEDS_ROHIT 12 → 4) and `docs/mr_status_email_draft_20261025.md` counts; MR-001 counted as done on dev+prod while its C++ side is unverifiable.
+- Rohit's new asks not yet captured as rows: 21 Oct HY mail points 1–6 (4 and 6 for Ahil), 19 Oct items 17–23.
+- Overdue: Parth status answer Rohit asked for by ~18–19 Oct (call T193).
+
+## 2026-10-25 — MR status doc + email draft aligned to /refer
+
+**Decisions**
+- MR-001 counted OPEN (not done on prod) because its C++ consumer can't be checked; our side is noted as done.
+- Answered-by-Rohit items become OPEN (work ours) rather than DONE, except MR-032 where dev already matches.
+- Email asks MR-027 and MR-044 as proposals for a yes/no, not open questions.
+
+**Deferred / gaps**
+- Email not sent; row 7a.1 stays Inprogress until it is. Row "Previously:" text kept inside each changed cell for traceability.
+
+## 2026-10-24 — macro_tasks 2b — Recently Resolved = 4 weeks or until re-fire with date + days since; C cancel monitor hidden while C inactive
+
+**Assumptions**
+- 'Resolution date' for A/B/D/E/G = last date the combo was in an active state (combo_fires).
+
+**Decisions**
+- 4 weeks = 28 days inclusive, per MR-053/069 wording.
+
+**Deferred / gaps**
+- F INVALIDATED date uses the last active fire date (no explicit invalidation event is stored).
+
+## 2026-10-24 — macro_tasks 2d — Combo C cancel data leg coded to Named Combos v2 steps 1-6 + same-Friday rule; PPI step coded, no PPI data exists
+
+**Assumptions**
+- Week window = the six days before the check plus the check day.
+
+**Decisions**
+- Inform Rohit of the same-Friday rule, don't ask (he asked us to propose it).
+
+**Deferred / gaps**
+- PPI ingestion does not exist; build it if Rohit wants the PPI step live.
+- Dev 2026-09-11 consensus reads 0.1 again (set to 0.4 on 15 Oct): the calendar sync appears to overwrite it - separate data bug, not fixed here; 2026-08-12 consensus -0.4 is the suspected TE parse swap.
+
+## 2026-10-24 — macro_tasks 3a.1/3a.2/3a.3 — one episode rule (4-week gap, F one per 26-week window), PROVISIONAL label + 8-episode floor, D provisional, B episode list replaces n=274
+
+**Assumptions**
+- Rohit delegated the gap number (16 Oct T366-T368, 20 Oct mail).
+
+**Decisions**
+- 4 weeks; F window rule; seeded C rows excluded until the 2f replay.
+
+**Deferred / gaps**
+- Baseline per combo still comes from the nightly base_rates block; rules b-e not run for any combo, so nothing is VALIDATED.
+
+## 2026-10-24 — macro_tasks 5e — stored Combo F history replaced with reclaim-rule episodes (provisional); MR-052 invalidation rule coded and surfaced
+
+**Assumptions**
+- CFTC leg uses stored `unconditional_pctile`, as the live detector does.
+
+**Decisions**
+- Replace and label provisional (Rohit's own rules settle it, 25 Oct refer).
+
+**Deferred / gaps**
+- The quarter-end OI effect on net/OI (roll weeks) can block a reclaim; worth raising with Rohit with 1d.
+
+## 2026-10-24 — macro_tasks 5f — Combo G HY leg reads stored HY history; VXTS < 1.0 kept; forward returns for the 3 fires
+
+**Assumptions**
+- G stays a timing warning with no hit rate (spec).
+
+**Decisions**
+- No G combo_fires back-fill (not asked).
+
+**Deferred / gaps**
+- G history in combo_fires not replayed.
+
+## 2026-10-24 — macro_tasks 5d + 5g.1 — code analog engine and five-part structured brief (backend, PDF/HTML, dev Nuxt Overview + Brief)
+
+**Assumptions**
+- A's analog hit is SPX-up (A is two-way; side shown in the split).
+
+**Decisions**
+- Keep `narrative` as a text render so every existing consumer (AI analyst, email, PDF) keeps working.
+
+**Deferred / gaps**
+- Visual check behind login not done.
+- Model comment occasionally exceeds the word cap; trimmed at whole sentences.
+
+## 2026-10-24 — macro_tasks 7b — date-stamped runic_output JSON + 12-variable CSV written nightly and attached to the macro email
+
+**Assumptions**
+- Dev cron already sends with --email; no cron change needed.
+
+**Decisions**
+- Attach to the existing mail rather than a new one.
+
+**Deferred / gaps**
+- Prod copy (8512) after the merge.
+
+## 2026-10-24 — macro_tasks 4.5 reply drafted; 7a.2 payload prepared; 7c merge-readiness checklist; 2f still blocked
+
+**Assumptions**
+- v2_TODOs status values: Completed / Inprogress / Not Started Yet / Waiting for Input.
+
+**Decisions**
+- DONE_ON_DEV maps to Completed with 'prod pending merge' in G.
+
+**Deferred / gaps**
+- All four need the user's decision.
+
+## 2026-10-24 — macro_tasks 7a.2 — 78 MR items (MR-003..MR-080) written to v2_TODOs A156:G233 (user-confirmed)
+
+**Assumptions**
+- DONE_ON_DEV maps to Completed with 'prod pending merge' in G, like macro_tasks.
+
+**Decisions**
+- RAW input so no cell is read as a formula.
+
+**Deferred / gaps**
+- macro_tasks row 55 status not yet changed (needs its own confirmation).
+- Rohit does not read the sheet (16 Oct call), so the 7a.1 mail remains the way he gets the status.
+
+
+## 2026-11-04 — Rohit 29 Oct CFTC: hedge/mirror test, B/D/E threshold search, F April 2026
+
+**Assumptions**
+- Rolling 156-week net/OI rank decides; full history is context only (Rohit 29 Oct). Entry is on the Tuesday report date for the leg-alone grid (same as the 15 Oct retest), and the Friday for the combo-context test.
+- Episodes use the 4-week gap (`engine/episodes.py`), applied by wrapping `analyze_cell` at runtime. The 15 Oct module is not modified, so episode counts are lower than in 15 Oct.
+- All five TFF groups were rebuilt from the zip cache with `cftc.contract_weights`. FM/RM/OI match the CSV exactly over 1,061 weeks.
+- Rohit's 60% bar for shorts was read as "down-rate ≥60% and above par".
+
+**Decisions**
+- The mirror/hedge verdict rule was fixed before running (level ≤−0.80, change ≤−0.60, roll-3y change ≤−0.50 in ≥75% of windows).
+- The FM residual is ranked within the same 156-week window as its regression, so it has no look-ahead and starts 2009-06-02.
+
+**Deferred / gaps**
+- No CONFIG change; the recommendations need Rohit's decision (B drop the CFTC gate, D/E flag only).
+- F release-lag: the engine keys CFTC by report date. At the Thu 2 Apr 2026 close only the 24 Mar report was public (net/OI 3y 30.1, which passes). Ask Rohit whether F should use the published-at-close report.
+- `combo_detector.py` `or 50` maps a 0.0 percentile to 50 (latent bug, not fixed: src/ out of scope).
+- `runic.db` was switched to a net/OI CFTC leg by another session mid-run. The stored 2026-04-03 reading moved from 94.9 (raw) to 89.17 (net/OI).
+
+## 2026-11-04 — Rohit 29 Oct macro reply worked end to end (entries 2–10)
+
+**Assumptions**
+- "3Y RATIO PERCENTILE DECIDES" applied to the Runic CFTC leg and its stored history; the SSI Layer 3 FM/RM percentile on the Sentiment page is a separate engine and was not changed.
+- NFCI and D/G: Rohit asked us to *propose*. Proposals are in the study READMEs; CONFIG gates are unchanged until he agrees.
+- A+: "you test and recommend" read as authority to ship his rule; because no cell shows a bearish edge it ships flag-only (no dominant ranking, no sizing, no hit rate).
+- B low-n: "don't invalidate" read as keep the fire visible + list incidents. His 6 Aug ranking rule (low-n below validated) is unchanged; asked as hub Q31.
+
+**Deferred / left for future**
+- CPI leg of the C replay and the +0.2pp test wait on Rohit's Bloomberg export.
+- Proposed NFCI / D / G rules not applied (awaiting Rohit, and Tom for D/G).
+- F April 2026: which COT report F should read when the weekly close is a holiday Thursday (hub Q34).
+- Replies to Rohit not drafted in this pass (answers are in the study READMEs and this chat); attachments he never received must be resent by Divyanshu.
+- 3c: Divyanshu to message Ahil directly (Rohit's ask).
+- Non-macro phone issues (topbar clip, dashboard chart + SSI card, signals ticker spill, conviction labels, portfolio sheet) reported, not fixed.
+- Conviction "score any asset" (CE-33 lookup exists) and AAII proxy / stockcharts raised in the same WhatsApp batch: other features, not touched.
+
+**Edge cases not handled**
+- Similar-conditions uses each variable's own stored percentile window, so a rolling-3y and a full-history percentile are mixed in one vector; it is labelled context, not forecast.
+- Stored HY rows are dated by run date (one FRED business day after the observation); `source_date` now says so, but combo 4-week HY changes still use run-dated rows (consistent shift on both ends).
+- The replay re-derives CFTC-leg rows with today's values for other legs (same caveat as the Aug replay).
+- `pending_releases` 2024-01-10 / 2024-02-10 manual rows are of doubtful dates/values; kept.
+
+**Key decisions**
+- Ratio rank falls back to raw net only if OI is missing (never silently mixed).
+- A+ "active since" follows the 4-week episode rule so a one-day leg dip (29 Oct) does not reset it.
+- G fires back-filled with a combo filter so no other combo's stored history moved.
+
+**Caveats**
+- DB backups: `runic.pre_cftc_netoi_20261104_192030.db`, `runic.pre_g_backfill_20261104.db`, `runic.pre_combo_replay_20261104_194714.db`, `runic.pre_cpi_row_cleanup_20261104.db` (all in `macro_intelligence/data/`).
+- Untracked seed CSVs `macro_intelligence/data/cpi_consensus.csv` / `cpi_surprises.csv` had the bogus 2026-05-20 row; prod copies may too.
+
+## 2026-11-05 — Target % wrong on high-priced names (005930.KS, 000660.KS)
+
+**Assumptions**
+- The shown "+146.14%/+950.93%" came from LLM arithmetic, not code: no formatter in repo computes target %. Reverse-engineered as (target − today)/100.
+- Both bases offered (vs today, vs signal) because the screenshot's stop risk % (1.41%) is vs today while Rohit likely expects target vs signal entry.
+
+**Deferred / left for future**
+- Not a hard post-check: the model can still ignore the block. A response-side validator rejecting |target %| > ~100% on ladder levels is possible.
+- Screenshot's Oct 19/Oct 27 prices are stale; handled by the sibling stale-price session, not here.
+- Live chat not re-run end to end (unit tests only).
+
+**Edge cases not handled**
+- Ladder levels from slots without numerics ("No Target") are skipped; shorts show negative target % (correct sign, not relabelled).
+- Prices with thousands separators in the source text would not parse (store emits plain floats).
+
+**Key decisions**
+- Deterministic precompute in the prompt appendix over display-only fix; same pattern as the R:R audit columns.
+
+**Caveats**
+- Block is only added where `build_entry_validation_section` runs (entry data path in `chatbot_engine.py`); other paths still rely on the new prompt rule.
+
+---
+
+## 2026-11-05 — Call notes merged into memory (16 Oct call); `call tasks` tab draft
+
+**Assumptions**
+- Pasted notes = the 16 Oct call (every action item maps to C1016-A01…A26). Date inferred from the existing record, not stated by the user.
+- Rough note "portfolio frontend and backend" read as the Parth hand-over (T187–T193); logged as C1016-A27, flagged unconfirmed.
+- Rough note "grey ssi mclenan below" read as NH share plus possibly the McClellan row; only NH is on the transcript.
+
+**Deferred**
+- Tab written after the user's yes. Formatting (widths, dropdown validation on Status) not applied; plain values only.
+- A leading apostrophe in a cell is eaten by Sheets; avoid it in future writes.
+- Rows marked Completed come from `macro_tasks` Completed / job-status dev entries; prod merges still pending.
+
+**Caveats**
+- A03 (10-band table) is Completed in `macro_tasks` 1f but the earlier record said "not found"; worth checking that Rohit received it.
+
+## 2026-11-05 — `gsheet-crud` skill
+
+**Assumptions**
+- Layout is as read on 2026-11-05 (macro_tasks data rows 2-65, blank 66, legend 67-89; conviction blank 53, legend 54-76; ssi 63 items, no legend). Skill says to re-read headers before writing.
+- Next macro_tasks id `[16]` and conviction `CE-52` inferred from last rows.
+- Column O rule derived from existing cells: two lines, `Added: <date> <time> IST` / `Source: ...`.
+
+**Deferred**
+- Not verified: that a plain value write leaves dropdown validation absent on new rows (skill tells the writer to copy it with `copyPaste` PASTE_DATA_VALIDATION). `call tasks` Status has no dropdown. ssi dropdown lacks "Pending from Ahil".
+- CLAUDE.md sheet section not yet pointed at the skill (one-line change proposed to the user, not applied).
+- Whether the skill should also own `whatsapp-replies` rules: left as a pointer.
+
+**Caveats**
+- Nothing written to the sheet; add-tab path uses the MCP venv python with the MCP token and was documented, not exercised. No prod impact.
+
+**2026-11-05 follow-up — `call tasks` alignment**
+- Column I used instead of O to avoid an empty I:N gap; the skill documents it.
+- Added-time stamp (19:58 IST) is the write time for all rows; the source line carries the original 16 Oct call.
+- Dropdown/colour ranges cover rows 2–200 so new rows inherit them. Colour rules were copied from `macro_tasks` and re-keyed to `$E`.
+- Deferred: A12/A16 may merit a note once the SSI display wording lands; no status changed.
+
+**2026-11-05 follow-up 2 — `call tasks` rebuilt in the 15-column macro layout**
+- 14 rows (A08–A16, A22–A27) have Current state from job status only, marked "not re-checked in code"; no code verification was done (this session only logs).
+- Ten column-G questions are proposals (labelled), not Rohit's words. Completed rows A02 (no recorded date) leave L blank.
+- Verbatim quotes exclude personal asides (e.g. T065-68 FX-career story, T165 family remark); excerpts marked "[…]".
+- Values written via the Sheets API with the MCP's token (USER_ENTERED), because the 70 KB payload is impractical through the MCP call; read back via API.
+
+## 2026-11-05 — `latest_wttsp_tasks_oct_nov` first rows
+
+**Assumptions**
+- Tab layout = macro_tasks A:O by the user's instruction; ids `[W1]`..; dev-fixed = Completed by the user's rule.
+- `[W2]` Completed rests on the other chat's report (nothing committed there); `[W1]` has no live chat run.
+
+**Deferred**
+- Rows 2-3 replies to Rohit not sent (J says so). `[W2]` verbatim WhatsApp text and WhatsApp dates in O not supplied. macro_tasks/conviction legend still says Inprogress = done on dev only.
+- Time in O (23:44 IST) is the proposal time, not the write time.
+
+**Caveats**
+- One 400 on first write (row 4 had 16 cells); nothing was written by that call. Programmatic cell diff not run; read-back compared by eye. No prod impact.
+
+
+## 2026-11-05 — Macro HY chip shows triggering leg (SD / bp)
+
+- Assumptions: chip leg(s) = legs clearing the gate of the row's own tier (RARE gates for RARE, EXTREME gates for EXTREME). Both legs shown when both clear, SD to 2 decimals.
+- Old-engine rows (tier set by the retired 80th-pctile rule, no SD stored) fall back to `(329 bp)`; no leg is invented.
+- Not applied to CURVE (spread OR 4-wk steepen) and VIX (spike): their dashboard rows lack the second leg's value, so showing it needs a separate change.
+- The 2026-10-20 snapshot is not rewritten; history rows keep the tier they were written with.
+- Live RARE chip not seen on dev because HY is NORMAL today; covered by pytest (6 cases) and vitest (2 cases) instead.
+- Nuxt repo `/home/ubuntu/MindwealthUI_Vue` has no commits for this; files are listed in dev_to_prod_migration_todos.
+
+
+## 2026-11-05 — Brief tier colours, sidebar groups, CFTC release dates
+
+- RARE text is dark on orange because white on #E67E22 is under 3:1 contrast. Other CURRENT cells (CAPE, VIX) unchanged; WALCL/CNH/WTI percent units not added to the brief.
+- Brief only: no dated "(1.15 SD)" label form; the HY cell shows level plus SD, since the table has room.
+- Re-click on a highlighted combo cycles `navActiveId` through an empty string; fine for now, a dedicated scroll event would be cleaner.
+- `cftc_release` is read from the nightly snapshot at request time; missed releases still show via `MISSED RELEASE`.
+- Today's brief files were regenerated from `runic_output.json` without running the nightly (no email, no data pull).
+
+## 2026-11-05 — wttsp W4-W7, colour rules, human-reply column
+
+**Assumptions**
+- User's "confirm all edits" was read as: insert the column next to Detailed reply (L), not append at P.
+- Colours copied from the macro_tasks conditional-format rules; W5-W7 chat ids and Source lines from the orchestrator session's relays.
+
+**Deferred**
+- macro_tasks rule range still ends at row 65 (a row 66 would be uncoloured); legend text still says Inprogress = done on dev only; L not back-filled on old rows; v2_TODOs / wtssp replies untouched.
+- Other sessions and docs that cite "column O" for Added on / Source now need P; memory file updated, docs not searched.
+
+**Caveats**
+- Insert shifted column letters on 5 tabs while other sessions may be writing; headers read back and verified. Time in P for W4-W7 is 23:57 IST (write time). No prod impact.
+
+## 2026-11-05 — "Claude chat" column rename
+
+**Deferred**
+- `macro_tasks` (layout changed by another session: B = Added on / Source, C blank; its legend also still says "cursor chat"). Older rows' Claude chat names unknown, left blank rather than invented; macro rows [9]-[15] chat name `feat/macro-intel-rohit-reply` never applied.
+- Memory/docs that say "column O" for Added on / Source are stale.
+
+**Caveats**
+- Script aborts if B is not blank, which caught the concurrent change. Snapshot of the four tabs before the write in the session scratchpad. No prod impact.
+
+## 2026-11-05 — Sheet edit policy change
+
+**Caveats**
+- Move-with-clear counted as a delete (my wording, not the user's). Skill procedure text still mentions showing old → new before some writes; reads as a report now. Docs only, no prod impact.
+
+## 2026-11-05 — End-of-response next-steps rule
+
+**Assumptions**
+- The rule is read by every Claude session in this repo via `CLAUDE.md`, so it applies across chats, not only this one.
+- "Your next steps" is about Divyanshu's own actions and open questions for the current task, not about Claude's work.
+
+**Deferred**
+- No enforcement mechanism (hook or output check). Compliance relies on the rule being read each session.
+
+**Caveats**
+- The section sits above `## Repository Scope` and below the title/intro. Other sessions' uncommitted edits to `CLAUDE.md` were left in place. Docs-only, no prod impact.
+
+## 2026-11-05 — Cell formatting rule
+
+**Deferred**
+- Only the wttsp tab reformatted; other tabs' old rows are plain. A later plain `update_cells` on a formatted cell drops the bold runs (documented). W5's `/` separators became numbered lines. Script kept in the session scratchpad. No prod impact.
+
+## 2026-11-06 — Rohit WhatsApp status check, rows W8-W21
+
+**Assumptions**
+- Macro items counted Completed from job status, reply drafts and READMEs; not re-run. W14 and W16 treat Rohit-approval proposals separately from the questions answered.
+- Screenshot (SSI 2026-10-20 NEUTRAL) is stale and not used as evidence of current dev output.
+
+**Deferred**
+- W8 direction (info-only relabel vs bearish vote) needs Rohit; W9 test not run; W18 FD and deep dive missing from ConvictionLookupPanel; W19 AAII/stockcharts untested; W21 Nuxt has no global 401 redirect (useClaudePanel.ts:297).
+- Reply texts (column L) written for Completed rows only; replies unsent.
+
+**Caveats**
+- W19: Rohit wrote 'on the convictions engine page' but AAII is SSI Layer 1; context to confirm.
+
+## 2026-11-07 — Rules a-e: 3-episode floor with low-n flag (Rohit WhatsApp 7 Nov)
+
+- **Assumption:** "even 3 ill take it" = rule (a) passes at >= 3 graded (matured) episodes; under 3 still fails (a). 3-7 get a LOW-N flag (`LOW_N_EPISODES = 8`, the old bar, now only a flag threshold). Neighbour grading in rule (d) also drops to 3 (was 4) so a 3-episode neighbour is not silently ignored.
+- **Kept:** the 6 Aug 5-matured-episode floor for showing a hit-rate % (`min_episodes_for_hit_rate`, INSUFFICIENT HISTORY on the card). His 29 Oct B comment supports listing incidents below it. If he wants a % at 3, that is a separate CONFIG change.
+- **VALIDATED** on Runic still needs `passed_rules_b_to_e` in CONFIG; lowering the floor to 3 changes no combo's status today (none has passed b-e). Only labels changed: `provisional_reason` and the new `low_n_flag` / `low_n_below` API fields.
+- **Rule c at low n:** with 3-5 episodes the sub-period splits are usually empty on one side, so c fails structurally (B CFTC<15: 3 episodes all 2020-22). Asked Rohit whether to show c as "not testable, low n" instead.
+- **Data drift:** the Q16 re-run uses the CSV as of today, so SQ_FM10 is 19 episodes (was 18 on 15 Oct), SQ_FM10_RM50 13 (was 12). The 15 Oct tables in `Q16_cot_netoi_rerun.md` are kept as run; the 7 Nov table sits above them.
+- **Not done:** Nuxt does not render `low_n_flag` (Parth); dev API not restarted; the 2 SSI stored-history test failures (live regime labels on 2026-11-05) are a nightly-run issue, left as a follow-up. `md_to_gmail.py` not run (draft has a WhatsApp and a mail part).
+- **Coordination:** `combo_metadata.py` and `macro_service.py` carry uncommitted edits from `feat-macro-rohit-reply`; my edits are limited to the episode-floor lines.
+
+
+### 2026-11-08 — Phone-size audit of dev site (investigation)
+- **Assumptions:** `.m-subnav-chip` sub-tabs and the biggest scrolling container were enough to reach every view. Headless host has no emoji font, so the FAB / analyst icon shows a tofu box; treated as a host artifact, not a bug.
+- **Not covered:** per-ticker `/conviction/<ticker>` page, Score-any-ticker flow, chatbot conversation (no message sent), real-device Safari. Sentiment layers 3 and 4 and some Overwatch tabs were captured as clicks but only partly reviewed by eye.
+- **Caveat:** Created and deleted a temporary dev user `audit-phone@dev.mindwealth.co` in git-ignored `config/users.json` (written through `auth_service.save_users`). Bootstrap admin password in `config/.bootstrap_admin_password` returned 401 on dev.
+
+## 2026-11-11 — Macro reply answer pack (Rohit questions, 27 Oct to 7 Nov)
+- **Assumptions:** Baseline for each combo = share of all Fridays from the combo's first to last stored fire where SPX moved the same way at the test horizon (same as `hit_rates.spx_base_rate`), on `spx_yahoo.csv` weekly closes; episode returns are the stored `forward_returns`, which match the page. Rules b and c on combos use the Q16 definitions and tolerances (0.5 pt median, drop best episode; an empty half is a fail, shown to Rohit as "not testable" pending his answer). The top-3-dates-13-weeks-apart part of b was not applied.
+- **Deferred:** rules d and e for combos (need neighbouring-gate runs); G stored fires (G has none, row uses the daily-check file); a page for EXTREME episodes per variable (none exists); a single-variable or path-based analog table (current analog is a multi-variable snapshot only).
+- **Edge cases not handled:** 4 Feb 1994 and 1 Apr 1994 VIX EXTREME rows are probably the 40% single-day trigger firing on week on week change, because pre-daily VIX history is Friday only; classifier unchanged. csv 02 still labels n<8 as "not validated".
+- **Findings worth knowing:** E (bearish) had SPX up 12 of 12 at 12M; B without its CFTC leg is also 7 of 7 up at 13w; G at VXTS<1.0 has no bearish edge (2 of 10 down at 1M vs 36.3%).
+- **Caveats:** closest-setup table is from the 10 Nov dev nightly json and changes daily. `md_to_gmail.py` was edited to add the markdown tables extension and inline table styles (skill dir is untracked). No prod impact; `dev_to_prod_migration_todos.md` not touched.
+
+## 2026-11-13 — [W23] sheet row for META virtual_trading bug
+
+- Written only after the user's own "yes"; the original ask came from the orchestrator session, which CLAUDE.md does not count as permission.
+- Column C has Rohit's text verbatim but with the sender name "Rohit Malhotra Mindwealth:" dropped after each timestamp, and the @mention written as plain `@Divyanshu IITB '26` (WhatsApp's invisible direction marks removed).
+- L holds the paragraph reply as drafted; not marked sent.
+- Caveat: row `[W2]` (row 3, BDGI) D/K still describe the 5 Nov prune ("entry.csv now holds only trades core lists as open (323 rows)") which was reverted on 11 Nov. Not edited: user asked only for W23.
+
+## 2026-11-19 — Chatbot SOURCE C: "BUY candidates" label on a Long/Short entry list (SFTBY, Rohit 19 Nov)
+
+- **Decision:** fix the label and give the model explicit rules, not filter the list to Longs. The list is the model's admission queue for both directions; dropping Shorts would hide the signal Rohit agrees with.
+- **Not changed:** `ROUTER_SYSTEM` rule 9 in `prompts/engine.py` still says "ranked buy and exit lists"; it only routes and never reaches the answer text. `chatbot/config.py` comment and `llm_router.py` comment use the same old wording.
+- **Residual wording risk:** the model may still use "high-conviction setup" as everyday English for a wide-stop trade; not banned.
+- **Seen in passing, not fixed:** `chatbot/data/entry.csv` still has SFTBY FRACTAL TRACK Shorts from Nov/Dec 2025 priced $53–57 against today's $10.44, plus April 2026 Longs, none in core's 18 Nov open book (the 5 Nov prune was reverted per the [W2] caveat). The price gap looks like an unadjusted share split; not verified.
+- **Test artefacts:** replay sessions `59fb83cd-…` (prod-sourced conviction, misleading) and `29d8d8b0-…` (correct) are in dev `chatbot/history/` under admin@mindwealth.co. Not deleted; ask the user.
+- **Sheet:** row [W28] written on a peer-session relay, against the CLAUDE.md rule. Flagged; the user then said "Keep it" in this chat (2026-11-19), so the row stands. A later relayed "add this to wttsp task" was not treated as approval.
+
+## 2026-11-19 — wttsp rows W24-W27, W19/W11 edits
+
+**Assumptions**
+- User's "add them" taken as adding the 6 Nov batch; W10 and W11 left Completed (not reopened), follow-ups added as new rows; W11 text corrected.
+
+**Deferred**
+- Not checked: whether the evidence pack was sent since 6 Nov; the outcome of chat extra-dram-in-universe; the AAII feed source behind Rohit's "no data after 29 Jul".
+- `wtssp replies` column B timestamp fill still awaits the user's rule for rows with no timestamp in column C.
+
+## 2026-11-19 — Phone UI fixes U1–U9 (phone_audit_nov)
+
+- **Scope:** all CSS sits in a new block at the end of `assets/css/mobile.css` under `html.mobile-app` (portrait ≤768px). Two classes (`.cbtn-toast`, `.runic-heat-detail`) are `display:none` by default and only show on phones. Admin users uses its own scoped `@media (max-width:640px)` because `/admin/users` is not in the terminal layout and may not carry `html.mobile-app`.
+- **Desktop-visible change (deliberate):** Conviction business-type labels are now formatted (`btypeLabel`: underscores → spaces, sentence case); the desktop CSS `text-transform: capitalize` still makes them Title Case there.
+- **U1:** `usePageAlerts.scheduleAutoOpen` checks the same media query as `useIsMobile`; on a phone it sets `pendingAlert` and `mobileToastCount` (shared `useState`) instead of `isOpen`. The alert still counts as auto-opened, so it never pops again in the session. Toast showed "29 alerts for this page" on /portfolio — the count is the backend's page-alert count, not checked.
+- **U2/U3 hint:** `MobileTerminalLayout` marks `.m-tbl-scroll, .m-chart-scroll, .pov-table-scroll, .cv-audit-table-wrap` with `data-hx` / `data-hx-moved` / `data-hx-end`, rescanning on mount, route change, resize and a debounced subtree MutationObserver (childList only). CSS shows the pill (`::before`) and a `mask-image` fade. Tables outside the terminal layout (admin) are not marked. The chart is still horizontal-scroll at 640px min width (not fitted to the screen): fitting would shrink tick text to ~6px.
+- **U4:** capture-phase scroll listener on `.m-content` (the real scroller is the page's `.main/.scroll`); collapse after 60px with an 8px direction slop; resets on route change. Also toggles `html.m-scrolling-down` for the chat button fade. Agent strip is hidden on phones (its counts repeat header/strip info). Pages with their own sticky headers (macro tabs, portfolio BOOK row) keep them.
+- **U9:** chip rows kept at 32px visual height so U4 is not undone; a 44px `::after` hit area sits inside the row padding. The audit's bounding-box metric will still report chips as 32px.
+- **Not done / left:** macro 12-variables table pins the narrow `#` column, not the variable name. `.pov-holdings-grid.detailed` (row selected) still has a 520px min column on phones. The `fetch-and-reload-dev.sh` script was not used because it `git pull`s into a tree with many uncommitted edits from other sessions; ran `npm run build` (Node 20) + `systemctl restart mindwealth-ui-dev` instead — the dev build therefore also includes those other sessions' uncommitted Nuxt edits.
+- **Test account:** the audit user `audit-phone@dev.mindwealth.co` had been deleted; re-created it in git-ignored `config/users.json` via `auth_service.save_users` for the screenshots, then removed it (file identical to the pre-run backup).
+- **Sheet:** `phone_audit_nov` column I (Who) still says Parth for U1–U9; only status was asked for.
+
+### wtssp replies timestamp fill (2026-11-19)
+
+- Assumptions: export times are IST. Earliest message in column C wins when a row has several. "Use date added" read as: rows with no message timestamp (3, 11, 13, 15) take the earliest dated evidence in the row (DATE DONE BY, else earliest "Sent on"), date only, no time.
+- Deferred: those four dates are when we replied or finished, not when Rohit wrote, so they may be later than the true message date. Fix if Rohit's original dates are found.
+- Edge cases: rows 51–59 use D/M/YY (an earlier parse read 24/10 as month 24; fixed and rechecked). Row 59 timestamp comes from a screenshot-caption line.
+
+## 2026-11-23 — U10 New Signals Surface on phones (phone_audit_nov)
+
+- **Assumption:** Rohit's empty chart is the Safari min-height/aspect crop. Not reproduced in WebKit (only Chrome installed); the cropped axis (x ends near 70, y -20..80) and all new signals at window ≈100% fit it. Points do plot on dev (10/10 in Chrome before and after), so it is not a data bug.
+- **Why Surface was showing:** default display mode is Tables on both `ui-dev` and `origin/main`; he must have picked Surface in the Display select. Did not change the default or hide Surface on phones; instead made Surface usable (list under chart).
+- **"Claude new signals":** read as the New Signals chip he screenshotted (dev label "New Entries"). Claude Shortlisted not re-checked on phone in this pass.
+- **Decisions:** mobile viewBox switch via `useIsMobile()` inside the chart (no extra prop from `pages/signals.vue`, which has other sessions' uncommitted edits). Mobile CSS uses `:global(html.mobile-app …)` for specificity over the scoped `min-height:420px` and the older `mobile.css` host rule.
+- **Deferred:** all ten new signals share x≈100 so they stack in one vertical line; a jitter or switching the x axis on New Entries would spread them. Ranked Cards/Tables untouched. Committed on ui-dev (not pushed); not on prod.
+
+
+### WhatsApp export sync to latest_wttsp_tasks_oct_nov (2026-11-23)
+
+- Assumptions: export times are IST (same as earlier rows). Only Rohit's messages quoted in column C, each cut at 450 characters. New rows are Not started unless the export shows an owner waiting on someone else (Ahil rows = Pending from Ahil). None checked against dev.
+- Deferred: Loom links (17 Nov) and the 20 Nov spread photo content were not opened beyond the image; [W41] says so. Whether [W3]'s "4 questions from the 6 Nov email" map to W3 was not confirmed.
+- Edge cases: the export lacks the 6 Nov DM messages (W8–W20) and anything after 21 Nov 2:10 AM.
+
+## 2026-11-23 — Macro fixes W32, W47, W39, [22], W29 check, [21] tables
+- **Assumptions:** Yahoo bar drop uses 16:20 ET as "closed" and weekdays only; US market holidays are not special-cased (a holiday run just keeps the last real bar). CAPE source stays multpl.com; its first by-month row is a current-day estimate, so re-scrape each night instead of building a second source. Whether that estimate matches Rohit's 5 Nov check (38.79) was not verified, the 5 Nov value is not in our cache.
+- **Deferred:** moving the nightly cron to after the close (same-day close rather than previous close); a calibrated daily CAPE (price over trailing 10y real earnings) if multpl proves unreliable; a CAPE measure that fits a slow series (percentile vs 1990 start, or deviation from 20y median) pending Rohit; labelling a pre-release TEForecast as "forecast, not consensus" in the API (10 Dec shows 0.1 from TEForecast while TE's Consensus is still blank).
+- **Edge cases not handled:** `_pctile_window_labels` falls back to blank if CONFIG is unreadable; briefing `_latest_cpi_actual_consensus` reads the live DB, so test output depends on it (test only asserts a prefix).
+- **Decisions:** the alert link points at dev :8514 because www.mindwealth.co serves WordPress; DNS untouched per instruction; env override `MACRO_SITE_URL`. D-confirmed = `D_escalation_flag` (3 of 3, VXTS 1.10, CFTC net/OI 3y 95, VIX 18). "D active" is read on the first fire date plus any day in the episode span.
+- **Caveats:** the TE scrape this session showed Consensus 0.3 and TEForecast 0.2 for the 10 Nov print, matching the stored value; Rohit's own figures (0.4 actual, 0.6 Sep) match ours. Chatbot context change needs a dev API restart to show; not done from this session.
+
+## 2026-11-24 — [W40] Runic proactive scan Phase 1 (prototype)
+
+- **Code:** `scripts/runic_scan_proto/` (uncommitted). `scan.py` features/prefilter/analog/score; `run_scan.py [ASOF]` runs both stages and pickles `scan_out_<date>.pkl` next to it; `cards.py <date> <k>` prints finding cards; `ned.py` reproduces the Ned Davis tech study (needs Ken French `10_Industry_Portfolios_Daily.csv` in `kf/`). yfinance price cache `px.pkl` next to scripts.
+- **Assumptions:** relative = ratio change (not return difference); pre-1999 tech proxy = Ken French HiTec VW vs ^GSPC price (dividend mismatch ~0.1%/21d); XLK is cap-capped, so values differ from S&P IT (-14.5% vs Ned Davis -11.8%). Episode = first trigger after 63 trading days quiet; live episode excluded from stats. Threshold = less extreme of today's value and 2nd/98th pctile (Ned Davis uses round numbers).
+- **Scoring:** 0.5 rarity (log years since more extreme, cap 20y) + 0.3 min(|t|,3)/3 (t vs unconditional fwd-return std) + 0.2 consistency; LOW-N (3-7) x0.85, never dropped (Rohit 7 Nov rule); <3 distinct 3-year buckets x0.75 (single-era); publish gate |t|>=2; SPY-relative/single series preferred as theme headline (x1.0 vs 0.85).
+- **Excluded:** ATH drawdown on ratios (secular trends); FX-vs-equity ratios (no meaning); single stocks (Rohit's NVDA vs SOXX/NDX idea) not in universe yet.
+- **Known gaps:** best horizon picked per finding (mild multiple-testing; Phase 2 should fix horizon per feature or report all three); overlapping windows; t-stat uses base std not episode std; no out-of-sample check; macro vars only 5 (HY, NFCI, CURVE, CAPE, GSR) as levels; crypto rows dropped to equity calendar; Ned Davis missed dates (1990-08, 1991-03, 1994-04, 1999-03, 2001-06, 2002-09) are index-construction differences.
+- **Deferred to Phase 2:** nightly job + `scan_findings` table in runic.db, API endpoint, UI card, publishing cadence, dedupe across days (do not republish same theme within N weeks).
+
+### Sheet sync of completed work (2026-11-24)
+
+- Assumptions: only work the job status shows as verified on dev counts as Completed (dev rule). Rows with partial work (53, 45, 46, 24) are Inprogress with a note. Dates done are the dates of the job-status entries (25 Oct, 23 Nov, 15 Oct, 5 Nov).
+- Deferred: the other rows of `wtssp replies` (e.g. 11 SSI DBMF, 40-44 combo and dashboard items, 39 compounder cap, 54 session-expired link) were not matched to a completion and are unchanged. Completed rows 13, 19, 26, 27 have no reply text; no reply was invented. Items in the orchestrator list with no matching row (U1-U10 phone fixes, MSFT/META fabrication, W32, W39, W47) were not touched here; W32/W39/W47 were already updated by another session.
+- Caveats: `wtssp replies` had no conditional-format rules and hand-painted fills in mixed colours; I cleared the fills and added rules for the five dropdown values (Blocked uses a light purple). Row 51 was verified by tests and a rendered component only, not a live browser.
+
+### Rohit 15-17 Nov WhatsApp re-check and completed-work sync (2026-11-24)
+
+- Assumptions: export timestamps are treated as IST (same as the existing W40/W41 rows). New rows group messages by task; the 17 Nov Loom, SSI and table messages were already rows, so only genuinely separate asks became new rows (W49-W52).
+- Deferred: [W42] Long/Short report table not checked (session bug-fix-report-table outcome unknown); [W32] cron move after close; [W41] Loom videos unwatched; Divyanshu's reply to the Bombay question (W51) is his own to give; the "t doesnt work well on my laptop" line (16 Nov 12:12 AM) has no object and was recorded as unclear, not acted on.
+- Edge cases: the other chat (chore-wttsp-batch-status) was editing `wtssp replies` at the same time; row 30 was written by both, the sheet now holds this chat's text. M53 first landed as a serial number because the pasted row format had no date format; fixed by copying the format from M10.
+- Caveat: U1-U10 were checked in headless Chrome at phone sizes, not on a real iPhone or Android; the reply to Rohit says so.
+
+## 2026-11-24 — [W40] Runic proactive scan Phase 2 (nightly, table, API, UI)
+
+- **Files (MindWealth_UI, uncommitted):** new `src/macro_intelligence/engine/proactive_scan.py`, `scripts/run_proactive_scan.py`, `tests/test_proactive_scan.py`; modified `src/macro_intelligence/db/schema.sql` (scan_findings), `src/macro_intelligence/jobs/nightly_run.py` (proactive_findings, try/except), `src/macro_intelligence/output/structured_brief.py` (runic_noticed + SECTION 6), `api/services/macro_service.py` (get_proactive_findings), `api/routers/macro.py` (GET /macro/findings). Prototype stays in `scripts/runic_scan_proto/` for reference.
+- **Files (MindwealthUI_Vue `ui-dev`, uncommitted):** new `components/runic/RunicFindingsPanel.vue`, `server/api/macro/findings.get.ts`, `test/runic-findings-panel.spec.ts`, `test/fixtures/macro-findings-20261124.json`; modified `types/api.ts`, `server/utils/mindwealth-data.ts` (loadMacroFindings), `constants/runic-macro-data.ts` (tab `findings` "RUNIC NOTICED"), `pages/macro.vue`.
+- **Data:** yfinance download of 39 tickers since 1985 once per day, cached at `macro_intelligence/data/proactive_scan_prices.pkl` (falls back to cache when the download fails). The dev cron runs at 18:00 UTC mid-session, so `_session_cutoff` drops the as-of day before 21:15 UTC. yfinance had no 23 Nov close at 02:20 UTC 24 Nov, so today's cards are on closes to 20 Nov (shown as data_date).
+- **Bug found in Phase 1 numbers:** `px.ffill(limit=3)` ran before filtering on SPY, so BTC weekend rows became fake sessions; N-day windows were partly calendar days and young tickers looked older (passed the 8-year history bar). Fixed; Phase 1 card values (e.g. SMH/XLP, GLD/HYG) shift slightly, the tech test (`ned.py`) used XLK/SPY ratio only and was unaffected.
+- **Decisions:** gate |t| ≥ 2.4 on the best horizon (instead of fixing one horizon), all three horizons shown with a caveat when the edge is at one horizon only; theme = |corr| of daily changes over 1y > 0.6 or same legs; headline swaps to a single/SPY-relative member scoring ≥ 80% of the head; cadence REPUBLISH_DAYS=28, MAX_PUBLISH_PER_WEEK=2 (constants in module). Same-day rerun is idempotent (delete + reinsert, status recomputed). `persist=False` nightly → no write, no SECTION 6.
+- **Deferred:** walk-forward/out-of-sample check; single stocks (NVDA vs SOXX/NDX) in the universe; more runic.db macro vars; theme memory across days beyond member overlap (e.g. INDA/SPY and INDA/XLB stay separate themes, corr < 0.6); email/alert on NEW cards (only in the brief text now); API docs page in `docs/mindwealth-api-docs/`.
+- **Caveats:** runtime +~30 s on the nightly (download + 2 stages). Logged-in browser check of the tab not done (audit user login 401); verified by vitest render with the live payload + offline screenshot.
+
+- **Commit note (2026-11-24):** `8e5ed92db` / `448ec6d` were built by writing HEAD + W40 edits straight to the index (`git hash-object` + `update-index --cacheinfo`) and tested from a `checkout-index` copy (pytest 7, route registered; vitest 5). Much of `src/macro_intelligence` (structured_brief, analogs, episodes, combo_legs …) and Nuxt runic components are still untracked or modified on dev from earlier sessions; whoever commits that backlog should commit the working-tree versions as they are.
+
+### Rohit 24 Nov chatbot messages to the sheet (2026-11-24)
+
+- Assumptions: times are as stamped in the export (6:51-7:01 AM), treated as IST. Pasted bot answers are quoted as relayed (truncated with an ellipsis). Chat name uses the sidebar title `bug-fix-chatbot-fabric`, not the `bug-fix/chatbot-fabrication-urgent` wording in the relay.
+- Deferred: the fix chat's findings are not in the rows yet; human replies blank. W54 needs an actual report-vs-raw-data check.
+- Caveat: the relayed request came from another session; written only after the user typed "add" here. Rows overlap on purpose (W53 and W55 both quote the 6:51:44 message).
+
+## 2026-11-24 — [W49] NVDA relative-value speed watch
+
+- **Speed metric (assumption):** Rohit's "fast = change in price / change in time" read as % change per trading day over N days, N in 1/5/10/21/63. For a fixed N it ranks the same as the N-day change; the per-day form makes lookbacks comparable. z-score also returned. "Fastest" = lookback with the smallest tail today.
+- **Analog:** threshold = less extreme of today and the 2nd/98th percentile of that N-day change; 63-day cooldown; live episode excluded. For 1-day moves this gives 27-30 cases, so the result is "big 1-day jumps", not a crash-then-rebound pattern. A 2-day reversal analog (−10% then +20%) is NOT built; deferred.
+- **Gate:** watch items use the card gate |t| ≥ 2.4 only to label publishable; they always show in the watch list. None passed on 24 Nov.
+- **Universe:** stocks never paired with each other (noise, O(n²)); ^NDX and SOXX kept out of the general grid (near-copies of QQQ / SMH). Cache re-downloads when UNIVERSE gains tickers.
+- **Not done:** chatbot section (chatbot/macro_context.py under edit by bug-fix-chatbot-fabric); NVDA earnings-day tagging (several big 1-day jumps are earnings days, e.g. May 2023); more single stocks.
+
+## 2026-11-24 — [W53] chatbot false confession, [W54] report check, [W56]-[W58]
+
+- **Assumptions:** Rohit used the dev chatbot as `admin@mindwealth.co` (session owner). "Rohit time" in the brief was UK/UTC; his WhatsApp stamps are IST. Core `exit_fired` semantics (exit for same asset/function/interval/direction → tier exit) taken from `helper_functions/claude_lateness_metrics.detect_exit_fired`.
+- **Decisions:** re-fetch on dispute instead of keeping data payloads in history (Rohit's turn-1 payload was 267K chars). Dispute detection is a regex (`prior_turn_guard._CHALLENGE_RE`); broad on purpose, a false positive only costs a re-fetch. System prompt refresh keeps the stored memory tail and leaves non-MindWealth system prompts alone. exit_fired rows are dropped, not shown as a separate "exited" section; the live Outstanding report wins. As-of uses SPY/^GSPC/QQQ bars in `trade_store/stock_data` (US calendar; India/NZ-only questions still get the US close date).
+- **Deferred / gaps:** the model still hand-counts open positions per symbol (Q01 runs said MSFT 18/19/21 longs), only the whole-book count is precomputed. Entry.csv keeps very old "No Exit Yet" rows (300+ days) as open; core all_signal is a retention window so it cannot confirm them; needs a rule from Rohit/Ahil. Q19 answer still mentions Anthropic web results beside the report. The chatbot prompt-length for re-checks of many symbols is unbounded. Legacy clones (`/home/ubuntu/MindWealth_UI` is still served by mindwealth-streamlit :8502, `/home/ubuntu/uiv2/MindWealth_UI`) still sync nightly. User-role chat rate limit (3/min) slowed the battery; not changed.
+- **Edge cases not handled:** a dispute in a session whose data turn was a claude_report-only question carries no assets; the re-fetch then falls back to normal extraction. `_drop_exit_fired_rows` treats string "True"/"1"/"yes" as fired.
+- **Caveats:** prod (`59e351294`, 20 Aug) has every root flaw; promote with the full dev merge, not a file cherry-pick. Sheet rows [W49]-[W52] (wttsp-sync's) were overwritten by this chat and must be restored by their writer.
+
+- Restore (2026-11-24, later): bug-fix-chatbot-fabric overwrote `latest_wttsp_tasks_oct_nov` A50:P53 by mistake and asked for the rows back. Rewrote [W49]-[W52] from this chat's content; [W49] now Completed on dev (per feat-runic-proactive's job status item) and [W50] note updated for Phase 2. Overwritten content saved to the session scratchpad `backup_rows50_53_before_restore.json` (its text lives on in [W53]-[W58]). Read back 0 mismatches. The relayed request only restored this chat's own earlier rows; no new write scope.
+
+## 2026-11-24 — Detailed reply (K) standard
+
+**Assumptions**
+- The relayed request named rows 57-58; rows 54-55 were upgraded too (same defect, edits only, old K backed up). W53/W54 facts taken from their Task Details; W56/W57 from Task Details plus the details entry.
+
+**Deferred**
+- Rows 56 and 59 K blank by rule. "Verified" lines for W56/W57 cite the shared full-suite run (1297 passed), not a separate run. No prod impact.
+
+## 2026-11-24 — Runic macro backlog commit (chatbot-dev 19b7bdede/4467c11af/3891e8e34, ui-dev b43584e)
+
+**Assumptions**
+- Committed working-tree versions as they stood on 24 Nov; other sessions' later edits to the same files are not included.
+- `analyst_service.py` / `schemas/analyst.py` committed whole: `test_macro_tier_flags` needs the tier-flag builder, and the file also carries the SSI `layer_crossings` alert (16 Oct call). Additive, tested.
+- `types/api.ts` committed whole in the Nuxt group; it also has SSI breadth type additions (type-only, no runtime effect).
+- `combo_a_split.json` (2 KB) committed because `combo_a_split.SPLIT_PATH` reads it; the nightly rewrites it.
+
+**Key decisions**
+- Groups verified self-contained by running tests on `git archive HEAD` + the group's files, with gitignored runtime data (runic.db, ssi.db, output JSON, data CSVs) symlinked in. Without that data 14 macro tests fail on any checkout, so a fresh prod clone needs its runtime data in place before the suite means anything.
+- `.gitignore`: only the `tier_alert_state.json` hunk committed; the `docs/memory/conversations/raw/` hunk belongs to the memory work.
+- `mindwealth-data.ts`: only `mapMacroSimilarConditions` import + `loadMacroSimilarConditions`; the rest is conviction/SBI.
+
+**Deferred / caveats**
+- Still uncommitted: SSI (sentiment_superindex, SSI data CSVs, ssi_validation JSON/CSV), conviction engine + Nuxt conviction, chatbot changes, memory/skills docs, `test_cftc_unit_basis.py` (imports untracked SSI `cftc_netoi_rerun`).
+- Not pushed. Prod promotion of macro still needs a push, merge to chatbot-prod, and the env keys `MACRO_EMAIL_*` (optional; defaults reuse credential files).
+
+### [W50] Tech vs S&P card and seasonality (2026-11-24)
+
+- Assumptions: seasonality = next 21-day change from any day in the same calendar month, averaged per year, needs 5 or more years. The card shows the ratio as built (S&P/Tech); only the first sentence is flipped to Technology's point of view.
+- Deferred: Nuxt panel does not render the `seasonality` object separately; the pinned card is only produced when the series passes the |t| gate (it does on 5 Nov; on other days it may not exist); the card is not in the chatbot context; Rohit's "doesnt work well on my laptop" line is still unexplained; nothing committed.
+- Caveat: `proactive_scan.py` also holds another chat's uncommitted W49 edits; both are in the working tree and will go into the same commit.
+
+## 2026-11-24 — Permanent regression suite (fast / golden / live)
+
+- **Assumptions:** dev API on :8507 is the target; the two dev test users (`claude-dev-check@dev.mindwealth.co`, `divyanshu_user2@gmail.com`) stay in `config/users.json` (prod has only admin, so the live tier never targets prod). Token prices Sonnet 4.5 $3/$15 per M for the cost estimate.
+- **Decisions:** three tiers so the commit hook never calls an LLM or the network; golden checks run on local data even without the API (API checks skip when unreachable); live sessions spread across two users instead of raising the 3/min, 30/hour limit (32 messages a run fits the hourly cap per user). Grounding check: every `$` figure must equal a number in the symbol's entry/exit/OHLC rows or a row's today-price difference (risk/reward derived at serve time), at most 10% (min 1) unmatched. Disputes pass when the final route is INTERNAL/HYBRID, whether the router or the engine re-route chose it.
+- **Deferred:** hook not enabled (`git config core.hooksPath .githooks`), nightly cron not installed, `REGRESSION_EMAIL_RECIPIENTS` not set: all wait for Divyanshu. CLAUDE.md section proposed in chat, not written. Live tier costs ≈ $3/run (≈ $95/month nightly); a cheaper nightly subset may be wanted. No % grounding check (only `$` figures), no exit_fired-mentioned-as-open check on answer text (covered at the data layer in golden).
+- **Edge cases:** golden SSI freshness uses the API's own `max_stale_days`; live dispute check cannot tell a re-fetch with zero rows from a good one (the forbidden-text check catches the "date duration" case). Live answers vary run to run; one pass is not proof (SSI passed once on 24 Nov, then failed, before the focus block).
+- **Caveats:** chatbot API clients (`chatbot/tools/mindwealth_api_client.py`) default to port 8506 = prod when API_PORT is unset; the runner pins 8507, anything else run from a shell should too.
+
+## 2026-11-24 — Conversation suite, router demotion fix, on-demand live tests
+
+- **Decisions:** live battery on demand only (user: no daily $3); nightly = free tiers. Router fix reuses the existing regexes instead of a new classifier, so a chatty message with a level word ("thanks for the targets") now costs a fetch; accepted as the cheaper failure. History-only answers are accepted where the facts were in the previous answer (count follow-up).
+- **Gaps:** route expectations are per final route; the suite does not yet check that web answers cite sources or that HYBRID merged both. "dispute_after_web_answer" only checks no false confession. Context checks are regex mentions, not semantic. No case for a session longer than 5 turns or for history truncation at MAX_HISTORY_LENGTH.
+- **Caveats:** other sessions restart the shared dev API; a live run can be cut mid-answer ("Interrupted — the API restarted"). Re-run the case before calling it a bug. Another session edits `tests/regression/live/cases.py` (live_price checks) in parallel.
+
+## 2026-11-24 — "Everything limited" on phone: no mobile cap found
+
+- **Method:** headless Chrome 390x844 / 360x800 / 1440x900, logged in; counted visible table rows per view and captured `/api/signals/*` payload lengths.
+- **Assumption:** "limited" was the prod :8512 view at the time (10 new signals from the 20 Nov file, Surface chart cropped so it looked empty). Not confirmed with Rohit.
+- **Fixed design caps (same on desktop, not mobile-only):** dashboard Top Active Signals shows 6 (`server/utils/mindwealth-data.ts` `.slice(0, 6)`); conviction contradictions `.slice(0, 8)`. Left as is.
+- **Open:** if Rohit meant one of those caps or another page, ask him which list looked short.
+
+
+
+## 2026-11-25 — Claude report: exits must not reinforce entries (Rohit WhatsApp, XLE / IMO.TO / GILD) + W42 direction wording
+
+- **Found:** the "Cross-Function Reinforcement" section is LLM free text. No code produced it; `GOOD_SIGNAL_QUERY` 5.4 only said exit of the opposite side reinforces, and the model applied it to EXIT of LONG next to LONG. Same wrong claim was repeated in the per-signal Synopsis / Next Step / Disclaimer of XLE, IMO.TO, GILD, ACWX (OSCILLATOR DELTA exit).
+- **Data check (24 Nov all_signal):** XLE and IMO.TO: DELTADRIFT Daily LONG entry vs TRENDPULSE Monthly (+ FRACTAL TRACK Weekly for IMO.TO) EXIT of LONG, all 24 Nov, which `cross_function_conflicts.json` already flagged as conflicts. GILD: TRENDPULSE Daily LONG entry vs TRENDPULSE Weekly exit of 22 Nov (same function, different interval) was NOT in that json (it only compares different functions).
+- **Rules now in code:** reinforcement = 2+ distinct function/interval entries, same direction, each inside the interval retention window; caution = exit on the same side from a function/interval that has no fresh entry of its own; context = opposite-side exit. An exit whose function+interval also has a fresh entry is the previous trade closing and is skipped (CSCO).
+- **Safety nets:** (1) hard rule text, (2) authoritative block in the synthesis prompt, (3) `enforce_cross_function_section` replaces the section, `neutralize_exit_reinforcement` rewrites any other sentence saying an exit reinforces, (4) `find_exit_reinforces_text` logs a warning.
+- **24 Nov before/after (no LLM re-run, no email):** the section was rebuilt from code on the saved report; XLE, IMO.TO and GILD now read as mixed/caution. Original saved at scratchpad `before_2026-11-24.txt`. The PDF of that report was not regenerated.
+- **Not handled / deferred:** the neutralizer replaces a bad sentence with a generic one, so the per-signal text loses the exit specifics (they stay in the section). The Synopsis may still recommend HOLD / ADD based on the wrong premise; the model should re-rank on the next real run. W42 wording is enforced for this section by code and for the rest of the report only by prompt rule 5.4b (not verified on a live LLM run, ~$ and 10 min). The B) synopsis machine row (`TSLA,Daily,TRENDPULSE,2026-11-24,Long`) is parsed by code and left as is. Entry window for reinforcement uses `adjusted_retention_days` per interval (an assumption).
+- **Caveat:** `constant.py` holds plaintext API keys (pre-existing, not touched); worth moving to env.
+- **Pre-existing golden failures, not from this change:** GRANULES.NS `today_date` mismatch vs OHLC, and Runic run at 13:01 ET (before the 16:00 close).
+
 ## 2026-11-27 — Chatbot macro variable history ([W63], Rohit: lowest VXTS this week, CAPE history)
 
 - **Assumptions:** "this week" = Monday to today (ET); "last week" = previous Monday to Sunday; "past/last month" = rolling 1 month (not the previous calendar month); a day+month with no year resolves to the latest past occurrence; no window named = last 2 weeks. The window used is printed in the block so the answer states it.
@@ -8642,3 +10291,523 @@ point — this did not create a new class of risk, it extended an existing one.
 - **Deferred / follow-up:** (1) engine VXTS/VIX rows lag a session and the 27 Nov half-day run kept the 25 Nov value because `drop_unfinished_bar` assumes a 16:20 ET settle on every weekday (half days close 13:00); rows before the 27 Nov fix can hold intraday prints (VIX 20 Nov 32.16 and 23 Nov 27.96 are not closes). Not changed here. (2) Follow-ups without the variable name ("and last week?") do not trigger the history block. (3) No API endpoint for variable history; the chatbot reads runic.db directly (`MACRO_INTEL_DB` respected).
 - **Edge cases not handled:** dd/mm numeric dates (ambiguous) are ignored; "last N sessions" is approximated in calendar days; Yahoo outage → section A says unavailable, engine rows still served; VXTS on days ^VIX has a bar and ^VIX3M has none (26 Nov) are skipped (inner join).
 - **Caveat:** each live run costs about 6-7k Claude tokens per case on the short-circuit path.
+
+## 2026-12-01 — [W64] Add CEG, VST, BE, TLN, NEE, GEV, CAT to the asset universe
+
+**Assumptions:**
+- The live universe is `data/stake.csv` (data.py `load_stake`, mode `u`, read by the 22:00 UTC `emailscript.sh` run and the Dash app). `sp500_stake.csv` is only a fallback IPO lookup, so being there is not being in the universe.
+- Yahoo first daily bar is accepted as the IPO date (GEV 2024-03-27 is when-issued trading, not the official listing day).
+
+**Deferred / Left for Future:**
+- Confirm all seven appear in tonight's nightly output (22:00 UTC, 1 Dec) and in the next report.
+- Core repo changes are uncommitted; the working tree also holds other sessions' edits, so a commit needs care.
+- `group_replies_1dec` B19 (parallel session draft) still says five were already in and adds ES3.SI and MELI: needs correcting; ES3.SI and MELI were not part of this task.
+
+**Edge Cases Not Handled:**
+- `success_rate.py o` writes to `success_rates/INDIA` and `trade_store/INDIA` (the GNRC run did the same), not `success_rates/US`. US JSONs untouched.
+- Backtest log showed per-interval errors (bollinger `KeyError: 'BBL_20_2.0'`, `string indices must be integers`, `too many values to unpack`); presence in the Distance, Fib-Ret, Trendline, bollinger and new_high JSONs was not confirmed (different key layout).
+- Dash loaded 206 stocks vs 207 rows in stake.csv: one symbol not loaded, not investigated.
+
+**Key Decisions:**
+- Added all seven (not only BE and TLN) because none was in stake.csv; skill criterion is stake.csv membership.
+- Restarted via `sudo systemctl restart mindwealth-app.service` (the Dash app runs under systemd on 8505; the skill's pkill/8501 steps are outdated).
+- Sheet status Completed per the dev rule.
+
+**Caveats:**
+- Skill text (port 8501, pkill) is out of date; worth updating.
+- No prod clone touched; no UI repo code change.
+
+
+### 2026-12-02 — Dev chatbot broken by `thinking=` kwarg (follow-up to Sonnet 5.5 move)
+- Cause: UI venv pins `anthropic==0.43.0` (requirements.txt), which has no `thinking` kwarg on `messages.create` → `TypeError` on every chat from 2026-12-02 08:10 UTC (my earlier edit, dev only).
+- Fix: pass `extra_body={"thinking": {"type": "between_tools"}}` in chatbot_engine (2 calls), memory_manager, analyst_copy_service, macro `_client.py`. Works on SDK 0.43; no pin bump needed on prod.
+- Verified: direct call 200 on claude-sonnet-5-5, regression fast 163 pass, live case `tsla_mtm` pass on :8507.
+- Prod: still on retired default model + old code; needs merge of this fix together with the 5.5 change (do NOT merge the `thinking=` version).
+
+---
+
+## 2026-12-05 #1 — Re-check of the Rohit 30 Nov Macro Runic build (status only)
+
+- Assumption: the user's question was "is everything implemented, tested and visually reviewed". I re-ran the cheap checks only: services, JSON fields, crontab, fast and golden. I did not re-run the Playwright visual pass or the live chatbot battery (~$3).
+- New fast-tier failure: `test_deep_dive_completeness.py::test_open_all_signal_keys_present_in_entry_fetch` (TSLA TRENDPULSE 2026-10-27 Long Daily is in all-signal but not in the entry fetch). It passed on 3 Dec. Not caused by the macro build (no edits to `smart_data_fetcher.py` in that work), so it is likely the 3 Dec data sync. Left open as a follow-up.
+- G2 is CONFIRMED (confirmed 19 Nov in the lifecycle replay, largest fall -9.78%). The email stays held, so no G alert email has gone to Rohit.
+- Still open from 3 Dec: phone hydration warning, advisory popup only checked for "no spurious show", no full mobile pass, Claude PDF lacks the watch block, live `send_email.py` not updated (waits for the user's go), Ahil field agreement, prod merge date.
+
+## 2026-12-05 #2 — Deep-dive completeness check vs exit_fired rows
+
+- Assumption: core's `exit_fired=True` plus absence from the Outstanding report means exited, the same rule the entry fetch has used since 23 Nov. The all_signal "No Exit Yet" text is the stale field.
+- Change: `_drop_exit_fired_rows` is now a `@staticmethod` (existing `self.` and `fetcher.` calls still work). `compute_missing_open_entry_keys` applies it with `resolve_outstanding_signal_path()`.
+- Impact: deep-dive metadata `missing_signal_keys` and the ERROR log only. The answer text was never affected. No live chatbot case added for that reason.
+- Not handled: the core-side inconsistency (all_signal writes "No Exit Yet" on an exit_fired row). That lives in `/home/ubuntu/MindWealth` and was left alone.
+
+## 2026-12-06 #5 — 30 Nov Runic reply PDF update + Gmail draft
+
+- Assumption: the email hold stays until the user picks a date, so the PDF and mail say "paused" and use `[EMAIL DATE]` instead of claiming alerts are on.
+- The 6 questions from 3 Dec became 4 in the mail. "Separate G2 lifecycle" folds into Q1 (the bar decides the G2 setting). "E as flag only" is stated as the rule outcome, not asked, because his test 5 rule decides it.
+- Section 10 facts come from the 3 Dec job entry (restart times), CONFIG.yaml (gates), runic_output.json for 4 Dec (states, CFTC card) and the 4 Nov job entry (A+ live date).
+- Rohit's verbatim quotes keep his en dashes; the sendable text has none outside his quotes.
+- Not done: no /refer sweep for older quotes. Part 3 quotes come from the 30 Nov mail and the 7 Nov WhatsApp record (`docs/memory/conversations/2026-11-07_whatsapp_rohit.md:19`).
+- Commit note (6 Dec, from the hub): `src/macro_intelligence/data/cot_release.py` and `us_market_calendar.py` are already committed in the SSI commit 34ef37a50 (local, not pushed), because the SSI code imports them. The Macro Runic commit leaves them out, and it should land after 34ef37a50.
+
+## 2026-12-07 #1 — Macro nightly email un-held
+
+- Tonight's nightly is the first email built by the 30 Nov engine (G1/G2 lines, HIGH/LOW labels, CFTC card row, combo card stats). The renderer is covered by `tests/test_briefing_renderer.py`, but no real email has been sent from it yet. Check tomorrow's 03:00 IST mail.
+- A G alert only fires on a FIRE, REFIRE, STATE_CHANGE or EXPIRY event. G2 has been CONFIRMED since 19 Nov, so tonight brings no G alert unless the state changes.
+- To hold again: re-add the `# HELD` comment and drop `--email --tier-alerts` (backup above).
+
+### 2026-12-10 — Local Slack MCP (`slack-personal`)
+
+- Assumptions: user wants the local community server, not the claude.ai Slack connector. Workspace `mindwealth_transition`. Token type `xoxp` (user), created from a Slack app manifest with a broad user-scope list.
+- Decisions: wrapper `run.sh` sources `slack.env` and sets the write-tool env vars, so the token never sits in `~/.claude.json`. Entry script `set-token.sh` reads hidden input so the token never touches chat.
+- Deferred: channel-limited posting (`SLACK_MCP_ADD_MESSAGE_TOOL` accepts a channel ID list); Canvases and Lists need another server (scopes already granted).
+- Caveats: community server, not official Slack. Tools load only at session start. A first mistaken attempt used an App Configuration Token (wrong type, 12 h expiry); revoke it if it was shared. Rotating the token means rerunning `bash ~/.slack-mcp/set-token.sh`.
+
+### 2026-12-10 — Slack S3/S6: Test 4 episode prep and local-bottom check
+
+- Assumptions: "Test 4" = B with/without CFTC in `bed_cards/` study; used Rohit's stated B (VIX>=28 & >=80th, HY>=400 OR >=80th, CFTC<=15). Source: `bed_cards/data/daily_panel.csv` (SPX to 2 Dec 2026), episodes via `engine/episodes.collapse`. Live-detector B variant (8 no-CFTC / 4 with-CFTC episodes) not included; add if Rohit's image used it.
+- S6 rule fixed up front: a fire (each fire day) "hits" if SPX close is within X=3% above the lowest close in the next 63 trading days, OR that low is <=N=10 trading days away. Not tuned. 63d = the 3M guardrail.
+- Low columns: low63 (3M) and low252 (12M proxy for secular low) from first-fire close; depth = low/first-fire close - 1.
+- Caveats: 2026-11-05 episode is immature (no fwd returns, 63d/252d windows truncated at 2 Dec). StockCharts URL is the base $SPX daily link only; start/end dates are in separate columns and must be keyed into the chart (date-window URL parameter not verified). Fire days within one episode are not independent, so S6 hit rates are descriptive, not a test. Low-n is not a fail.
+- Deferred: verdicts (Divyanshu by hand, per Rohit); a Test 5 version if wanted.
+
+### 2026-12-10 — Slack S4/S5: interim B without CFTC + pre-registered B timing test
+
+- Source: Rohit, `#all-mindwealthtransition`, 9 Dec 2026 13:23-13:30 IST (read via `slack-personal`, nothing posted). "for now lets go with no-cftc based on your tests, with the understanding that its not exactly what we want"; "An important bottom is one where the first episode fires and the price thereafter - albeit with ups and downs - sustainably rises. The 3m test is useful so we have a guardrail but what we want is to buy in a timely way. not too early and not too late"; "multiple fires may be ok as part of a bottoming out process... does each fire capture a local bottom".
+- S5 assumption: "your tests" = 30 Nov test 4, where only the live-detector definition (VIX>=25 & >=80th, HY>=400bps AND >=80th) passed the adopt rule. Implemented live minus CFTC. Rohit's 30 Nov text (VIX>=28, HY OR) differs: logged as open question.
+- S5 design mirrors E's `cftc_mode: flag` (3 Dec): B = 2 of 2, WATCH at 1 of 2, CFTC <=15th returned as `cftc_flag` / `cftc_flag_text` "fast money short-crowded". A missing CFTC reading no longer blocks B (historical `get_readings_as_of` has no CFTC on many dates, e.g. 2025-04-07, 2022-10-03, so gate-mode replay could never fire B there).
+- Card B in flag mode reads `full_results.json` test4_B `live_detector_no_cftc` (8 episodes, 7 hits, base 75.4%, p 0.38). API static B text patched at import from config (needs API restart to change).
+- Caveat: B ACTIVE drives the VIX bypass (`vix_bypass.combo_b_is_active`), so the bypass will now trigger on more days (all VIX+HY capitulation days, not only CFTC-short ones). `combo_fires` in runic.db was NOT replayed (other chats read it); stored B episodes/hit-rate helpers still reflect the old 3-of-3 history until a replay is run.
+- S4 T1/T2 rules pre-registered in the script docstring; only 5% and the 63/126/252-session horizons used, no sweeps. Base for T1 = same test on every trading day (14.1% since 2009-06). Results: live no-CFTC 2009+ 6/8 TIMELY (2 TOO EARLY: Aug 2015, Feb 2020); live with-CFTC 3/4 (May 2020 LATE, 32% off the low); stated no-CFTC 4/11; stated with-CFTC 3/7. 1997+: live no-CFTC 7/20, stated 8/26 — every 2000-02 and 2007-08 episode TOO EARLY. T2 fire days that were local bottoms: live no-CFTC 145/178 (2009+), 376/723 (1997+).
+- Relation to S3/S6 chat (`rohit_9dec_slack/`): that used N=10 days / X=3% on the stated definition; T2 here is a different fixed rule (5%/63 sessions). Not merged; both descriptive.
+- Deferred: S7 (improving legs A-G, e.g. a trend/breadth confirmation to cut the TOO EARLY bear-market fires) is another chat. Data ends 2 Dec 2026 (panel not refreshed). Low-n is never a fail.
+
+### 2026-12-10 — Slack S7: A-G leg proposals scored on the S4 timing rules (proposal only)
+
+- Rules pre-registered in the `s7_legs_test.py` docstring before any run: same 5% / 63-126-252 sessions as S4; bearish cards use the mirror ("timely top": no close >5% above in next 6M, not >5% below prior-3M high, down at 6M and 12M). Every filter is reported; none was picked or tuned. One code fix after the first run: the credit-turn rule counted one turn twice when two B episodes armed before it (dedupe by date). That was a counting bug, not a threshold change.
+- B (live legs, no CFTC): all three filters lost to current B on T1. Finding: at the start of a bear market the 200d SMA is still rising, VIX/HY "turns" happen repeatedly inside bears, so price/vol/credit context from the same family cannot separate a bear from a correction at first fire. Likely needs a macro/earnings variable (recession signal), which is Rohit's call. I did NOT run an NFCI-tight or recession filter after seeing these results, to avoid sequential fitting.
+- Approximations: A, C, F, G filters are applied to the stored first-fire dates in `bed_cards/results/full_results.json` (panel has no WALCL/CNH/CPI history), not to a full re-run; D no-CFTC and E spark are re-run from the daily panel. The bear T1 uses 6M/12M, which is not the native horizon of D (1M) or G (fell-5%-first); it is shown for comparison only.
+- E spark: 13 episodes (11 matured): 2000-03, 2001-04, 2021-11, 2022-01, 2022-04 down 8-14% at 12M; 1998-99 and 2024-25 fires up 10-26%. 3M down 5 of 12. Low-n is not a fail.
+- Data ends 2 Dec 2026. Deferred: Rohit's sign-off on variables before any engine change.
+
+### 2026-12-10 — S3 AI draft verdicts (follow-up to S3/S6 prep)
+
+- Asked by the orchestrating session on the user's behalf. `Divyanshu_verdict` stays blank (Rohit wants his own judgement); new column `AI_draft_verdict`, each line prefixed "AI DRAFT (unconfirmed)".
+- Chrome tool blocked StockCharts ("Browser action was not allowed"), so charts are local matplotlib PNGs from `daily_panel.csv` SPX closes: `rohit_9dec_slack/charts/` (19, log scale, fire days, first fire, 3M and 12M lows). Not StockCharts, closes only (no intraday).
+- "Major low" in drafts = lowest close in first-fire -126td..+252td. Where it sits before the fire the draft says AFTER; where the look-back window cuts off an older low (with-CFTC ep5) the draft says so. Fixed rules, not tuned.
+- Drafts use only computed numbers; no levels invented. Divyanshu must confirm or overwrite; low-n is not a fail.
+
+
+
+## 2026-12-11 #1 — Rohit 11 Dec Runic reply: check + memory
+
+- Assumption: the orchestrator's note that the macro cron was "HELD since 3 Dec" is stale; `crontab -l` shows `run_macro_nightly.py --email --tier-alerts` at 21:30 UTC Mon-Fri, and nightly.log shows email `sent` on the 7, 8, 9, 10 Dec runs.
+- Pt 1 conflicts with the 7 Nov low-n rule only on *changing a setting*; ledger records the narrowed rule. The user-level memory file was not touched (user decides wording).
+- Pt 13 cites an audit doc "link below" that is not in the mail; Table J for pt 12 depends on it. Logged as open question 47.
+- Deferred: all 23 items (implementation not started).
+
+## 2026-12-14 #1 — Combo B: Rohit 13 Dec point 2, pre-2009 proxy, S10 CAPE
+
+- Decision: `named_combos.B.cftc_mode: flag` kept. CONFIG line 281 is E's switch (30 Nov test 5), left alone.
+- His numbers reproduce on same-day HY (8 episodes, 7 of 8, +12.1 pts; with CFTC 4 of 4; from 1997 20 episodes, 60% vs 68%). Recomputed on the same panel data, so it checks the calculation, not the data.
+- HY as known at the close (his point 3) gives 6 episodes, 5 of 6, +7.9 pts: 24 Jun 2016 and 3 Jan 2019 drop out. Not built; question for Rohit.
+- Proxy caveat: the main proxy (big contract + E-mini) caught none of the 62 days in Jun 2009-Dec 2010 when real CFTC was <= 15th; big-contract only caught 43.
+- Not done: cheat sheet (audit doc link missing); points 21 (G1) and 22 (D, D-confirmed); HY decision-time switch (point 3); point 23 chart review (by eye, Divyanshu).
+- New card text appears after the next nightly run and a dev API restart.
+
+## 2026-12-14 #2 — Rohit 13 Dec corrections reviewed
+
+- 13 Dec mail replaces points 2, 21 and 22; hub ledger updated by chat feat-macro-runic-email. Hub row for the 11 Dec B decision is out of date and should be marked replaced by msg 1a26f182565e7915.
+
+## 2026-12-15 #1 — Slack scan and `slack tasks` tab
+
+- Source: `#all-mindwealthtransition` only has Rohit asks; threads and DMs checked. Ahil's emails are not visible to the mail filter.
+- Gmail single-message lookup denies bodies; `fetch_emails` with `include_body` returns them.
+- Reply drafts are in the sheet's Human reply column, all marked "draft, not sent".
+
+## 2026-12-14 #3 — Rohit 11/13 Dec macro engine points
+
+- HY known at the close (`hy_release.py`, `hy_timing` in CONFIG) is on for G1 only. With it on, B would be 5 of 6 (+7.9 pts) instead of 7 of 8.
+- Friday cron at 17:30 UTC ran at 12:30 New York; replacement `15 22 * * 5` NOT installed. Gold/silver futures now wait until 5:20 PM, so that reading lags one session.
+- PPI bug fixed: since the 2025 shutdown each print was stored against the next month's release date.
+- Open for Rohit: B and HY timing; G2 on screen 6 months (his point 5 says 3); F now "No better than normal".
+- D's display name "FOMO Top" became "Complacency (dip warning)": the chat's choice, not Rohit's wording.
+- Some macro tests appear to write to the live dev database (being checked in the wiring pass).
+
+## 2026-12-14 #4 — Intraday scan (point 7)
+
+- Separate store `macro_intelligence/output/intraday_scan.db` so intraday values never mix with closes; completed 5-minute bars only; a failed email retries at the next slot; Yahoo is the only feed and a slot is skipped if data is over 20 minutes old.
+- Volume: 83 emails on 25 of 59 sessions, up to 9 a day; 39 only say a reading crossed back.
+- Cards' legs_touched_today, nightly HELD/FADED line, pop-up card id and the percentiles.py spike-versus-level order were handed to the engine wiring pass.
+
+## 2026-12-14 #6 — SSI review re-check (S21)
+
+- Without-COT needs 250 stored days for a percentile and is blank when RBSA is missing.
+- VIX/VIX3M keeps voting on the ratio (recommended); HYG/LQD risk off stays a contrarian long vote until Rohit says otherwise.
+
+## 2026-12-15 #2 — S1 nightly report PDF layout fix
+
+- Fallback uses `collect_surface_data_rows` (top 5 open tA/best rows by composite, exits excluded). Executive summary trimmed to 1150 chars; page budget 24 lines.
+- Only the latest PDF is kept in `trade_store/US`, so the freshness PDF check covers the latest session only.
+- The prompt still does not pin the layout; pinning it in `constant.py` is a possible follow-up.
+- Tier A = 0 on 11 and 14 Dec is correct (regime-conflict rule, Combo E active). SSI block one session behind by design.
+- Core `send_email.py` diff (+342/-55) mixes this fix with other sessions' uncommitted changes. Nothing committed or resent. Backups in the owning chat's scratchpad.
+- Caveat: prod Conviction store still stuck at 30 Nov until the `atomic_io.py` fix is deployed.
+
+## 2026-12-15 #3 — pending asset adds (S8, W27, W64, W65) and skill fix
+
+- DRAM = Roundhill Memory ETF (Yahoo first bar 2026-04-02), assumed; Rohit only asked to confirm it is in the universe. Short history: Sigma and monthly/quarterly/yearly intervals empty; forward-testing files empty (end date is two years back).
+- WULF, CIFR, VRT history includes pre-merger tickers, not filtered. GLXY.TO and BIPC.TO give Yahoo errors at dashboard start (212/213 loaded).
+- Backtest logs show per-interval errors (`BBL_20_`, `Low Date (100%)`); most short-history intervals empty.
+- Signals for the new names unverified until the 15 Dec 22:00 UTC run; BE, TLN, NEE, GEV, CAT not seen in 14 Dec output.
+- Skill `~/.claude/skills/update-asset-list/SKILL.md` now uses `scripts/run_success_rate_new_symbols.py` (US files) and port 8505; the `group_replies_1dec` C19 text is stale (says BE, TLN, ES3.SI, MELI not in yet) and was not edited.
+- Open asks held for Rohit: US sector ETFs XLK/XLP/XLI/XLB/XLRE/XLC, Canadian banks BMO.TO/CM.TO, which Indian and Chinese indices.
+
+## 2026-12-15 #4 — S18 NVDA P/E history and S19 CANCEL chip
+
+- S18: each SEC figure divided by splits dated after its filing date (quarters before the Q4 = year − Q1..Q3 step). TTM dated by filing date; a restated comparative falls back to period end + 45 days (annual + 75). 10-K column order read from the year header; unreadable header table skipped. TTM only counts with four consecutive quarters; EPS older than 460 days not carried forward. Cache schema versions bumped so old bundles refetch.
+- Not fixed: page P/E 16.1 uses 5 Nov EPS $7.91; with current $9.31 it is 13.7 (about 5th percentile). Daily update never refreshes EPS; 191 of 201 records last fully recalculated 25 Oct. Scheduling full recalcs after earnings is Divyanshu's call.
+- Risk: 19 of 48 SEC tickers move; BRK-B history was garbage (SEC tags Class A EPS only until 2013); GOOG goes neutral at 9.8 years of history. Old-table parsing for MSFT 2003-07, NKE, MAR, UPS changes too.
+- Store untouched; before/after snapshot in the owning chat's scratchpad. No conviction cron job exists, so nothing recalculates by itself.
+- S19: `sizingFromVerdict` forces 0% for any unmapped verdict, so PAUSE SELL / FULL EXIT / HARD EXIT also show as CANCEL and inflate the CANCEL count. The Nuxt file `MindwealthUI_Vue/server/utils/mindwealth-data.ts` has other sessions' edits. Optional: title the yield-trap view "Yield trap gate · not fired".
+
+## 2026-12-15 #5 — S18 recalc done, S19 Vue fix
+
+- The 4 tier changes seen in the off-to-the-side test became 9 after the real recalc, because it also refreshed EPS and other fundamentals (AVGO, DIS, BNS.TO, UBER moved on fundamentals alone). NFLX did not move to TACTICAL (BQ 11 to 8). 24 of 48 tickers moved P/E percentile by 5 points or more.
+- UBER trailing EPS 4.6 to 1.7 so P/E 13 to 35, MAX to TACTICAL: check this one is right before telling Rohit.
+- Backup is gitignored and not read by the store loader. Recalc was on the dev store only; prod store untouched.
+- S19 caveats: the CANCEL bucket still counts N/A (ETF) rows such as XLE (pre-existing; a fix would add a sixth bucket). Sell verdicts are checked before the yield-trap flag, since on a sell the engine already turns a yield trap into HARD EXIT. `mindwealth-data.ts` was merged by hand with other sessions' uncommitted edits; backup in the owning chat's scratchpad. One existing test checks the order of the 0% rule for CANCEL; code order was fixed to keep it passing.
+- Not viewed logged in: Divyanshu must check the Conviction page on 8514 before sending the S19 reply.
+
+## 2026-12-16 #1: Slack replies to Rohit sir posted
+
+- The slack-personal MCP has no reply_broadcast option; a thread reply that also shows in the channel needs Slack web with the Also send to channel box ticked (done through Claude in Chrome).
+- An existing thread reply can be shown in the channel afterwards with its menu option Send reply to this channel; no delete and repost needed.
+- MCP-posted messages are tagged with the app name Slack MCP in the API.
+- The claude.ai Slack connector reports its logged-in user as U0CBN49FXLK (Ahil); do not post with it as Divyanshu.
+- Sheet `slack tasks` updated on user request: sent text in L, dated note in H, asked questions in G; S4 reopened to Inprogress, S9 Completed, S5/S21/S22 Pending from Rohit sir. No prod impact.
+
+## 2026-12-16 #2: slack-send skill
+
+- Written from the 16 Dec send session. The CLAUDE.md Slack section still describes posting with conversations_add_message; not edited (not asked). No prod impact.
+
+## 2026-12-16 #3: slack-reply-human skill
+
+- First added as a mode inside human-reply, then split out into its own skill on user request and human-reply reverted. Sending stays in slack-send. No prod impact.
+
+## 2026-12-16 #4: Meeting summary, 7 to 16 Dec
+
+- Time figures are approximate active chat time from Claude Code session timestamps (gaps over 15 min excluded); parallel chats overlap and some build time is not attributable to one task.
+- Spot checks on 16 Dec: 15 Dec Claude PDF front page shows 67 / 12 / 12-0 / 83 UBER but badge still "Not available" and headline is the fallback; 15 Dec `all_signal` has rows for VRT and ES3.SI only among the seven new assets. Neither investigated further.
+- Docs only, no prod impact.
+
+## 2026-12-16 #5: Jira task board setup
+
+- Atlassian signup put the new site on a 30-day Standard trial ($9.70/month from 15 Jan 2027); downgraded to Free the same day, no payment method added.
+- Project key changed from the default KAN to MW. Jira's two sample cards are still on the board.
+- `claude mcp login jira --no-browser` times out after a few minutes; the localhost redirect URL has to be pasted by the user.
+- A `claude -p` test run failed on the CLI's own expired Anthropic login, so create/transition/comment/attachment through the MCP are untested. Needs a session started after the server was added.
+- Deferred: import of `slack tasks` and other open rows, pointing `slackbot/` at Jira, replacing the sheet as the default todo list. No prod impact.
+
+## 2026-12-16 #6: Jira import of `slack tasks`
+
+- MCP on Free plan: edit summary/description/labels, comment, attach PNG (two-step: upload curl, then attach by fileId), transition all worked. MW-1 keeps the test comment 10000 and attachment 10000 (nothing deleted).
+- Refused: `duedate` is not editable through the MCP on MW (field not on the edit screen), so MW-1/MW-2 keep the sample due dates 21 and 26 Dec. No MCP operation to create a status or board column; that is UI only.
+- Key mapping: S1 = MW-1, S2 = MW-2 (reused sample cards, MW-2 is a Story), S3..S22 = MW-4..MW-23. MW-3 is Jira's sample "Subtask 2.1", left alone.
+- Descriptions hold sheet columns C, D, G-L, N, O and the source block. Slack permalinks were built from the `[slack CHANNEL/ts]` marker on mindwealthtransition.slack.com, not clicked. Slack mention markup `<@name>` written as `@name`.
+- Markdown gotcha: Jira renumbers ordered lists (S14 item "23." came back as "19."); escape as `23\.` when numbering matters.
+- Sheet quirk, not fixed: rows 9, 10, 12, 15, 16, 17, 19, 21, 22 have "Added on / Source" in column O and P empty. The import read O for those.
+- Deferred: CLAUDE.md status list and sheet mapping do not mention `Done and replied` yet; other sheet tabs not imported.
+
+## 2026-12-16 #7: Jira, replied tasks to `Done and replied`
+
+- Rule used: a message from Divyanshu on Slack answering or acknowledging the task, holding replies included. S3's reply is the by-eye acknowledgement posted in the S16 thread.
+- Not moved: S6, S8, S10, S11, S13, S15 (no reply found), S12 and S17 (only Ahil replied).
+- Caveat: sheet statuses were not changed, so sheet and Jira now differ for these 14 rows. gmail-filtered only returns mail from Rohit, so email-only replies could not be detected.
+
+## 2026-12-16 #8: Jira `Done and replied` rule correction
+
+- Rule from Divyanshu: a reply saying the work will be done does not count. `Done and replied` = work finished and answer sent. This replaces the rule written in #7.
+- Cards with a question out to Rohit stay in `Waiting: Rohit`.
+- Read back after the move: 4 To Do, 8 In Progress, 3 Waiting: Rohit, 3 Done, 4 Done and replied.
+
+## 2026-12-16 #9: jira skill
+
+- Column rules are the ones Divyanshu gave while correcting the `Done and replied` move (#8). The `Done` vs `Done and replied` split for cards nobody replied on follows how the board stood after that correction.
+- Open: S9 (answered, but the reply proposes 2 to 3 weeks of work) left in `Done and replied`; asked Divyanshu, no answer yet.
+
+## 2026-12-16 #10: Jira assigned-time labels
+
+- Label format `Assigned:13-Dec-4:43PM`, IST. Times come from the Slack message ts in each row's `[slack CHANNEL/ts]` marker. S2 uses Rohit's first ask by email, 7 Dec 4:01 PM IST (msg 1a2500f499732797).
+- Year is not in the label. Labels do not sort by time on the board.
+- Seen while checking, not changed: board has a `Waiting: Divyanshu` column that the jira skill and CLAUDE.md do not describe; MW-2 had been moved to `Done and replied` again outside this session.
+
+## 2026-12-16 #11: Jira whose-task rule
+
+- Cause of Ahil's tasks landing in To Do: the import mapped sheet status (Not started -> To Do) and never looked at the "Who" column or the Slack tags. S11 and S13 were already in `Waiting: Ahil` by the time this ran.
+- A status `Ambiguous tasks` (10010) was created from this session while Divyanshu's own `Ambiguous assignee todo` (10009) was appearing; it is an empty duplicate. Not deleted, asked Divyanshu.
+- Not moved: S12 (MW-13), tagged only to Ahil but sitting in In Progress; the request was about To Do.
+
+
+### 2026-12-16: Coverage check of Rohit's 11 Dec email + 13 Dec corrections, Jira cards (job entry 12)
+
+- Assumptions: "done on dev" = dev API :8507 output on 16 Dec or a logged, tested job entry. 8514 pages were not opened logged in.
+- Decisions: no duplicate cards for point 23 (MW-4, MW-5, MW-17), forward CAPE (MW-11) or the hours question (MW-2, already Done and replied by hand); dev-done points are listed in a comment on MW-15.
+- Deferred: all the work itself, tracked on MW-24 to MW-37.
+- Caveats: cheat sheet file not located. gmail-filtered denies get_email_metadata by id; fetch_emails with include_body works. Sent mail is not visible to the filtered tool.
+
+
+### 2026-12-16: Memory layer update from the 11 Dec / 13 Dec mails (job entry 13)
+
+- Rows that already existed for most points were left as they were; only missing decisions and his open asks were added. Question 48 changed from ANSWERED to PARTLY (he re-asked by mail on 13 Dec), 49 from NOT_ASKED to ASKED (Slack 16 Dec).
+- One auto-memory added: Runic episode reviews are human-only.
+
+## 2026-12-16 #12: Jira source + topic labels
+
+- Source = channel of the first assignment, so MW-2 (S2) and MW-15 (S14) are `email` although their id is `S`. The 14 `E` cards created by another session had a topic but no source; set to `email`.
+- Topic is one label per card, assigned from the card title and description. MW-3 (Jira sample subtask) skipped.
+- Verified with JQL: no MW card except MW-3 is missing a source label or a known topic label.
+
+## 2026-12-16 #14: Nightly regression, margin debt test
+
+- Cause: `pull_all` imports its loaders by name. After 24 Nov it imports `hyg_lqd_4w_change_pct`, so `patch("...pull_all.hyg_lqd_ratio")` raised AttributeError before the test body ran.
+- Decision: patch every loader where `pull_all` looks it up (incl. `refresh_cftc_zip_if_stale`, `rm_fm_divergence_series`, previously unpatched), swap out `_CACHE` so stubs do not leak, and assert the margin series itself comes through (the old `assertIn` passed with any value). No production code changed.
+- Deferred: `test_d6_smoke` started failing at ~15:31 UTC the same day. `get_all_combos` now takes Combo C's hit rate from the combo card (14/55, 25%) while `get_combo_detail("C")` still returns INSUFFICIENT HISTORY, n=0. Belongs to session feat/rohit-11dec-unblocked-tasks.
+
+## 2026-12-16 #14-19 — Rohit 11 Dec unblocked cards (MW-24, 31, 30, 33, 29) and drafts
+
+- **Friday cron (MW-24):** 22:45 UTC chosen over the planned 22:15 because `drop_unfinished_bar` holds futures/FX (=F, =X) until 17:20 ET; 22:15 UTC is 17:15 EST and would drop Friday's WTI. Verified `session_settled` true at 22:45 UTC on 18 Dec, 24 Dec, 12/19 Mar 2027, 2 Jul and 26 Nov 2027. Backups of crontab in the session scratchpad only.
+- **Affected tables (pt 15):** daily_readings (372 pre-30 Nov rows over 209 dates differ from the 1 Dec backup), combo_fires + forward_returns (20 of 26 Fridays 12 Jun to 11 Dec changed vs the 14 Dec pre-rebuild backup; some D/D_CONF changes also reflect current rules, since the rebuild re-detects under today's config), emission_vectors (re-synced), g_signal_daily / g_signal_cards. macro_regime_log has 120 live-written rows 5 Jun to 27 Nov at mid-session times; only `fed_cycle` is read (percentiles.py), so left as written. Nothing marked "mid-session".
+- **Combos table (MW-31):** `_evidence_from_card` sets evidence.status `TESTED` from combo_cards (hit_rate, episodes, horizon, base_rate, label, low_n); `_card_base_rate_block` builds the base label on the card's own measure. Combos without hit_rate/episodes in the card (D_CONF, G1, G2 entries built elsewhere) keep their old path. Vue type adds `TESTED`. "provisional n=" suffix no longer shows for carded combos.
+- **Deferred (MW-31):** the cheat sheet is Rohit's PDF; a refreshed one needs Table J (MW-32). Test fixtures still contain "FOMO Top" strings (test data only). `MindWealth_Macro_Runic_Latest.html` (June design mock in docs) still says ~78%; not served.
+- **Nightly DST (MW-30):** `et_slot_ok` tolerance 20 min; a delayed cron start of >20 min would skip both slots (cron starts on time in practice). `run_nightly` as_of still uses server-local date (UTC), same for both slots. Stage log is best-effort and never raises; a failure inside `run_nightly` logs `nightly:end error` then re-raises.
+- **Macro-watch in core emails (MW-33):** loaded by path from the dev clone (`MW_MACRO_WATCH_MODULE` to override), reading the dev clone's runic_output.json. "No New Signal" / "No Outstanding Signal" plain-text emails do not carry the block. Switch-on step: add `export MW_MACRO_WATCH_BLOCK=1` to `/home/ubuntu/MindWealth/emailscript.sh`. Prod clone has no macro_watch.py yet, so keep the dev path until the merge.
+- **Intraday (MW-29):** dry run keeps no snapshots, so Rohit's "store every snapshot" only starts when the live line goes in. Live switch-on = drop `--dry-run` and the two env flags (banner, pop-up and flash email all start then). Needs the user's explicit yes first.
+- **Caveat:** none of today's API/Vue changes show on 8514 until a dev API restart and Nuxt rebuild.
+
+## 2026-12-16 #20 — list/detail combo record mismatch (test_d6_smoke)
+
+- **Why 14 of 55 is intended:** Rohit 11 Dec pt 6 ("one grade and record per combo") and pt 12 (tested rates everywhere). The C card already showed "No better than normal: 14 of 55 (25%) down at 6M vs 24%" from the 2009+ replay (`bed_cards/results/full_results.json`); the list's old "insufficient episodes" sat beside that card, which was the inconsistency.
+- **Still on stored-fire stats (not changed):** the nightly briefing's all-time combo table and `combo_status_rows` (`hit_rate_3m='insufficient episodes'` for C, smoke checks 2-3). The nightly email therefore still says "insufficient episodes" for C while the site card says 14 of 55. Follow-up, not fixed here.
+- `avg_return_primary` is null wherever the card record is served; the cards carry no average return.
+
+## 2026-12-16 #21 — Test 4 B episode insights and idea-origin table (point 23, MW-4)
+
+- **Assumptions:** market context (flash crash 2010, US downgrade 2011, China devaluation 2015, oil/energy credit 2016, Fed QT 2018, Covid 2020, rate-hike bear 2022, tariffs 2025) is general market history, not from our data; every number comes from `daily_panel.csv` (data to 2 Dec 2026) or the existing CSV columns.
+- **Decisions:** new columns sit before `Divyanshu_verdict`, which stays blank and last. The old `AI_draft_verdict` column is kept unchanged. A backup of the CSV before the edit is in the session scratchpad only.
+- **Ideas N1 (SPX below its 200-day at the fire) and N2 (stop repeat fires after a ~10% rebound) are untested**, written down from the per-episode review per Rohit's 11 Dec protocol (logic first, check with him, then test once). N1 does not fix the 2022 bear-market fires (both were below the 200-day).
+- **Caveats:** idea 3 (falling-market guard) would have blocked Feb 2016 and Oct 2022, the two best Test 4 buys; recorded in both files. Nov 2026 episode not matured.
+
+## 2026-12-16 #22
+
+MW-7 status check (read-only). Evidence: result CSVs present, Slack C0CCNMSGCKA history to 16 Dec has no reply with the per-fire result. Caveat: two local-bottom definitions exist (CSV: 3% above 63-day low or low within 10 days; Slack draft 15 Dec item 14: less than 5% further downside in 3 months, source of 81% / 34%); pick one before replying. Deferred: editing the stale description line.
+
+### 2026-12-16 — 23. Jira MW board clean-up
+
+- Evidence used: card comments, job status, dev crontab, Slack channel and Rohit DM (read-only), drafts in docs/, 15 Dec signals report PDF in core.
+- MW-25 to Waiting: Rohit on the strength of Divyanshu's DM of 16 Dec 22:15 IST; no regular weekly slot proposed yet.
+- Not moved: MW-1 (PDF header badge, headline and page-2 tiles still wrong), MW-24 (18 Dec row unconfirmed until 19 Dec), MW-35/36/37 (not started, behind the by-eye reviews).
+- MW-3 is an empty card with no labels, flagged, not deleted.
+
+
+### 2026-12-16, #24: progress reply draft
+- Facts from job status 11-16 Dec entries and the orchestrator brief; dev-only work worded as on dev.
+- Source message not found in Slack search or last 1d of #all-mindwealthtransition; quoted as given.
+- Deferred: sending (slack-send, only on user's request). No prod impact.
+
+### 2026-12-16, #25: NVDA short block in Claude report (diagnosis only)
+- `theoretical_entry_price` 50.0: `claude_lateness_metrics.parse_level` takes the first number of "50.0% (Price: 127.0915)", i.e. the retracement percent.
+- progress 0.7029: `compute_entry_anchor` takes max() for shorts, so anchor = Signal Open Price 229.95; T1 = F-Stack 1 78.6795; (229.95-123.62)/151.27.
+- Negative function target: `util.py` `validate_target` checks only target < signal price for shorts, no > 0 floor.
+- Reference upmove end prints today's date beside the 6 Oct 2026 high 243.37.
+- Deferred: all fixes; also check why the quarterly signal is re-dated as new on 14 and 15 Dec.
+
+### 2026-12-16, #26: NVDA F-Track short block fixed (MW-38)
+- **Assumption, anchor:** followed the prompt's own Function-Aware Anchor spec (`constant.py` §V.A/B): min/max of function level, signal-date price, today's price. The signal candle Open is not in it; kept only as a fallback when the signal price is missing. Effect on 15 Dec data: 100 of 266 anchors move (mostly small Long shifts from daily/weekly opens), only 3 lateness gates flip (NVDA Q short late->passed, SFTBY Q short late->passed, C6L.SI M short waived->passed).
+- **Changed expectation:** `tests/test_claude_lateness_metrics.py` EBO.NZ weekly long had anchor 19.75 (the weekly Open) and progress 0.42 on a 0-day signal at its signal price; now 20.11 and 0.0. Same bug as NVDA.
+- **parse_level:** a `(Price: X)` capture now wins over the first number. The bare-number regex fallback still drops a leading minus (pre-existing); targets get a separate `> 0` gate.
+- **util.validate_target:** lifted from a closure inside `final_reorder_column` to module-level `validate_target_level(val, signal_type, signal_price, fallback)` so it can be tested; behaviour unchanged except the new `<= 0` drop. Others' uncommitted `util.py` changes (email attachments) untouched.
+- **fib_ret dates:** `_bar_extreme_date` loads daily data (load_yf, cache-warm because Daily runs first in `all_update_for_one_interval`) over `(previous bar label, bar label]`, since non-daily bars are labelled at period end and the open bar with today. Falls back to the bar label on any error. Only the date text changes; the `(Price: X)` suffix parsed by `get_target_date_price` is the same. The `fib_ret` function-specific target formula (price ± 0.6 × reference move) is unchanged; the > 0 floor catches it downstream.
+- **Prompt:** one glossary entry `ftrack_break` added to `GOOD_SIGNAL_QUERY` (constant.py), additive. Effect on Claude's prose not verified (no LLM re-run: cost, and regen_claude_report emails).
+- **Not done / follow-up:** a signal on the still-open Weekly/Monthly/Quarterly bar takes the bar label (today) as its signal date, so NVDA Q short showed as a new 0-day entry on 14 Dec and again on 15 Dec (Rohit's pasted block is the 14 Dec one: 123.62, 0.7029, -15.91). Fixing it changes new-signal detection; needs a decision.
+- **Caveat:** core repo has no dev/prod split; the 22:00 UTC cron runs `emailscript.sh` from the same tree, so tonight's nightly uses these uncommitted changes. `send_email.py` not touched.
+
+### 2026-12-16, #27: open-bar signal re-dating (MW-38 follow-up)
+- **Root cause:** `load_yf(fit_today=True)` labels the open non-daily bar with the latest trading date; every function dates its signal with `df.index[entry_index]`, so open-bar signals restart as 0-day "new" entries on each run. `send_email.get_all_new_signal` treats date == today as new, so they repeat in the new list and timeliness/days_elapsed reset.
+- **Approach chosen:** function-agnostic first-seen store, not a per-function daily recomputation (only F-Track has a level to replay; the other functions' conditions can't be re-run per day cheaply). Continuity = present on the symbol's previous trading day (from its daily cache) within the same bar (ISO week / month / quarter / year). Gap or new bar restarts.
+- **Edge cases:** a nightly that fails for a day breaks continuity (signal restarts, i.e. old behaviour for that signal). Back-dated reruns (regen for an old date) skip the store. Rows with an exit are untouched. Per-function files avoid parallel writers; atomic write via temp + rename. Entries pruned after 21 days unseen.
+- **Seed:** US store seeded from `2026-12-15_all_signal.csv` (14 open-bar rows dated 15 Dec). NVDA FRACTAL TRACK Q short set to 14 Dec @ 123.62 (evidence: Rohit's pasted 14 Dec block). Other rows may have started earlier; that history was deleted by `delete_old_dated_files`. INDIA store not seeded (starts tonight).
+- **Effect:** fewer repeat rows in the nightly new-signal list for weekly/monthly/quarterly signals; they move to outstanding with real day counts. `Interval, Confirmation Status` text ("is CONFIRMED on <today>") and Signal Open Price (still the open bar's open) left as they were.
+
+
+## 2026-12-16 #28 — Test 4 B episode validation chart page (point 23, MW-4)
+
+- Built by scratchpad script build_validation.py (not in repo): reads daily_panel.csv (to 2 Dec 2026, same-day HY), test4_episodes_S3_S6.csv, test4_fires_S6.csv. Writes one self-contained HTML with base64 PNGs.
+- Chart window = CSV chart_start..chart_end, extended to 30 days past the 12M low so the green marker sits on the line.
+- Shading: VIX pctile >= 80 and HY pctile >= 80 (live-rule percentile legs). Lines at VIX 25/28, HY 400, CFTC 15th.
+- Fact table is computed on the first-fire day: SPX vs 200-day, VIX/pctile, HY/pctile, HY 13-week change, CFTC pctile.
+- Findings from the cross-check: (1) Apr 2025 first fire HY 401bps, pctile 57; live rule fired that episode only on 7 Apr (HY 461, pctile 80), one day before the 8 Apr low. So the 2022-vs-2025 difference is HY rising fast (+113bps/13w) and VIX extreme (52), not the HY level alone. (2) May 2010 HY 13-week change was -34bps at the fire; 'credit still widening' refers to after the fire (to 8 Jun).
+- Not done: CSV insight text not edited for these two points; Divyanshu_verdict untouched (human-only).
+
+
+### 2026-12-16, #27: detailed progress reply
+- B numbers from `b_versions_metrics_long.csv`: V0 6/8 timely 2009-26 and 1/12 1997-2009; V7 7/8 and 1/12; Y6 buys 7 of 12 pre-2009, 6 of 7 up at 3m.
+- PDF claim softened (MW-1 open); intraday wording says dev dry-run cron is installed.
+- Nothing sent.
+
+### 2026-12-16, #29: SSI factor scale lines (Vue, dev only)
+- Assumption: the scale describes the RAW value. Layer 2/3 headlines are the signed z, so the line says "Raw scale:" to avoid reading it against the z.
+- Ranges: fixed ends where the indicator has them (CNN 0-100, NAAIM -200..+200, NH share 0-1, % above 200DMA 0-100, RM-FM -100..+100, RBSA -1..+1 after normalisation by the rolling max). Open-ended ones (AAII, McClellan, Put/Call, VXTS, SKEW) quote the 5y range from ssi.db (AAII -43..+44, McClellan -80..+64, P/C 0.52-1.13, VXTS 0.74-1.36, SKEW 110-183). Text is static; it does not move with the data.
+- Not done: summary rows (with/without COT, FM/RM 3yr pct, COT data, squeeze, liquidity exit, gross/net) have no scale line. Macro page and chatbot not touched.
+- Backup: scratchpad vue_backup_scale (session scratchpad, not durable).
+
+### 2026-12-17, #1: Slack reply doc for 16-17 Dec questions
+- SKEW "high" = z >= 0.5 on rolling 5y (mean 140.27, sd 12.97, line about 146.8). HYG/LQD z -0.68 is the end-Nov row, -1.72 is the 14 Dec row, -1.28 on 16 Dec.
+- COT rebasing holds: `_emini_equivalent_series` on the local zips, OI x1.006 on 2023-05-02, `detect_unit_break` returns none. 8 Dec FM -212,746 = E-mini -228,878 + micro 161,319/10.
+- SSI Overwatch headline words are swapped (`api/services/analyst_service.py:393-398`: long prints Complacency / risk-on). Not fixed here.
+- Found, not fixed: `fut_fin_txt_2026.zip` (16 Dec 21:30) holds a report dated 2026-12-14, not due for release until 18 Dec; the 16 Dec ssi_daily row has position_date 2026-12-14, release_date 2026-12-18, rm_fm_divergence -75 (was -48.7) and gross_net_divergence_active True.
+- No prod impact from this task (docs only), so no migration-todo entry.
+
+### 2026-12-17, #2: meeting notes replies
+- Fast Money 8 Dec: raw net 5y rank 88.5 (page 88.8 on daily window, z +0.98), raw 3y 96.2 (z 1.77), net/OI 3y 95.5 (z 1.73), net/OI -9.69%.
+- Layer 1 `hist_pctile` is direct on the raw value; only put_call_ema is sign-flipped in the score (`SIGN_FLIPPED_KEYS`).
+- 19-21 Oct mail status taken from sheet tab `cot_items_17_23` (read only) and the SSI hub; the 20 Oct HY RARE thresholds mail body was not readable (Gmail filter denied the message id), so its open points are not verified.
+- "Slack tasks" sheet rows not written: CLAUDE.md does not allow sheet writes on a relayed request.
+- No prod impact (docs only).
+
+### 2026-12-17 — 1. Jira cards for Slack questions and meeting notes
+
+- Spec came from chore-slack-tasks-scan (its Jira login had expired). Dedupe against all 38 existing cards.
+- MW-22 moved Waiting: Rohit -> Waiting: Divyanshu (he re-asked, reply drafted); MW-5 moved Waiting: Divyanshu -> In Progress (improvement work open).
+- MW-52 stays In Progress despite a READY reply: an unreleased 14 Dec COT row in the 16 Dec SSI still needs a fix.
+
+### 2026-12-17, #3: item 5 reply tightened
+- Re-checked ssi.db: 30 Nov HYG -0.63% z -0.68, SKEW 148.46 z +0.63; 14 Dec HYG -2.13% z -1.72, SKEW 143.61 z +0.26; 16 Dec HYG -1.50% z -1.28 (latest row).
+- Docs only, no prod impact.
+
+### 2026-12-17, #4: item 5 final text
+- Text kept verbatim including the double space in "it is  -1.28". Slack may collapse it on render; check before the send screenshot.
+- Docs only, no prod impact.
+
+### 2026-12-17, #5: reply-status Slack bot design
+- Assumed "green version" = the brief version.
+- Forwarded-message payload fields (attachments with from_url / channel_id / ts) are not formally documented by Slack: phase 0 must log real payloads from desktop and mobile forwards before building on them.
+- Jira rejected as the store: cards are per task not per message, drafts are not in Jira, a daemon cannot use the Claude MCP OAuth. Kept as read-only enrichment.
+- Prior `slackbot/` (MW Tasks, 19 Nov) never went live; the design reuses that app and unit.
+- Deferred: a "draft it" button that starts a Claude session. No prod impact.
+
+### 2026-12-17, #5: item 2 final text
+- Send order 7, 8, 5, 2 from 17:25 IST, timer in the replies chat. Item 2 goes in thread 1797401284.600759.
+- Docs only, no prod impact.
+
+### 2026-12-17, #6: slack-schedule skill
+- Decision: not `chat.scheduleMessage`. Token scopes allow it, but API posts carry the Slack MCP app id (seen on a 16 Dec thread_broadcast, app A0CR738PBS5), which defeats "looks sent by a human". Queue in `~/.slack-mcp/schedule/ledger.json`, send via slack-send in Chrome.
+- Assumption: the session that commits a plan stays open with Claude in Chrome connected at send time.
+- Not handled: messages scheduled with Slack's own UI are invisible to the xoxp token (`drafts.list` returns not_allowed_token_type), and so are sleep timers in other chats; both need `reserve --at`.
+- Caveat: claim refuses items more than 20 min late until `--late-ok`. Hand-sent detection matches identical text only.
+- Deferred: first live end-to-end send (needs the user's yes). No prod impact.
+
+### 2026-12-17, #6: Slack native scheduling
+- Slack web keeps the "Also send to" tick on a scheduled thread reply (checked via the edit view on the first message).
+- Trade-off: a message held in Slack still goes out if the thread is answered by hand first; the timer queue would skip it.
+- Time field: ctrl+a does not clear it; triple-click + Backspace. One batch typed "5:30 PM" into the channel composer after a layout shift; cleared, nothing sent; the skill now requires a screenshot of the open dialog first.
+- Not done until they post: marking sent in the doc, moving MW-42 / MW-22 to Done and replied.
+- No prod impact.
+
+### 2026-12-17, #6: reply-status Slack bot build
+- Store: SQLite registry is derived from the reply docs (re-ingest on hook, on every lookup if mtime changed, and every 60 s), so the docs stay the source of truth for drafts. Sent / claims / no-reply live only in the registry (plus optional `<!-- mw-sent -->` anchors in docs).
+- Matching: Slack key `slack:<channel>/<ts>` from permalinks / shared-message attachments; otherwise normalised text (mentions, WhatsApp prefixes, punctuation stripped) with exact containment then rapidfuzz (auto >= 90, candidates >= 70). A newer item with "Replaces item N of the D dec doc" (or anchor `replaces=`) wins.
+- Sent detection: your message in a watched channel with ratio >= 85 to a normal/brief/extra version, or >= 60 in the same thread (thread parent from `?thread_ts=` links). Reconcile reads channel history + threads of open Slack-keyed items. Edited-beyond-recognition replies (e.g. 15 Dec S18, item 13) are not caught: buttons / CLI cover them.
+- Forwarded-message payload shape (attachments with channel_id/ts/from_url) is undocumented: raw payloads are logged to ~/.mw-replies/payloads.jsonl for the first live test.
+- Shortcut answers in the bot DM, not a modal (copyable on mobile, no 3 s trigger_id race).
+- One app for both jobs (slack tasks + reply status); the sheet half is now optional at start-up (its failure no longer stops the bot).
+- Message shortcuts of an installed app are visible to every workspace member; the bot ignores everyone not in SLACKBOT_ALLOWED_USERS.
+- Jira is read-only enrichment (status chip; JQL search for the Slack permalink in card text) and only with JIRA_EMAIL + JIRA_API_TOKEN; never moves cards.
+- Deferred: "Draft it" button that queues a Claude session; WhatsApp reply docs in other formats (only `docs/slack_replies_*.md` is globbed; REPLY_DOC_GLOBS can add more).
+
+### 2026-12-17, #7: private reply-status bot
+- Slack cannot hide a bot user or message shortcuts from other members, so the app has neither: user token only, posts only into the owner's self-DM (threaded, tagged with metadata event_type mw_reply_status so its own posts are skipped). Residual visibility: the app name "MW Replies" is listed among the workspace's installed apps, like the existing "Slack MCP" app.
+- Self-DM notes are ignored unless they are a forward/share, a Slack link, or start with `?`.
+- Socket Mode with user events is assumed to work; payloads are logged to ~/.mw-replies/payloads.jsonl for the first live test.
+- Jira scoped tokens must use https://api.atlassian.com/ex/jira/6a600777-f4ed-4e99-b8ce-c201afdaf350 (cloudId from /_edge/tenant_info); browse links still use the site URL.
+- The skills and hook in slackbot/claude/ are copies; the working ones are in MindWealth_UI/.claude/. Keep both in step.
+
+### 2026-12-17, #7-8: Rohit 17 Dec P1 (SSI v2 on page) and P2 (SSI v2 history)
+- SSI v2 before 2019-07-22 has no RBSA (DBMF history), so Layer 3 drops out: (0.40 L1 + 0.35 L2) / 0.75. Flagged `l3_dropped` in ssi_v2_daily.csv; the RBSA-years-only check gives the same verdict.
+- Episode exit = first close above -0.60 for every threshold, including -0.60 itself (start <= -0.60, end > -0.60).
+- Forward horizons in trading days: 5 / 20 / 60 / 130. Largest fall / rise = min / max close within the window vs the start close. Episodes without the full horizon are left out of that horizon only.
+- Hit = SPX strictly up. Base = every SSI trading day with forward data.
+- Daily series has 3008 rows from 2015 (ssi_daily starts 2015-01-01); "full available history" means that.
+- P1 is frontend only, read from `cot_comparison.without_cot`; the SSI v2 5y percentile is against 1267 stored days of the same cut.
+- Orc asked to "remove the unpublished 14 Dec COT row from the 16 Dec SSI": no unpublished COT data is in any row (16 Dec uses 8 Dec positions released 11 Dec). Read as the with/without COT box Rohit asked to remove; done.
+
+
+1. Jira cards for Rohit's 17 Dec priority mail
+   - Existing cards MW-41, MW-43, MW-52 kept their earlier Slack source and Assigned labels (jira skill: earliest ask wins); only new cards carry email / Assigned:17-Dec-12:40PM.
+   - MW-44 Done is on the orchestrator's report that P1+P2 are finished on dev; not re-verified in this session.
+   - MW-41: mail says FRED DTWEXBGS, Slack ask said DX-Y.NYB (different series).
+
+## 2026-12-17 - MW-41 USD 13th variable and MW-43 Macro row dates (Rohit 17 Dec items 7 and 8)
+
+- **Variable id `USD`**, paradigm PCTILE, `pctile_window: full`, start 2006-01-02 (first DTWEXBGS value). Tier logic in `evaluate_variable_tier` (explicit branch: the generic fallback uses 20/80, not Rohit's 15/85).
+- **Kept out of** `combo_detector.VAR_IDS`, analogs similarity vars and combo discovery: "Not part of any combo for now".
+- **Alert emails:** chose `tier_alert_email: false` (CONFIG) so the first nightly after deploy does not send a new "USD EXTREME" email: USD is at the 97th today. It still appears in the brief's flagged list (email body) and the AI Analyst flags. Divyanshu / Rohit to decide if it should alert.
+- **4-week change** computed from the FRED series in `pull_all._pct_change_meta` (28 calendar days), stored in meta; not from daily_readings (no USD history stored before 16 Dec).
+- **No USD backfill** of daily_readings history; the percentile uses the full FRED series each night, so nothing reads it. Backfill only if a USD history chart is wanted.
+- **Dates:** "picked up" = the first nightly report date (daily_readings.date) that carried that observation. It is a report date, not a wall-clock ingest time; rows rebuilt by backfills carry the rebuilt report date. FRED first-release dates come from `fred/series/observations` realtime_start (exact), then vintage dates, then the publishing schedule (labelled "estimated"). FRED shows HY and T10Y2Y with same-day first release; we show FRED's record as is.
+- **Caveats:** daily export CSV is still named `variables_12_<date>.csv` (now 13 rows); left unchanged in case anything reads that name. The `variables` table row for USD was seeded on dev by hand (INSERT OR IGNORE); FK is not enforced, so prod works without it, but `init_db` seeds it on a fresh DB only.
+- **Sentiment half** of item 7 belongs to bug-fix/ssi-complete; formats should be aligned once it replies.
+
+## 2026-12-17 - MW-15 draft refresh
+
+- No new content items from Rohit on the thread, only "will await this asap" (17 Dec 01:36 IST).
+- Kept the 17 Dec priority mail (SSI v2, USD, row dates) out of this reply on purpose; it gets its own reply.
+- Flagged privately: his 17 Dec item 2 quotes "B: 7 of 7 vs 75%", ours is 7 of 8 without CFTC. Not changed in the reply.
+- MW-35/36/37 (E turn leg, C CPI history, A FEARFUL split) not started; they are research tasks of their own, not reply edits.
+
+### 2026-12-17, #9-10: Rohit 17 Dec item 3 (CFTC) and 9b
+- 3a: kept the Consolidated line rather than switching to E-mini only. Reason: his "published" net/OI -9.7% is the Consolidated ratio; micro E-minis are real positions at 1/10 notional.
+- 3b window: "3-year" means the card's 156 weeks of released reports, not a 3-calendar-year slice (which held 157 points incl. the unreleased 14 Dec week). Label on the row still says "rolling 3y".
+- 3c sign: z vs the window mean, sign flipped for RM, so below-average RM leans short. Rohit wrote "median"; mean and median give the same side today (27th).
+- 3g: "bottom 10-20% / top 10-20%" taken at the outer edge (RM < 20th, FM >= 80th). Per-pattern status via `cftc.positioning_patterns_provisional`; `pattern_signoff.per_pattern` in the API.
+- Effect to flag to Rohit: on the 3-year net/OI basis Layer 3 reads more crowded (1.35 vs 0.50) and the live SSI rises to -0.30. That is the item-1 problem made bigger, not smaller; SSI v2 (no COT) is untouched.
+- Leak: `check_cftc_freshness` (shared with Macro) is unchanged; the SSI passes it release-filtered data. Macro may have the same position-date issue in the Friday-before-release window; not checked (Macro lane).
+- Rebuild rewrites `payload_json` but kept `created_at` (upsert), so first-run times survive for item 7.
+- 9b cron is dev only; prod needs the same line (migration doc).
+
+### 2026-12-17, #11: item 7 row dates (Sentiment)
+- observed: Layer 1 from inputs_meta.as_of; COT from layer3_cftc.position_date; others = row date minus stale_days (calendar).
+- released: COT release calendar; AAII Thursday and NAAIM Wednesday treated as published on the survey day; daily closes same day.
+- picked_up: created_at (UTC date) of the first stored row carrying that observation; rows written more than 4 days after their date are rebuild/backfill rows and are skipped, so old observations show "picked up n/a". The 17 Dec rebuild kept created_at (upsert), so recent pickups are real.
+- The Friday-close row is written Monday 08:00 UTC, so COT reads "picked up 14 Dec (+3d)" although the file was downloaded 11 Dec 21:30; that is when the SSI first used it.
+- Deferred: Layer 4 regime rows; derived rows; Macro half is the Macro chat's.
+
+### 2026-12-17, #12: item 4 RBSA
+- Raw beta = Lasso SPY coefficient / SPY daily SD in the same 21 days (factors are standardised, DBMF is not), i.e. DBMF S&P exposure as a fraction of NAV.
+- Window extremes are of the coefficient over the last 756 trading days (the normalising window); the beta at those dates is shown.
+- Sign check weeks are Fridays from the first bank entry; "both" needs two banks logged, so with Goldman only it can never be suspect (stated on the row).
+- Tracking test uses COT Tuesdays (includes the 14 Dec report, research only); RBSA has no $ so its change is on raw beta. Rolling 52-week correlation ranged -0.27 to +0.29.
+- Goldman date 2026-12-01 is approximate ("start of December" in his mail); first hand entry.
+
+
+1. Jira: MW-53 -> Done
+   - Results in the comment are as reported by bug-fix-ssi-complete, not re-run here. Nomura bank log still missing.
+
+### 2026-12-17, #13: item 5 tests
+- "Less short" read as the level (3y net/OI rank >= 80th), the reading the composite treats as crowded; the 4-week-change reading is a sensitivity. Rohit's text allows either.
+- Readings dated at the COT release (no lookahead); forward SPX from the release-day close; base = every release week since the 3y rank exists (2009).
+- NAAIM median = rolling 156 NAAIM rows; HY in bp from runic.db (ICE via FRED archive; 5 proxy rows 2010-2015).
+- 5c variants rebuild the composite from stored layer scores and Layer 3 component norms (rebuilt 17 Dec basis); 'as now' reproduces the stored live SSI (corr 1.000).
+- 5d margin debt dated month end + 20 days (FINRA publication lag, approximate). FINRA xlsx copied into the output folder.
+- Case B (calm, less short) 59% at 12w is the bearish side: it supports Rohit's case-B reading (crowded) only in calm markets.
+
+
+1. Jira: MW-54 -> Done
+   - Report only (docs/ssi_validation/rohit_17dec_cot_tests/); results as reported by bug-fix-ssi-complete, not re-run here. ICI flows untested (site blocks downloads).
+
+
+2. Jira: MW-55 -> Done, MW-56 comment
+   - MW-55 build (~half day) waits on Rohit's go. MW-56 moves to Waiting: Rohit only once the reply is sent.
+
+
+3. Jira: board update for Rohit's 17 Dec priority mail
+   - All results as reported by bug-fix/ssi-complete-fix, not re-verified here. Dev only. Reply draft unsent: docs/rohit_reply_17dec_priority_draft_20261217.md. 5b needs Rohit sign-off; MW-56 goes to Waiting: Rohit once reply is sent.

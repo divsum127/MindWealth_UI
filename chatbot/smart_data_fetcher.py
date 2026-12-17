@@ -53,6 +53,8 @@ from src.utils.quality_refresh import QUALITY_AS_OF_COLUMN
 # Above this many rows a fetch is a broad sweep, not a card the user will read
 # number by number; recomputing every row there would cost more than it returns.
 QUALITY_REFRESH_ROW_LIMIT = 2000
+# Serve-time repricing reads one stock_data CSV per symbol; broad fetches keep stored prices.
+PRICE_REFRESH_SYMBOL_LIMIT = 100
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -85,6 +87,31 @@ SYMBOL_SIGNAL_COMPOUND_COL = "Symbol, Signal, Signal Date/Price[$]"
 BREADTH_REQUIRED_COLUMNS = BREADTH_SBI_COLUMNS
 
 EXIT_DATE_COL = "Exit Signal Date/Price[$]"
+MTM_COLUMN = "Current Mark to Market and Holding Period"
+TODAY_COLUMN = "Today Trading Date/Price[$], Today Price vs Signal"
+TRADING_DAYS_COL = "Trading Days between Signal and Today Date"
+# Fields measured from today's price. Meaningless once a trade has closed, so they
+# are dropped from exit rows before they reach the model.
+LIVE_ONLY_COLUMN_NAMES = (
+    "risk_to_nearest_stop",
+    "proposed_reward",
+    "stop_distance_pct",
+    "rr_null_reason",
+    "rr_static",
+    "rr_dynamic",
+    "progress",
+    "reward_remaining_pct",
+    "timeliness_score",
+    "window_remaining_pct",
+    "days_elapsed",
+    "R:R Static",
+    "R:R Dynamic",
+    "Timeliness Score",
+    "Reward Remaining [%]",
+    "Theoretical Entry Price [$]",
+)
+# Closed-trade result columns, always kept in exit payloads.
+CLOSED_TRADE_COLUMN_NAMES = ("realized_return_pct", "holding_days_to_exit")
 SOURCE_COL = "_mw_signal_source"
 # Public column exposed to the LLM and JSON payloads (internal SOURCE_COL is dropped after mapping).
 SIGNAL_DATA_SOURCE_COL = "Signal Data Source"
@@ -170,7 +197,7 @@ def _merge_mtm_report_columns(
         return columns_to_keep
     seen = set(columns_to_keep)
     out = list(columns_to_keep)
-    for col in CONSOLIDATED_MTM_REPORT_COLUMN_NAMES + RR_AUDIT_COLUMN_NAMES:
+    for col in CONSOLIDATED_MTM_REPORT_COLUMN_NAMES + RR_AUDIT_COLUMN_NAMES + CLOSED_TRADE_COLUMN_NAMES:
         if col in df.columns and col not in seen:
             out.append(col)
             seen.add(col)
@@ -269,9 +296,12 @@ _CLOSED_POSITION_RE = re.compile(
 
 def _mentions_closed_position(user_message: Optional[str]) -> bool:
     """True when the query references a sold / closed / replaced position."""
-    if not user_message or not str(user_message).strip():
+    from .prior_turn_guard import current_question
+
+    text = current_question(user_message)
+    if not text:
         return False
-    return bool(_CLOSED_POSITION_RE.search(str(user_message)))
+    return bool(_CLOSED_POSITION_RE.search(text))
 
 
 def _is_open_exit_value(value) -> bool:
@@ -303,6 +333,22 @@ def build_signal_data_source_legend(df: pd.DataFrame) -> str:
     lines.append(f"Row counts in this fetch: {counts}")
     return "\n".join(lines)
 
+
+
+def _keep_source_tag(df: pd.DataFrame, columns: List[str]) -> List[str]:
+    """Carry the internal source tag through column selection.
+
+    ``_finalize_signal_source_column`` maps it to "Signal Data Source" after the
+    projection; dropping it here left that column null on every row, so the
+    model could not tell Outstanding/entry.csv rows from virtual_trading ones.
+    The requested public name is dropped because it is rebuilt from the tag.
+    """
+    if SOURCE_COL not in df.columns:
+        return columns
+    kept = [c for c in columns if c != SIGNAL_DATA_SOURCE_COL]
+    if SOURCE_COL not in kept:
+        kept.append(SOURCE_COL)
+    return kept
 
 class SmartDataFetcher:
     """
@@ -614,7 +660,31 @@ class SmartDataFetcher:
         if not df.empty and "SignalType" not in df.columns:
             df = df.copy()
             df["SignalType"] = "entry"
+        df = self._refresh_prices_for_served_rows(df)
         return self._refresh_quality_for_served_rows(df)
+
+    @staticmethod
+    def _refresh_prices_for_served_rows(df: pd.DataFrame) -> pd.DataFrame:
+        """Reprice Today / MTM / holding days from the latest stock_data close.
+
+        Stored rows carry the price and holding period of the day they were written,
+        so an older row quotes e.g. "4.22%, 1 day" long after both have moved. Runs
+        before the quality refresh so R:R is computed on the same price.
+        """
+        if df is None or df.empty or len(df) > QUALITY_REFRESH_ROW_LIMIT:
+            return df
+        if SYMBOL_SIGNAL_COMPOUND_COL not in df.columns:
+            return df
+        n_symbols = df[SYMBOL_SIGNAL_COMPOUND_COL].astype(str).str.split(",").str[0].nunique()
+        if n_symbols > PRICE_REFRESH_SYMBOL_LIMIT:
+            return df
+        try:
+            from src.utils.mtm_pricing import refresh_dataframe_current_prices
+
+            return refresh_dataframe_current_prices(df)
+        except Exception as exc:  # noqa: BLE001 - serving stale beats serving nothing
+            logger.warning(f"Price refresh skipped for served rows: {exc}")
+            return df
 
     @staticmethod
     def _refresh_quality_for_served_rows(df: pd.DataFrame) -> pd.DataFrame:
@@ -636,6 +706,92 @@ class SmartDataFetcher:
         except Exception as exc:  # noqa: BLE001 - serving stale beats serving nothing
             logger.warning(f"Quality refresh skipped for served rows: {exc}")
             return df
+
+    @staticmethod
+    def _drop_exit_fired_rows(
+        df: pd.DataFrame,
+        outstanding_path: Optional[Path],
+    ) -> pd.DataFrame:
+        """Drop open rows whose ``exit_fired`` flag is true.
+
+        Core's enrich pipeline sets ``exit_fired`` when an exit signal has fired
+        for the same asset, function, interval and direction, and tiers the row
+        ``exit``. entry.csv keeps such rows as "No Exit Yet", so the chatbot
+        listed them as open (MSFT FRACTAL TRACK Weekly 2026-03-15 / 04-19, META
+        TRENDPULSE Daily 2026-09-22, META PULSEGAUGE Weekly 2026-07-23 for Rohit
+        on 23 Nov) and then told him to close positions the system had exited.
+        A row the current Outstanding report still lists stays.
+        """
+        if "exit_fired" not in df.columns:
+            return df
+        fired = df["exit_fired"].map(
+            lambda v: v is True or str(v).strip().lower() in ("true", "1", "yes")
+        )
+        if not fired.any():
+            return df
+        if outstanding_path is not None and outstanding_path.is_file():
+            try:
+                odf = pd.read_csv(outstanding_path, encoding=CSV_ENCODING)
+                if not odf.empty and SYMBOL_SIGNAL_COMPOUND_COL in odf.columns:
+                    listed = set(odf.apply(SmartDataFetcher._entry_signal_identity_key, axis=1))
+                    keys = df.apply(SmartDataFetcher._entry_signal_identity_key, axis=1)
+                    fired = fired & ~keys.isin(listed)
+            except Exception as exc:  # noqa: BLE001 - the flag alone still decides
+                logger.warning("Outstanding report unreadable for exit_fired check: %s", exc)
+        if fired.any():
+            logger.info("Dropped %s entry row(s) flagged exit_fired", int(fired.sum()))
+        return df[~fired].copy()
+
+    def _drop_exited_entry_rows(
+        self,
+        df: pd.DataFrame,
+        outstanding_path: Optional[Path],
+    ) -> pd.DataFrame:
+        """Drop "No Exit Yet" rows whose trade already has an exit in exit.csv.
+
+        entry.csv only gains rows while a signal is open, so after an exit its last
+        row keeps saying "No Exit Yet" with the Today price of its final day (BDGI.TO
+        DELTADRIFT 2026-10-26 sat at 27 Oct after exiting on 28 Oct). The current
+        outstanding report wins over exit.csv: a trade listed there stays open.
+
+        Core's reports are a retention window (a Daily signal is listed for five
+        days after entry, an exit for five days after it fires), not the open book:
+        a trade past the window is still open while exit.csv has no exit for it.
+        """
+        if df is None or df.empty or SYMBOL_SIGNAL_COMPOUND_COL not in df.columns:
+            return df
+        df = self._drop_exit_fired_rows(df, outstanding_path)
+        if df.empty:
+            return df
+        xdf = self._read_consolidated_signal_csv("exit")
+        if xdf.empty or SYMBOL_SIGNAL_COMPOUND_COL not in xdf.columns:
+            return df
+        symbols = (
+            df[SYMBOL_SIGNAL_COMPOUND_COL].astype(str).str.split(",").str[0].str.strip().unique()
+        )
+        xdf = xdf[
+            xdf[SYMBOL_SIGNAL_COMPOUND_COL].astype(str).str.split(",").str[0].str.strip().isin(symbols)
+        ]
+        if EXIT_DATE_COL in xdf.columns:
+            xdf = xdf[~xdf[EXIT_DATE_COL].apply(_is_open_exit_value)]
+        if xdf.empty:
+            return df
+        exited = set(xdf.apply(self._entry_signal_identity_key, axis=1))
+
+        still_open: set = set()
+        if outstanding_path is not None and outstanding_path.is_file():
+            try:
+                odf = pd.read_csv(outstanding_path, encoding=CSV_ENCODING)
+                if not odf.empty and SYMBOL_SIGNAL_COMPOUND_COL in odf.columns:
+                    still_open = set(odf.apply(self._entry_signal_identity_key, axis=1))
+            except Exception as exc:  # noqa: BLE001 - exit.csv alone still decides
+                logger.warning("Outstanding report unreadable for exit check: %s", exc)
+
+        keys = df.apply(self._entry_signal_identity_key, axis=1)
+        closed = keys.isin(exited - still_open)
+        if closed.any():
+            logger.info("Dropped %s entry row(s) whose trade has already exited", int(closed.sum()))
+        return df[~closed].copy()
 
     def _load_entry_source_dataframe(
         self,
@@ -685,6 +841,8 @@ class SmartDataFetcher:
         df = self._supplement_entry_from_all_signal(df, assets, prefer_confirmed_only)
         if assets:
             df = self._supplement_entry_from_virtual_trading(df, assets)
+        if prefer_open_only:
+            df = self._drop_exited_entry_rows(df, outstanding_path)
 
         if SOURCE_COL in df.columns:
             n_out = int((df[SOURCE_COL] == "outstanding").sum()) if not df.empty else 0
@@ -696,6 +854,43 @@ class SmartDataFetcher:
                 n_all,
             )
         return df
+
+    def _load_canonical_outstanding_dataframe(
+        self,
+        assets: Optional[List[str]] = None,
+    ) -> pd.DataFrame:
+        """Load the exact outstanding-signal population shown by the UI.
+
+        Whole-book totals and rankings must use one authoritative population.
+        The normal entry loader intentionally supplements the outstanding report
+        with entry.csv and all_signal rows for ticker research, but that changes
+        the denominator of an inventory question.  This loader therefore reads
+        only the current outstanding export and applies no confirmation, identity
+        collapse, or supplemental-source merge.
+        """
+        outstanding_path = resolve_outstanding_signal_path()
+        if outstanding_path is None or not outstanding_path.is_file():
+            logger.warning("Canonical outstanding report is unavailable")
+            return pd.DataFrame()
+
+        try:
+            df = pd.read_csv(outstanding_path, encoding=CSV_ENCODING)
+            df = normalize_today_price_column_names(df)
+            df = self._filter_df_by_assets(df, assets)
+            df = self._tag_signal_source(df, "outstanding")
+            logger.info(
+                "Canonical outstanding inventory: %s rows from %s",
+                len(df),
+                outstanding_path.name,
+            )
+            return df
+        except Exception as exc:
+            logger.error(
+                "Failed to read canonical outstanding report %s: %s",
+                outstanding_path,
+                exc,
+            )
+            return pd.DataFrame()
 
     def _supplement_entry_from_all_signal(
         self,
@@ -926,6 +1121,54 @@ class SmartDataFetcher:
         df = self._supplement_exit_from_all_signal(df, assets, prefer_confirmed_only)
         return df
 
+    @staticmethod
+    def _present_closed_trades(df: pd.DataFrame) -> pd.DataFrame:
+        """Show a closed trade by its realized result, not by today's price.
+
+        exit.csv rows are repriced every night (the Streamlit data page shows the
+        move since exit), so a trade closed on 28 Oct still carried "-1.20%, 9 days"
+        and a stop distance / R:R measured from today. The model then quoted
+        stop_distance_pct (0.29%, today-based) as "below entry" for BDGI.TO
+        DELTADRIFT 2026-10-26, where the real gap from the signal was 1.49%.
+        """
+        if df is None or df.empty or EXIT_DATE_COL not in df.columns:
+            return df
+        from src.utils.mtm_pricing import (
+            calculate_holding_period,
+            calculate_mark_to_market,
+            parse_symbol_signal_column,
+        )
+
+        out = df.drop(columns=[c for c in LIVE_ONLY_COLUMN_NAMES if c in df.columns])
+        realized, held = [], []
+        for idx, row in out.iterrows():
+            m = re.search(r"(\d{4}-\d{2}-\d{2}).*?Price:\s*([-\d.]+)", str(row.get(EXIT_DATE_COL, "")))
+            _, sig_date, sig_type, sig_price = parse_symbol_signal_column(
+                row.get(SYMBOL_SIGNAL_COMPOUND_COL, "")
+            )
+            if not m or not sig_price:
+                realized.append(None)
+                held.append(None)
+                continue
+            exit_date, exit_price = m.group(1), float(m.group(2))
+            pct = calculate_mark_to_market(exit_price, sig_price, sig_type or "Long")
+            days = calculate_holding_period(sig_date, exit_date) if sig_date else None
+            realized.append(pct)
+            held.append(days)
+            out.at[idx, MTM_COLUMN] = (
+                f"Realized {pct} (closed {exit_date} at {exit_price:g}), {days} days held"
+            )
+            if TODAY_COLUMN in out.columns:
+                out.at[idx, TODAY_COLUMN] = (
+                    f"Trade closed {exit_date}; today's price is not a position mark "
+                    f"({row.get(TODAY_COLUMN, '')})"
+                )
+            if TRADING_DAYS_COL in out.columns:
+                out.at[idx, TRADING_DAYS_COL] = f"{days} days (signal to exit)"
+        out["realized_return_pct"] = realized
+        out["holding_days_to_exit"] = held
+        return out
+
     def _consolidated_source_ready(self, signal_type: str) -> bool:
         """True if we can serve this signal type from the consolidated / report path."""
         if signal_type == "entry":
@@ -951,6 +1194,7 @@ class SmartDataFetcher:
         position_side: Optional[str] = None,
         date_filter_mode: Optional[str] = None,
         user_message: Optional[str] = None,
+        canonical_outstanding_only: bool = False,
     ) -> Dict[str, pd.DataFrame]:
         """
         Fetch data from specified signal types with the required columns or ALL columns.
@@ -978,7 +1222,7 @@ class SmartDataFetcher:
             }
         """
         # Use consolidated CSVs if enabled and available, otherwise fall back to folder-based
-        if self.use_consolidated_csvs:
+        if self.use_consolidated_csvs or canonical_outstanding_only:
             consolidated_available = all(
                 self._consolidated_source_ready(signal_type) for signal_type in signal_types
             )
@@ -997,6 +1241,7 @@ class SmartDataFetcher:
                     position_side=position_side,
                     date_filter_mode=date_filter_mode,
                     user_message=user_message,
+                    canonical_outstanding_only=canonical_outstanding_only,
                 )
 
         # Fall back to folder-based approach
@@ -1165,6 +1410,7 @@ class SmartDataFetcher:
         position_side: Optional[str] = None,
         date_filter_mode: Optional[str] = None,
         user_message: Optional[str] = None,
+        canonical_outstanding_only: bool = False,
     ) -> Dict[str, pd.DataFrame]:
         """
         Fetch data from consolidated CSV files.
@@ -1210,6 +1456,7 @@ class SmartDataFetcher:
                         position_side=position_side,
                         date_filter_mode=mode,
                         user_message=user_message,
+                        canonical_outstanding_only=canonical_outstanding_only,
                     )
 
                 if not df.empty:
@@ -1234,6 +1481,7 @@ class SmartDataFetcher:
         position_side: Optional[str] = None,
         date_filter_mode: str = "primary",
         user_message: Optional[str] = None,
+        canonical_outstanding_only: bool = False,
     ) -> pd.DataFrame:
         """
         Fetch data from consolidated CSV for a signal type (entry/exit/target).
@@ -1260,12 +1508,15 @@ class SmartDataFetcher:
             # MFT that I sold"): those names have no open entry row by
             # construction, so the filter guarantees zero rows.
             open_only = not _mentions_closed_position(user_message)
-            if not open_only:
-                logger.info(
-                    "Entry fetch: including closed/exited rows — query references "
-                    "a sold/replaced position"
-                )
-            df = self._load_entry_source_dataframe(assets=assets, prefer_open_only=open_only)
+            if canonical_outstanding_only:
+                df = self._load_canonical_outstanding_dataframe(assets=assets)
+            else:
+                if not open_only:
+                    logger.info(
+                        "Entry fetch: including closed/exited rows — query references "
+                        "a sold/replaced position"
+                    )
+                df = self._load_entry_source_dataframe(assets=assets, prefer_open_only=open_only)
             # Column indices refer to chatbot/data/entry.csv layout; outstanding export order differs.
             column_indices = None
         elif signal_type == "exit":
@@ -1333,7 +1584,12 @@ class SmartDataFetcher:
             # Quality columns are derived from the price in this frame, so they are
             # recomputed here rather than trusted from disk, and the R:R audit legs
             # are materialised before column selection so they can be merged in.
-            df = self._refresh_quality_for_served_rows(df)
+            # Closed trades skip it: their quality legs would be measured from
+            # today's price, so they are reported by the realized result instead.
+            if signal_type == "exit":
+                df = self._present_closed_trades(df)
+            else:
+                df = self._refresh_quality_for_served_rows(df)
 
             # Apply column selection - use indices if provided for 100% accuracy
             if column_indices and len(column_indices) > 0:
@@ -1353,6 +1609,7 @@ class SmartDataFetcher:
                     columns_to_keep = _merge_mtm_report_columns(
                         signal_type, df, columns_to_keep
                     )
+                    columns_to_keep = _keep_source_tag(df, columns_to_keep)
                     df = df[columns_to_keep]
                 else:
                     logger.warning(f"No valid column indices for {signal_type}")
@@ -1371,6 +1628,7 @@ class SmartDataFetcher:
                     columns_to_keep = _merge_mtm_report_columns(
                         signal_type, df, columns_to_keep
                     )
+                    columns_to_keep = _keep_source_tag(df, columns_to_keep)
                     df = df[columns_to_keep]
                 else:
                     logger.warning(f"None of the required columns found in {signal_type} consolidated CSV")
@@ -2198,6 +2456,11 @@ def compute_missing_open_entry_keys(
         adf = SmartDataFetcher._filter_outstanding_open_rows(adf)
         adf = SmartDataFetcher._filter_df_by_assets(adf, [asset])
         adf = SmartDataFetcher._filter_confirmed_rows(adf)
+        # Same rule the entry fetch applies: a row core flags exit_fired is exited
+        # unless the current Outstanding report still lists it. all_signal can keep
+        # such a row as "No Exit Yet" (TSLA TRENDPULSE Daily 2026-10-27 on 3 Dec,
+        # after the 3 Dec Daily exit), which is not a missing open signal.
+        adf = SmartDataFetcher._drop_exit_fired_rows(adf, resolve_outstanding_signal_path())
     except Exception as exc:
         logger.warning("compute_missing_open_entry_keys: %s", exc)
         return []

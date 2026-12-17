@@ -28,6 +28,8 @@
 
 | Thread | First | Last | Msgs |
 |---|---|---|---|
+| [Re: Macro Runic results for my 30 Nov email: answers to your 4 qu](https://mail.google.com/mail/u/0/#all/1a263019bcec6349) | 2026-12-11 | 2026-12-13 | 3 |
+| [EMAIL FOR DIVYANSHU - AHIL FOR INFO ONLY - ALWAYS WELCOME TO OPIN](https://mail.google.com/mail/u/0/#all/1a22b11a1de7abb3) | 2026-11-30 | 2026-12-07 | 2 |
 | [Re: MindWealth macro alert - WTI EXTREME, VIX RARE - 2026-11-19](https://mail.google.com/mail/u/0/#all/1a1f4f8697f8697c) | 2026-11-19 | 2026-11-19 | 1 |
 | [Macro Runic – D and D-confirmed (file 10)](https://mail.google.com/mail/u/0/#all/1a1e5c84ad8eb6b8) | 2026-11-16 | 2026-11-16 | 1 |
 | [ANSWERS TO YOUR QUESTIONS - Re: PART 3 response Re: Macro Runic –](https://mail.google.com/mail/u/0/#all/1a1cea4da96bf640) | 2026-11-12 | 2026-11-12 | 1 |
@@ -75,9 +77,34 @@
 
 | Started | Chat | Prompts | Resume |
 |---|---|---|---|
-| 2026-11-23 | <system-reminder> Linked sessions now (status, not an instru | 1 | `claude --resume a6f38440` |
+| 2026-12-16 | (no human prompt) | 0 | `claude --resume 3f466499` |
+| 2026-12-16 | <system-reminder> Linked sessions now (status, not an instru | 8 | `claude --resume a82d79af` |
+| 2026-12-16 | <system-reminder> Linked sessions now (status, not an instru | 6 | `claude --resume 7e81ca0d` |
+| 2026-12-14 | (no human prompt) | 0 | `claude --resume 373bf493` |
+| 2026-12-10 | <system-reminder> Linked sessions now (status, not an instru | 6 | `claude --resume 3ea80f5c` |
+| 2026-12-10 | (no human prompt) | 0 | `claude --resume 1c6f8811` |
+| 2026-12-10 | (no human prompt) | 0 | `claude --resume 0dd9ba2d` |
+| 2026-12-10 | <system-reminder> Linked sessions now (status, not an instru | 14 | `claude --resume f30773e4` |
+| 2026-12-10 | <system-reminder> Linked sessions now (status, not an instru | 8 | `claude --resume 605f0b9a` |
+| 2026-12-08 | <system-reminder> Linked sessions now (status, not an instru | 3 | `claude --resume 8c7e99bd` |
+| 2026-12-03 | <system-reminder> Linked sessions now (status, not an instru | 1 | `claude --resume aa741c54` |
+| 2026-12-03 | <system-reminder> Linked sessions now (status, not an instru | 12 | `claude --resume c029d362` |
+| 2026-12-02 | check for dev only | 1 | `claude --resume 6db537dd` |
+| 2026-12-01 | <system-reminder> Linked sessions now (status, not an instru | 1 | `claude --resume a4126fbf` |
+| 2026-12-01 | <system-reminder> Linked sessions now (status, not an instru | 4 | `claude --resume dfb2b60d` |
+| 2026-11-27 | <system-reminder> The user started your proposal task_8b46c7 | 1 | `claude --resume aafdc21c` |
+| 2026-11-27 | <system-reminder> Linked sessions now (status, not an instru | 1 | `claude --resume e940e971` |
+| 2026-11-27 | <system-reminder> Linked sessions now (status, not an instru | 8 | `claude --resume 4683ccbf` |
+| 2026-11-25 | (no human prompt) | 0 | `claude --resume 7b17ff61` |
+| 2026-11-25 | (no human prompt) | 0 | `claude --resume 5f3373d6` |
+| 2026-11-25 | (no human prompt) | 0 | `claude --resume da8f7d3b` |
+| 2026-11-24 | <system-reminder> Linked sessions now (status, not an instru | 1 | `claude --resume 899dc6b1` |
+| 2026-11-24 | (no human prompt) | 0 | `claude --resume 9f0c98ad` |
+| 2026-11-24 | <system-reminder> Linked sessions now (status, not an instru | 4 | `claude --resume 03660365` |
+| 2026-11-23 | (no human prompt) | 0 | `claude --resume 2ab1d2e4` |
+| 2026-11-23 | <system-reminder> Linked sessions now (status, not an instru | 7 | `claude --resume a6f38440` |
 | 2026-11-11 | <system-reminder> Linked sessions now (status, not an instru | 4 | `claude --resume 7c05735b` |
-| 2026-11-11 | <command-message>human-reply</command-message> <command-name | 2 | `claude --resume 4f7c3a71` |
+| 2026-11-11 | <command-message>human-reply</command-message> <command-name | 3 | `claude --resume 4f7c3a71` |
 | 2026-11-08 | <system-reminder> Linked sessions now (status, not an instru | 1 | `claude --resume 6e47fec0` |
 | 2026-11-05 | <system-reminder> Linked sessions now (status, not an instru | 4 | `claude --resume 808a4a18` |
 | 2026-11-05 | <system-reminder> Linked sessions now (status, not an instru | 1 | `claude --resume c8ba8b8a` |
@@ -147,6 +174,8 @@
 | Date | Channel | Record | Open actions here | Mentions here |
 |---|---|---|---|---|
 | 2026-11-07 | whatsapp | `docs/memory/conversations/2026-11-07_whatsapp_rohit.md` | C1107-A02 | 2 |
+| 2026-10-30 | whatsapp | `docs/memory/conversations/2026-10-30_whatsapp_rohit.md` | C1030-A01, C1030-A02, C1030-A03, C1030-A04, C1030-A07 | 6 |
+| 2026-10-29 | whatsapp | `docs/memory/conversations/2026-10-29_whatsapp_rohit.md` | C1029-A01, C1029-A02, C1029-A03, C1029-A05 | 4 |
 | 2026-10-16 | call | `docs/memory/conversations/2026-10-16_call_rohit.md` | C1016-A01, C1016-A04, C1016-A05, C1016-A13, C1016-A15, C1016-A16 | 19 |
 
 _Full list and quotes: `docs/memory/CONVERSATIONS.md`._
@@ -155,50 +184,62 @@ _Full list and quotes: `docs/memory/CONVERSATIONS.md`._
 
 | Age | Block | Anchor |
 |---|---|---|
-| 98d | SSI threshold experiments: analysis doc + CSV value exports | `docs/dev_to_prod_migration_todos.md#L1707` |
-| 98d | `pytest` clobbers the live `runic_output.json` (macro page date r | `docs/dev_to_prod_migration_todos.md#L1662` |
-| 97d | Chatbot vocabulary + macro data (audit gaps 5, 6, 8) | `docs/dev_to_prod_migration_todos.md#L1870` |
-| 97d | `POST /macro/run-nightly` could clobber the live snapshot (API 1. | `docs/dev_to_prod_migration_todos.md#L1585` |
-| 95d | CFTC six-point close-out: date-parse fix, FOMC calendar fix, plac | `docs/dev_to_prod_migration_todos.md#L1096` |
-| 95d | Claude v3 Addendum §3: closed seven-case tier-override list + reg | `docs/dev_to_prod_migration_todos.md#L1187` |
-| 95d | SSI truth-telling fixes (partial score, exclusion labels, CNN cry | `docs/dev_to_prod_migration_todos.md#L1129` |
-| 81d | SSI data on prod is wrong in three ways (audit finding, no code c | `docs/dev_to_prod_migration_todos.md#L773` |
-| 81d | SSI dev remediation: breadth backfill, history endpoint, margin-d | `docs/dev_to_prod_migration_todos.md#L708` |
-| 69d | Macro Runic overview and Combo E/F/SSI semantics | `docs/dev_to_prod_migration_todos.md#L658` |
-| 59d | Signals audit fixes and regression suite | `docs/dev_to_prod_migration_todos.md#L445` |
-| 59d | Dashboard audit fixes and regression suite | `docs/dev_to_prod_migration_todos.md#L482` |
-| 51d | SSI sign, weights and normalized CTA RBSA | `docs/dev_to_prod_migration_todos.md#L408` |
-| 41d | SSI Rohit 12 Oct: RM directional, missed-release staleness, cappe | `docs/dev_to_prod_migration_todos.md#L289` |
-| 39d | Macro Runic 14 Oct mail: engine, API and CPI data fixes | `docs/dev_to_prod_migration_todos.md#L230` |
-| 30d | Macro Runic `macro_tasks` not-started rows (dev) | `docs/dev_to_prod_migration_todos.md#L145` |
-| 19d | Macro Runic: Rohit 29 Oct decisions (CFTC net/OI, WTI spot, A+, i | `docs/dev_to_prod_migration_todos.md#L108` |
-| 18d | Combo C live-state guard (`persist_state`) | `docs/dev_to_prod_migration_todos.md#L45` |
-| 18d | 16 Oct call tasks: Runic/SSI/signals display fixes + layer-crossi | `docs/dev_to_prod_migration_todos.md#L50` |
-| 18d | SSI: daily / weekly / total scores + CBOE SKEW information-only | `docs/dev_to_prod_migration_todos.md#L79` |
-| 16d | Rules a-e: 3-episode floor + low-n flag (Runic combos, CFTC studi | `docs/dev_to_prod_migration_todos.md#L72` |
-| 0d | SSI: StockCharts NAAIM/AAII, NAAIM restored, macro SSI multiplier | `docs/dev_to_prod_migration_todos.md#L24` |
+| 121d | SSI threshold experiments: analysis doc + CSV value exports | `docs/dev_to_prod_migration_todos.md#L1807` |
+| 121d | `pytest` clobbers the live `runic_output.json` (macro page date r | `docs/dev_to_prod_migration_todos.md#L1762` |
+| 120d | Chatbot vocabulary + macro data (audit gaps 5, 6, 8) | `docs/dev_to_prod_migration_todos.md#L1970` |
+| 120d | `POST /macro/run-nightly` could clobber the live snapshot (API 1. | `docs/dev_to_prod_migration_todos.md#L1685` |
+| 118d | CFTC six-point close-out: date-parse fix, FOMC calendar fix, plac | `docs/dev_to_prod_migration_todos.md#L1196` |
+| 118d | Claude v3 Addendum §3: closed seven-case tier-override list + reg | `docs/dev_to_prod_migration_todos.md#L1287` |
+| 118d | SSI truth-telling fixes (partial score, exclusion labels, CNN cry | `docs/dev_to_prod_migration_todos.md#L1229` |
+| 104d | SSI data on prod is wrong in three ways (audit finding, no code c | `docs/dev_to_prod_migration_todos.md#L873` |
+| 104d | SSI dev remediation: breadth backfill, history endpoint, margin-d | `docs/dev_to_prod_migration_todos.md#L808` |
+| 92d | Macro Runic overview and Combo E/F/SSI semantics | `docs/dev_to_prod_migration_todos.md#L758` |
+| 82d | Signals audit fixes and regression suite | `docs/dev_to_prod_migration_todos.md#L545` |
+| 82d | Dashboard audit fixes and regression suite | `docs/dev_to_prod_migration_todos.md#L582` |
+| 74d | SSI sign, weights and normalized CTA RBSA | `docs/dev_to_prod_migration_todos.md#L508` |
+| 64d | SSI Rohit 12 Oct: RM directional, missed-release staleness, cappe | `docs/dev_to_prod_migration_todos.md#L389` |
+| 62d | Macro Runic 14 Oct mail: engine, API and CPI data fixes | `docs/dev_to_prod_migration_todos.md#L330` |
+| 53d | Macro Runic `macro_tasks` not-started rows (dev) | `docs/dev_to_prod_migration_todos.md#L245` |
+| 42d | Macro Runic: Rohit 29 Oct decisions (CFTC net/OI, WTI spot, A+, i | `docs/dev_to_prod_migration_todos.md#L208` |
+| 41d | 16 Oct call tasks: Runic/SSI/signals display fixes + layer-crossi | `docs/dev_to_prod_migration_todos.md#L150` |
+| 41d | Combo C live-state guard (`persist_state`) | `docs/dev_to_prod_migration_todos.md#L145` |
+| 41d | SSI: daily / weekly / total scores + CBOE SKEW information-only | `docs/dev_to_prod_migration_todos.md#L179` |
+| 39d | Rules a-e: 3-episode floor + low-n flag (Runic combos, CFTC studi | `docs/dev_to_prod_migration_todos.md#L172` |
+| 23d | SSI: StockCharts NAAIM/AAII, NAAIM restored, macro SSI multiplier | `docs/dev_to_prod_migration_todos.md#L124` |
+| 23d | [W38] SSI block in the Claude nightly report (core repo) | `docs/dev_to_prod_migration_todos.md#L119` |
+| 23d | Macro daily close, CAPE refresh, CURRENT units, percentile labels | `docs/dev_to_prod_migration_todos.md#L111` |
+| 22d | SSI Q1 HYG/LQD 4-week change + Q2 plain z for CNN F&G and VIX/VIX | `docs/dev_to_prod_migration_todos.md#L103` |
+| 22d | Chatbot false "I fabricated" confession + battery fixes (Rohit Wh | `docs/dev_to_prod_migration_todos.md#L4797` |
+| 22d | Runic macro backlog now in git (prerequisite for every macro bloc | `docs/dev_to_prod_migration_todos.md#L4816` |
+| 22d | [W40] Runic proactive scan: nightly step, scan_findings, /macro/f | `docs/dev_to_prod_migration_todos.md#L4823` |
+| 19d | Chatbot macro variable history + intraday beside close ([W63]) | `docs/dev_to_prod_migration_todos.md#L4850` |
+| 15d | Runic Yahoo closes: early-close settle cutoff, holiday VIX bar, s | `docs/dev_to_prod_migration_todos.md#L4859` |
+| 14d | SSI VIX ratio is VXTS (VIX3M ÷ VIX) | `docs/dev_to_prod_migration_todos.md#L66` |
+| 13d | Rohit 30 Nov Macro Runic email (NFCI tiers, CFTC card, D/D_CONF,  | `docs/dev_to_prod_migration_todos.md#L58` |
+| 10d | SSI rows stamped with their close, COT release calendar, CNN pre- | `docs/dev_to_prod_migration_todos.md#L41` |
+| 10d | SSI Sentiment page display-only fixes (template rows, Liquidity E | `docs/dev_to_prod_migration_todos.md#L49` |
 
-## Job status entries (241)
+## Job status entries (294)
 
 | Date | Status | Entry | Anchor |
 |---|---|---|---|
-| 2026-11-23 | SUCCESSFUL | **SSI end to end (Rohit WhatsApp 23 Nov: StockCharts AAII asked thrice | `docs/mindwealth_ui_job_status.md#L189` |
-| 2026-11-11 | SUCCESSFUL | **Macro reply: question-by-question answer pack for Rohit (VIX EXTREME | `docs/mindwealth_ui_job_status.md#L254` |
-| 2026-11-05 | SUCCESSFUL | **SSI: "is every correction done?" audit + separate daily / weekly / t | `docs/mindwealth_ui_job_status.md#L326` |
-| 2026-11-05 | SUCCESSFUL | **Reply draft to Rohit's 5 Nov WhatsApp "is every correction done on s | `docs/mindwealth_ui_job_status.md#L334` |
-| 2026-11-05 | SUCCESSFUL | **Macro HY chip: show triggering leg (Rohit WhatsApp, "RARE with 329bp | `docs/mindwealth_ui_job_status.md#L343` |
-| 2026-11-05 | SUCCESSFUL | **Macro brief table: RARE rows orange, EXTREME rows red; CURRENT colum | `docs/mindwealth_ui_job_status.md#L348` |
-| 2026-11-05 | SUCCESSFUL | **Macro sidebar: Active / Watch / Recently Resolved headings looked de | `docs/mindwealth_ui_job_status.md#L352` |
-| 2026-11-05 | SUCCESSFUL | **Combo C shown as fired on dev :8514 (user: "check if everything is c | `docs/mindwealth_ui_job_status.md#L382` |
-| 2026-11-05 | SUCCESSFUL | **Reply draft to Rohit's 29 Oct Macro Runic mails (Part 1+2 WhatsApp p | `docs/mindwealth_ui_job_status.md#L392` |
-| 2026-11-05 | SUCCESSFUL | **`macro_tasks` sheet: new column O "Added on / Source" (user-confirme | `docs/mindwealth_ui_job_status.md#L397` |
-| 2026-11-05 | SUCCESSFUL | **`call tasks` tab aligned with `macro_tasks` and the gsheet-crud skil | `docs/mindwealth_ui_job_status.md#L408` |
-| 2026-11-05 | SUCCESSFUL | **`latest_wttsp_tasks_oct_nov` tab populated (user-confirmed): macro_t | `docs/mindwealth_ui_job_status.md#L416` |
-| 2026-11-05 | SUCCESSFUL | **Column A renamed "Claude chat", id/title moved to B "Task" (user-con | `docs/mindwealth_ui_job_status.md#L424` |
-| 2026-11-04 | SUCCESSFUL | **Rohit 29 Oct CFTC questions: FM vs RM hedge/mirror test, B/D/E CFTC  | `docs/mindwealth_ui_job_status.md#L436` |
-| 2026-11-04 | SUCCESSFUL | **Rohit 29 Oct macro reply (Part 1+2 WhatsApp paste, Part 3 inline): f | `docs/mindwealth_ui_job_status.md#L442` |
+| 2026-12-16 | SUCCESSFUL | Jira: moved the ambiguous-assignee To Do card (S15, MW-16) to `Ambiguo | `docs/mindwealth_ui_job_status.md#L4348` |
+| 2026-12-16 | SUCCESSFUL | Added the assigned time (IST) as a label on all 22 Slack cards in Jira | `docs/mindwealth_ui_job_status.md#L4347` |
+| 2026-12-16 | SUCCESSFUL | Set up Jira Free as a task board (site divyanshusuman45.atlassian.net, | `docs/mindwealth_ui_job_status.md#L4342` |
+| 2026-12-16 | SUCCESSFUL | Posted 7 Slack replies to Rohit sir from docs/slack_replies_2026-12-15 | `docs/mindwealth_ui_job_status.md#L4338` |
+| 2026-12-16 | SUCCESSFUL | Coverage check of Rohit's 11 Dec Runic email (23 points) and 13 Dec co | `docs/mindwealth_ui_job_status.md#L4349` |
+| 2026-12-14 | SUCCESSFUL | **Rohit 2 Dec SSI review re-checked (S21)** — SUCCESSFUL for points 1, | `docs/mindwealth_ui_job_status.md#L217` |
+| 2026-12-14 | SUCCESSFUL | **Combo B: Rohit 13 Dec point 2 applied, pre-2009 proxy tested, S10 CA | `docs/mindwealth_ui_job_status.md#L199` |
+| 2026-12-14 | SUCCESSFUL | **Rohit 11/13 Dec macro points 1, 3, 4, 5, 6, 9, 10, 14, 15, 18 (postu | `docs/mindwealth_ui_job_status.md#L208` |
+| 2026-12-14 | SUCCESSFUL | **Slack S20 and S22 answered (G2 email history, VIX NORMAL at 90th per | `docs/mindwealth_ui_job_status.md#L214` |
+| 2026-12-11 | SUCCESSFUL | **Rohit 11 Dec Runic reply (msg 1a263019bcec6349, 23 items): check, me | `docs/mindwealth_ui_job_status.md#L224` |
+| 2026-12-10 | SUCCESSFUL | **Slack S4 + S5 (Rohit 9 Dec): interim B without CFTC behind config, a | `docs/mindwealth_ui_job_status.md#L256` |
+| 2026-12-10 | SUCCESSFUL | **Slack S2: how long the 30 Nov Runic PDF took (time reconstruction +  | `docs/mindwealth_ui_job_status.md#L271` |
+| 2026-12-08 | SUCCESSFUL | **Sentiment VXTS row aligned to Rohit's 30 Nov wording (INVERTED/STEEP | `docs/mindwealth_ui_job_status.md#L276` |
+| 2026-12-07 | SUCCESSFUL | **Security: BFF data routes accepted any session cookie value** — SUCC | `docs/mindwealth_ui_job_status.md#L300` |
+| 2026-12-07 | SUCCESSFUL | **30 Nov Runic reply: user edits to the PDF and CAPE Excel, email alig | `docs/mindwealth_ui_job_status.md#L314` |
 
-_226 older entries — see `docs/mindwealth_ui_job_status.md`._
+_279 older entries — see `docs/mindwealth_ui_job_status.md`._
 <!-- MEMORY:END generated -->
 
 ## Decisions ledger
@@ -208,6 +249,23 @@ Every row needs a source. `msg:<id>` points at a mail in `index.jsonl`;
 
 | Date | Decision | Source | Code ref |
 |---|---|---|---|
+| 2026-12-13 | **Calls are ours to organise.** His words: "As we have discussed before it’s your responsibility to organize calls regularly / Not me asking for it" | `msg:1a26e166d7c68f40` (13 Dec 11:58 IST) | no call date confirmed as of 16 Dec; Jira MW-25 |
+| 2026-12-11 | **How to work his Runic points.** His words: "Every item below has a rule. Apply it without coming back to me; reply only with results and dates. Points 18 to 23 are about improving the combos that didn't show an edge." | `msg:1a263019bcec6349` | standing for all 23 points; point-by-point reply unsent as of 16 Dec, Jira MW-15 |
+| 2026-12-11 | **Fix protocol for combos with no edge (pts 18 to 23), his words:** "(a) Look at every episode yourself on a chart, without AI [...] (b) From that, write down the logic of the fix in one or two sentences before you test it. (c) Test it once, and report every version you tried, including the ones that failed. (d) Same bar as before: 10+ points over its own normal on 8+ episodes goes live. Under 8, show it as \"Few episodes (n), not yet judged\"." | `msg:1a263019bcec6349` | no fix tested yet; by-eye verdicts blank as of 16 Dec; Jira MW-17, MW-35, MW-36, MW-37 |
+| 2026-12-13 | **SUPERSEDES 11 Dec pt 2. Live B = live-detector definition WITHOUT CFTC** (VIX >= 25 and >= 80th, HY >= 400bps AND >= 80th), graded "Better than normal, small sample" (8 eps, 7 of 8 up at 3M, +12.1 pts). Drop the 30 Nov text definition. When CFTC <= 15th is also met show "B with CFTC also met" + "4 of 4 up at 3M vs 75% normally. Few episodes (4), not yet judged." Caveat on card: "No edge before 2009 without CFTC (20 episodes from 1997: 60% up at 3M vs 68% normally)." Extend B with CFTC before 2009 on legacy COT non-commercial net (labelled proxy); if 8+ eps and 10+ pts over the full sample, switch the live rule to the CFTC gate. A better rule from pt 23 replaces both, agreed on the call. | `msg:1a26f182565e7915` | CFTC flag mode live since 10 Dec; grade, CFTC line, caveat built on dev 14 Dec, uncommitted; shows on 8514 after the 15 Dec 21:30 UTC nightly. Proxy (1997 on): 10 eps +11.8 pts with same-day HY (passes), 8 eps +6.8 with HY known at close (fails), big contract only -1.6; NOT switched, open question 49 |
+| 2026-12-13 | **SUPERSEDES 11 Dec pt 21. G1 uses the lagged-HY run as official:** 12 eps, 6 of 12 (50%) vs 36.6%, +13.4 pts; becomes a warning, graded by pt 6 ("Better than normal, small sample" unless p < 0.05), p-value on the card. | `msg:1a26f182565e7915` | built on dev 14 Dec, uncommitted; shows on 8514 after the 15 Dec 21:30 UTC nightly (p 0.25) |
+| 2026-12-13 | **SUPERSEDES 11 Dec pt 22. No D vs D-confirmed timing work.** Both stay, "Statistically solid". D warns of a dip, not a top, everywhere. D text: "Risk of a dip within 1 month: don't chase new longs. Not a sell signal: at 3 months SPX was higher in 18 of 27 episodes." D-confirmed: if SPX down at 3M is 10+ pts above normal use the "larger pullback" text, else the D text with its own [y] of 11. | `msg:1a26f182565e7915` | built on dev 14 Dec, uncommitted; shows on 8514 after the 15 Dec 21:30 UTC nightly; D-confirmed down at 3M 3 of 11 (27%) vs 24.6%, so the "Not a sell signal" text, 8 of 11 |
+| 2026-12-13 | **Chart reviews must be done BY EYE, not by AI** (Divyanshu or Ahil; AI is fine for the tests after). One line per episode. Priority: B (Test 4 episodes), G2 (6 cards at 7%/6m), E (7), A FEARFUL (15), C (55). No review for D, D-confirmed, G1. | Slack #all-mindwealthtransition 13 Dec 16:43 IST | human task |
+| 2026-12-11 | **Episode bar (his pt 1, 6, 18d): 8+ episodes needed to CHANGE a setting or put a fix live; under 8 the result is shown, never failed, labelled "Few episodes (n), not yet judged".** Narrows the 7 Nov WhatsApp "even 3 ill take it" rule: low-n still shown with analogs, but cannot change a setting. G2 card candidate 7%/6m: adopt only if it beats its own all-days normal by 10+ pts, else keep 5%/3m; never 3%/3m. | `msg:1a263019bcec6349` | G2 at 7%/6m: 4 of 6 vs 30.4% normal, adopted under his specific G2 rule; built on dev 14 Dec, uncommitted; shows on 8514 after the 15 Dec 21:30 UTC nightly |
+| 2026-12-11 | **Evidence wording replaces "Provisional" (pt 6):** 8+ eps: "Statistically solid" (10+ pts, p<0.05) / "Better than normal, small sample" (10+ pts, p>=0.05) / "No better than normal"; under 8: "Few episodes (n), not yet judged". Always show record + what normal means for that card. | `msg:1a263019bcec6349` | `engine/evidence_wording.py`; built on dev 14 Dec, uncommitted; shows on 8514 after the 15 Dec 21:30 UTC nightly |
+| 2026-12-11 | **G card wording (pt 5):** CONFIRMED -> "PLAYED OUT [date]", FAILED -> "DID NOT PLAY OUT", keep EXPIRED; show "on screen until [date]" (3M after last fire). Lit/not played out = "consider pausing new structural longs / trimming size"; played out = info + record. G1 escalated badge removed until re-fired G1 eps reach 8+ and beat one-off by 10+ pts; show "re-fired x times" (pt 14). | `msg:1a263019bcec6349` | built on dev 14 Dec, uncommitted; shows on 8514 after the 15 Dec 21:30 UTC nightly; G2 uses 6M on screen (open question 50) |
+| 2026-12-11 | **[SUPERSEDED 13 Dec] B (pt 2): CFTC <=15th stays a gate in EVERY version.** Run (i) 30 Nov text and (ii) live detector with the gate on Jun 2009 to today; pick per his rule (both beat by 10+: more episodes; one: that one; neither: keep ii). Replaces his Slack "for now go with no-CFTC" (so the 10 Dec `named_combos.B.cftc_mode: flag` interim must be undone). Pre-2009 extension with legacy COT non-commercial S&P net, labelled proxy, only if +8 eps and still 10+ pts. | `msg:1a263019bcec6349` | REPLACED by `msg:1a26f182565e7915`; the gate was never restored |
+| 2026-12-11 | **HY lag (pt 3): every test and the engine use the HY value available at decision time** (FRED next-morning publish), same principle as decision 6. | `msg:1a263019bcec6349` | `data/hy_release.py`, CONFIG `hy_timing`: built, OFF except G1 until open question 49 is answered |
+| 2026-12-11 | **PPI (pt 4):** label "PPI m/m +x% (no forecast available, so this is the change, not a surprise)"; Friday C counts PPI hot if m/m is 0.2 pts or more above its prior-3-month average. Switch to surprise if Trading Economics carries PPI consensus. | `msg:1a263019bcec6349` | judged on Trading Economics consensus; release-date pairing fixed; built on dev 14 Dec, uncommitted; shows on 8514 after the 15 Dec 21:30 UTC nightly |
+| 2026-12-11 | **Intraday (pt 7): scan VIX, VIX3M, HYG/LQD, SPX every 15 min every trading day, no trigger; store every snapshot; log combo legs touched intraday on the card; flash on higher band / all legs in one snapshot / cross-back, 60-min dedup unless escalating; decisions still on the close with HELD/FADED line in nightly.** Subject spells variables out, never just "G2". | `msg:1a263019bcec6349` | built, test mode only (no cron); 59 sessions back-filled; legs touched and HELD/FADED wired; open question 52 |
+| 2026-12-11 | **Combos without edge (pts 18 to 22):** E out of the posture now (stays on screen with record); C, A FEARFUL, G1 stay on screen but don't move the posture until a fix passes. Fix protocol: manual chart review per episode, logic written before the test, test once, report every version incl. failures. A BRAVE stays, "Better than normal, small sample". D and D-confirmed both stay. | `msg:1a263019bcec6349` | posture part (E, C, A FEARFUL out) built on dev 14 Dec, uncommitted; shows on 8514 after the 15 Dec 21:30 UTC nightly; fixes wait for the by-eye reviews |
+| 2026-12-11 | **Data hygiene (pts 9, 10, 15):** D/E CFTC wording "Fast Money least short in 3 years" (not "crowded fast money"); add 17 Jul 2009 F episode; stored nightly rows before 30 Nov were 1 PM NY values: rebuild from closes or mark "mid-session" and exclude from tests, report affected tables. | `msg:1a263019bcec6349` | wording, F 2009 and stored history done on dev 14 Dec; Friday cron line (22:15 UTC) NOT installed |
+| 2026-12-11 | **Ops (pts 11, 16, 17):** move cron before 14 Mar 2027 so it stays 4:30 PM ET; stage logging in the Claude report chain; reply with first-send dates for macro emails, macro-watch block, intraday scan (or the date they will); one-line C++ confirmation that blank fields are not read as zero / last value. | `msg:1a263019bcec6349` | macro emails first sent 8 Dec 03:00 IST; watch block, DST move, stage logging and C++ check still open |
 | 2026-11-16 | **D-confirmed ships as its own second card (not stacked on D); both labelled Provisional.** Wording given verbatim: D = "Complacency at the highs: steep VIX curve, low VIX and/or crowded fast money, with SPX within 2% of its 52-week high. Warns of a soft month ahead, not a crash. Provisional (27 episodes, 56% down at 1M vs 32% base)." D-confirmed = "All three FOMO legs at once (VXTS >= 1.10, fast money >= 95th, VIX <= 18). Tends to fire after a first drop and flags further weakness over the next 2 weeks to 1 month. Strongest edge but rare (11 episodes, 64% down at 1M vs 32% base)." Fired text: `D FIRED (early warning: complacency at the highs – soft month ahead, not a crash)` / `D-confirmed FIRED (second-leg warning: further weakness likely over 2W–1M)`. He will confirm separately whether D-confirmed counts as validated. | `msg:1a1e5c84ad8eb6b8` | NOT BUILT — D-confirmed exists only in `docs/ssi_validation/rohit_29oct_runic/combos_dg/` |
 | 2026-11-12 | **PART 4 — B leads when it fires.** "Let B lead when it fires; this replaces the 6 Aug rule for B." Closes open question 31. | `msg:1a1cea4da96bf640` | ranking in `macro_intelligence` combo priority; not yet changed |
 | 2026-11-12 | **PART 4 — every combo reads only the COT report public at that week's close; re-derive ALL past combo fires and hit rates under this rule.** "OK. Re-derive all past combo fires and hit rates under this rule." Moves F's April 2026 fire back in. Closes open question 34. | `msg:1a1cea4da96bf640` | combo COT as-of logic; re-derive pending |
@@ -275,6 +333,9 @@ These rows record requested work, not completed results. A directive stays pendi
 | 2026-10-16 | **Don't fit thresholds to recent calm.** Percentile windows must still catch real stress ("HYG explodes" on a shock); keep the stress level (~400, not 330). | call:2026-10-16 T262–T266 | C1016-A15 |
 | 2026-10-16 | **Alerts priority = macro level.** Desktop pop-up when variables go RARE/EXTREME or a layer crosses (e.g. Layer 2 4-of-6); individual signals come after. Composite is weakest-link, so still surface single RARE/EXTREME variables. | call:2026-10-16 T155–T156, T309–T313 | C1016-A11 |
 | 2026-10-16 | **A signal must beat ~60%** (market's unconditional up-rate) to be meaningful; 50% is a coin toss. Use this bar when testing CFTC percentiles and combos. | call:2026-10-16 T058–T063 | C1016-A03 |
+| 2026-10-30 | **Analog sourcing rule:** every analog shows its date, variable values, forward returns and source; the model never writes analogs, and flip conditions are built in code, not written freely (5d, 5e). | `call:2026-10-30 whatsapp 08:10:45 and 08:12:11` | `src/macro_intelligence/engine/analogs.py`, code-built flip list (built on dev) |
+| 2026-10-30 | **G threshold evidence:** 1.0 vs 0.95 must be tested with fire counts reported; the audit of all thresholds is expected, not only G ("were you happy with those threshold choices"). | `call:2026-10-30 whatsapp 08:06:55 and 08:17:57` | G study `docs/ssi_validation/rohit_29oct_runic/combos_dg/`; G flag since approved 12 Nov (`msg:1a1cea4da96bf640`), not built |
+| 2026-10-29 | **Low-n combos are never invalidated:** below the 5-episode floor a combo still shows its fire when active and lists each incident and what happened, no hit rate (analog-table style). Extended 7 Nov: under 8 episodes never fails. | `call:2026-10-29 whatsapp 23:44:35` | B/C/G incident tables on the combo cards (dev) |
 
 ## Open questions
 
@@ -322,3 +383,27 @@ what is not" ledger — keep it honest.
 | 36 | **NFCI cut-offs (PART 4 item 1):** he wrote "OK. Keep A's NFCI vote at ±0.3." Do we read that correctly as: new EASY/TIGHT tiers go live for the NFCI row and E's leg, A's vote stays ±0.3? | 2026-11-23 | to include in the next reply | NOT_ASKED — reading recorded in ledger, confirm in the reply | `msg:1a1cea4da96bf640` |
 | 37 | **D-confirmed validated status:** he will confirm separately whether it counts as validated. Until then Provisional (11 episodes, 64% vs 32% base). Nothing owed; wait for his word | 2026-11-16 | `msg:1a1e5c84ad8eb6b8` | ASKED by him — waiting on Rohit | — |
 | 38 | **Migration to mindwealth.co:** when to move 8512/8514 to mindwealth.co, what the site should look like (exactly 8514/8512, or an improved version; which parts of the past to keep and why). He asked to discuss; also the "OPEN THE MACRO PAGE" alert link showed him an error page | 2026-11-19 | `msg:1a1f65b199278ed3` | NOT_ASKED — owed: reply with options + fix the alert link | — |
+| 39 | **G's VXTS threshold (30 Oct):** he thought the triggers were 1.1 and 0.9; our reply says 1.10/0.95 only colour the VXTS tile and G's own leg is below 1.0 (VIX under 20). Is he satisfied, and does he want a statement on every other threshold? Details (attachment 06) never reached him ("AWAITING DETAILS") | 2026-10-30 | WhatsApp 08:06:55, 08:17:57 | ASKED by him: answer drafted, reply unsent | `docs/memory/conversations/2026-10-30_whatsapp_rohit.md` |
+| 40 | **MCD earnings awareness (30 Oct):** did he mean the chatbot should know earnings dates (MCD, 4 Nov) when answering hold or exit? No earnings-date data exists in the chatbot. Ask on the call | 2026-10-30 | WhatsApp 00:01:21 | NOT_ASKED | sheet W61 |
+| 41 | **Intra-variable analogs (29 Oct):** he asked whether analogs find single or multi-variable time-series relationships. Closest-setups is inter-variable at one date only; do we add trajectory matching (each variable's own last N weeks)? | 2026-10-29 | WhatsApp 02:43:13; sheet W10, W24 | NOT_ASKED (our answer says it is not covered; no decision requested yet) | — |
+| 42 | **Unify the SPX base-rate definitions:** MR-033 base uses 63 trading days (29.42% down), the live nightly uses 13 Friday closes (29.85%). Two definitions differ by under half a point | 2026-10-29 | WhatsApp 23:53:07; c_replay_and_bases README 3b | NOT_ASKED — ours to decide and tell him | — |
+| 43 | **Episode bar 8 vs 3 (7 Dec Part 3 q1)** | 2026-12-07 | mail reply to `1a22b11a1de7abb3` | ANSWERED — 8+ to change a setting, under 8 shown as "Few episodes (n), not yet judged" | `msg:1a263019bcec6349` pt 1, 6 |
+| 44 | **Which B: 30 Nov text vs live detector (7 Dec q2)** | 2026-12-07 | mail | ANSWERED — live detector WITHOUT CFTC (13 Dec, replaces his 11 Dec answer) | `msg:1a26f182565e7915` |
+| 45 | **HY 1-day lag (7 Dec q3)** | 2026-12-07 | mail | ANSWERED — use value available at decision time everywhere | `msg:1a263019bcec6349` pt 3 |
+| 46 | **PPI consensus (7 Dec q4)** | 2026-12-07 | mail | ANSWERED — actual change, labelled, hot = +0.2 pts vs prior-3M avg; TE consensus if available (checked 14 Dec: TE PPI MoM page does carry it, e.g. Oct 0.4%, so use the surprise) | `msg:1a263019bcec6349` pt 4 |
+| 47 | **Audit doc link (11 Dec pt 13):** he says "Audit doc (link below): read sections A to J" but the mail body has no link; Table J (refreshed cheat sheet) is also needed for pt 12 | — | — | NOT_ASKED — ask for the link | `msg:1a263019bcec6349` pt 12, 13 |
+| 48 | **Time taken for the 30 Nov iteration (asked 7, 9, 11, 13 Dec).** 11 Dec: "How long did the AI iteration take you end to end [...] 2 hours or 3 hours - less or more?" 13 Dec 11:52 IST: "Also can you answer my q precisely on how many hours 2,3,4 or 5?" | 2026-12-13 | Slack / mail | PARTLY: answered on Slack 11 Dec 20:22 IST ("it was around 6-7 hours sir"), he re-asked by mail on 13 Dec; no mail answer on record (sent mail is not visible to the filtered tool). Jira MW-15 | `msg:1a26e115e88e17b9` |
+| 49 | **B and HY timing:** with HY known at the close, live B is 5 of 6 (+7.9 pts) instead of 7 of 8 (+12.1), and the pre-2009 CFTC proxy goes from +11.8 (switch to the gate) to +6.8 (no switch). Which HY value decides B? | 2026-12-16 | Slack #all-mindwealthtransition 13:08 IST | ASKED, no reply on record ("should we still keep it as the live rule sir?"). Pt 3 switch stays off except G1. Jira MW-26, MW-6 | `msg:1a263019bcec6349` pt 3, `msg:1a26f182565e7915` pt 2 |
+| 50 | **G2 time on screen:** 3 months after the last fire (pt 5, to 9 Feb 2027) or 6 months to match 7%/6m (to 9 May 2027)? 6 used on dev | — | mail draft 14 Dec | NOT_ASKED — in the unsent draft | `msg:1a263019bcec6349` pt 1, 5 |
+| 51 | **F and the posture:** F is 8 of 9 vs 79%, +9.5 to +9.9 pts, so it grades "No better than normal". Should it still move the posture? | — | mail draft 14 Dec | NOT_ASKED — in the unsent draft | `msg:1a263019bcec6349` pt 6 |
+| 52 | **Flash repeats (pt 7):** his rules give 83 emails over 59 sessions (25 days, up to 9 a day), 39 of them cross-backs only. Should a cross-back hold for two scans before emailing? | — | mail draft 14 Dec | NOT_ASKED — in the unsent draft | `msg:1a263019bcec6349` pt 7 |
+| 53 | **Pt 5, Version P test:** "While a card is lit but hasn't played out, the message is \"consider pausing new structural longs / trimming size\"; once it has played out, info only plus the record. Ahil to test both on Version P." | 2026-12-11 (by Rohit) | mail | OPEN: his ask. Not yet put to Ahil on record. Jira MW-27 | `msg:1a263019bcec6349` pt 5 |
+| 54 | **Pt 11:** "move the cron before 14 Mar 2027 so the run stays at 4:30 PM ET, and add stage logging to the Claude report chain so we can see why it varies (one night sent nothing)." | 2026-12-11 (by Rohit) | mail | OPEN: his ask. Not started as of 16 Dec. Jira MW-30 | `msg:1a263019bcec6349` pt 11 |
+| 55 | **Pt 12 + 13 Dec corrections 2, 22, cheat sheet:** "replace the old hit rates (A ~78%, B 87-91%, C ~83%) everywhere with the tested ones." / "Update the live detector and cheat sheet to match." / "Everywhere (Macro Runic page, cards, cheat sheet, emails), D warns of a dip, not a top." | 2026-12-11 (by Rohit) | mail | OPEN: his ask. Partly: dev cards done, cheat sheet file not located, old text left in Vue. Table J blocked on #47. Jira MW-31 | `msg:1a263019bcec6349` pt 12; `msg:1a26f182565e7915` pts 2, 22 |
+| 56 | **Pt 15:** "rebuild them from closes. If a row can't be rebuilt, mark it \"mid-session\" and exclude it from tests. Tell me which tables were affected." | 2026-12-11 (by Rohit) | mail | OPEN: his ask. Partly: 26 Fridays rebuilt on dev, tables not reported to him, new Friday cron line not installed (needed before 18 Dec 17:30 UTC). Jira MW-24 | `msg:1a263019bcec6349` pt 15 |
+| 57 | **Pt 16:** "macro emails back on, the macro-watch block in the four signal emails, the 15-minute intraday email scan. If live, reply with the first date each one sent. If not, give the date they will." | 2026-12-11 (by Rohit) | mail | OPEN: his ask. Macro email first sent 8 Dec 03:00 IST; watch block not in core emails; intraday scan dry-run only. Dates not sent. Jira MW-33, MW-29 | `msg:1a263019bcec6349` pt 16 (and pt 7) |
+| 58 | **Pt 17:** "Please confirm in one line that the C++ model handles a blank correctly (not as zero, not as the last value)." | 2026-12-11 (by Rohit) | mail | OPEN: his ask. With Ahil (DM 16 Dec, reply "Ok" only). Jira MW-34 | `msg:1a263019bcec6349` pt 17 |
+| 59 | **Pt 18, E:** "Find a leg that dates the turn, and explain why it should. Also, if you can source a history of 5-year forward CAPE (my Slack note), test it in place of Shiller CAPE." | 2026-12-11 (by Rohit) | mail | OPEN: his ask. Partly: E out of the posture on dev; no leg tested; forward CAPE not testable without an EPS-estimates history. Jira MW-35, MW-11 | `msg:1a263019bcec6349` pt 18 |
+| 60 | **Pt 19, C:** "Two routes: find a consensus source with a longer history so the 3-leg version can be tested, or work out from the episodes why the 2-leg version misses and fix that." | 2026-12-11 (by Rohit) | mail | OPEN: his ask. Not started beyond taking C out of the posture. Jira MW-36 | `msg:1a263019bcec6349` pt 19 |
+| 61 | **Pt 20, A FEARFUL:** "go through the 15 episodes and tell me what separates the 4 that worked from the 11 that didn't, then propose the fix." | 2026-12-11 (by Rohit) | mail | OPEN: his ask. Partly: BRAVE label done on dev; no FEARFUL analysis. Jira MW-37 | `msg:1a263019bcec6349` pt 20 |
+| 62 | **Pt 23, B timing:** "Check each Test 4 episode yourself on a chart: did each fire catch a local bottom, and did the episode catch a lasting low? Then propose a B rule, using sensible logic, not fitting, that buys early but not too early. We'll go through each episode on Thursday's call." | 2026-12-11 (by Rohit) | mail | OPEN: his ask. Partly: tables and charts ready, by-eye verdicts blank, rule promised on Slack 16 Dec but not sent, call date not confirmed. Jira MW-4, MW-5, MW-17, MW-25 | `msg:1a263019bcec6349` pt 23 |

@@ -1,0 +1,2075 @@
+{
+  "sample": [
+    "2007-01-03",
+    "2026-12-02"
+  ],
+  "trading_days": 5011,
+  "base": {
+    "fell5": {
+      "days": 4758,
+      "hits": 1742,
+      "rate": 0.366120218579235,
+      "last_resolved_day": "2025-11-28",
+      "window": "complete 12M windows only"
+    },
+    "fell10": {
+      "days": 4758,
+      "hits": 1070,
+      "rate": 0.22488440521227407,
+      "last_resolved_day": "2025-11-28",
+      "window": "complete 12M windows only"
+    }
+  },
+  "G1": {
+    "rule": {
+      "name": "Fast credit jump",
+      "vxts_max": 1.0,
+      "hy": "hy_4w_bps",
+      "hy_min": 30,
+      "vix_max": 20,
+      "legs_text": {
+        "VXTS": "< 1.00",
+        "HY 4w": ">= +30bps",
+        "VIX": "<= 20"
+      }
+    },
+    "fire_days": 22,
+    "episodes": [
+      {
+        "first_fire": "2007-03-05",
+        "last_fire": "2007-03-16",
+        "fire_days": 4,
+        "legs_first": {
+          "VXTS": 0.884,
+          "HY 4w bps": 32.0,
+          "VIX": 19.63,
+          "HY OAS %": 2.99
+        },
+        "spx_at_fire": 1374.12,
+        "spx_1m": 4.63,
+        "spx_2m": 9.33,
+        "spx_3m": 12.01,
+        "spx_4m": 10.97,
+        "spx_5m": 7.14,
+        "spx_6m": 7.27,
+        "spx_7m": 12.55,
+        "spx_8m": 12.75,
+        "spx_9m": 7.79,
+        "spx_10m": 5.32,
+        "spx_11m": 1.55,
+        "spx_12m": -3.45,
+        "max_fall_12m": -4.63,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": false,
+        "fell10_before_up5": false,
+        "outcome5": "up",
+        "outcome10": "up",
+        "refired": true,
+        "refire_dates": [
+          "2007-03-13",
+          "2007-03-16"
+        ],
+        "state_outcome": "FAILED"
+      },
+      {
+        "first_fire": "2007-06-25",
+        "last_fire": "2007-07-25",
+        "fire_days": 5,
+        "legs_first": {
+          "VXTS": 0.99,
+          "HY 4w bps": 35.0,
+          "VIX": 16.65,
+          "HY OAS %": 2.8
+        },
+        "spx_at_fire": 1497.74,
+        "spx_1m": 1.36,
+        "spx_2m": -2.35,
+        "spx_3m": 1.33,
+        "spx_4m": 1.46,
+        "spx_5m": -5.41,
+        "spx_6m": -0.89,
+        "spx_7m": -9.73,
+        "spx_8m": -8.41,
+        "spx_9m": -10.46,
+        "spx_10m": -7.27,
+        "spx_11m": -8.13,
+        "spx_12m": -12.25,
+        "max_fall_12m": -14.98,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": true,
+        "fell10_before_up5": true,
+        "outcome5": "down",
+        "outcome10": "down",
+        "refired": true,
+        "refire_dates": [
+          "2007-07-10",
+          "2007-07-24"
+        ],
+        "state_outcome": "CONFIRMED"
+      },
+      {
+        "first_fire": "2014-02-04",
+        "last_fire": "2014-02-05",
+        "fire_days": 2,
+        "legs_first": {
+          "VXTS": 0.998,
+          "HY 4w bps": 39.0,
+          "VIX": 19.11,
+          "HY OAS %": 4.31
+        },
+        "spx_at_fire": 1755.2,
+        "spx_1m": 6.94,
+        "spx_2m": 6.26,
+        "spx_3m": 6.41,
+        "spx_4m": 10.55,
+        "spx_5m": 12.67,
+        "spx_6m": 9.4,
+        "spx_7m": 13.81,
+        "spx_8m": 12.12,
+        "spx_9m": 14.96,
+        "spx_10m": 18.18,
+        "spx_11m": 15.12,
+        "spx_12m": 16.31,
+        "max_fall_12m": -0.2,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": false,
+        "fell10_before_up5": false,
+        "outcome5": "up",
+        "outcome10": "up",
+        "refired": false,
+        "refire_dates": [],
+        "state_outcome": "FAILED"
+      },
+      {
+        "first_fire": "2014-07-31",
+        "last_fire": "2014-08-01",
+        "fire_days": 2,
+        "legs_first": {
+          "VXTS": 0.966,
+          "HY 4w bps": 60.0,
+          "VIX": 16.95,
+          "HY OAS %": 4.04
+        },
+        "spx_at_fire": 1930.67,
+        "spx_1m": 3.77,
+        "spx_2m": 2.16,
+        "spx_3m": 2.67,
+        "spx_4m": 7.09,
+        "spx_5m": 7.75,
+        "spx_6m": 3.33,
+        "spx_7m": 9.17,
+        "spx_8m": 6.68,
+        "spx_9m": 9.2,
+        "spx_10m": 9.27,
+        "spx_11m": 7.6,
+        "spx_12m": 8.97,
+        "max_fall_12m": -3.53,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": false,
+        "fell10_before_up5": false,
+        "outcome5": "up",
+        "outcome10": "up",
+        "refired": false,
+        "refire_dates": [],
+        "state_outcome": "FAILED"
+      },
+      {
+        "first_fire": "2014-10-09",
+        "last_fire": "2014-10-09",
+        "fire_days": 1,
+        "legs_first": {
+          "VXTS": 0.964,
+          "HY 4w bps": 47.0,
+          "VIX": 18.76,
+          "HY OAS %": 4.52
+        },
+        "spx_at_fire": 1928.21,
+        "spx_1m": 5.38,
+        "spx_2m": 6.83,
+        "spx_3m": 6.05,
+        "spx_4m": 7.28,
+        "spx_5m": 7.14,
+        "spx_6m": 8.52,
+        "spx_7m": 8.86,
+        "spx_8m": 9.37,
+        "spx_9m": 8.89,
+        "spx_10m": 8.08,
+        "spx_11m": 1.25,
+        "spx_12m": 4.5,
+        "max_fall_12m": -3.41,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": false,
+        "fell10_before_up5": false,
+        "outcome5": "up",
+        "outcome10": "up",
+        "refired": false,
+        "refire_dates": [],
+        "state_outcome": "FAILED"
+      },
+      {
+        "first_fire": "2015-06-29",
+        "last_fire": "2015-07-09",
+        "fire_days": 3,
+        "legs_first": {
+          "VXTS": 0.993,
+          "HY 4w bps": 39.0,
+          "VIX": 18.85,
+          "HY OAS %": 4.91
+        },
+        "spx_at_fire": 2057.64,
+        "spx_1m": 2.48,
+        "spx_2m": -3.4,
+        "spx_3m": -8.55,
+        "spx_4m": 0.4,
+        "spx_5m": 1.52,
+        "spx_6m": -0.06,
+        "spx_7m": -7.98,
+        "spx_8m": -6.09,
+        "spx_9m": 0.31,
+        "spx_10m": 0.88,
+        "spx_11m": 2.01,
+        "spx_12m": -1.05,
+        "max_fall_12m": -11.11,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": true,
+        "fell10_before_up5": true,
+        "outcome5": "down",
+        "outcome10": "down",
+        "refired": true,
+        "refire_dates": [
+          "2015-07-08",
+          "2015-08-20"
+        ],
+        "state_outcome": "CONFIRMED"
+      },
+      {
+        "first_fire": "2015-08-20",
+        "last_fire": "2015-08-20",
+        "fire_days": 1,
+        "legs_first": {
+          "VXTS": 0.984,
+          "HY 4w bps": 54.0,
+          "VIX": 19.14,
+          "HY OAS %": 5.75
+        },
+        "spx_at_fire": 2035.73,
+        "spx_1m": -3.38,
+        "spx_2m": -0.24,
+        "spx_3m": 2.35,
+        "spx_4m": -1.48,
+        "spx_5m": -8.19,
+        "spx_6m": -4.43,
+        "spx_7m": 0.69,
+        "spx_8m": 2.74,
+        "spx_9m": 0.81,
+        "spx_10m": 2.61,
+        "spx_11m": 6.36,
+        "spx_12m": 7.28,
+        "max_fall_12m": -10.15,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": true,
+        "fell10_before_up5": true,
+        "outcome5": "down",
+        "outcome10": "down",
+        "refired": false,
+        "refire_dates": [],
+        "state_outcome": "CONFIRMED"
+      },
+      {
+        "first_fire": "2016-11-02",
+        "last_fire": "2016-11-02",
+        "fire_days": 1,
+        "legs_first": {
+          "VXTS": 0.993,
+          "HY 4w bps": 37.0,
+          "VIX": 19.32,
+          "HY OAS %": 5.15
+        },
+        "spx_at_fire": 2097.94,
+        "spx_1m": 4.48,
+        "spx_2m": 8.24,
+        "spx_3m": 9.51,
+        "spx_4m": 12.89,
+        "spx_5m": 12.16,
+        "spx_6m": 14.36,
+        "spx_7m": 15.8,
+        "spx_8m": 14.86,
+        "spx_9m": 18.06,
+        "spx_10m": 17.16,
+        "spx_11m": 20.96,
+        "spx_12m": 22.97,
+        "max_fall_12m": -0.61,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": false,
+        "fell10_before_up5": false,
+        "outcome5": "up",
+        "outcome10": "up",
+        "refired": false,
+        "refire_dates": [],
+        "state_outcome": "FAILED"
+      },
+      {
+        "first_fire": "2019-06-03",
+        "last_fire": "2019-06-03",
+        "fire_days": 1,
+        "legs_first": {
+          "VXTS": 0.995,
+          "HY 4w bps": 88.0,
+          "VIX": 18.86,
+          "HY OAS %": 4.7
+        },
+        "spx_at_fire": 2744.45,
+        "spx_1m": 8.33,
+        "spx_2m": 7.62,
+        "spx_3m": 6.63,
+        "spx_4m": 7.13,
+        "spx_5m": 11.02,
+        "spx_6m": 14.45,
+        "spx_7m": 17.72,
+        "spx_8m": 17.53,
+        "spx_9m": 9.43,
+        "spx_10m": -9.98,
+        "spx_11m": 3.14,
+        "spx_12m": 12.26,
+        "max_fall_12m": -18.48,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": false,
+        "fell10_before_up5": false,
+        "outcome5": "up",
+        "outcome10": "up",
+        "refired": false,
+        "refire_dates": [],
+        "state_outcome": "FAILED"
+      },
+      {
+        "first_fire": "2020-01-27",
+        "last_fire": "2020-01-31",
+        "fire_days": 2,
+        "legs_first": {
+          "VXTS": 0.996,
+          "HY 4w bps": 43.0,
+          "VIX": 18.23,
+          "HY OAS %": 4.03
+        },
+        "spx_at_fire": 3243.63,
+        "spx_1m": -3.92,
+        "spx_2m": -18.92,
+        "spx_3m": -11.26,
+        "spx_4m": -6.4,
+        "spx_5m": -4.93,
+        "spx_6m": -0.13,
+        "spx_7m": 6.17,
+        "spx_8m": 0.09,
+        "spx_9m": 6.84,
+        "spx_10m": 10.3,
+        "spx_11m": 13.76,
+        "spx_12m": 18.68,
+        "max_fall_12m": -31.02,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": true,
+        "fell10_before_up5": true,
+        "outcome5": "down",
+        "outcome10": "down",
+        "refired": true,
+        "refire_dates": [
+          "2020-01-31"
+        ],
+        "state_outcome": "CONFIRMED"
+      }
+    ],
+    "evidence_fell5": {
+      "episodes": 10,
+      "episodes_total": 10,
+      "hits": 4,
+      "unmatured": 0,
+      "unmatured_already_hit": 0,
+      "hit_rate": 0.4,
+      "base_rate": 0.366120218579235,
+      "edge_pp": 3.387978142076503,
+      "p_value": 0.5296550452319435
+    },
+    "evidence_fell10": {
+      "episodes": 10,
+      "episodes_total": 10,
+      "hits": 4,
+      "unmatured": 0,
+      "unmatured_already_hit": 0,
+      "hit_rate": 0.4,
+      "base_rate": 0.22488440521227407,
+      "edge_pp": 17.511559478772597,
+      "p_value": 0.16865370911369718
+    },
+    "refired": {
+      "n": 4,
+      "rate": 0.75
+    },
+    "one_off": {
+      "n": 6,
+      "rate": 0.16666666666666666
+    },
+    "escalated_badge": true,
+    "escalation_gap_pp": 58.3,
+    "label": "context only, no edge shown",
+    "lifecycle_default": {
+      "cards": 8,
+      "cards_finished": 8,
+      "confirmed": 3,
+      "failed": 5,
+      "expired": 0,
+      "confirmed_share": 0.375,
+      "failed_share": 0.625,
+      "expired_share": 0.0,
+      "lit_days_median_calendar": 63.0,
+      "lit_days_mean_calendar": 67.625,
+      "lit_days_max_calendar": 147,
+      "lit_trading_days_median": 45.0,
+      "days_to_confirm_median_calendar": 51.0,
+      "share_of_all_days": {
+        "INACTIVE": 89.18,
+        "ACTIVE": 4.41,
+        "CONFIRMED": 3.19,
+        "RECENTLY_RESOLVED": 3.21
+      },
+      "refires_total": 8
+    },
+    "grid": [
+      {
+        "signal": "G1",
+        "pct": 3,
+        "months": 2,
+        "cards_finished": 11,
+        "confirmed": 3,
+        "failed": 8,
+        "expired": 0,
+        "confirmed_share": 0.2727272727272727,
+        "lit_days_median": 17.0,
+        "all_days_base_confirmed_share": 0.37983091787439616,
+        "confirmed_share_change_pp": -10.2,
+        "clears_10pp": false,
+        "passes_8_episode_reading": false,
+        "passes_3_episode_low_n_reading": false
+      },
+      {
+        "signal": "G1",
+        "pct": 3,
+        "months": 3,
+        "cards_finished": 11,
+        "confirmed": 3,
+        "failed": 8,
+        "expired": 0,
+        "confirmed_share": 0.2727272727272727,
+        "lit_days_median": 17.0,
+        "all_days_base_confirmed_share": 0.4020618556701031,
+        "confirmed_share_change_pp": -10.2,
+        "clears_10pp": false,
+        "passes_8_episode_reading": false,
+        "passes_3_episode_low_n_reading": false
+      },
+      {
+        "signal": "G1",
+        "pct": 3,
+        "months": 6,
+        "cards_finished": 11,
+        "confirmed": 3,
+        "failed": 8,
+        "expired": 0,
+        "confirmed_share": 0.2727272727272727,
+        "lit_days_median": 17.0,
+        "all_days_base_confirmed_share": 0.41757116526725374,
+        "confirmed_share_change_pp": -10.2,
+        "clears_10pp": false,
+        "passes_8_episode_reading": false,
+        "passes_3_episode_low_n_reading": false
+      },
+      {
+        "signal": "G1",
+        "pct": 5,
+        "months": 2,
+        "cards_finished": 9,
+        "confirmed": 3,
+        "failed": 5,
+        "expired": 1,
+        "confirmed_share": 0.3333333333333333,
+        "lit_days_median": 31.0,
+        "all_days_base_confirmed_share": 0.2669082125603865,
+        "confirmed_share_change_pp": -4.2,
+        "clears_10pp": false,
+        "passes_8_episode_reading": false,
+        "passes_3_episode_low_n_reading": false
+      },
+      {
+        "signal": "G1",
+        "pct": 5,
+        "months": 3,
+        "cards_finished": 8,
+        "confirmed": 3,
+        "failed": 5,
+        "expired": 0,
+        "confirmed_share": 0.375,
+        "lit_days_median": 63.0,
+        "all_days_base_confirmed_share": 0.31514048918536486,
+        "confirmed_share_change_pp": 0.0,
+        "clears_10pp": false,
+        "passes_8_episode_reading": false,
+        "passes_3_episode_low_n_reading": false
+      },
+      {
+        "signal": "G1",
+        "pct": 5,
+        "months": 6,
+        "cards_finished": 8,
+        "confirmed": 3,
+        "failed": 5,
+        "expired": 0,
+        "confirmed_share": 0.375,
+        "lit_days_median": 64.5,
+        "all_days_base_confirmed_share": 0.36084374360024574,
+        "confirmed_share_change_pp": 0.0,
+        "clears_10pp": false,
+        "passes_8_episode_reading": false,
+        "passes_3_episode_low_n_reading": false
+      },
+      {
+        "signal": "G1",
+        "pct": 7,
+        "months": 2,
+        "cards_finished": 9,
+        "confirmed": 2,
+        "failed": 5,
+        "expired": 2,
+        "confirmed_share": 0.2222222222222222,
+        "lit_days_median": 56.0,
+        "all_days_base_confirmed_share": 0.18840579710144928,
+        "confirmed_share_change_pp": -15.3,
+        "clears_10pp": false,
+        "passes_8_episode_reading": false,
+        "passes_3_episode_low_n_reading": false
+      },
+      {
+        "signal": "G1",
+        "pct": 7,
+        "months": 3,
+        "cards_finished": 8,
+        "confirmed": 2,
+        "failed": 5,
+        "expired": 1,
+        "confirmed_share": 0.25,
+        "lit_days_median": 75.5,
+        "all_days_base_confirmed_share": 0.23913482918940773,
+        "confirmed_share_change_pp": -12.5,
+        "clears_10pp": false,
+        "passes_8_episode_reading": false,
+        "passes_3_episode_low_n_reading": false
+      },
+      {
+        "signal": "G1",
+        "pct": 7,
+        "months": 6,
+        "cards_finished": 8,
+        "confirmed": 3,
+        "failed": 5,
+        "expired": 0,
+        "confirmed_share": 0.375,
+        "lit_days_median": 86.0,
+        "all_days_base_confirmed_share": 0.30493549047716567,
+        "confirmed_share_change_pp": 0.0,
+        "clears_10pp": false,
+        "passes_8_episode_reading": false,
+        "passes_3_episode_low_n_reading": false
+      }
+    ],
+    "grid_pick_8": null,
+    "grid_pick_3_low_n": null,
+    "today": {
+      "date": "2026-12-02",
+      "state": "INACTIVE",
+      "fired_today": false,
+      "legs_today": {
+        "VXTS": 1.102,
+        "hy_4w_bps": 11.0,
+        "VIX": 18.38
+      },
+      "last_card": {
+        "activated": "2020-01-27",
+        "trigger_close": 3243.63,
+        "last_fire": "2020-01-31",
+        "refires": 1,
+        "confirmed_on": "2020-02-27",
+        "ended": "2020-05-01",
+        "outcome": "CONFIRMED",
+        "calendar_days_lit": 95,
+        "largest_fall_while_lit_pct": -31.02
+      }
+    },
+    "grid_cells_pass_8": [],
+    "grid_cells_pass_3": []
+  },
+  "G2": {
+    "rule": {
+      "name": "Slow credit deterioration",
+      "vxts_max": 1.05,
+      "hy": "hy_13w_bps",
+      "hy_min": 40,
+      "vix_max": 20,
+      "legs_text": {
+        "VXTS": "< 1.05",
+        "HY 13w": ">= +40bps",
+        "VIX": "<= 20"
+      }
+    },
+    "fire_days": 55,
+    "episodes": [
+      {
+        "first_fire": "2007-07-11",
+        "last_fire": "2007-07-25",
+        "fire_days": 5,
+        "legs_first": {
+          "VXTS": 1.024,
+          "HY 13w bps": 41.0,
+          "VIX": 16.64,
+          "HY OAS %": 3.16
+        },
+        "spx_at_fire": 1518.76,
+        "spx_1m": -4.32,
+        "spx_2m": -4.42,
+        "spx_3m": 3.05,
+        "spx_4m": -2.84,
+        "spx_5m": -0.93,
+        "spx_6m": -7.22,
+        "spx_7m": -12.34,
+        "spx_8m": -13.04,
+        "spx_9m": -10.42,
+        "spx_10m": -8.59,
+        "spx_11m": -10.56,
+        "spx_12m": -17.47,
+        "max_fall_12m": -18.05,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": true,
+        "fell10_before_up5": true,
+        "outcome5": "down",
+        "outcome10": "down",
+        "refired": true,
+        "refire_dates": [
+          "2007-07-20"
+        ],
+        "state_outcome": "CONFIRMED"
+      },
+      {
+        "first_fire": "2007-09-24",
+        "last_fire": "2007-10-11",
+        "fire_days": 7,
+        "legs_first": {
+          "VXTS": 1.011,
+          "HY 13w bps": 130.0,
+          "VIX": 19.37,
+          "HY OAS %": 4.1
+        },
+        "spx_at_fire": 1517.73,
+        "spx_1m": 0.12,
+        "spx_2m": -6.65,
+        "spx_3m": -2.19,
+        "spx_4m": -10.91,
+        "spx_5m": -9.62,
+        "spx_6m": -11.64,
+        "spx_7m": -8.49,
+        "spx_8m": -9.34,
+        "spx_9m": -13.4,
+        "spx_10m": -17.47,
+        "spx_11m": -14.86,
+        "spx_12m": -21.71,
+        "max_fall_12m": -23.81,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": true,
+        "fell10_before_up5": true,
+        "outcome5": "down",
+        "outcome10": "down",
+        "refired": true,
+        "refire_dates": [
+          "2007-09-28",
+          "2007-10-11"
+        ],
+        "state_outcome": "CONFIRMED"
+      },
+      {
+        "first_fire": "2011-06-13",
+        "last_fire": "2011-07-25",
+        "fire_days": 3,
+        "legs_first": {
+          "VXTS": 1.042,
+          "HY 13w bps": 54.0,
+          "VIX": 19.61,
+          "HY OAS %": 5.47
+        },
+        "spx_at_fire": 1271.83,
+        "spx_1m": 3.61,
+        "spx_2m": -7.8,
+        "spx_3m": -8.61,
+        "spx_4m": -6.0,
+        "spx_5m": -3.36,
+        "spx_6m": -1.31,
+        "spx_7m": 1.62,
+        "spx_8m": 5.57,
+        "spx_9m": 9.76,
+        "spx_10m": 9.1,
+        "spx_11m": 6.41,
+        "spx_12m": 4.12,
+        "max_fall_12m": -13.57,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": false,
+        "fell10_before_up5": false,
+        "outcome5": "up",
+        "outcome10": "up",
+        "refired": true,
+        "refire_dates": [
+          "2011-07-13",
+          "2011-07-25"
+        ],
+        "state_outcome": "FAILED"
+      },
+      {
+        "first_fire": "2014-08-01",
+        "last_fire": "2014-08-07",
+        "fire_days": 5,
+        "legs_first": {
+          "VXTS": 0.985,
+          "HY 13w bps": 52.0,
+          "VIX": 17.03,
+          "HY OAS %": 4.25
+        },
+        "spx_at_fire": 1925.15,
+        "spx_1m": 4.01,
+        "spx_2m": 1.09,
+        "spx_3m": 3.61,
+        "spx_4m": 6.66,
+        "spx_5m": 6.95,
+        "spx_6m": 4.97,
+        "spx_7m": 9.01,
+        "spx_8m": 7.37,
+        "spx_9m": 9.84,
+        "spx_10m": 9.81,
+        "spx_11m": 7.88,
+        "spx_12m": 8.98,
+        "max_fall_12m": -3.25,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": false,
+        "fell10_before_up5": false,
+        "outcome5": "up",
+        "outcome10": "up",
+        "refired": false,
+        "refire_dates": [],
+        "state_outcome": "FAILED"
+      },
+      {
+        "first_fire": "2014-09-30",
+        "last_fire": "2014-10-09",
+        "fire_days": 3,
+        "legs_first": {
+          "VXTS": 1.047,
+          "HY 13w bps": 90.0,
+          "VIX": 16.31,
+          "HY OAS %": 4.4
+        },
+        "spx_at_fire": 1972.29,
+        "spx_1m": 0.51,
+        "spx_2m": 4.83,
+        "spx_3m": 5.48,
+        "spx_4m": 1.15,
+        "spx_5m": 6.87,
+        "spx_6m": 4.43,
+        "spx_7m": 6.9,
+        "spx_8m": 6.96,
+        "spx_9m": 5.33,
+        "spx_10m": 6.67,
+        "spx_11m": -0.01,
+        "spx_12m": -2.65,
+        "max_fall_12m": -5.57,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": true,
+        "fell10_before_up5": false,
+        "outcome5": "down",
+        "outcome10": "up",
+        "refired": true,
+        "refire_dates": [
+          "2014-10-07",
+          "2014-10-09"
+        ],
+        "state_outcome": "FAILED"
+      },
+      {
+        "first_fire": "2014-12-10",
+        "last_fire": "2015-01-20",
+        "fire_days": 6,
+        "legs_first": {
+          "VXTS": 1.033,
+          "HY 13w bps": 120.0,
+          "VIX": 18.53,
+          "HY OAS %": 5.21
+        },
+        "spx_at_fire": 2026.14,
+        "spx_1m": 0.1,
+        "spx_2m": 2.09,
+        "spx_3m": 1.35,
+        "spx_4m": 3.44,
+        "spx_5m": 3.57,
+        "spx_6m": 3.35,
+        "spx_7m": 4.09,
+        "spx_8m": 2.96,
+        "spx_9m": -3.21,
+        "spx_10m": -0.43,
+        "spx_11m": 2.74,
+        "spx_12m": 1.29,
+        "max_fall_12m": -7.82,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": false,
+        "fell10_before_up5": false,
+        "outcome5": "up",
+        "outcome10": "up",
+        "refired": true,
+        "refire_dates": [
+          "2014-12-31",
+          "2015-01-05",
+          "2015-01-07",
+          "2015-01-12",
+          "2015-01-20"
+        ],
+        "state_outcome": "EXPIRED"
+      },
+      {
+        "first_fire": "2015-07-08",
+        "last_fire": "2015-07-09",
+        "fire_days": 2,
+        "legs_first": {
+          "VXTS": 0.979,
+          "HY 13w bps": 54.0,
+          "VIX": 19.66,
+          "HY OAS %": 5.21
+        },
+        "spx_at_fire": 2046.68,
+        "spx_1m": 1.8,
+        "spx_2m": -6.13,
+        "spx_3m": -3.26,
+        "spx_4m": 2.72,
+        "spx_5m": 2.2,
+        "spx_6m": -2.76,
+        "spx_7m": -8.14,
+        "spx_8m": -3.29,
+        "spx_9m": -0.23,
+        "spx_10m": 0.51,
+        "spx_11m": 3.2,
+        "spx_12m": 2.5,
+        "max_fall_12m": -10.63,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": true,
+        "fell10_before_up5": true,
+        "outcome5": "down",
+        "outcome10": "down",
+        "refired": true,
+        "refire_dates": [
+          "2015-08-20"
+        ],
+        "state_outcome": "CONFIRMED"
+      },
+      {
+        "first_fire": "2015-08-20",
+        "last_fire": "2015-08-20",
+        "fire_days": 1,
+        "legs_first": {
+          "VXTS": 0.984,
+          "HY 13w bps": 124.0,
+          "VIX": 19.14,
+          "HY OAS %": 5.75
+        },
+        "spx_at_fire": 2035.73,
+        "spx_1m": -3.38,
+        "spx_2m": -0.24,
+        "spx_3m": 2.35,
+        "spx_4m": -1.48,
+        "spx_5m": -8.19,
+        "spx_6m": -4.43,
+        "spx_7m": 0.69,
+        "spx_8m": 2.74,
+        "spx_9m": 0.81,
+        "spx_10m": 2.61,
+        "spx_11m": 6.36,
+        "spx_12m": 7.28,
+        "max_fall_12m": -10.15,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": true,
+        "fell10_before_up5": true,
+        "outcome5": "down",
+        "outcome10": "down",
+        "refired": false,
+        "refire_dates": [],
+        "state_outcome": "CONFIRMED"
+      },
+      {
+        "first_fire": "2018-11-15",
+        "last_fire": "2018-11-30",
+        "fire_days": 5,
+        "legs_first": {
+          "VXTS": 1.017,
+          "HY 13w bps": 62.0,
+          "VIX": 19.98,
+          "HY OAS %": 4.11
+        },
+        "spx_at_fire": 2730.2,
+        "spx_1m": -6.74,
+        "spx_2m": -2.18,
+        "spx_3m": 2.0,
+        "spx_4m": 4.57,
+        "spx_5m": 6.51,
+        "spx_6m": 4.91,
+        "spx_7m": 8.2,
+        "spx_8m": 9.33,
+        "spx_9m": 6.24,
+        "spx_10m": 10.13,
+        "spx_11m": 9.38,
+        "spx_12m": 14.35,
+        "max_fall_12m": -13.89,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": true,
+        "fell10_before_up5": true,
+        "outcome5": "down",
+        "outcome10": "down",
+        "refired": true,
+        "refire_dates": [
+          "2018-11-27",
+          "2019-01-09"
+        ],
+        "state_outcome": "CONFIRMED"
+      },
+      {
+        "first_fire": "2019-01-09",
+        "last_fire": "2019-01-29",
+        "fire_days": 8,
+        "legs_first": {
+          "VXTS": 1.036,
+          "HY 13w bps": 101.0,
+          "VIX": 19.98,
+          "HY OAS %": 4.52
+        },
+        "spx_at_fire": 2584.96,
+        "spx_1m": 4.76,
+        "spx_2m": 7.99,
+        "spx_3m": 11.73,
+        "spx_4m": 11.47,
+        "spx_5m": 11.63,
+        "spx_6m": 16.05,
+        "spx_7m": 12.91,
+        "spx_8m": 15.26,
+        "spx_9m": 12.94,
+        "spx_10m": 19.35,
+        "spx_11m": 21.32,
+        "spx_12m": 26.68,
+        "max_fall_12m": -0.09,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": false,
+        "fell10_before_up5": false,
+        "outcome5": "up",
+        "outcome10": "up",
+        "refired": true,
+        "refire_dates": [
+          "2019-01-14",
+          "2019-01-23",
+          "2019-01-28"
+        ],
+        "state_outcome": "CONFIRMED"
+      },
+      {
+        "first_fire": "2019-05-29",
+        "last_fire": "2019-06-04",
+        "fire_days": 5,
+        "legs_first": {
+          "VXTS": 1.019,
+          "HY 13w bps": 42.0,
+          "VIX": 17.9,
+          "HY OAS %": 4.36
+        },
+        "spx_at_fire": 2783.02,
+        "spx_1m": 5.1,
+        "spx_2m": 8.55,
+        "spx_3m": 3.1,
+        "spx_4m": 6.99,
+        "spx_5m": 8.61,
+        "spx_6m": 12.6,
+        "spx_7m": 16.42,
+        "spx_8m": 17.72,
+        "spx_9m": 7.03,
+        "spx_10m": -8.68,
+        "spx_11m": 2.89,
+        "spx_12m": 8.86,
+        "max_fall_12m": -19.61,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": false,
+        "fell10_before_up5": false,
+        "outcome5": "up",
+        "outcome10": "up",
+        "refired": false,
+        "refire_dates": [],
+        "state_outcome": "FAILED"
+      },
+      {
+        "first_fire": "2019-08-02",
+        "last_fire": "2019-08-07",
+        "fire_days": 2,
+        "legs_first": {
+          "VXTS": 1.016,
+          "HY 13w bps": 47.0,
+          "VIX": 17.61,
+          "HY OAS %": 4.19
+        },
+        "spx_at_fire": 2932.05,
+        "spx_1m": -0.88,
+        "spx_2m": -1.52,
+        "spx_3m": 3.6,
+        "spx_4m": 6.2,
+        "spx_5m": 11.11,
+        "spx_6m": 10.81,
+        "spx_7m": 6.76,
+        "spx_8m": -13.82,
+        "spx_9m": -3.05,
+        "spx_10m": 6.51,
+        "spx_11m": 6.75,
+        "spx_12m": 12.37,
+        "max_fall_12m": -23.69,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": false,
+        "fell10_before_up5": false,
+        "outcome5": "up",
+        "outcome10": "up",
+        "refired": true,
+        "refire_dates": [
+          "2019-08-07"
+        ],
+        "state_outcome": "FAILED"
+      },
+      {
+        "first_fire": "2025-03-19",
+        "last_fire": "2025-03-19",
+        "fire_days": 1,
+        "legs_first": {
+          "VXTS": 1.047,
+          "HY 13w bps": 46.0,
+          "VIX": 19.9,
+          "HY OAS %": 3.19
+        },
+        "spx_at_fire": 5675.29,
+        "spx_1m": -6.92,
+        "spx_2m": 5.08,
+        "spx_3m": 5.38,
+        "spx_4m": 11.11,
+        "spx_5m": 12.97,
+        "spx_6m": 16.86,
+        "spx_7m": 17.42,
+        "spx_8m": 17.57,
+        "spx_9m": 18.43,
+        "spx_10m": 19.76,
+        "spx_11m": 20.91,
+        "spx_12m": 14.65,
+        "max_fall_12m": -12.2,
+        "max_fall_12m_complete": true,
+        "matured_12m": true,
+        "fell5_before_up5": true,
+        "fell10_before_up5": true,
+        "outcome5": "down",
+        "outcome10": "down",
+        "refired": false,
+        "refire_dates": [],
+        "state_outcome": "CONFIRMED"
+      },
+      {
+        "first_fire": "2026-10-16",
+        "last_fire": "2026-11-09",
+        "fire_days": 2,
+        "legs_first": {
+          "VXTS": 1.026,
+          "HY 13w bps": 50.0,
+          "VIX": 19.99,
+          "HY OAS %": 3.23
+        },
+        "spx_at_fire": 7659.44,
+        "spx_1m": -3.17,
+        "spx_2m": null,
+        "spx_3m": null,
+        "spx_4m": null,
+        "spx_5m": null,
+        "spx_6m": null,
+        "spx_7m": null,
+        "spx_8m": null,
+        "spx_9m": null,
+        "spx_10m": null,
+        "spx_11m": null,
+        "spx_12m": null,
+        "max_fall_12m": -9.78,
+        "max_fall_12m_complete": false,
+        "matured_12m": false,
+        "fell5_before_up5": true,
+        "fell10_before_up5": null,
+        "outcome5": "down",
+        "outcome10": "pending",
+        "refired": true,
+        "refire_dates": [
+          "2026-11-09"
+        ],
+        "state_outcome": "STILL LIT"
+      }
+    ],
+    "evidence_fell5": {
+      "episodes": 13,
+      "episodes_total": 14,
+      "hits": 7,
+      "unmatured": 1,
+      "unmatured_already_hit": 1,
+      "hit_rate": 0.5384615384615384,
+      "base_rate": 0.366120218579235,
+      "edge_pp": 17.234131988230345,
+      "p_value": 0.1580216195674331
+    },
+    "evidence_fell10": {
+      "episodes": 13,
+      "episodes_total": 14,
+      "hits": 6,
+      "unmatured": 1,
+      "unmatured_already_hit": 0,
+      "hit_rate": 0.46153846153846156,
+      "base_rate": 0.22488440521227407,
+      "edge_pp": 23.66540563261875,
+      "p_value": 0.05091914456654386
+    },
+    "refired": {
+      "n": 9,
+      "rate": 0.5555555555555556
+    },
+    "one_off": {
+      "n": 4,
+      "rate": 0.5
+    },
+    "escalated_badge": false,
+    "escalation_gap_pp": 5.6,
+    "label": "provisional",
+    "lifecycle_default": {
+      "cards": 11,
+      "cards_finished": 10,
+      "confirmed": 5,
+      "failed": 4,
+      "expired": 1,
+      "confirmed_share": 0.5,
+      "failed_share": 0.4,
+      "expired_share": 0.1,
+      "lit_days_median_calendar": 101.0,
+      "lit_days_mean_calendar": 105.3,
+      "lit_days_max_calendar": 187,
+      "lit_trading_days_median": 71.0,
+      "days_to_confirm_median_calendar": 23.0,
+      "share_of_all_days": {
+        "INACTIVE": 81.04,
+        "ACTIVE": 7.48,
+        "CONFIRMED": 7.7,
+        "RECENTLY_RESOLVED": 3.77
+      },
+      "refires_total": 21
+    },
+    "grid": [
+      {
+        "signal": "G2",
+        "pct": 3,
+        "months": 2,
+        "cards_finished": 11,
+        "confirmed": 7,
+        "failed": 4,
+        "expired": 0,
+        "confirmed_share": 0.6363636363636364,
+        "lit_days_median": 62.0,
+        "all_days_base_confirmed_share": 0.37983091787439616,
+        "confirmed_share_change_pp": 13.6,
+        "clears_10pp": true,
+        "passes_8_episode_reading": true,
+        "passes_3_episode_low_n_reading": true
+      },
+      {
+        "signal": "G2",
+        "pct": 3,
+        "months": 3,
+        "cards_finished": 11,
+        "confirmed": 7,
+        "failed": 4,
+        "expired": 0,
+        "confirmed_share": 0.6363636363636364,
+        "lit_days_median": 95.0,
+        "all_days_base_confirmed_share": 0.4020618556701031,
+        "confirmed_share_change_pp": 13.6,
+        "clears_10pp": true,
+        "passes_8_episode_reading": true,
+        "passes_3_episode_low_n_reading": true
+      },
+      {
+        "signal": "G2",
+        "pct": 3,
+        "months": 6,
+        "cards_finished": 7,
+        "confirmed": 5,
+        "failed": 2,
+        "expired": 0,
+        "confirmed_share": 0.7142857142857143,
+        "lit_days_median": 197.0,
+        "all_days_base_confirmed_share": 0.41757116526725374,
+        "confirmed_share_change_pp": 21.4,
+        "clears_10pp": true,
+        "passes_8_episode_reading": false,
+        "passes_3_episode_low_n_reading": true
+      },
+      {
+        "signal": "G2",
+        "pct": 5,
+        "months": 2,
+        "cards_finished": 10,
+        "confirmed": 5,
+        "failed": 3,
+        "expired": 2,
+        "confirmed_share": 0.5,
+        "lit_days_median": 85.5,
+        "all_days_base_confirmed_share": 0.2669082125603865,
+        "confirmed_share_change_pp": 0.0,
+        "clears_10pp": false,
+        "passes_8_episode_reading": false,
+        "passes_3_episode_low_n_reading": false
+      },
+      {
+        "signal": "G2",
+        "pct": 5,
+        "months": 3,
+        "cards_finished": 10,
+        "confirmed": 5,
+        "failed": 4,
+        "expired": 1,
+        "confirmed_share": 0.5,
+        "lit_days_median": 101.0,
+        "all_days_base_confirmed_share": 0.31514048918536486,
+        "confirmed_share_change_pp": 0.0,
+        "clears_10pp": false,
+        "passes_8_episode_reading": false,
+        "passes_3_episode_low_n_reading": false
+      },
+      {
+        "signal": "G2",
+        "pct": 5,
+        "months": 6,
+        "cards_finished": 8,
+        "confirmed": 5,
+        "failed": 3,
+        "expired": 0,
+        "confirmed_share": 0.625,
+        "lit_days_median": 192.0,
+        "all_days_base_confirmed_share": 0.36084374360024574,
+        "confirmed_share_change_pp": 12.5,
+        "clears_10pp": true,
+        "passes_8_episode_reading": true,
+        "passes_3_episode_low_n_reading": true
+      },
+      {
+        "signal": "G2",
+        "pct": 7,
+        "months": 2,
+        "cards_finished": 9,
+        "confirmed": 5,
+        "failed": 2,
+        "expired": 2,
+        "confirmed_share": 0.5555555555555556,
+        "lit_days_median": 105.0,
+        "all_days_base_confirmed_share": 0.18840579710144928,
+        "confirmed_share_change_pp": 5.6,
+        "clears_10pp": false,
+        "passes_8_episode_reading": false,
+        "passes_3_episode_low_n_reading": false
+      },
+      {
+        "signal": "G2",
+        "pct": 7,
+        "months": 3,
+        "cards_finished": 9,
+        "confirmed": 5,
+        "failed": 2,
+        "expired": 2,
+        "confirmed_share": 0.5555555555555556,
+        "lit_days_median": 132.0,
+        "all_days_base_confirmed_share": 0.23913482918940773,
+        "confirmed_share_change_pp": 5.6,
+        "clears_10pp": false,
+        "passes_8_episode_reading": false,
+        "passes_3_episode_low_n_reading": false
+      },
+      {
+        "signal": "G2",
+        "pct": 7,
+        "months": 6,
+        "cards_finished": 6,
+        "confirmed": 5,
+        "failed": 1,
+        "expired": 0,
+        "confirmed_share": 0.8333333333333334,
+        "lit_days_median": 252.5,
+        "all_days_base_confirmed_share": 0.30493549047716567,
+        "confirmed_share_change_pp": 33.3,
+        "clears_10pp": true,
+        "passes_8_episode_reading": false,
+        "passes_3_episode_low_n_reading": true
+      }
+    ],
+    "grid_pick_8": {
+      "pct": 3,
+      "months": 3
+    },
+    "grid_pick_3_low_n": {
+      "pct": 7,
+      "months": 6
+    },
+    "today": {
+      "date": "2026-12-02",
+      "state": "CONFIRMED",
+      "fired_today": false,
+      "legs_today": {
+        "VXTS": 1.102,
+        "hy_13w_bps": 85.0,
+        "VIX": 18.38
+      },
+      "last_card": {
+        "activated": "2026-10-16",
+        "trigger_close": 7659.44,
+        "last_fire": "2026-11-09",
+        "refires": 1,
+        "confirmed_on": "2026-11-19",
+        "ended": null,
+        "outcome": "STILL LIT",
+        "calendar_days_lit": 47,
+        "largest_fall_while_lit_pct": -9.78
+      },
+      "spx_now": 7401.26,
+      "spx_vs_trigger_pct": -3.37,
+      "expiry_date": "2027-02-09",
+      "up_level": 8042.41,
+      "down_level": 7276.47
+    },
+    "grid_cells_pass_8": [
+      "3%/2m",
+      "3%/3m",
+      "5%/6m"
+    ],
+    "grid_cells_pass_3": [
+      "3%/2m",
+      "3%/3m",
+      "3%/6m",
+      "5%/6m",
+      "7%/6m"
+    ]
+  },
+  "test3": {
+    "nightly_exports": [
+      {
+        "export": "2026-10-26",
+        "written_utc": "2026-10-26 18:01:16",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 1.0806276952395344,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 18.479999542236328,
+        "json_hy_4w": 36.0,
+        "close_vxts": 1.0843,
+        "close_vix": 18.39,
+        "close_hy_4w": 36.0,
+        "close_hy_13w": 57.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-10-27",
+        "written_utc": "2026-10-27 18:01:21",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 1.1056496526147161,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 17.700000762939453,
+        "json_hy_4w": 22.0,
+        "close_vxts": 1.117,
+        "close_vix": 17.52,
+        "close_hy_4w": 22.0,
+        "close_hy_13w": 46.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-10-28",
+        "written_utc": "2026-10-28 18:01:18",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 1.1146973906262008,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 17.350000381469727,
+        "json_hy_4w": 6.0,
+        "close_vxts": 1.1366,
+        "close_vix": 16.91,
+        "close_hy_4w": 6.0,
+        "close_hy_13w": 31.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-10-29",
+        "written_utc": "2026-10-29 18:01:16",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 1.145695363477938,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 16.610000610351562,
+        "json_hy_4w": -10.0,
+        "close_vxts": 1.1262,
+        "close_vix": 17.2,
+        "close_hy_4w": -10.0,
+        "close_hy_13w": 27.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-10-30",
+        "written_utc": "2026-10-30 18:01:24",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 1.0183615533828185,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 21.239999771118164,
+        "json_hy_4w": 16.0,
+        "close_vxts": 1.07,
+        "close_vix": 19.42,
+        "close_hy_4w": 16.0,
+        "close_hy_13w": 42.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-02",
+        "written_utc": "2026-11-02 18:01:21",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 1.0460921903052407,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 19.959999084472656,
+        "json_hy_4w": 32.0,
+        "close_vxts": 1.0213,
+        "close_vix": 21.15,
+        "close_hy_4w": 32.0,
+        "close_hy_13w": 59.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": true,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-03",
+        "written_utc": "2026-11-03 18:01:24",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 1.0229555019483052,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 20.90999984741211,
+        "json_hy_4w": 40.0,
+        "close_vxts": 1.0211,
+        "close_vix": 20.83,
+        "close_hy_4w": 40.0,
+        "close_hy_13w": 70.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-04",
+        "written_utc": "2026-11-04 19:49:32",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 1.1224851918076102,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 16.899999618530273,
+        "json_hy_4w": 31.0,
+        "close_vxts": 1.1318,
+        "close_vix": 16.61,
+        "close_hy_4w": 31.0,
+        "close_hy_13w": 65.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-05",
+        "written_utc": "2026-11-05 20:27:33",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 0.926681833188444,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 26.459999084472656,
+        "json_hy_4w": 17.0,
+        "close_vxts": 0.9067,
+        "close_vix": 28.18,
+        "close_hy_4w": 33.0,
+        "close_hy_13w": 77.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-06",
+        "written_utc": "2026-11-06 18:01:55",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 0.9491726142303093,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 25.3799991607666,
+        "json_hy_4w": 33.0,
+        "close_vxts": 0.9594,
+        "close_vix": 25.64,
+        "close_hy_4w": 33.0,
+        "close_hy_13w": 78.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-09",
+        "written_utc": "2026-11-09 18:01:22",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 1.047783313160537,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 20.299999237060547,
+        "json_hy_4w": 31.0,
+        "close_vxts": 1.0467,
+        "close_vix": 19.92,
+        "close_hy_4w": 23.0,
+        "close_hy_13w": 64.0,
+        "G1_on_close": false,
+        "G2_on_close": true,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-10",
+        "written_utc": "2026-11-10 18:01:29",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 1.0299429245890226,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 21.040000915527344,
+        "json_hy_4w": 18.0,
+        "close_vxts": 1.0606,
+        "close_vix": 19.46,
+        "close_hy_4w": 18.0,
+        "close_hy_13w": 62.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-11",
+        "written_utc": "2026-11-11 18:01:34",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 1.1060692528786307,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 17.6299991607666,
+        "json_hy_4w": 18.0,
+        "close_vxts": 1.1001,
+        "close_vix": 17.49,
+        "close_hy_4w": 18.0,
+        "close_hy_13w": 63.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-12",
+        "written_utc": "2026-11-12 18:01:26",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 1.1071020009901609,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 17.459999084472656,
+        "json_hy_4w": 5.0,
+        "close_vxts": 1.0727,
+        "close_vix": 18.7,
+        "close_hy_4w": 5.0,
+        "close_hy_13w": 59.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-13",
+        "written_utc": "2026-11-13 18:01:20",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 1.0579267973562287,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 19.68000030517578,
+        "json_hy_4w": -3.0,
+        "close_vxts": 1.0684,
+        "close_vix": 19.3,
+        "close_hy_4w": -3.0,
+        "close_hy_13w": 53.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-16",
+        "written_utc": "2026-11-16 18:01:45",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 1.0197247853314035,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 21.799999237060547,
+        "json_hy_4w": -8.0,
+        "close_vxts": 1.0048,
+        "close_vix": 22.91,
+        "close_hy_4w": -8.0,
+        "close_hy_13w": 53.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-17",
+        "written_utc": "2026-11-17 18:01:40",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 0.9669131816348985,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 25.690000534057617,
+        "json_hy_4w": 5.0,
+        "close_vxts": 0.9811,
+        "close_vix": 25.46,
+        "close_hy_4w": 5.0,
+        "close_hy_13w": 59.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-18",
+        "written_utc": "2026-11-18 18:01:18",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 0.9929810040828444,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 24.219999313354492,
+        "json_hy_4w": 14.0,
+        "close_vxts": 0.989,
+        "close_vix": 24.56,
+        "close_hy_4w": 14.0,
+        "close_hy_13w": 70.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-19",
+        "written_utc": "2026-11-19 18:01:18",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 0.9658151117178196,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 26.6200008392334,
+        "json_hy_4w": 20.0,
+        "close_vxts": 0.9504,
+        "close_vix": 28.44,
+        "close_hy_4w": 20.0,
+        "close_hy_13w": 72.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-20",
+        "written_utc": "2026-11-20 18:01:19",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 0.9107587392567816,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 32.15999984741211,
+        "json_hy_4w": 12.0,
+        "close_vxts": 0.8621,
+        "close_vix": 35.89,
+        "close_hy_4w": 12.0,
+        "close_hy_13w": 82.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-23",
+        "written_utc": "2026-11-23 18:01:28",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 0.9291845634095208,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 27.959999084472656,
+        "json_hy_4w": 38.0,
+        "close_vxts": 0.9579,
+        "close_vix": 26.62,
+        "close_hy_4w": 38.0,
+        "close_hy_13w": 107.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-24",
+        "written_utc": "2026-11-24 18:01:46",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 0.95792634094952,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 26.6200008392334,
+        "json_hy_4w": 33.0,
+        "close_vxts": 0.9662,
+        "close_vix": 26.36,
+        "close_hy_4w": 33.0,
+        "close_hy_13w": 93.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-25",
+        "written_utc": "2026-11-25 18:02:21",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 0.9662366738850694,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 26.360000610351562,
+        "json_hy_4w": 54.0,
+        "close_vxts": 0.9293,
+        "close_vix": 28.29,
+        "close_hy_4w": 54.0,
+        "close_hy_13w": 105.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-26",
+        "written_utc": "2026-11-26 18:01:45",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 0.9293036431503869,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 28.290000915527344,
+        "json_hy_4w": 58.0
+      },
+      {
+        "export": "2026-11-27",
+        "written_utc": "2026-11-27 18:01:59",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 0.9293036431503869,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 26.799999237060547,
+        "json_hy_4w": 51.0,
+        "close_vxts": 1.0004,
+        "close_vix": 23.81,
+        "close_hy_4w": 51.0,
+        "close_hy_13w": 117.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-11-30",
+        "written_utc": "2026-11-30 21:31:28",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 1.0305100229611432,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 21.959999084472656,
+        "json_hy_4w": 24.0,
+        "close_vxts": 1.0305,
+        "close_vix": 21.96,
+        "close_hy_4w": 24.0,
+        "close_hy_13w": 105.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-12-01",
+        "written_utc": "2026-12-01 21:31:19",
+        "g_rows_in_json": [
+          "G"
+        ],
+        "g_status": [
+          "INACTIVE"
+        ],
+        "has_g_signals_block": false,
+        "json_vxts": 1.0789200643665786,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 19.260000228881836,
+        "json_hy_4w": 17.0,
+        "close_vxts": 1.0789,
+        "close_vix": 19.26,
+        "close_hy_4w": 17.0,
+        "close_hy_13w": 95.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      },
+      {
+        "export": "2026-12-02",
+        "written_utc": "2026-12-03 12:10:53",
+        "g_rows_in_json": [
+          "G1",
+          "G2"
+        ],
+        "g_status": [
+          "INACTIVE",
+          "CONFIRMED"
+        ],
+        "has_g_signals_block": true,
+        "json_vxts": 1.101741073156578,
+        "json_vxts_gate": "< 1.0",
+        "json_vix": 18.3799991607666,
+        "json_hy_4w": 11.0,
+        "close_vxts": 1.1017,
+        "close_vix": 18.38,
+        "close_hy_4w": 11.0,
+        "close_hy_13w": 85.0,
+        "G1_on_close": false,
+        "G2_on_close": false,
+        "G2_on_json_values": false,
+        "oldG_on_json_values": false
+      }
+    ],
+    "old_snapshot_2026_11_02": {
+      "vxts": 1.0460921903052407,
+      "vix": 19.959999084472656,
+      "hy_4w_bps": 31.999999999999982,
+      "hy_13w_bps": 58.99999999999999,
+      "G2_fires": true,
+      "oldG_fires": false
+    },
+    "combo_fires_G_rows": [
+      {
+        "date": "2007-03-16",
+        "runic_combo": "G",
+        "status": "ACTIVE",
+        "created_at": "2026-11-04 19:29:56"
+      },
+      {
+        "date": "2014-08-01",
+        "runic_combo": "G",
+        "status": "ACTIVE",
+        "created_at": "2026-11-04 19:33:15"
+      },
+      {
+        "date": "2020-01-31",
+        "runic_combo": "G",
+        "status": "ACTIVE",
+        "created_at": "2026-11-04 19:35:19"
+      }
+    ],
+    "db_2026_11_02": [
+      {
+        "var_id": "HY",
+        "raw_value": 3.44,
+        "meta_json": "{\"sd_3y_z\": 1.0637445196607924, \"sd_3y_mean\": 3.0692346938775508, \"sd_3y\": 0.348547324352542}"
+      },
+      {
+        "var_id": "VIX",
+        "raw_value": 21.149999618530273,
+        "meta_json": "{\"prior_close\": 19.420000076293945, \"single_day_pct_change\": 0.08908339523376954, \"source_date\": \"2026-11-02\"}"
+      },
+      {
+        "var_id": "VXTS",
+        "raw_value": 1.021276632201222,
+        "meta_json": "{\"source_date\": \"2026-11-02\"}"
+      }
+    ],
+    "config_has_G1_or_G2": true
+  }
+}

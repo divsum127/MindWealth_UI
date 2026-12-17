@@ -302,6 +302,41 @@ def _history_window(series: pd.Series, as_of: pd.Timestamp, years: int) -> pd.Se
     return series.loc[as_of - pd.DateOffset(years=years) : as_of]
 
 
+_COT_KEYS = frozenset({"cftc_fm_net", "cftc_rm_net", "rm_fm_div"})
+
+
+def _cot_window(series: pd.Series, as_of: pd.Timestamp) -> pd.Series:
+    """The CFTC card's window exactly: reports public at this close, last 156 weeks.
+
+    Same cut as ``cftc_pull._rolling_pctile`` so the scored row and the card print one percentile
+    (Rohit 17 Dec 3b). Also keeps a report that is in the file but not yet released (14 Dec
+    positions, due 18 Dec) out of the history it is ranked against.
+    """
+    from src.macro_intelligence.data.cot_release import public_as_of
+
+    hist = public_as_of(series, as_of)
+    if hist is None or hist.empty:
+        return series.iloc[0:0]
+    weeks = int((load_config_cftc_weeks()))
+    return hist[hist.index >= pd.Timestamp(as_of) - pd.DateOffset(weeks=weeks)]
+
+
+def load_config_cftc_weeks() -> int:
+    from src.macro_intelligence.config import load_config as load_macro_config
+
+    return int((load_macro_config().get("cftc", {}) or {}).get("pctile_window_weeks", 156))
+
+
+def _years_for(key: str, default_years: int) -> int:
+    """Rolling window for one input. The three COT inputs use 3 years (Rohit 17 Dec, 3b/3c: "One
+    window and one measure for Fast Money everywhere ... 3-year rank of net/OI, as on Macro, with
+    the z from the same window"), the window combos B and D were tested on."""
+    from src.sentiment_superindex.config import load_config
+
+    by_input = (load_config().get("ssi_score", {}) or {}).get("history_years_by_input", {}) or {}
+    return int(by_input.get(key, default_years))
+
+
 def _exclusion_reason(
     series_key: str, stale_days: int | None, max_stale_days: dict[str, int]
 ) -> str:
@@ -507,7 +542,8 @@ def _build_layer(
             }
             continue
         raw = _no_negative_zero(float(raw))
-        hist = _history_window(s, as_of, years)
+        key_years = _years_for(key, years)
+        hist = _cot_window(s, as_of) if key in _COT_KEYS else _history_window(s, as_of, key_years)
         norm = normalize_component(key, raw, hist, clip)
         z_raw = raw_zscore(key, raw, hist, clip)
         if norm is not None:
@@ -528,9 +564,9 @@ def _build_layer(
                 None
                 if norm is not None
                 else f"insufficient history - fewer than {MIN_ZSCORE_HISTORY} observations "
-                f"in the {years}-year window"
+                f"in the {key_years}-year window"
             ),
-            "hist_window": f"rolling {years}-year",
+            "hist_window": f"rolling {key_years}-year",
             **history_stats(hist, raw),
             **_component_metadata(key),
         }

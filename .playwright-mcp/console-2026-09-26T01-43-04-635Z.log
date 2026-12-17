@@ -1,0 +1,6 @@
+[ 1697786ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:8514/api/v1/portfolio/nav?book_id=brokerage:0
+[ 1697794ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:8514/api/v1/portfolio/holdings?book_id=brokerage:0
+[ 1697860ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:8514/api/v1/signals/entries?book_id=brokerage:0
+[ 1697873ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:8514/api/v1/signals/entries?book_id=personal:0
+[ 1697921ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:8514/api/v1/signals/exits?book_id=personal:0
+[ 1697939ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:8514/api/v1/signals/exits?book_id=brokerage:0

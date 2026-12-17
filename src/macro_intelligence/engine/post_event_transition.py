@@ -126,6 +126,19 @@ def classify_transition_type(metrics: dict[str, Any]) -> str | None:
     return None
 
 
+def _stored_or_pulled(day: str) -> dict[str, dict[str, Any]]:
+    """The readings stored on ``day``; pulled only when that day has none.
+
+    Every CPI / NFP week this used to re-pull the day before the release and overwrite its row with
+    values published later (HY for 9 Dec 2026 became the 9 Dec spread, which FRED released on 10 Dec).
+    """
+    readings = get_readings_as_of(day)
+    if not readings:
+        pull_all_series(day)
+        readings = get_readings_as_of(day)
+    return readings
+
+
 def detect_post_event_transition(as_of: str) -> dict[str, Any]:
     event = get_recent_event_in_window(as_of)
     if not event:
@@ -135,10 +148,8 @@ def detect_post_event_transition(as_of: str) -> dict[str, Any]:
     pre_date = anchors["pre_date"]
     post_date = anchors["post_date"]
 
-    pull_all_series(pre_date)
-    pull_all_series(post_date)
-    pre_readings = get_readings_as_of(pre_date)
-    post_readings = get_readings_as_of(post_date)
+    pre_readings = _stored_or_pulled(pre_date)
+    post_readings = _stored_or_pulled(post_date)
 
     crossed = variables_crossed_threshold(pre_readings, post_readings)
     regime_transition = len(crossed) >= 2

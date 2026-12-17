@@ -1,0 +1,198 @@
+[    1653ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:8514/api/v1/auth/me:0
+[    2021ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[    2022ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/page-alerts:0
+[    2042ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[   61930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[   61933ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[  121930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[  121932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[  181930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[  181935ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[  241931ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[  241932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[  301930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[  301932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[  361930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[  361932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[  421930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[  421932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[  481930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[  481932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[  541930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[  541931ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[  601931ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[  601933ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[  661930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[  661931ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[  721930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[  721933ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[  781930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[  781932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[  841931ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[  841932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[  901930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[  901932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[  961930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[  961932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 1021931ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 1021932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 1081931ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 1081932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 1141935ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 1141936ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 1201947ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 1201951ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 1261930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 1261933ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 1321930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 1321932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 1381931ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 1381933ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 1441930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 1441931ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 1501930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 1501931ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 1561930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 1561931ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 1621930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 1621932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 1681933ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 1681939ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 1741930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 1741932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 1801930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 1801932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 1861930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 1861931ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 1921930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 1921932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 1981930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 1981932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 2041930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 2041931ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 2101930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 2101932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 2161930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 2161932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 2221930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 2221931ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 2281931ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 2281937ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 2341931ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 2341933ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 2401930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 2401931ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 2461931ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 2461932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 2521963ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 2521968ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 2581930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 2581932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 2641930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 2641931ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 2701930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 2701932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 2761930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 2761931ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 2821930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 2821931ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)
+[ 2881930ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Authentication required) @ http://127.0.0.1:8514/api/overwatch:0
+[ 2881932ms] FetchError: [GET] "/api/overwatch": 401 Authentication required
+    at async i (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:4:66660)
+    at async k (http://127.0.0.1:8514/_nuxt/PDhBsjP1.js:7:25929)

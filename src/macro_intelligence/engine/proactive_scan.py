@@ -47,7 +47,16 @@ UNIVERSE: dict[str, str] = {
     "GLD": "Gold", "SLV": "Silver", "CL=F": "WTI crude", "HG=F": "Copper", "DBA": "Agriculture",
     "DX-Y.NYB": "US dollar index", "JPY=X": "USD/JPY", "EURUSD=X": "EUR/USD", "BTC-USD": "Bitcoin",
     "^VIX": "VIX", "^TNX": "10y Treasury yield",
+    # [W49] Rohit 15 Nov: NVDA relative value vs SOXX, NDX and the S&P 500.
+    "SOXX": "Semiconductors (SOXX)", "^NDX": "Nasdaq 100 index",
+    "NVDA": "NVIDIA", "AAPL": "Apple", "MSFT": "Microsoft", "AMZN": "Amazon", "GOOGL": "Alphabet",
+    "META": "Meta", "TSLA": "Tesla",
 }
+# Single stocks are paired only with benchmarks (never stock vs stock: 7 stocks x 6 benchmarks = 42 ratios).
+STOCKS = {"NVDA", "AAPL", "MSFT", "AMZN", "GOOGL", "META", "TSLA"}
+STOCK_BENCH = ["SPY", "QQQ", "^NDX", "SOXX", "SMH", "XLK"]
+# Near-copies of QQQ / SMH: used as stock benchmarks only, kept out of the general pair grid.
+BENCH_ONLY = {"^NDX", "SOXX"}
 LEVEL_SERIES = {"^VIX", "^TNX"}  # changes in level, never ratios
 NO_RATIO = LEVEL_SERIES | {"DX-Y.NYB", "JPY=X", "EURUSD=X"}  # FX vs an equity has no meaning as a ratio
 MACRO_VARS = {"HY": "High-yield spread (bps)", "NFCI": "Chicago Fed NFCI", "CURVE": "2s10s curve",
@@ -68,7 +77,7 @@ MAX_PUBLISH_PER_WEEK = 2
 US_CLOSE_UTC = (21, 15)
 
 FEATURE_TEXT = {
-    "ret5": "5-day change", "ret21": "21-day change", "ret63": "63-day change", "ret252": "1-year change",
+    "ret5": "5-day change", "ret10": "10-day change", "ret21": "21-day change", "ret63": "63-day change", "ret252": "1-year change",
     "off_hi252": "distance below the 1-year high", "off_lo252": "distance above the 1-year low",
     "dd_ath": "drawdown from the all-time high", "vol21_ratio": "21-day volatility vs its 1-year norm",
     "chg5": "5-day change", "chg21": "21-day change", "chg63": "63-day change", "lvl": "level",
@@ -93,6 +102,8 @@ def load_prices(refresh: bool = True) -> pd.DataFrame:
         except Exception:  # pragma: no cover - corrupt cache
             cached = None
     fresh_today = cache.exists() and datetime.fromtimestamp(cache.stat().st_mtime).date() == datetime.now().date()
+    if cached is not None and set(UNIVERSE) - set(cached.columns):
+        fresh_today = False  # universe grew since the cache was written
     if cached is not None and (not refresh or fresh_today):
         return cached
     try:
@@ -112,7 +123,7 @@ def load_prices(refresh: bool = True) -> pd.DataFrame:
 
 
 def _session_cutoff(as_of: str) -> pd.Timestamp:
-    """Last date whose US close is final. The dev nightly runs at 18:00 UTC, mid-session."""
+    """Last date whose US close is final. The nightly runs at 21:30 UTC (after the US close, 16:30 ET in winter); before 28 Nov 2026 it ran at 18:00 UTC, mid-session."""
     d = pd.Timestamp(as_of)
     now = datetime.now(timezone.utc)
     if d.date() >= now.date() and (now.hour, now.minute) < US_CLOSE_UTC:
@@ -151,8 +162,10 @@ def build_series(px: pd.DataFrame, include_macro: bool = True) -> dict[str, tupl
                 series[f"M:{v}"] = (s, True, MACRO_VARS[v])
         except Exception as exc:  # macro vars are optional context
             logger.warning("proactive scan: macro series unavailable: %s", exc)
-    legs = [c for c in px.columns if c in UNIVERSE and c not in NO_RATIO]
-    for a, b in itertools.combinations(legs, 2):
+    legs = [c for c in px.columns if c in UNIVERSE and c not in NO_RATIO | STOCKS | BENCH_ONLY]
+    pairs = list(itertools.combinations(legs, 2))
+    pairs += [(a, b) for a in STOCKS if a in px.columns for b in STOCK_BENCH if b in px.columns]
+    for a, b in pairs:
         r = (px[a] / px[b]).dropna()
         if len(r) > MIN_HIST_YEARS * 252:
             series[f"{a}/{b}"] = (r, False, f"{UNIVERSE[a]} vs {UNIVERSE[b]}")
@@ -170,7 +183,7 @@ def features(s: pd.Series, is_level: bool = False, is_ratio: bool = False) -> di
         f["lvl"] = s
         return f
     lp = np.log(s)
-    for n in (5, 21, 63, 252):
+    for n in (5, 10, 21, 63, 252):
         f[f"ret{n}"] = np.exp(lp - lp.shift(n)) - 1
     hi, lo = s.rolling(252).max(), s.rolling(252).min()
     f["off_hi252"] = s / hi - 1
@@ -382,6 +395,31 @@ def _jsonable(v: Any) -> Any:
     return v
 
 
+# Series always published as their own card when they pass the gate (Technology vs the S&P 500; the ratio is
+# keyed SPY/XLK or XLK/SPY depending on build order).
+PINNED_SERIES = ("SPY/XLK", "XLK/SPY")
+
+
+def seasonality(s: pd.Series, is_level: bool, data_date: pd.Timestamp, horizon: int = 21) -> dict[str, Any] | None:
+    """Same-calendar-month test: next-1M change when starting in today's calendar month, one average per
+    year (overlapping days of one year are not independent), against the same figure over all months."""
+    fwd = (s.shift(-horizon) - s) if is_level else (s.shift(-horizon) / s - 1)
+    fwd = fwd.replace([np.inf, -np.inf], np.nan).dropna()
+    if len(fwd) < 5 * 252:
+        return None
+    by_year = fwd[fwd.index.month == data_date.month].groupby(fwd[fwd.index.month == data_date.month].index.year).mean()
+    if len(by_year) < 5:
+        return None
+    month = data_date.strftime("%B")
+    out = {"month": month, "n_years": int(len(by_year)), "avg": float(by_year.mean()),
+           "up_share": float((by_year > 0).mean()), "all_avg": float(fwd.mean()),
+           "all_up_share": float((fwd > 0).mean())}
+    out["text"] = (f"Seasonality: starting in {month}, the next 1M change averaged {_fmt_chg(out['avg'], is_level)} "
+                   f"over {out['n_years']} years (up in {out['up_share'] * 100:.0f}% of years) against "
+                   f"{_fmt_chg(out['all_avg'], is_level)} on all days (up {out['all_up_share'] * 100:.0f}%).")
+    return {k: _jsonable(v) if k != "text" else v for k, v in out.items()}
+
+
 def scan(as_of: str | None = None, px: pd.DataFrame | None = None, top: int = 5,
          include_macro: bool = True) -> dict[str, Any]:
     """Run both stages and return finding cards (JSON-ready). Does not write anything."""
@@ -456,8 +494,7 @@ def scan(as_of: str | None = None, px: pd.DataFrame | None = None, top: int = 5,
             th["members"].remove(th["head"]["series"])
             th["members"].insert(0, th["head"]["series"])
 
-    cards = []
-    for rank, th in enumerate(themes[:top], 1):
+    def make_card(rank: int, th: dict[str, Any], pinned: bool = False) -> dict[str, Any]:
         c = th["head"]
         s, lvl, lab = series[c["series"]]
         x = features(s, lvl, "/" in c["series"])[c["feature"]].replace([np.inf, -np.inf], np.nan).dropna()
@@ -504,8 +541,28 @@ def scan(as_of: str | None = None, px: pd.DataFrame | None = None, top: int = 5,
             f"{_fmt_chg(st['avg'], lvl)} over the next {h} (all days: {_fmt_chg(st['base'], lvl)}; "
             f"median {_fmt_chg(st['median'], lvl)}; {st['hit'] * 100:.0f}% of cases on that side)."
         )
+        card["pinned"] = pinned
+        if pinned and c["series"] == "SPY/XLK" and c["feature"] == "ret21":
+            # Rohit / Ned Davis frame it as Technology vs the S&P 500, not the S&P 500 vs Technology.
+            card["headline"] = card["headline"].replace(
+                what, _describe("XLK/SPY", lab, "ret21", 1 / (1 + c["value"]) - 1, False), 1)
+            card["headline"] = card["headline"].replace(
+                "the ratio averaged", "the S&P 500 / Technology ratio (up = Technology weaker) averaged", 1)
+        season = seasonality(s, lvl, data_date)
+        card["seasonality"] = season
+        if season:
+            card["headline"] += " " + season["text"]
         card["caveats"] = _caveats(card)
-        cards.append(card)
+        return card
+
+    cards = [make_card(r, th) for r, th in enumerate(themes[:top], 1)]
+    # [W50] Rohit 15-16 Nov: the Technology vs S&P 500 oversold case must be published by itself, with its
+    # own analog history, even when it is only a member of a bigger theme (semis vs staples on 5 Nov 2026).
+    heads = {th["head"]["series"] for th in themes[:top]}
+    for ps in PINNED_SERIES:
+        cand = next((c for c in cands if c["series"] == ps and c["publishable"]), None)
+        if cand and ps not in heads:
+            cards.append(make_card(len(cards) + 1, {"head": cand, "members": [ps], "cands": [cand]}, pinned=True))
 
     return {
         "as_of": as_of,
@@ -520,7 +577,122 @@ def scan(as_of: str | None = None, px: pd.DataFrame | None = None, top: int = 5,
             f"3-{LOW_N - 1} episodes carry a LOW-N flag."
         ),
         "findings": cards,
+        "watch": _safe_watch(px),
     }
+
+
+# ── [W49] relative-value speed watch ─────────────────────────────────────────
+# Rohit 15 Nov 2026: "rv of nvda versus soxx, versus ndx and versus s and p ... a simple metric is how fast
+# has something important risen or fallen ... fast = change in price / change in time".
+
+WATCH_RV = {"NVDA": ["SOXX", "^NDX", "SPY"]}
+SPEED_LOOKBACKS = (1, 5, 10, 21, 63)
+RECENT_DAYS = 6
+
+
+def _speed_row(x: pd.Series, n: int) -> dict[str, Any]:
+    """Today's N-day change of x as speed (% per trading day), its percentile and 'most extreme since'."""
+    r = (x / x.shift(n) - 1).dropna()
+    v = float(r.iloc[-1])
+    pct = float((r <= v).mean())
+    side = "low" if pct <= 0.5 else "high"
+    since = _since_more_extreme(r, side) if n > 1 else _since_more_extreme_1d(r, side)
+    end = since if since is not None else r.index[0]
+    return {
+        "lookback": n, "change": round(v, 6), "speed_pct_per_day": round(v / n * 100, 3),
+        "zscore": round((v - float(r.mean())) / float(r.std()), 2) if r.std() > 0 else None,
+        "pctile": round(pct * 100, 2), "side": side, "tail": min(pct, 1 - pct + 1 / len(r)),
+        "since": since.strftime("%Y-%m-%d") if since is not None else None,
+        "years_since": round((r.index[-1] - end).days / 365.25, 1),
+        "history_start": r.index[0].strftime("%Y-%m-%d"),
+    }
+
+
+def _since_more_extreme_1d(r: pd.Series, side: str) -> pd.Timestamp | None:
+    v = r.iloc[-1]
+    past = r.iloc[:-1]
+    m = past <= v if side == "low" else past >= v
+    return m[m].index[-1] if m.any() else None
+
+
+def _rv_analog(ratio: pd.Series, n: int, side: str, value: float, abs_px: pd.Series) -> dict[str, Any]:
+    x = (ratio / ratio.shift(n) - 1).dropna()
+    q = float(x.quantile(0.02 if side == "low" else 0.98))
+    thr = max(value, q) if side == "low" else min(value, q)
+    ep, base, hist = analog_study(ratio, x, side, thr, False)
+    stats = horizon_stats(ep, base)
+    absr = abs_px.reindex(x.index).ffill()
+    eps = []
+    for i, (_, e) in zip(hist, ep.iterrows()):
+        row = {"date": e["date"].strftime("%Y-%m-%d"), "trigger": _jsonable(e["trigger"]),
+               **{h: _jsonable(e[h]) for h in HORIZONS}}
+        for h, k in HORIZONS.items():
+            row[f"abs_{h}"] = _jsonable(absr.iloc[i + k] / absr.iloc[i] - 1) if i + k < len(absr) else None
+        eps.append(row)
+    return {"lookback": n, "threshold": round(thr, 6), "n_episodes": len(ep), "low_n": len(ep) < LOW_N,
+            "eras": len({d.year // 3 for d in ep["date"]}) if len(ep) else 0,
+            "stats": {h: {k: _jsonable(v) for k, v in sv.items()} for h, sv in stats.items()},
+            "episodes": eps}
+
+
+def relative_value_watch(px: pd.DataFrame, watch: dict[str, list[str]] | None = None) -> list[dict[str, Any]]:
+    """Per watched stock: speed table vs each benchmark (and alone), analogs on today's most extreme lookback,
+    and the last few sessions so a crash-and-rebound like 20-23 Nov 2026 is visible."""
+    out = []
+    for tk, benches in (watch or WATCH_RV).items():
+        if tk not in px:
+            continue
+        stock = px[tk].dropna()
+        for b in [None, *benches]:
+            if b is not None and b not in px:
+                continue
+            ratio = stock if b is None else (stock / px[b]).dropna()
+            if len(ratio) < MIN_HIST_YEARS * 252:
+                continue
+            rows = [_speed_row(ratio, n) for n in SPEED_LOOKBACKS]
+            fastest = min(rows, key=lambda r: r["tail"])
+            analog = _rv_analog(ratio, fastest["lookback"], fastest["side"], fastest["change"], stock)
+            recent = []
+            r1 = (ratio / ratio.shift(1) - 1).dropna()
+            tail = ratio.iloc[-(RECENT_DAYS + 1):]
+            for d, v0, v1 in zip(tail.index[1:], tail.values[:-1], tail.values[1:]):
+                recent.append({"date": d.strftime("%Y-%m-%d"), "ratio": round(float(v1), 6),
+                               "day_change": round(float(v1 / v0 - 1), 6),
+                               "day_pctile": round(float((r1.loc[:d] <= (v1 / v0 - 1)).mean()) * 100, 2),
+                               "stock_close": round(float(stock.loc[d]), 2) if d in stock.index else None})
+            name = UNIVERSE.get(tk, tk) if b is None else f"{UNIVERSE.get(tk, tk)} vs {UNIVERSE.get(b, b)}"
+            st = analog["stats"]
+            fr = fastest
+            word = "rose" if fr["change"] > 0 else "fell"
+            since_txt = f"most extreme since {fr['since'][:7]}" if fr["since"] else \
+                f"most extreme in the data (since {fr['history_start'][:4]})"
+            head = (f"{name}: {word} {abs(fr['change']) * 100:.1f}% over {fr['lookback']} trading day"
+                    f"{'s' if fr['lookback'] > 1 else ''} ({fr['speed_pct_per_day']:+.2f}% a day), {since_txt}.")
+            best_h = max((h for h in HORIZONS if st[h]["t"] is not None), key=lambda h: abs(st[h]["t"]), default=None)
+            if best_h:
+                sh = st[best_h]
+                head += (f" After {analog['n_episodes']} past cases, the {'ratio' if b else 'stock'} averaged "
+                         f"{_fmt_chg(sh['avg'], False)} over {best_h} (all days {_fmt_chg(sh['base'], False)}, "
+                         f"median {_fmt_chg(sh['median'], False)}, t {sh['t']:.1f}).")
+            caveats = []
+            if analog["low_n"]:
+                caveats.append(f"LOW-N: {analog['n_episodes']} past cases; read the episodes, not the average.")
+            if best_h is None or abs(st[best_h]["t"]) < T_GATE:
+                caveats.append(f"No forward edge at the publish gate (|t| < {T_GATE}): watch list, not a card.")
+            caveats.append("History is context, not a forecast.")
+            out.append({"ticker": tk, "benchmark": b, "series": tk if b is None else f"{tk}/{b}", "label": name,
+                        "speed": rows, "fastest": fastest, "analog": analog, "recent": recent,
+                        "headline": head, "caveats": caveats,
+                        "publishable": bool(best_h and abs(st[best_h]["t"]) >= T_GATE)})
+    return out
+
+
+def _safe_watch(px: pd.DataFrame) -> list[dict[str, Any]]:
+    try:
+        return relative_value_watch(px)
+    except Exception as exc:  # the watch list must never break the scan
+        logger.warning("relative value watch failed: %s", exc)
+        return []
 
 
 # ── persistence + cadence ─────────────────────────────────────────────────────
@@ -541,6 +713,13 @@ CREATE TABLE IF NOT EXISTS scan_findings (
     PRIMARY KEY (run_date, theme_key)
 );
 CREATE INDEX IF NOT EXISTS idx_scan_findings_pub ON scan_findings(published, run_date);
+CREATE TABLE IF NOT EXISTS scan_watch (
+    run_date TEXT NOT NULL,
+    series TEXT NOT NULL,
+    payload_json TEXT NOT NULL,
+    created_at TEXT DEFAULT (datetime('now')),
+    PRIMARY KEY (run_date, series)
+);
 """
 
 
@@ -586,6 +765,10 @@ def persist(result: dict[str, Any]) -> dict[str, Any]:
                 (run_date, result["data_date"], card["rank"], card["theme_key"], card["series"], card["feature"],
                  json.dumps(card["theme_members"]), card["score"], int(new), json.dumps(card)),
             )
+        conn.execute("DELETE FROM scan_watch WHERE run_date=?", (run_date,))
+        for w in result.get("watch") or []:
+            conn.execute("INSERT INTO scan_watch (run_date, series, payload_json) VALUES (?,?,?)",
+                         (run_date, w["series"], json.dumps(w)))
         conn.commit()
     return result
 
@@ -616,5 +799,7 @@ def latest_findings(limit_history: int = 10) -> dict[str, Any]:
     for r in hist:
         c = json.loads(r[1])
         history.append({"run_date": r[0], "series": c.get("series"), "label": c.get("label"), "headline": c.get("headline")})
+    with get_connection() as conn:
+        wrows = conn.execute("SELECT payload_json FROM scan_watch WHERE run_date=? ORDER BY rowid", (run_date,)).fetchall()
     return {"available": True, "run_date": run_date, "data_date": data_date, "findings": cards,
-            "published_history": history}
+            "published_history": history, "watch": [json.loads(r[0]) for r in wrows]}

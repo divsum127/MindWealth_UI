@@ -7,6 +7,8 @@ import logging
 from datetime import datetime
 from typing import Any
 
+from src.macro_intelligence.jobs.stage_log import stage as _stage
+
 import pandas as pd
 
 from src.macro_intelligence.claude.nightly_briefing import generate_nightly_briefing
@@ -23,7 +25,7 @@ from src.macro_intelligence.engine.combo_detector import (
 )
 from src.macro_intelligence.engine.prefilter import apply_prefilter
 from src.macro_intelligence.models import GateFlag
-from src.macro_intelligence.engine.dominant import find_analog_dates, find_analog_details, resolve_dominant
+from src.macro_intelligence.engine.dominant import find_analog_dates, find_analog_details, moves_posture, resolve_dominant
 from src.macro_intelligence.engine.combo_c_cancel import run_combo_c_cancel_check
 from src.macro_intelligence.engine.combo_cancel_probability import (
     combo_c_total_cancel_prob,
@@ -57,7 +59,7 @@ logger = logging.getLogger(__name__)
 def _active_combo_dicts(fires) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     active: list[dict[str, Any]] = []
     watch: list[dict[str, Any]] = []
-    total_legs = {"A": 4, "B": 3, "C": 3, "D": 3, "E": 3, "F": 2, "G": 3}
+    total_legs = {"A": 4, "B": 3, "C": 3, "D": 3, "D_CONF": 3, "E": 3, "F": 2, "G": 3, "G1": 3, "G2": 3}
     for f in fires:
         meta = f.macro_regime or {}
         legs = meta.get("confirmed_legs") or []
@@ -71,6 +73,12 @@ def _active_combo_dicts(fires) -> tuple[list[dict[str, Any]], list[dict[str, Any
             "episode_start": meta.get("episode_start"),
             "confirmed_legs": legs,
         }
+        if meta.get("a_vote"):
+            d["a_vote"] = meta["a_vote"]
+        d["moves_posture"] = moves_posture(d)
+        if meta.get("cftc_mode") == "flag":
+            d["cftc_flag"] = bool(meta.get("cftc_flag"))
+            d["cftc_flag_text"] = meta.get("cftc_flag_text")
         if meta.get("escalation_alert"):
             d["escalation_alert"] = True
             d["cftc_pctile_delta"] = meta.get("cftc_pctile_delta")
@@ -82,7 +90,9 @@ def _active_combo_dicts(fires) -> tuple[list[dict[str, Any]], list[dict[str, Any
                     "combo": f.runic_combo,
                     "status": f.status,
                     "legs_confirmed": len(legs),
-                    "total_legs": total_legs.get(f.runic_combo or "", 3),
+                    # cftc_mode flag (E since 3 Dec, B per Rohit 13 Dec): CFTC is a side flag, not a leg.
+                    "total_legs": (len(legs) + len(pending_list)) if meta.get("cftc_mode") == "flag"
+                    else total_legs.get(f.runic_combo or "", 3),
                     "confirmed_legs": legs,
                     "pending": pending,
                     "unmet_legs": pending_list,
@@ -126,7 +136,24 @@ def _combo_f_mtm(episode_start: str | None, as_of: str, max_weeks: int) -> dict[
     return out
 
 
-def _base_rates(as_of: str) -> dict[str, Any]:
+def _intraday_close_lines(as_of: str, *, persist: bool) -> list[str]:
+    """HELD / FADED lines from the intraday store; [] when nothing flashed or the store is missing.
+
+    For today the helper may run the closing scan itself, which can email, so a ``persist=False``
+    replay of today asks for nothing.
+    """
+    if not persist and as_of == datetime.now().strftime("%Y-%m-%d"):
+        return []
+    try:
+        from api.services.macro_intraday_scan import nightly_close_lines
+
+        return [str(x) for x in nightly_close_lines(as_of) or []]
+    except Exception as exc:
+        logger.warning("intraday close lines unavailable: %s", exc)
+        return []
+
+
+def _base_rates(as_of: str, *, write_split: bool = True) -> dict[str, Any]:
     """Base rates next to every combo hit rate (MR-033 / Rohit 15 Oct 3b).
 
     Per combo: share of all Fridays in that combo's own fire-date range on which SPX moved in
@@ -147,7 +174,8 @@ def _base_rates(as_of: str) -> dict[str, Any]:
     try:
         from src.macro_intelligence.engine.combo_a_split import write_combo_a_split
 
-        write_combo_a_split(close)  # keeps the provisional BRAVE/FEARFUL split current
+        if write_split:  # a persist=False replay must not replace the live split file
+            write_combo_a_split(close)  # keeps the provisional BRAVE/FEARFUL split current
     except Exception as exc:
         logger.warning("combo A split not refreshed: %s", exc)
     for letter in "ABCDEF":
@@ -186,7 +214,8 @@ def _similar_conditions(as_of: str) -> dict[str, Any] | None:
 
 
 def _variables_dashboard(readings: dict[str, dict], as_of: str | None = None) -> list[dict[str, Any]]:
-    order = ["NFCI", "HY", "WALCL", "CNH", "WTI", "VIX", "VXTS", "CFTC", "CURVE", "CPI", "GSR", "CAPE"]
+    # Rohit 17 Dec item 8: USD is the 13th row (display only, in no combo).
+    order = ["NFCI", "HY", "WALCL", "CNH", "WTI", "VIX", "VXTS", "CFTC", "CURVE", "CPI", "GSR", "CAPE", "USD"]
     rows = []
     cftc_rm_pct = None
     with get_connection() as conn:
@@ -203,6 +232,8 @@ def _variables_dashboard(readings: dict[str, dict], as_of: str | None = None) ->
                 meta = json.loads(r["meta_json"]) if isinstance(r["meta_json"], str) else r["meta_json"]
             except (json.JSONDecodeError, TypeError):
                 meta = {}
+        from src.macro_intelligence.engine.percentiles import direction_label
+
         row = {
             "num": i,
             "variable": vid,
@@ -212,13 +243,46 @@ def _variables_dashboard(readings: dict[str, dict], as_of: str | None = None) ->
             "unconditional_pctile": r.get("unconditional_pctile"),
             "regime_pctile": r.get("regime_pctile"),
             "direction": r.get("direction"),
+            # Rohit 30 Nov check 1: HIGH/LOW (VXTS STEEP/INVERTED, NFCI TIGHT/EASY), never UP/DOWN.
+            "direction_label": direction_label(vid, r.get("direction")),
             "source_date": meta.get("source_date"),
+            "source_label": meta.get("source"),
             "lag_days": meta.get("lag_days"),
             "expected_source_date": meta.get("expected_source_date"),
         }
         basis = tier_basis(vid, next((v for v in load_config().get("variables", []) if v.get("id") == vid), {}))
         if basis:
             row["tier_basis"] = basis
+        if vid == "NFCI":
+            # File 09: level, full-history pctile, 4-week and 13-week change on the row.
+            row["pctile_full"] = r.get("unconditional_pctile")
+            row["pctile_window"] = "full history since 1973"
+            for k in ("change_4wk", "change_13wk"):
+                if meta.get(k) is not None:
+                    row[k] = meta[k]
+            row["easy_extreme_display_only"] = True
+        if vid == "VXTS":
+            # Rohit 30 Nov test 6 (R3): gates unchanged; edge labels per side.
+            vcfg = next((v for v in load_config().get("variables", []) if v.get("id") == "VXTS"), {})
+            labels = vcfg.get("edge_labels") or {}
+            raw = r.get("raw_value")
+            if raw is not None:
+                ex, ra = vcfg.get("extreme", {}), vcfg.get("rare", {})
+                if raw <= ex.get("low_ratio", 0.85):
+                    row["edge_label"] = labels.get("inverted_extreme")
+                elif raw <= ra.get("low_ratio", 0.95):
+                    row["edge_label"] = labels.get("inverted_rare")
+                elif raw >= ra.get("high_ratio", 1.10):
+                    row["edge_label"] = labels.get("steep")
+            if vcfg.get("edge_text"):
+                row["edge_text"] = " ".join(str(vcfg["edge_text"]).split())
+        if vid == "USD":
+            row["pctile_full"] = r.get("unconditional_pctile")
+            row["pctile_window"] = "full history since 2006"
+            for k in ("change_4wk_pct", "change_4wk_from", "change_4wk_from_date"):
+                if meta.get(k) is not None:
+                    row[k] = meta[k]
+            row["display_only"] = True
         if vid == "CURVE" and meta.get("steepen_4wk_bps") is not None:
             row["change_4wk_bps"] = round(float(meta["steepen_4wk_bps"]), 1)
         if vid == "HY" and meta.get("sd_3y_z") is not None:
@@ -272,7 +336,7 @@ def _variables_dashboard(readings: dict[str, dict], as_of: str | None = None) ->
             if meta.get("net_oi_pctile_full") is not None:
                 context = (
                     f" Full-history rank of the same ratio (context only, does not decide): "
-                    f"{float(meta['net_oi_pctile_full']):.0f}th."
+                    f"{float(meta['net_oi_pctile_full']):.1f}th."
                 )
             row["pctile_note"] = (
                 f"Ranked on {ranked_on} over a rolling 3-year (156-week) window; that rank decides "
@@ -310,14 +374,24 @@ def run_nightly(
     """
     init_db()
     as_of = as_of or datetime.now().strftime("%Y-%m-%d")
-    pull_all_series(as_of)
-    readings = get_readings_as_of(as_of)
-    persistence = run_persistence_scan(as_of)
-    fires = detect_named_combos(as_of, readings)
-    active, watch = _active_combo_dicts(fires)
+    with _stage("data_pull", as_of=as_of):
+        pull_all_series(as_of)
+        readings = get_readings_as_of(as_of)
+        try:
+            # Rohit 17 Dec item 7: FRED publish dates for the row dates (read from cache by the API).
+            from src.macro_intelligence.data.release_dates import refresh_release_cache
 
-    # Generic combos: detect + prefilter gate (v3); surface passed candidates in JSON
-    all_fires = detect_all_combos(as_of, persist=False)
+            refresh_release_cache(as_of)
+        except Exception as exc:  # pragma: no cover - dates are display only
+            logger.warning("FRED vintage refresh failed: %s", exc)
+    with _stage("detect", as_of=as_of) as _info:
+        persistence = run_persistence_scan(as_of)
+        fires = detect_named_combos(as_of, readings)
+        active, watch = _active_combo_dicts(fires)
+        _info["active"] = [c.get("combo") for c in active]
+
+        # Generic combos: detect + prefilter gate (v3); surface passed candidates in JSON
+        all_fires = detect_all_combos(as_of, persist=False)
     generic_watch: list[dict[str, Any]] = []
     for g in all_fires:
         if g.runic_combo:
@@ -330,9 +404,11 @@ def run_nightly(
             )
 
     regime_base = build_python_regime(as_of, readings)
-    regime_obj = classify_regime(
-        as_of, context=_regime_context(readings), use_claude=use_claude, readings=readings
-    )
+    with _stage("claude_regime", use_claude=use_claude) as _info:
+        regime_obj = classify_regime(
+            as_of, context=_regime_context(readings), use_claude=use_claude, readings=readings
+        )
+        _info["model"] = getattr(regime_obj, "model", None)
     regime_dict = {**regime_base, **regime_obj.to_dict()}
     dominant, reason, brave = resolve_dominant(active, regime_dict)
     analogs = find_analog_dates(dominant)
@@ -405,7 +481,7 @@ def run_nightly(
     payload["spx_forward_source"] = (
         {"combo": dominant, "horizon": dom_stats.get("primary_label"), "n": dom_stats.get("n_obs_primary")}
         if dominant
-        else {"combo": None, "horizon": None, "n": None, "reason": "no active combo, no directional forecast"}
+        else {"combo": None, "horizon": None, "n": None, "reason": "no combo is moving the posture, no directional forecast"}
     )
     f_mtm = _combo_f_mtm(f_episode_start, as_of, f_max_weeks)
     payload["combo_f_mtm_pct"] = f_mtm["mtm_pct"]
@@ -440,9 +516,22 @@ def run_nightly(
         "model_cpi_n_obs": cancel_model.get("cpi_n_obs"),
     }
     payload["brave_fearful_display"] = posture_display(brave)
-    # Build combo_status_rows BEFORE narrative so the briefing has all 7 combo rows
+    # Rohit 30 Nov 2026: G1/G2 lifecycle (daily, closes), per-card evidence, CFTC card, D/D_CONF,
+    # site banner. Built before combo_status_rows so the G rows show the lifecycle state.
+    _add_30nov_blocks(payload, as_of, readings, active, persist=persist)
+    dom_card = ((payload.get("combo_cards") or {}).get(dominant) or {}) if dominant else {}
+    if dom_card.get("evidence_text"):
+        # Rohit 11 Dec point 6: the reason quotes the card's grade and record, not the stored-fire stats.
+        from src.macro_intelligence.engine.combo_metadata import format_reason_hit_rate
+
+        payload["dominant_reason"] = str(payload.get("dominant_reason") or "").replace(
+            format_reason_hit_rate(dominant), f"{dom_card['evidence_text']}."
+        )
+    # Build combo_status_rows BEFORE narrative so the briefing has all combo rows
     payload["combo_status_rows"] = build_combo_status_rows(payload)
-    payload.update(_base_rates(as_of))
+    payload.update(_base_rates(as_of, write_split=persist))
+    # Rohit 11 Dec point 7: at the close, say whether today's intraday flashes HELD or FADED.
+    payload["intraday_close_lines"] = _intraday_close_lines(as_of, persist=persist)
     # Rohit 15 Oct 5b: leg counts, gates and distances are computed here and passed in;
     # the LLM never counts legs or infers direction.
     from src.macro_intelligence.engine.combo_legs import build_combo_leg_table
@@ -495,25 +584,88 @@ def run_nightly(
         except Exception as exc:  # pragma: no cover - a flag must not break the run
             logger.warning("A+ early warning unavailable: %s", exc)
         brief = build_structured_brief(payload)
-        line, comment, by_model = write_posture_comment(brief, use_claude=use_claude)
+        with _stage("claude_posture_comment", use_claude=use_claude) as _info:
+            line, comment, by_model = write_posture_comment(brief, use_claude=use_claude)
+            _info["by_model"] = by_model
         brief["posture_line"], brief["comment"] = line, comment
         brief["model_written"] = ["posture_line", "comment"] if by_model else []
         payload["brief_structured"] = brief
         payload["narrative"] = render_text(brief)
     except Exception as exc:  # never lose the nightly over the brief; fall back to the old path
         logger.warning("structured brief failed, using legacy narrative: %s", exc)
-        payload["narrative"] = generate_nightly_briefing(payload, use_claude=use_claude)
+        from src.macro_intelligence.jobs.stage_log import mark as _mark
+
+        _mark("structured_brief", status="error", error=str(exc)[:500])
+        with _stage("claude_legacy_narrative", use_claude=use_claude):
+            payload["narrative"] = generate_nightly_briefing(payload, use_claude=use_claude)
     payload["regime_grid"] = build_regime_grid(payload)
     payload["system_recommendation"] = build_system_recommendation(payload)
     if persist:
-        path = write_runic_json(payload)
-        briefing_paths = write_briefing(payload)
+        with _stage("write_outputs"):
+            path = write_runic_json(payload)
+            briefing_paths = write_briefing(payload)
         payload["output_path"] = str(path)
         payload["briefing_paths"] = {k: str(v) for k, v in briefing_paths.items()}
     else:
         payload["output_path"] = None
         payload["briefing_paths"] = {}
     return payload
+
+
+def _add_30nov_blocks(
+    payload: dict[str, Any], as_of: str, readings: dict[str, dict], active: list[dict[str, Any]],
+    *, persist: bool,
+) -> None:
+    """g_signals, g_lifecycle_params, combo_cards, cftc_card, d_cards, site_banner (contract)."""
+    from src.macro_intelligence.engine import combo_cards as cc
+
+    g_signals: dict[str, Any] = {}
+    try:
+        g_signals, params = cc.build_g_signals(as_of, persist=persist)
+        payload["g_signals"] = g_signals
+        payload["g_lifecycle_params"] = params
+    except Exception as exc:  # advisory block; never lose the nightly over it
+        logger.warning("G1/G2 lifecycle failed: %s", exc)
+        payload["g_signals"] = None
+        payload["g_lifecycle_params"] = None
+    try:
+        payload["combo_cards"] = cc.build_combo_cards(g_signals)
+    except Exception as exc:
+        logger.warning("combo cards failed: %s", exc)
+        payload["combo_cards"] = None
+    try:
+        payload["cftc_card"] = cc.build_cftc_card(readings, as_of)
+    except Exception as exc:
+        logger.warning("cftc card failed: %s", exc)
+        payload["cftc_card"] = None
+    statuses = {c.get("combo"): c.get("status") for c in active}
+    watch = {w.get("combo"): w for w in payload.get("watch_combos") or []}
+    cards = payload.get("combo_cards") or {}
+    b_row = next((c for c in active if c.get("combo") == "B"), {})
+    if cards.get("B") and b_row.get("cftc_flag_text"):
+        # Rohit 13 Dec point 2: when CFTC <= 15th is also met, B's card says so, with its record.
+        cards["B"]["evidence_note"] = f"{b_row['cftc_flag_text']} {cards['B'].get('evidence_note') or ''}".strip()
+    d_cards = {}
+    for k in ("D", "D_CONF"):
+        card = cards.get(k) or {}
+        st = statuses.get(k) or ("WATCH" if k in watch else "INACTIVE")
+        d_cards[k] = {
+            "status": st,
+            "fired": st == "ACTIVE",
+            "fired_text": card.get("fired_text") if st == "ACTIVE" else None,
+            "card_text": card.get("card_text"),
+            "provisional_text": card.get("provisional_text"),
+            "legs_met": (watch.get(k) or {}).get("confirmed_legs") or next(
+                (c.get("confirmed_legs") for c in active if c.get("combo") == k), []),
+            "label": card.get("label"),
+        }
+    payload["d_cards"] = d_cards
+    try:
+        d_events = cc.d_fire_events(active, as_of, persist=persist)
+    except Exception as exc:
+        logger.warning("D fire events failed: %s", exc)
+        d_events = []
+    payload["site_banner"] = cc.build_site_banner(as_of, g_signals, d_events)
 
 
 def _regime_context(readings: dict[str, dict]) -> dict[str, Any]:

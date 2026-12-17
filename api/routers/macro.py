@@ -93,6 +93,40 @@ def get_status_bar() -> dict[str, Any]:
     return _runic_or_404(msvc.get_status_bar)
 
 
+@router.get("/site-banner", operation_id="get_macro_site_banner",
+            summary="Site-wide banner for all pages: G/D event-day line + today's intraday flash")
+def get_site_banner() -> dict[str, Any]:
+    """
+    Rohit 30 Nov 2026. Lightweight (no Yahoo call), safe to poll from the app layout:
+    - `show`, `items[]` ({text, link, kind, event}) — the engine's `site_banner` (event day only)
+      plus an `INTRADAY_FLASH` item while today's VIX > 25 / VXTS < 0.95 flash is active
+    - `site_banner` (raw engine block), `intraday_flash` ({active, reason, value, time, kind, ...})
+    - `g_chips` — G1/G2 while ACTIVE or CONFIRMED
+    """
+    return _runic_or_404(msvc.get_site_banner)
+
+
+@router.get("/intraday/vol", operation_id="get_macro_intraday_vol",
+            summary="VIX and VXTS: last close beside intraday, with times and the more extreme flagged")
+def get_intraday_vol(
+    refresh: bool = Query(False, description="Bypass the 5-minute cache"),
+) -> dict[str, Any]:
+    """
+    Rohit WhatsApp 30 Nov: `vix_close`, `vix_close_date`, `vix_close_at`, `vix_intraday`,
+    `vix_intraday_at`, `vix_intraday_extreme(_at)`, `vix_more_extreme` ("close" | "intraday"),
+    the same `vxts_*` fields (VIX3M ÷ VIX; lower = more extreme), `session_open`, `flash`.
+    """
+    return _runic_or_404(msvc.get_intraday_vol, refresh)
+
+
+@router.get("/watch", operation_id="get_macro_watch_block",
+            summary="Live / on-watch Runic signals with since and until dates (report block)")
+def get_macro_watch() -> dict[str, Any]:
+    """`as_of`, `rows[]` ({combo, name, kind, state, since, days, until, until_basis, label, detail}),
+    `flash`, `text`, `html` — the same block the Claude / new / outstanding / portfolio reports carry."""
+    return _runic_or_404(msvc.get_macro_watch)
+
+
 @router.get("/overview/kpis", operation_id="get_macro_overview_kpis",
             summary="Five KPI cards for the Overview tab")
 def get_overview_kpis() -> dict[str, Any]:

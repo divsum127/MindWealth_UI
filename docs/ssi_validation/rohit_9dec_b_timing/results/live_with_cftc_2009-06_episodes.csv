@@ -1,0 +1,5 @@
+first_fire,last_fire,fire_days,spx_first,off_prior_3m_low_pct,worst_close_next_6m_pct,spx_3m_guardrail_pct,spx_6m_pct,spx_12m_pct,T1_timing,T2_local_bottom_fires
+2015-09-28,2015-09-29,2,1881.77,0.8,-2.8,9.3,9.7,14.8,TIMELY,2 of 2
+2020-05-22,2020-09-11,50,2955.45,32.1,1.2,14.9,21.2,42.0,LATE,42 of 50
+2022-06-16,2022-06-16,1,3666.77,0.0,-2.4,5.6,6.2,19.7,TIMELY,1 of 1
+2022-09-26,2022-10-13,9,3655.04,0.0,-2.1,5.2,8.7,16.9,TIMELY,9 of 9

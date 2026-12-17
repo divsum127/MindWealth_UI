@@ -1,0 +1,283 @@
+- generic [ref=f53e3]:
+  - generic [ref=f53e1547]:
+    - banner [ref=f53e1548]:
+      - link "MindWealth" [ref=f53e1549] [cursor=pointer]:
+        - /url: /dashboard
+      - generic [ref=f53e1550]: SIGNALS
+      - generic [ref=f53e1551]:
+        - generic [ref=f53e1552]: "104"
+        - button "Refresh" [ref=f53e1555] [cursor=pointer]
+        - button "admin Signed in" [ref=f53e1558] [cursor=pointer]:
+          - generic [ref=f53e1559]: admin
+          - generic "Signed in" [ref=f53e1560]
+    - generic "Market regime summary, horizontally scrollable" [ref=f53e1563]:
+      - generic [ref=f53e1565]: SIGNALS
+      - generic [ref=f53e1567]:
+        - text: SENTIMENT
+        - generic [ref=f53e1568]: "+0.116 · SSI 48th pctile 5y · L2: 2 long / 3 short of 6 - contested · 1× size"
+      - generic [ref=f53e1570]:
+        - text: OUTSTANDING
+        - generic [ref=f53e1571]: "104"
+      - generic [ref=f53e1573]:
+        - text: NEW
+        - generic [ref=f53e1574]: "7"
+    - tablist [ref=f53e1579]:
+      - tab "Outstanding · 104" [ref=f53e1580] [cursor=pointer]
+      - tab "New Entries · 7" [ref=f53e1583] [cursor=pointer]
+      - tab "Claude Shortlisted · 85" [ref=f53e1586] [cursor=pointer]
+      - tab "New Exits" [active] [selected] [ref=f53e1589] [cursor=pointer]
+      - tab "All Signal Report" [ref=f53e1592] [cursor=pointer]
+      - tab "SBI — Breadth" [ref=f53e1595] [cursor=pointer]
+      - tab "Horizontal & New High" [ref=f53e1598] [cursor=pointer]
+      - tab "Combined Performance" [ref=f53e1601] [cursor=pointer]
+    - main [ref=f53e1616]:
+      - heading "Signals" [level=1] [ref=f53e1617]
+      - generic [ref=f53e3039]:
+        - generic [ref=f53e3040]:
+          - generic [ref=f53e3041]:
+            - generic [ref=f53e3042]: NEW EXITS
+            - generic [ref=f53e3043]: "16"
+            - generic [ref=f53e3044]: as of 2026-09-24
+          - generic [ref=f53e3045]:
+            - generic [ref=f53e3046]: SIGNAL EXITS
+            - generic [ref=f53e3047]: "15"
+            - generic [ref=f53e3048]: function-triggered
+          - generic [ref=f53e3049]:
+            - generic [ref=f53e3050]: CONFLICTS
+            - generic [ref=f53e3051]: "13"
+            - generic [ref=f53e3052]: cross-function
+          - generic [ref=f53e3053]:
+            - generic [ref=f53e3054]: CLOSED P&L
+            - generic [ref=f53e3055]: "0"
+            - generic [ref=f53e3056]: rows with realised P&L
+        - generic [ref=f53e3057]:
+          - generic [ref=f53e3058]: New Exits
+          - generic [ref=f53e3059]: MODEL PORTFOLIO EXIT PIPELINE · AS OF 2026-09-24
+          - table [ref=f53e3061]:
+            - rowgroup [ref=f53e3062]:
+              - row [ref=f53e3063]:
+                - columnheader "Ticker" [ref=f53e3064]
+                - columnheader "Function" [ref=f53e3065]
+                - columnheader "Interval" [ref=f53e3066]
+                - columnheader "Direction" [ref=f53e3067]
+                - columnheader "Signal Date" [ref=f53e3068]
+                - columnheader "Exit Type" [ref=f53e3069]
+                - columnheader "Exit Price" [ref=f53e3070]
+                - columnheader "Closed P&L" [ref=f53e3071]
+                - columnheader "Detail" [ref=f53e3072]
+            - rowgroup [ref=f53e3073]:
+              - row [ref=f53e3074] [cursor=pointer]:
+                - cell "DIA" [ref=f53e3075]
+                - cell "TRENDPULSE" [ref=f53e3077]
+                - cell "Monthly" [ref=f53e3078]
+                - cell "LONG" [ref=f53e3079]
+                - cell "Feb 28" [ref=f53e3080]
+                - cell "signal" [ref=f53e3081]
+                - cell "$512.68" [ref=f53e3082]
+                - cell "—" [ref=f53e3083]
+                - cell "Cross-function exit conflict" [ref=f53e3084]
+              - row [ref=f53e3085] [cursor=pointer]:
+                - cell "MCD" [ref=f53e3086]
+                - cell "OSCILLATOR DELTA" [ref=f53e3088]
+                - cell "Daily" [ref=f53e3089]
+                - cell "LONG" [ref=f53e3090]
+                - cell "Sep 22" [ref=f53e3091]
+                - cell "signal" [ref=f53e3092]
+                - cell "$248.24" [ref=f53e3093]
+                - cell "—" [ref=f53e3094]
+                - cell "Cross-function exit conflict" [ref=f53e3095]
+              - row [ref=f53e3096] [cursor=pointer]:
+                - cell "CEN.NZ" [ref=f53e3097]
+                - cell "TRENDPULSE" [ref=f53e3099]
+                - cell "Monthly" [ref=f53e3100]
+                - cell "LONG" [ref=f53e3101]
+                - cell "Mar 31" [ref=f53e3102]
+                - cell "signal" [ref=f53e3103]
+                - cell "$8.65" [ref=f53e3104]
+                - cell "—" [ref=f53e3105]
+                - cell "Cross-function exit conflict" [ref=f53e3106]
+              - row [ref=f53e3107] [cursor=pointer]:
+                - cell "EBO.NZ" [ref=f53e3108]
+                - cell "DELTADRIFT" [ref=f53e3110]
+                - cell "Daily" [ref=f53e3111]
+                - cell "LONG" [ref=f53e3112]
+                - cell "Sep 2" [ref=f53e3113]
+                - cell "signal" [ref=f53e3114]
+                - cell "$19.66" [ref=f53e3115]
+                - cell "—" [ref=f53e3116]
+                - cell "Cross-function exit conflict" [ref=f53e3117]
+              - row [ref=f53e3118] [cursor=pointer]:
+                - cell "SPY" [ref=f53e3119]
+                - cell "TRENDPULSE" [ref=f53e3121]
+                - cell "Monthly" [ref=f53e3122]
+                - cell "LONG" [ref=f53e3123]
+                - cell "Sep 30" [ref=f53e3124]
+                - cell "signal" [ref=f53e3125]
+                - cell "—" [ref=f53e3126]
+                - cell "—" [ref=f53e3127]
+                - cell "Signal exit triggered" [ref=f53e3128]
+              - row [ref=f53e3129] [cursor=pointer]:
+                - cell "FSF.NZ" [ref=f53e3130]
+                - cell "PULSEGAUGE" [ref=f53e3132]
+                - cell "Weekly" [ref=f53e3133]
+                - cell "LONG" [ref=f53e3134]
+                - cell "Apr 23" [ref=f53e3135]
+                - cell "signal" [ref=f53e3136]
+                - cell "$8.15" [ref=f53e3137]
+                - cell "—" [ref=f53e3138]
+                - cell "Cross-function exit conflict" [ref=f53e3139]
+              - row [ref=f53e3140] [cursor=pointer]:
+                - cell "CNU.NZ" [ref=f53e3141]
+                - cell "FRACTAL TRACK" [ref=f53e3143]
+                - cell "Monthly" [ref=f53e3144]
+                - cell "SHORT" [ref=f53e3145]
+                - cell "Aug 31" [ref=f53e3146]
+                - cell "signal" [ref=f53e3147]
+                - cell "—" [ref=f53e3148]
+                - cell "—" [ref=f53e3149]
+                - cell "Signal exit triggered" [ref=f53e3150]
+              - row [ref=f53e3151] [cursor=pointer]:
+                - cell "DIA" [ref=f53e3152]
+                - cell "OSCILLATOR DELTA" [ref=f53e3154]
+                - cell "Daily" [ref=f53e3155]
+                - cell "LONG" [ref=f53e3156]
+                - cell "Sep 3" [ref=f53e3157]
+                - cell "signal" [ref=f53e3158]
+                - cell "$512.68" [ref=f53e3159]
+                - cell "—" [ref=f53e3160]
+                - cell "Cross-function exit conflict" [ref=f53e3161]
+              - row [ref=f53e3162] [cursor=pointer]:
+                - cell "BRK-B" [ref=f53e3163]
+                - cell "TRENDPULSE" [ref=f53e3165]
+                - cell "Weekly" [ref=f53e3166]
+                - cell "LONG" [ref=f53e3167]
+                - cell "Jun 28" [ref=f53e3168]
+                - cell "signal" [ref=f53e3169]
+                - cell "$505.18" [ref=f53e3170]
+                - cell "—" [ref=f53e3171]
+                - cell "Cross-function exit conflict" [ref=f53e3172]
+              - row [ref=f53e3173] [cursor=pointer]:
+                - cell "CEN.NZ" [ref=f53e3174]
+                - cell "OSCILLATOR DELTA" [ref=f53e3176]
+                - cell "Daily" [ref=f53e3177]
+                - cell "LONG" [ref=f53e3178]
+                - cell "Aug 20" [ref=f53e3179]
+                - cell "signal" [ref=f53e3180]
+                - cell "$8.65" [ref=f53e3181]
+                - cell "—" [ref=f53e3182]
+                - cell "Cross-function exit conflict" [ref=f53e3183]
+              - row [ref=f53e3184] [cursor=pointer]:
+                - cell "BTC-USD" [ref=f53e3185]
+                - cell "TRENDPULSE" [ref=f53e3187]
+                - cell "Weekly" [ref=f53e3188]
+                - cell "LONG" [ref=f53e3189]
+                - cell "Apr 26" [ref=f53e3190]
+                - cell "signal" [ref=f53e3191]
+                - cell "$86557.31" [ref=f53e3192]
+                - cell "—" [ref=f53e3193]
+                - cell "Cross-function exit conflict" [ref=f53e3194]
+              - row [ref=f53e3195] [cursor=pointer]:
+                - cell "CNU.NZ" [ref=f53e3196]
+                - cell "DELTADRIFT" [ref=f53e3198]
+                - cell "Daily" [ref=f53e3199]
+                - cell "LONG" [ref=f53e3200]
+                - cell "Aug 27" [ref=f53e3201]
+                - cell "signal" [ref=f53e3202]
+                - cell "$8.33" [ref=f53e3203]
+                - cell "—" [ref=f53e3204]
+                - cell "Cross-function exit conflict" [ref=f53e3205]
+              - row [ref=f53e3206] [cursor=pointer]:
+                - cell "FSF.NZ" [ref=f53e3207]
+                - cell "SIGMASHELL" [ref=f53e3209]
+                - cell "Daily" [ref=f53e3210]
+                - cell "LONG" [ref=f53e3211]
+                - cell "May 4" [ref=f53e3212]
+                - cell "rr" [ref=f53e3213]
+                - cell "$8.15" [ref=f53e3214]
+                - cell "—" [ref=f53e3215]
+                - cell "Cross-function exit conflict" [ref=f53e3216]
+              - row [ref=f53e3217] [cursor=pointer]:
+                - cell "NVDA" [ref=f53e3218]
+                - cell "TRENDPULSE" [ref=f53e3220]
+                - cell "Daily" [ref=f53e3221]
+                - cell "LONG" [ref=f53e3222]
+                - cell "Sep 18" [ref=f53e3223]
+                - cell "signal" [ref=f53e3224]
+                - cell "$222.27" [ref=f53e3225]
+                - cell "—" [ref=f53e3226]
+                - cell "Cross-function exit conflict" [ref=f53e3227]
+              - row [ref=f53e3228] [cursor=pointer]:
+                - cell "NAUKRI.NS" [ref=f53e3229]
+                - cell "OSCILLATOR DELTA" [ref=f53e3231]
+                - cell "Daily" [ref=f53e3232]
+                - cell "LONG" [ref=f53e3233]
+                - cell "Sep 21" [ref=f53e3234]
+                - cell "signal" [ref=f53e3235]
+                - cell "$1251.20" [ref=f53e3236]
+                - cell "—" [ref=f53e3237]
+                - cell "Cross-function exit conflict" [ref=f53e3238]
+              - row [ref=f53e3239] [cursor=pointer]:
+                - cell "VEEV" [ref=f53e3240]
+                - cell "TRENDPULSE" [ref=f53e3242]
+                - cell "Weekly" [ref=f53e3243]
+                - cell "LONG" [ref=f53e3244]
+                - cell "Jun 8" [ref=f53e3245]
+                - cell "signal" [ref=f53e3246]
+                - cell "—" [ref=f53e3247]
+                - cell "—" [ref=f53e3248]
+                - cell "Signal exit triggered" [ref=f53e3249]
+    - generic "Agent status" [ref=f53e3015]:
+      - generic [ref=f53e3016]: 104 OUTSTANDING
+      - generic [ref=f53e3019]: 7 NEW
+    - navigation "Main navigation" [ref=f53e3022]:
+      - link "Home" [ref=f53e3023] [cursor=pointer]:
+        - /url: /dashboard
+        - generic [aria-hidden] [ref=f53e3024]: ◈
+      - link "Signals" [ref=f53e3026] [cursor=pointer]:
+        - /url: /signals
+        - generic [aria-hidden] [ref=f53e3027]: ◎
+      - link "Macro" [ref=f53e3029] [cursor=pointer]:
+        - /url: /macro
+        - generic [aria-hidden] [ref=f53e3030]: ◉
+      - link "Port" [ref=f53e3032] [cursor=pointer]:
+        - /url: /portfolio
+        - generic [aria-hidden] [ref=f53e3033]: ◆
+      - button "More sections" [ref=f53e3035] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f53e3036]: ···
+        - generic [ref=f53e3037]: More
+  - generic:
+    - button "Open AI Analyst" [ref=f53e1544] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f53e1546]: 💬
+    - complementary "AI Analyst panel":
+      - generic:
+        - generic: 💬
+        - generic:
+          - generic: AI ANALYST
+          - generic: On-demand · signals · macro · web
+        - generic:
+          - button "Start new chat": +
+          - button "Close": ✕
+      - generic:
+        - button "CHAT"
+        - button "ALERTS (433)"
+        - button "SIGNALS"
+        - button "MACRO"
+        - button "SYSTEM"
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic: 💬
+              - generic: AI ANALYST
+              - generic: Ask about signals, macro regime, portfolio sizing, or any ticker. Deep research and web search when needed.
+              - generic:
+                - button "Summarize today's outstanding signals"
+                - button "What's the current macro regime?"
+                - button "Which functions are drifting?"
+                - button "Review AAPL open positions"
+          - generic:
+            - generic:
+              - textbox "Ask about signals, regime, portfolio..."
+              - button "Send message" [disabled]:
+                - generic: ↑
+            - generic: Enter to send · Shift+Enter for new line

@@ -106,7 +106,42 @@ Two findings added 2026-08-17: **(a)** with the PAR row in place (12w +2.30%, hi
 
 ---
 
-## Data health checklist (2026-08-07)
+## Data health checklist (2026-09-03, replaces the 2026-08-07 table)
+
+> **The 2026-08-07 table below was wrong about `pct_above_200dma`.** It reported
+> "2014-10-16 → 2026-08-06, 2,968 rows, OK (backfilled Aug 7)". The file on disk started
+> **2020-01-02 with 1,643 rows** and had done so in every commit in its history — that backfill
+> was never actually run. Root cause: `sp500_breadth.series_from_breadth(column, start)` takes a
+> `start` but only *filters* with it; it calls `load_breadth_frame()` with no arguments, which
+> downloads `period="5y"`. So none of the three breadth series could ever reach past five years
+> through the daily path, and only `mcclellan` / `nh_nl_ratio` had been deepened by hand.
+>
+> Consequence, now closed: **SSI Layer 2 ran on 5 of its 6 signals for every date before 2020**,
+> including the whole 2015-2019 stretch of the `ssi.db` history that the threshold sweeps score
+> against. `scripts/backfill_sp500_breadth.py` (new, 2026-09-03) downloads one long window
+> explicitly and merges all three series; the daily path still uses `period="5y"`.
+
+| Series | Start | End | Rows | Status |
+|--------|-------|-----|------|--------|
+| `pct_above_200dma.csv` | 2014-01-02 | 2026-09-02 | 3,186 | **Backfilled 2026-09-03** (+1,543 rows; was 2020-01-02) |
+| `nh_nl_ratio.csv` | 2014-01-02 | 2026-09-02 | 3,176 | **Backfilled 2026-09-03** (+251 rows; was 2014-12-31) |
+| `mcclellan_oscillator.csv` | 2014-01-02 | 2026-09-02 | 3,186 | **Recomputed 2026-09-03.** Row count unchanged; 16 exact-zero artefacts removed (missing `net_advances` was `fillna(0)`-ed into the EMA), mean abs move 0.39 on a series with std 20.3 |
+| `cnn_fear_greed.csv` | 2012-05-25 | 2026-09-03 | 3,565 | OK — crypto-proxy rows repaired, provenance tags `real_cnn_api` / `wayback_reconstructed` |
+| `cftc_fm_net` / `cftc_rm_net` | 2006-06-13 | 2026-08-25 | 1,055 wks | **Restated 2026-08-24/25** to `emini_equivalent`; the 2023-05-02 unit seam is gone |
+| `aaii_spread` | 1987-07-24 | 2026-08-27 | 2,038 | OK |
+| `naaim_exposure` | 2006-07-05 | **2026-07-29** | 1,047 | **FROZEN — feed withdrawn.** Behind a member login since ~Jul 2026; every free route checked and closed. Dropped from Layer 1 by the staleness cap. Product decision open with Rohit sir |
+| `put_call_ema` | 2003-10-31 | 2026-09-02 | 5,550 | **GAP 2019-10-04 → 2020-07-14 (284 days, the whole COVID crash).** The only gap over 5 days in the series. CBOE stopped publishing `totalpc.csv` after 2019-10-04 and CNN graphdata starts 2020-07-14; the documented fill is the Equibles API and `EQUIBLES_API_KEY` is not set. Put/Call is 20% of Layer 1, so **Layer 1 ran at exactly its 3-of-4 minimum through COVID**, and for 2020-06-09 → 2020-07-08 it fell below the floor entirely — those 21 sessions have no SSI row. Affects Tests 1, 2 and 9, which lean on COVID |
+| `skew` | 1990-01-02 | 2026-09-02 | 9,223 | OK |
+| `vix_ratio` | 2007-01-03 | 2026-09-02 | 4,948 | OK |
+| `hyg_lqd` | 2010-01-04 | 2026-09-02 | 4,192 | OK — Yahoo ETF price ratio, **not** ICE BofA HY OAS |
+| `dbmf_beta` | 2019-05-09 | 2026-09-02 | 1,840 | OK — fund inception 2019 |
+| `ssi.db` (`ssi_daily`) | 2015-01-01 | 2026-09-03 | 2,935 | **Rebuilt 2026-09-03**, single vintage, NYSE sessions only. The previous 3,196-row table held 420 Saturdays, 1 Sunday and a set of market holidays, all carrying scored SSI values |
+| `margin_debt` | — | — | **0** | **QUARANTINED 2026-09-03.** Was serving FRED `MDSP` (mortgage debt service / disposable income, quarterly) under the name `margin_debt`; primary id `BOGZFL224066003Q` 404s on every run. Not scored in the SSI. Test 21's `margin_debt` row is void |
+
+Survivorship-bias note that applies to all three breadth series: the constituent list is today's
+S&P 500 applied backwards. True at every prior vintage too, but it is not point-in-time membership.
+
+## Superseded — data health checklist (2026-08-07)
 
 | Series | Start | End | Rows | Status |
 |--------|-------|-----|------|--------|

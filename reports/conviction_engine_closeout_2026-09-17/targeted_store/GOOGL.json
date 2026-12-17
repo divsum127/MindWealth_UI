@@ -1,0 +1,703 @@
+{
+  "adjusted_eps_basis": "quarterly_ttm",
+  "adjusted_eps_source": "named_lines",
+  "adjusted_eps_ttm": 10.0402,
+  "agent_dim_provenance": {
+    "ceo_quality": {
+      "api_model": null,
+      "api_usage": null,
+      "confidence": 0.55,
+      "evidence_against": "Heavy capital expenditure requirements raising cash flow concerns, employee concerns about compensation despite strong performance, never appeared in HBR's Best-Performing CEOs rankings (discontinued 2019), relatively lower CEO approval on some platforms vs peers like Satya Nadella, questions about innovation pace vs competitors in 2022-2023 period",
+      "rationale": "Exceptional financial results, AI leadership, top-tier employee ratings, deep domain expertise, navigating transformation [defaulted: confidence below threshold]",
+      "source": "agent",
+      "sources": [
+        "Comparably CEO Rating 79/100 (Top 5%)",
+        "SEC filings Q1-Q2 2026",
+        "Glassdoor 70% approval",
+        "TIME100 2026"
+      ]
+    },
+    "competitive_moat": {
+      "api_model": null,
+      "api_usage": null,
+      "confidence": 0.55,
+      "evidence_against": "Zero-click at 68% means users get answers without generating monetizable clicks; Google Network revenue down 4% YoY; free cash flow $10B vs $36B quarterly capex; required $80B equity raise for AI spend; search share dropped 1.5pp largest decline since 2009; AI chatbots captured 70% EU usage; forced index sharing with OpenAI/Anthropic/Perplexity via antitrust",
+      "rationale": "Dominant share, eroding economics; AI arms race compressing margins; regulatory forced data sharing eliminates proprietary advantages [defaulted: confidence below threshold]",
+      "source": "agent",
+      "sources": [
+        "https://medium.com/@anmolkohli/google-strategy-series-part-2-overview-of-googles-alphabet-s-strategy-in-2025-2026-68d5b32f253c",
+        "https://thestrategystory.com/blog/google-swot-analysis-2026/",
+        "https://247wallst.com/investing/2026/07/13/alphabets-1-trillion-ad-dominance-is-facing-new-threats/",
+        "https://laweconcenter.org/resources/icle-comments-on-alphabets-obligations-under-article-67-dma/",
+        "https://tech-insider.org/google-antitrust-appeal-doj-search-monopoly-2026/",
+        "https://businessmodelanalyst.com/google-swot-analysis/",
+        "https://colorlib.com/wp/search-engine-statistics/",
+        "https://sqmagazine.co.uk/search-engine-market-share-2026-global-data",
+        "https://geoaura.world/blog/ai-search-market-share-growth",
+        "https://ppc.land/alphabet-q1-2026-google-network-ad-revenue-falls-4-as-ai-reshapes-the-web/",
+        "https://sqmagazine.co.uk/aws-vs-azure-vs-google-cloud-statistics/",
+        "https://shattered.io/aws-falls-28-percent-google-cloud-record-15-2026/",
+        "https://www.similarweb.com/blog/marketing/geo/zero-click-marketing/",
+        "https://sparktoro.com/blog/in-2026-less-than-one-third-of-google-searches-still-send-a-click/",
+        "https://w.media/ai-infrastructure-demand-pushes-alphabets-2026-capex-guidance-to-us-205-billion/",
+        "https://valueaddvc.com/blog/google-ai-infrastructure-spend-2026-185b-capex-tpu-v7-and-the-gemini-cloud-bet",
+        "https://techcrunch.com/2026/09/02/google-spared-from-ad-business-breakup-but-judge-orders-changes-to-how-it-operates/",
+        "https://www.explainx.ai/blog/google-ad-tech-antitrust-ruling-no-breakup-2026"
+      ]
+    },
+    "deal_delay_risk": {
+      "api_model": null,
+      "api_usage": null,
+      "confidence": 0.95,
+      "evidence_against": "No mentions of deal delays, elongated sales cycles, or customer budget issues; all segments showed strong growth",
+      "rationale": "Demand outstrips capacity; cloud backlog $514B; revenue would have been higher if demand met",
+      "source": "agent",
+      "sources": [
+        "https://www.cnbc.com/2026/07/22/google-earnings-q2-goog-live-updates.html",
+        "https://www.cnbc.com/2026/04/29/alphabet-googl-q1-2026-earnings.html",
+        "https://www.fierce-network.com/cloud/google-cloud-surges-alphabets-ai-capex-problem-grows"
+      ]
+    },
+    "macro_tailwind": {
+      "api_model": null,
+      "api_usage": null,
+      "confidence": 0.78,
+      "evidence_against": "Final judgment requiring data sharing with competitors; DOJ cross-appeal seeking stronger remedies; AI capex risk; OpenAI dominance",
+      "rationale": "Severe antitrust regulatory overhang with appeals ongoing; AI bubble risk; fierce competition despite strong cloud growth",
+      "source": "agent",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/0001652044/000130817926000344/goog014907-ars.pdf",
+        "https://tech-insider.org/google-antitrust-appeal-doj-search-monopoly-2026/",
+        "https://www.calcalistech.com/ctechnews/article/4q3f8h8oe",
+        "https://s206.q4cdn.com/479360582/files/doc_financials/2026/q2/2026q2-alphabet-earnings-release.pdf",
+        "https://www.researchandmarkets.com/reports/5939640/digital-advertising-market-report"
+      ]
+    },
+    "reinvestment_runway": {
+      "api_model": null,
+      "api_usage": null,
+      "confidence": 0.85,
+      "evidence_against": null,
+      "rationale": "Alphabet does not publish a formal TAM figure. The company's $519.5B backlog (as of Q2 2026) represents ~116% of TTM revenue ($446B), indicating strong contracted demand. Independent research shows Alphabet operates across two primary markets: (1) Digital advertising ($662B in 2026 per Grand View Research, growing to $1.7T by 2033 at 14.3% CAGR), where Alphabet holds ~28-30% share via Search and YouTube, and (2) Public cloud services ($850B in 2026 per Gartner, reaching $1.48T by 2029), where Google Cloud holds ~13% share. Combined addressable market of ~$1.5T in 2026 expanding to $3T+ by 2030. The massive backlog ($519B, up from $460B in Q1) suggests Alphabet is capturing significant share of cloud/AI infrastructure spending, though this is concentrated in Google Cloud rather than spread across all segments.",
+      "source": "agent",
+      "sources": [
+        "https://www.grandviewresearch.com/industry-analysis/digital-advertising-market-report",
+        "https://www.gartner.com/en/documents/6996966",
+        "https://abc.xyz/investor/events/event-details/2026/2026-Q1-Earnings-Call-2026-nW8kCrBAKS/",
+        "https://blog.google/alphabet/investor-presentation-june-2026/"
+      ]
+    }
+  },
+  "agent_dims_ran": false,
+  "agent_dims_status": "skipped",
+  "annual_div_per_share_forward": 0.88,
+  "annual_div_per_share_stored": 0.88,
+  "annual_div_per_share_trailing": 0.86,
+  "asset_type": "EQUITY",
+  "bq_components": {
+    "balance_sheet": 1.0,
+    "capital_return_flags": -2.0,
+    "ceo_quality": 0.0,
+    "competitive_moat": 0.0,
+    "deal_delay_risk": 0.0,
+    "debt_maturity_risk": 0.0,
+    "divergence_signal": 0.0,
+    "gross_margin_trend": 1.0,
+    "growth_trajectory": 2.0,
+    "insider_ownership": 0.0,
+    "macro_tailwind": -1.0,
+    "margin_quality": 1.0,
+    "mgmt_capital_allocation": -1.0,
+    "reinvestment_runway": 0.0,
+    "revenue_quality": 2.0,
+    "roic_wacc_spread": 2.0
+  },
+  "bq_raw": 5.0,
+  "business_type": "compounder",
+  "business_type_source": "auto",
+  "buyback_suspension_flag": {
+    "current_spend": 17403000000.0,
+    "decline_pct": 0.7203,
+    "penalty": -2.0,
+    "prior_spend": 62222000000.0,
+    "triggered": true
+  },
+  "capital_return_penalty": -2.0,
+  "conviction_score": 0.0,
+  "created_at": "2026-09-17T19:21:21+00:00",
+  "data_coverage": {
+    "bq_auto_dimensions": {
+      "balance_sheet": {
+        "inputs_available": [
+          "net_debt_ebitda"
+        ],
+        "inputs_missing": [],
+        "score": 1.0,
+        "source": "auto"
+      },
+      "capital_return_flags": {
+        "inputs_available": [],
+        "inputs_missing": [],
+        "score": -2.0,
+        "source": "manual_or_default"
+      },
+      "ceo_quality": {
+        "inputs_available": [],
+        "inputs_missing": [],
+        "score": 0.0,
+        "source": "manual_or_default"
+      },
+      "competitive_moat": {
+        "inputs_available": [],
+        "inputs_missing": [],
+        "score": 0.0,
+        "source": "manual_or_default"
+      },
+      "deal_delay_risk": {
+        "inputs_available": [],
+        "inputs_missing": [],
+        "score": 0.0,
+        "source": "manual_or_default"
+      },
+      "debt_maturity_risk": {
+        "inputs_available": [],
+        "inputs_missing": [],
+        "score": 0.0,
+        "source": "manual_or_default"
+      },
+      "divergence_signal": {
+        "inputs_available": [],
+        "inputs_missing": [],
+        "score": 0.0,
+        "source": "manual_or_default"
+      },
+      "gross_margin_trend": {
+        "inputs_available": [
+          "gross_margin_trend"
+        ],
+        "inputs_missing": [],
+        "score": 1.0,
+        "source": "auto"
+      },
+      "growth_trajectory": {
+        "inputs_available": [
+          "revenue_growth"
+        ],
+        "inputs_missing": [],
+        "score": 2.0,
+        "source": "auto"
+      },
+      "insider_ownership": {
+        "inputs_available": [
+          "insider_pct"
+        ],
+        "inputs_missing": [],
+        "score": 0.0,
+        "source": "auto"
+      },
+      "macro_tailwind": {
+        "inputs_available": [],
+        "inputs_missing": [],
+        "score": -1.0,
+        "source": "manual_or_default"
+      },
+      "margin_quality": {
+        "inputs_available": [
+          "revenue_growth",
+          "fcf_margin",
+          "distribution_coverage_ratio",
+          "gross_margin"
+        ],
+        "inputs_missing": [],
+        "score": 1.0,
+        "source": "auto"
+      },
+      "mgmt_capital_allocation": {
+        "inputs_available": [],
+        "inputs_missing": [],
+        "score": -1.0,
+        "source": "manual_or_default"
+      },
+      "reinvestment_runway": {
+        "inputs_available": [],
+        "inputs_missing": [],
+        "score": 0.0,
+        "source": "override"
+      },
+      "revenue_quality": {
+        "inputs_available": [
+          "gross_margin",
+          "fcf_margin"
+        ],
+        "inputs_missing": [],
+        "score": 2.0,
+        "source": "auto"
+      },
+      "roic_wacc_spread": {
+        "inputs_available": [
+          "roic_proxy"
+        ],
+        "inputs_missing": [
+          "roic"
+        ],
+        "score": 2.0,
+        "source": "partial_inputs"
+      }
+    },
+    "coverage_ratio": 0.95,
+    "fetch_errors": [],
+    "fields_missing": [
+      "revenue_accelerating"
+    ],
+    "fields_present": [
+      "price",
+      "market_cap",
+      "eps_ttm",
+      "eps_fwd",
+      "fcf_ttm",
+      "net_debt_stored",
+      "fwd_revenue_stored",
+      "annual_div_per_share_stored",
+      "revenue_growth",
+      "fcf_margin",
+      "gross_margin",
+      "net_debt_ebitda",
+      "distribution_coverage_ratio",
+      "gross_margin_trend",
+      "roic_proxy",
+      "pe_20y_array",
+      "dividend_yield_5y_mean",
+      "dividend_yield_5y_std",
+      "insider_pct"
+    ],
+    "info_available": true,
+    "low_coverage_threshold": 0.45,
+    "low_data_confidence": false,
+    "neutral_zero_policy": "Missing BQ inputs contribute 0 to bq_raw; conviction_score is not re-scaled by coverage.",
+    "pe_history": {
+      "end_date": "2026-08-26",
+      "eps_quarters": 44,
+      "eps_years_available": 11.75,
+      "has_pe_series": true,
+      "insufficient_20y": true,
+      "point_count": 2364,
+      "price_years_available": 22.02,
+      "source": "sec_edgar",
+      "start_date": "2016-06-30",
+      "stored_point_count": 114,
+      "target_years": 20,
+      "years_available": 10.15
+    },
+    "statements": {
+      "balance": true,
+      "cashflow": true,
+      "income": true
+    },
+    "valuation_inputs": {
+      "dividend_yield_5y_stats": true,
+      "dividend_yield_zscore": true,
+      "ev_fwd_rev": true,
+      "owner_earnings_yield": true,
+      "pe_percentile_20y": false,
+      "pe_ttm": true
+    }
+  },
+  "days_below_high": 4,
+  "debt_purpose": "operational",
+  "divergence_state": {
+    "bootstrapped_from_history": true,
+    "days_below_high": 4,
+    "last_52w_high": 408.61,
+    "last_check_date": "2026-09-17",
+    "last_price": 347.05499267578125,
+    "pct_below": 0.1506
+  },
+  "dividend_basis": "forward_declared",
+  "dividend_basis_conflict": false,
+  "dividend_cut_flag": {
+    "current_rate": 0.86,
+    "decline_pct": -0.0488,
+    "distress_signals": [],
+    "penalty": 0.0,
+    "policy_reset": false,
+    "prior_rate": 0.82,
+    "triggered": false
+  },
+  "dividend_cut_penalty_applied": false,
+  "dividend_cut_penalty_pending_approval": false,
+  "dividend_yield_5y_mean": 0.00322,
+  "dividend_yield_5y_std": 0.000996,
+  "dividend_yield_basis": "forward_declared",
+  "dividend_yield_current": 0.002536,
+  "dividend_yield_forward": 0.002536,
+  "dividend_yield_trailing": 0.002478,
+  "dividend_yield_zscore": -0.6867,
+  "dividend_yield_zscore_trailing": -0.745,
+  "ebitda_ttm": 326758000000.0,
+  "effective_tax_rate": 0.184,
+  "effective_tax_rate_is_fallback": false,
+  "enterprise_value": 4301304943197.987,
+  "eps_estimate_current": 14.85683,
+  "eps_estimate_prior": 14.85683,
+  "eps_fwd": 14.85683,
+  "eps_ttm": 19.92,
+  "ev_fwd_ebitda": 13.1636,
+  "ev_fwd_rev": 9.6471,
+  "ev_fwd_rev_margin_normalised": 3.5227,
+  "fcf_ttm": 53273000000.0,
+  "fd_direction": "stable",
+  "fd_sizing_adj": 0.0,
+  "fd_votes": {
+    "buybacks": {
+      "rationale": "shares up 1.0% TTM",
+      "vote": "negative"
+    },
+    "eps_revisions": {
+      "rationale": "EPS revision data missing",
+      "vote": "stable"
+    },
+    "fcf": {
+      "rationale": "FCF flat or unknown",
+      "vote": "stable"
+    },
+    "margins": {
+      "rationale": "gross_margin_trend 3.59% >= 100bp",
+      "vote": "positive"
+    },
+    "revenue": {
+      "rationale": "revenue not accelerating or unknown",
+      "vote": "stable"
+    }
+  },
+  "fifty_two_week_high": 408.61,
+  "flags": [
+    "buyback_suspension"
+  ],
+  "framework_coverage": false,
+  "fs_cap_breakdown": {
+    "components": {
+      "base": 62.5,
+      "ev_fwd_rev": -10.0,
+      "oey": 0.0,
+      "pe_percentile": 0.0
+    },
+    "total": 52.5
+  },
+  "fs_class": "moderate",
+  "fs_quality_base": 62.5,
+  "fs_score": 52.5,
+  "full_recalc_trigger": "daily_fundamentals_script",
+  "fwd_revenue_stored": 445867000000.0,
+  "industry": "Internet Content & Information",
+  "last_daily_update": "2026-09-17T19:34:30+00:00",
+  "last_full_calc": "2026-09-17T19:34:30+00:00",
+  "m_and_a_activity": false,
+  "manual_overrides": {
+    "ceo_quality_detail": {
+      "confidence": 0.55,
+      "evidence_against": "Heavy capital expenditure requirements raising cash flow concerns, employee concerns about compensation despite strong performance, never appeared in HBR's Best-Performing CEOs rankings (discontinued 2019), relatively lower CEO approval on some platforms vs peers like Satya Nadella, questions about innovation pace vs competitors in 2022-2023 period",
+      "evidence_for": "Strong revenue growth acceleration (11+ consecutive quarters of double-digit growth), exceptional cloud growth (82% YoY in Q2 2026), successful AI strategy pivot, high employee approval ratings (Top 5-10% percentile), deep technical background and product expertise, proven track record managing complex tech portfolio",
+      "rationale": "Exceptional financial results, AI leadership, top-tier employee ratings, deep domain expertise, navigating transformation [defaulted: confidence below threshold]",
+      "score": 0,
+      "score_0_10": 8.0,
+      "sources": [
+        "Comparably CEO Rating 79/100 (Top 5%)",
+        "SEC filings Q1-Q2 2026",
+        "Glassdoor 70% approval",
+        "TIME100 2026"
+      ]
+    },
+    "competitive_moat_detail": {
+      "confidence": 0.55,
+      "evidence_against": "Zero-click at 68% means users get answers without generating monetizable clicks; Google Network revenue down 4% YoY; free cash flow $10B vs $36B quarterly capex; required $80B equity raise for AI spend; search share dropped 1.5pp largest decline since 2009; AI chatbots captured 70% EU usage; forced index sharing with OpenAI/Anthropic/Perplexity via antitrust",
+      "rationale": "Dominant share, eroding economics; AI arms race compressing margins; regulatory forced data sharing eliminates proprietary advantages [defaulted: confidence below threshold]",
+      "score": 0,
+      "score_0_10": null,
+      "sources": [
+        "https://medium.com/@anmolkohli/google-strategy-series-part-2-overview-of-googles-alphabet-s-strategy-in-2025-2026-68d5b32f253c",
+        "https://thestrategystory.com/blog/google-swot-analysis-2026/",
+        "https://247wallst.com/investing/2026/07/13/alphabets-1-trillion-ad-dominance-is-facing-new-threats/",
+        "https://laweconcenter.org/resources/icle-comments-on-alphabets-obligations-under-article-67-dma/",
+        "https://tech-insider.org/google-antitrust-appeal-doj-search-monopoly-2026/",
+        "https://businessmodelanalyst.com/google-swot-analysis/",
+        "https://colorlib.com/wp/search-engine-statistics/",
+        "https://sqmagazine.co.uk/search-engine-market-share-2026-global-data",
+        "https://geoaura.world/blog/ai-search-market-share-growth",
+        "https://ppc.land/alphabet-q1-2026-google-network-ad-revenue-falls-4-as-ai-reshapes-the-web/",
+        "https://sqmagazine.co.uk/aws-vs-azure-vs-google-cloud-statistics/",
+        "https://shattered.io/aws-falls-28-percent-google-cloud-record-15-2026/",
+        "https://www.similarweb.com/blog/marketing/geo/zero-click-marketing/",
+        "https://sparktoro.com/blog/in-2026-less-than-one-third-of-google-searches-still-send-a-click/",
+        "https://w.media/ai-infrastructure-demand-pushes-alphabets-2026-capex-guidance-to-us-205-billion/",
+        "https://valueaddvc.com/blog/google-ai-infrastructure-spend-2026-185b-capex-tpu-v7-and-the-gemini-cloud-bet",
+        "https://techcrunch.com/2026/09/02/google-spared-from-ad-business-breakup-but-judge-orders-changes-to-how-it-operates/",
+        "https://www.explainx.ai/blog/google-ad-tech-antitrust-ruling-no-breakup-2026"
+      ],
+      "threats": [
+        "AI-native search alternatives capturing high-value query segments; zero-click searches at 68% destroying publisher ecosystem and future ad inventory quality",
+        "Margin compression from $200B+ AI capex against decelerating revenue growth; spending more per cloud market share point than AWS/Azure while remaining distant #3",
+        "Forced data sharing with AI competitors via antitrust remedies eliminates proprietary search data moat; multi-jurisdiction regulatory pressure ongoing"
+      ]
+    },
+    "deal_delay_detail": {
+      "confidence": 0.95,
+      "evidence_against": "No mentions of deal delays, elongated sales cycles, or customer budget issues; all segments showed strong growth",
+      "evidence_for": "CFO: 'supply-constrained environment...very strong demand'; using third-party capacity as bridge; compute constrained",
+      "rationale": "Demand outstrips capacity; cloud backlog $514B; revenue would have been higher if demand met",
+      "score": 0,
+      "signal": "supply_constraint",
+      "sources": [
+        "https://www.cnbc.com/2026/07/22/google-earnings-q2-goog-live-updates.html",
+        "https://www.cnbc.com/2026/04/29/alphabet-googl-q1-2026-earnings.html",
+        "https://www.fierce-network.com/cloud/google-cloud-surges-alphabets-ai-capex-problem-grows"
+      ],
+      "supply_constraint_detail": "Backlog $514B (from $460B Q1); Pichai: 'cloud revenue would have been higher if able to meet demand'"
+    },
+    "macro_tailwind_detail": {
+      "confidence": 0.78,
+      "evidence_against": "Final judgment requiring data sharing with competitors; DOJ cross-appeal seeking stronger remedies; AI capex risk; OpenAI dominance",
+      "evidence_for": "Digital ad market growing 13.8%; Google Cloud up 82% YoY to $24.8B; Search revenue up 16.7% to $63.27B in Q2 2026",
+      "key_risk": "Multiple antitrust cases with remedies imposed requiring data sharing and distribution restrictions; appeals ongoing through 2026-2027",
+      "rationale": "Severe antitrust regulatory overhang with appeals ongoing; AI bubble risk; fierce competition despite strong cloud growth",
+      "score": -1,
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/0001652044/000130817926000344/goog014907-ars.pdf",
+        "https://tech-insider.org/google-antitrust-appeal-doj-search-monopoly-2026/",
+        "https://www.calcalistech.com/ctechnews/article/4q3f8h8oe",
+        "https://s206.q4cdn.com/479360582/files/doc_financials/2026/q2/2026q2-alphabet-earnings-release.pdf",
+        "https://www.researchandmarkets.com/reports/5939640/digital-advertising-market-report"
+      ]
+    },
+    "reinvestment_runway": 3.36,
+    "reinvestment_runway_detail": {
+      "confidence": 0.85,
+      "independent_tam_source": "Grand View Research (digital advertising: $662.3B in 2026, $1.69T by 2033) + Gartner (public cloud services: $850B in 2026, $1.48T by 2029). Combined near-term TAM ~$1.5T in 2026 growing to $3T+ by 2030",
+      "independent_tam_usd": 1500000000000.0,
+      "rationale": "Alphabet does not publish a formal TAM figure. The company's $519.5B backlog (as of Q2 2026) represents ~116% of TTM revenue ($446B), indicating strong contracted demand. Independent research shows Alphabet operates across two primary markets: (1) Digital advertising ($662B in 2026 per Grand View Research, growing to $1.7T by 2033 at 14.3% CAGR), where Alphabet holds ~28-30% share via Search and YouTube, and (2) Public cloud services ($850B in 2026 per Gartner, reaching $1.48T by 2029), where Google Cloud holds ~13% share. Combined addressable market of ~$1.5T in 2026 expanding to $3T+ by 2030. The massive backlog ($519B, up from $460B in Q1) suggests Alphabet is capturing significant share of cloud/AI infrastructure spending, though this is concentrated in Google Cloud rather than spread across all segments.",
+      "revenue_backlog_detail": {
+        "as_of": "2026-06-30",
+        "backlog_usd": 519500000000.0,
+        "filed": "2026-07-23",
+        "form": "10-Q",
+        "source": "sec_xbrl_RevenueRemainingPerformanceObligation"
+      },
+      "score": 0,
+      "sources": [
+        "https://www.grandviewresearch.com/industry-analysis/digital-advertising-market-report",
+        "https://www.gartner.com/en/documents/6996966",
+        "https://abc.xyz/investor/events/event-details/2026/2026-Q1-Earnings-Call-2026-nW8kCrBAKS/",
+        "https://blog.google/alphabet/investor-presentation-june-2026/"
+      ],
+      "tam_revenue_multiple": 3.36,
+      "tam_source": "Alphabet does not provide a company-stated TAM figure in earnings calls or investor presentations; management references 'expanding addressable market opportunity' for specific products (e.g., TPUs) but does not quantify total TAM",
+      "tam_usd": null
+    },
+    "supply_constraint_flag": "Backlog $514B (from $460B Q1); Pichai: 'cloud revenue would have been higher if able to meet demand'"
+  },
+  "market_cap": 4244459943197.987,
+  "missing_fields": [
+    "pe_history:insufficient_20y (10.15y)",
+    "revenue_accelerating",
+    "valuation:pe_percentile_20y"
+  ],
+  "net_debt_stored": 56845000000.0,
+  "net_income_ttm": 244205000000.0,
+  "net_margin": 0.54771,
+  "one_off_items_pretax": 148791000000.0,
+  "one_off_pct_of_ni": 0.4972,
+  "one_off_review_needed": false,
+  "one_off_unclassified_pct_of_ni": 0.0003,
+  "one_off_unclassified_pretax": 97000000.0,
+  "owner_earnings_yield": 0.012551,
+  "pe_20y_array": [
+    1.5917,
+    1.7904,
+    1.787,
+    1.5847,
+    1.5962,
+    1.5291,
+    1.5618,
+    1.4725,
+    1.5169,
+    1.434,
+    1.5638,
+    1.6696,
+    1.686,
+    1.7147,
+    1.7324,
+    1.7659,
+    1.7281,
+    1.7333,
+    1.7621,
+    3.2839,
+    3.0664,
+    2.8809,
+    2.158,
+    2.3305,
+    2.3924,
+    2.6529,
+    2.6628,
+    2.6093,
+    2.0484,
+    2.0842,
+    1.1956,
+    1.2882,
+    1.289,
+    1.3466,
+    1.5036,
+    1.3876,
+    1.3579,
+    1.2295,
+    1.2016,
+    1.3102,
+    1.3506,
+    1.3992,
+    1.3623,
+    1.4573,
+    1.3621,
+    1.173,
+    1.3595,
+    1.4471,
+    1.56,
+    1.6369,
+    1.7927,
+    1.4166,
+    1.5621,
+    1.6957,
+    1.4952,
+    1.5589,
+    1.7249,
+    1.3745,
+    1.5684,
+    1.5706,
+    1.3248,
+    1.4619,
+    1.5701,
+    1.2884,
+    1.4269,
+    1.3677,
+    1.291,
+    1.2059,
+    1.2037,
+    1.2582,
+    1.0324,
+    1.0292,
+    1.2898,
+    1.3769,
+    1.281,
+    1.662,
+    1.6422,
+    1.7548,
+    1.5331,
+    21.6754,
+    19.75,
+    22.125,
+    24.1552,
+    23.8724,
+    26.0224,
+    24.9663,
+    26.4571,
+    27.9371,
+    24.6112,
+    23.4405,
+    21.996,
+    22.6936,
+    22.4072,
+    23.5448,
+    25.3756,
+    21.1791,
+    17.2589,
+    17.7232,
+    19.1674,
+    18.7878,
+    20.4584,
+    22.6983,
+    23.998,
+    27.7581,
+    31.6071,
+    28.9547,
+    31.2673,
+    28.84,
+    21.9344,
+    29.3516,
+    29.0114,
+    17.9493,
+    17.887,
+    17.1773
+  ],
+  "pe_history_insufficient": true,
+  "pe_history_meta": {
+    "end_date": "2026-08-26",
+    "eps_quarters": 44,
+    "eps_years_available": 11.75,
+    "insufficient_20y": true,
+    "point_count": 2364,
+    "price_years_available": 22.02,
+    "source": "sec_edgar",
+    "start_date": "2016-06-30",
+    "stored_point_count": 114,
+    "target_years": 20,
+    "years_available": 10.15
+  },
+  "pe_history_thin": false,
+  "pe_history_years": null,
+  "pe_percentile_20y": null,
+  "pe_ttm": 17.4224,
+  "pe_ttm_adjusted": 34.5666,
+  "position_layers": {
+    "core_fraction": 0.0,
+    "core_model": null,
+    "core_signal_date": null,
+    "tactical_fraction": 0.0,
+    "tactical_model": null,
+    "tactical_signal_date": null
+  },
+  "price": 347.05499267578125,
+  "quote_type": "EQUITY",
+  "revenue_accelerating": null,
+  "roic_5y_avg": 0.48676,
+  "sector": "Communication Services",
+  "sell_reason_code": null,
+  "shares_outstanding_change_pct": 0.0104,
+  "statement_coverage": {
+    "annual_income_cols": 4,
+    "cashflow_prior_year_available": false,
+    "quarterly_balance_cols": 7,
+    "quarterly_cashflow_cols": 5,
+    "quarterly_income_cols": 7,
+    "quarterly_income_empty": false
+  },
+  "tangible_book_value": 573547000000.0,
+  "ticker": "GOOGL",
+  "updated_at": "2026-09-17T19:34:30+00:00",
+  "valuation_tax": -5.0,
+  "valuation_tax_breakdown": {
+    "components": {
+      "business_type_relief": 0.0,
+      "deal_delay_signal": 0.0,
+      "entry_multiple": -5.0,
+      "growth_multiple_fragility": 0.0,
+      "market_regime_beta": 0.0,
+      "oey_penalty": 0.0,
+      "pe_hist_percentile": 0.0
+    },
+    "total": -5.0
+  },
+  "yield_trap_breakdown": {
+    "basis_conflict": false,
+    "dividend_basis": "forward_declared",
+    "dividend_yield_current": 0.002536,
+    "dividend_yield_forward": 0.002536,
+    "dividend_yield_trailing": 0.002478,
+    "dividend_yield_zscore": -0.6867,
+    "dividend_yield_zscore_trailing": -0.745,
+    "fired": false,
+    "market_threshold": 0.06,
+    "market_threshold_defined": true,
+    "watching": false,
+    "yield_condition_met": false,
+    "zscore_condition_met": false
+  },
+  "yield_trap_mkt_threshold": 0.06,
+  "yield_trap_warning": false
+}

@@ -1,0 +1,165 @@
+- generic [ref=f22e3]:
+  - generic [ref=f22e4]:
+    - banner [ref=f22e5]:
+      - link "MindWealth" [ref=f22e6] [cursor=pointer]:
+        - /url: /dashboard
+      - generic [ref=f22e7]: CONVICTION
+      - generic [ref=f22e8]:
+        - generic [ref=f22e9]: CONVICTION
+        - button "Refresh" [ref=f22e12] [cursor=pointer]
+        - button "admin Signed in" [ref=f22e15] [cursor=pointer]:
+          - generic [ref=f22e16]: admin
+          - generic "Signed in" [ref=f22e17]
+    - generic "Market regime summary, horizontally scrollable" [ref=f22e20]:
+      - generic [ref=f22e22]: CONVICTION ENGINE v5
+      - generic [ref=f22e24]:
+        - text: MAR
+        - generic [ref=f22e25]: +1 · CANCEL
+      - generic [ref=f22e27]:
+        - text: ZM
+        - generic [ref=f22e28]: +6 · TACTICAL
+      - generic [ref=f22e30]:
+        - text: CVS
+        - generic [ref=f22e31]: +2 · REDUCED
+    - tablist [ref=f22e32]:
+      - tab "Signal status & depth" [selected] [ref=f22e33] [cursor=pointer]
+      - tab "New signals" [ref=f22e36] [cursor=pointer]
+      - tab "Portfolio positions" [ref=f22e39] [cursor=pointer]
+      - tab "Contradictions" [ref=f22e42] [cursor=pointer]
+      - tab "Safeguards & audit" [ref=f22e45] [cursor=pointer]
+      - tab "BQ Score · 15 dims" [ref=f22e48] [cursor=pointer]
+      - tab "Valuation Tax" [ref=f22e51] [cursor=pointer]
+      - tab "FS Cap" [selected] [ref=f22e54] [cursor=pointer]
+      - tab "Fundamental Direction" [ref=f22e57] [cursor=pointer]
+      - tab "Yield Trap" [ref=f22e60] [cursor=pointer]
+    - tablist "Sub views" [ref=f22e63]:
+      - tab "BQ" [ref=f22e64] [cursor=pointer]
+      - tab "FS" [selected] [ref=f22e65] [cursor=pointer]
+      - tab "fd" [ref=f22e66] [cursor=pointer]
+    - main [ref=f22e68]:
+      - heading "Conviction Detail" [level=1] [ref=f22e69]
+      - generic [ref=f22e70]:
+        - generic [ref=f22e71]:
+          - link "← Back to breadth" [ref=f22e72] [cursor=pointer]:
+            - /url: /conviction?ticker=MAR
+          - generic [ref=f22e73]: Full conviction depth · MAR
+        - generic [ref=f22e74]:
+          - generic [ref=f22e75]: Signal status
+          - generic [ref=f22e76]:
+            - button "MAR CANCEL +1" [ref=f22e77] [cursor=pointer]:
+              - generic [ref=f22e78]: MAR
+              - generic [ref=f22e79]: CANCEL
+              - generic [ref=f22e80]: "+1"
+            - button "ZM TACTICAL +6" [ref=f22e81] [cursor=pointer]:
+              - generic [ref=f22e82]: ZM
+              - generic [ref=f22e83]: TACTICAL
+              - generic [ref=f22e84]: "+6"
+            - button "CVS REDUCED +2" [ref=f22e85] [cursor=pointer]:
+              - generic [ref=f22e86]: CVS
+              - generic [ref=f22e87]: REDUCED
+              - generic [ref=f22e88]: "+2"
+            - button "CSU.TO TACTICAL +5" [ref=f22e89] [cursor=pointer]:
+              - generic [ref=f22e90]: CSU.TO
+              - generic [ref=f22e91]: TACTICAL
+              - generic [ref=f22e92]: "+5"
+            - button "CSCO CANCEL 0" [ref=f22e93] [cursor=pointer]:
+              - generic [ref=f22e94]: CSCO
+              - generic [ref=f22e95]: CANCEL
+              - generic [ref=f22e96]: "0"
+            - button "C6L.SI CANCEL 0" [ref=f22e97] [cursor=pointer]:
+              - generic [ref=f22e98]: C6L.SI
+              - generic [ref=f22e99]: CANCEL
+              - generic [ref=f22e100]: "0"
+            - button "CNU.NZ CANCEL -5" [ref=f22e101] [cursor=pointer]:
+              - generic [ref=f22e102]: CNU.NZ
+              - generic [ref=f22e103]: CANCEL
+              - generic [ref=f22e104]: "-5"
+        - generic [ref=f22e105]:
+          - generic [ref=f22e107]:
+            - generic [ref=f22e108]:
+              - generic [ref=f22e109]: Financial strength
+              - heading "MAR" [level=3] [ref=f22e110]
+              - generic [ref=f22e111]: compounder
+            - generic [ref=f22e112]:
+              - generic [ref=f22e113]: "+1"
+              - generic [ref=f22e114]: conviction
+          - generic [ref=f22e115]:
+            - generic [ref=f22e116]:
+              - generic [ref=f22e117]: BQ
+              - generic [ref=f22e118]: "+6"
+            - generic [ref=f22e119]:
+              - generic [ref=f22e120]: Tax
+              - generic [ref=f22e121]: "-5"
+            - generic [ref=f22e122]:
+              - generic [ref=f22e123]: FS
+              - generic [ref=f22e124]: moderate-high
+            - generic [ref=f22e125]:
+              - generic [ref=f22e126]: FD
+              - generic [ref=f22e127]: → sta
+          - generic [ref=f22e129]:
+            - generic [ref=f22e130]:
+              - generic [ref=f22e131]: FS class
+              - text: moderate high
+              - generic [ref=f22e132]: none
+            - generic [ref=f22e133]:
+              - generic [ref=f22e134]: OEY
+              - text: 3.4%
+            - generic [ref=f22e135]:
+              - generic [ref=f22e136]: PE percentile (20Y)
+              - generic [ref=f22e137]: 76.03th
+              - generic [ref=f22e142]: PE 36.3285× trailing
+    - generic "Agent status" [ref=f22e143]:
+      - generic [ref=f22e144]: YIELD TRAP · PFE, T.TO, UPS
+      - generic [ref=f22e147]: AVG CONVICTION · +2.6
+    - navigation "Main navigation" [ref=f22e150]:
+      - link "Home" [ref=f22e151] [cursor=pointer]:
+        - /url: /dashboard
+        - generic [aria-hidden] [ref=f22e152]: ◈
+      - link "Signals" [ref=f22e154] [cursor=pointer]:
+        - /url: /signals
+        - generic [aria-hidden] [ref=f22e155]: ◎
+      - link "Macro" [ref=f22e157] [cursor=pointer]:
+        - /url: /macro
+        - generic [aria-hidden] [ref=f22e158]: ◉
+      - link "Port" [ref=f22e160] [cursor=pointer]:
+        - /url: /portfolio
+        - generic [aria-hidden] [ref=f22e161]: ◆
+      - button "More sections" [ref=f22e163] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f22e164]: ···
+        - generic [ref=f22e165]: More
+  - generic:
+    - button "Open AI Analyst" [ref=f22e166] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f22e168]: 💬
+    - complementary "AI Analyst panel":
+      - generic:
+        - generic: 💬
+        - generic:
+          - generic: AI ANALYST
+          - generic: On-demand · signals · macro · web
+        - generic:
+          - button "Start new chat": +
+          - button "Close": ✕
+      - generic:
+        - button "CHAT"
+        - button "ALERTS (0)"
+        - button "SIGNALS"
+        - button "MACRO"
+        - button "SYSTEM"
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic: 💬
+              - generic: AI ANALYST
+              - generic: Ask about signals, macro regime, portfolio sizing, or any ticker. Deep research and web search when needed.
+              - generic:
+                - button "Summarize today's outstanding signals"
+                - button "What's the current macro regime?"
+                - button "Which functions are drifting?"
+                - button "Review AAPL open positions"
+          - generic:
+            - generic:
+              - textbox "Ask about signals, regime, portfolio..."
+              - button "Send message" [disabled]:
+                - generic: ↑
+            - generic: Enter to send · Shift+Enter for new line

@@ -1,0 +1,19 @@
+condition,split_at,horizon,fires_both_sides,consistent_sign,survives_split,pre_n_weeks,pre_n_episodes,pre_mean,pre_mean_excess,pre_hit_excess_pct,post_n_weeks,post_n_episodes,all_n_weeks,all_n_episodes,all_mean,all_mean_excess,all_hit_excess_pct
+RM_roll_pct<15 AND FM_roll_pct>70,2023-05-02,4w,False,False,False,51,17,0.0909,-1.0104,52.94,0,0,51,17,0.0909,-1.0104,52.94
+RM_roll_pct<20 AND FM_roll_pct>70,2023-05-02,4w,False,False,False,68,25,0.2895,-0.8118,52.0,0,0,68,25,0.2895,-0.8118,52.0
+RM_roll_pct<25 AND FM_roll_pct>70,2023-05-02,4w,False,False,False,90,32,0.1045,-0.9968,50.0,0,0,90,32,0.1045,-0.9968,50.0
+RM_roll_pct<30 AND FM_roll_pct>50,2023-05-02,4w,False,False,False,178,52,0.3492,-0.7521,50.0,0,0,178,52,0.3492,-0.7521,50.0
+RM_roll_pct<30 AND FM_roll_pct>55,2023-05-02,4w,False,False,False,156,48,0.2094,-0.8919,50.0,0,0,156,48,0.2094,-0.8919,50.0
+RM_roll_pct<30 AND FM_roll_pct>70,2023-05-02,4w,False,False,False,102,32,-0.0077,-1.109,50.0,0,0,102,32,-0.0077,-1.109,50.0
+RM_roll_pct<20 AND FM_roll_pct>65,2023-05-02,4w,False,False,False,75,29,0.765,-0.3363,48.28,0,0,75,29,0.765,-0.3363,48.28
+RM_roll_pct<30 AND FM_roll_pct>45,2023-05-02,4w,False,False,False,198,48,0.1286,-0.9727,47.92,0,0,198,48,0.1286,-0.9727,47.92
+RM_roll_pct<15 AND FM_roll_pct>65,2023-05-02,4w,False,False,False,58,21,0.7853,-0.316,47.62,0,0,58,21,0.7853,-0.316,47.62
+RM_roll_pct<20 AND FM_roll_pct>45,2023-05-02,4w,False,False,False,135,38,0.5121,-0.5892,47.37,0,0,135,38,0.5121,-0.5892,47.37
+RM_roll_pct<15 AND FM_roll_pct>75,2023-05-02,4w,False,False,False,39,15,0.1337,-0.9676,46.67,0,0,39,15,0.1337,-0.9676,46.67
+RM_roll_pct<40 AND FM_roll_pct>70,2023-05-02,4w,False,False,False,134,37,0.4458,-0.6555,45.95,0,0,134,37,0.4458,-0.6555,45.95
+RM_roll_pct<35 AND FM_roll_pct>45,2023-05-02,4w,False,False,False,219,48,0.7447,-0.3566,39.58,0,0,219,48,0.7447,-0.3566,39.58
+RM_roll_pct<35 AND FM_roll_pct>70,2023-05-02,4w,False,False,False,116,33,0.4116,-0.6897,45.45,0,0,116,33,0.4116,-0.6897,45.45
+RM_roll_pct<40 AND FM_roll_pct>55,2023-05-02,4w,False,False,False,196,49,0.5307,-0.5706,44.9,0,0,196,49,0.5307,-0.5706,44.9
+RM_roll_pct<25 AND FM_roll_pct>45,2023-05-02,4w,False,False,False,178,49,0.2077,-0.8936,46.94,0,0,178,49,0.2077,-0.8936,46.94
+RM_roll_pct<40 AND FM_roll_pct>45,2023-05-02,4w,False,False,False,244,51,0.6454,-0.4559,39.22,0,0,244,51,0.6454,-0.4559,39.22
+RM_roll_pct<15 AND FM_roll_pct>45,2023-05-02,4w,False,False,False,101,30,0.3175,-0.7838,46.67,0,0,101,30,0.3175,-0.7838,46.67

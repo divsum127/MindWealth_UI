@@ -600,3 +600,30 @@ def conviction_store_writable() -> bool:
         return True
     except OSError:
         return False
+
+
+def estimate_research(dimensions: list[str], fields: list[str]) -> dict[str, Any]:
+    from src.conviction_engine import on_demand_research as odr
+
+    spent = odr.spent_today()
+    return {
+        **odr.estimate_usd(dimensions, fields),
+        "job_cap_usd": odr.JOB_USD_CAP,
+        "daily_cap_usd": odr.DAILY_USD_CAP,
+        "spent_today_usd": round(spent, 2),
+        "remaining_today_usd": round(max(odr.DAILY_USD_CAP - spent, 0.0), 2),
+    }
+
+
+def start_research(
+    ticker: str, dimensions: list[str], fields: list[str], requested_by: str | None = None
+) -> dict[str, Any]:
+    from src.conviction_engine.on_demand_research import start_research as _start
+
+    return _start(ticker, dimensions=dimensions, fields=fields, requested_by=requested_by)
+
+
+def get_research_job(job_id: str) -> dict[str, Any] | None:
+    from src.conviction_engine.on_demand_research import get_job
+
+    return get_job(job_id)

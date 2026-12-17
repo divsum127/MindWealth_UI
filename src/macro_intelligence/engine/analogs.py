@@ -52,7 +52,7 @@ def _leg_values(date: str, legs: list[str]) -> dict[str, Any]:
             val = float(row["raw_value"])
             if v == "CFTC":
                 p = row["unconditional_pctile"]
-                out[v] = f"{p:.0f}th pctile" if p is not None else f"{val:,.0f} (no full 156-week rank)"
+                out[v] = f"{p:.1f}th pctile" if p is not None else f"{val:,.0f} (no full 156-week rank)"
             elif v == "HY":
                 out[v] = f"{val * 100:.0f}bps" if val < 50 else f"{val:.0f}bps"
             else:

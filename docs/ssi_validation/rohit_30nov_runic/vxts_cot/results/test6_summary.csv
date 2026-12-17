@@ -1,0 +1,17 @@
+gate,side,level,episodes,fire_days,measure,n_graded,hits,hit_rate,base_rate,edge_pp,p_value,avg_return,passes_8,passes_3_lown,low_n,day_level_hit_rate
+<= 1.00,inverted,1.0,46,559,spx_down_1M,45,11,0.2444,0.3469,-10.2,0.9488,1.52,False,False,False,0.3309
+<= 1.00,inverted,1.0,46,559,spx_up_3M,45,31,0.6889,0.7156,-2.7,0.7186,2.8,False,False,False,0.6891
+<= 0.95,inverted,0.95,29,221,spx_down_1M,28,8,0.2857,0.3469,-6.1,0.8087,0.77,False,False,False,0.3257
+<= 0.95,inverted,0.95,29,221,spx_up_3M,28,20,0.7143,0.7156,-0.1,0.6001,2.63,False,False,False,0.6514
+<= 0.90,inverted,0.9,18,115,spx_down_1M,17,4,0.2353,0.3469,-11.2,0.8924,0.69,False,False,False,0.4298
+<= 0.90,inverted,0.9,18,115,spx_up_3M,17,11,0.6471,0.7156,-6.9,0.817,3.14,False,False,False,0.5526
+<= 0.85,inverted,0.85,8,54,spx_down_1M,8,4,0.5,0.3469,15.3,0.287,-0.91,True,True,False,0.5741
+<= 0.85,inverted,0.85,8,54,spx_up_3M,8,6,0.75,0.7156,3.4,0.5916,5.11,False,False,False,0.5185
+>= 1.206 (p85),steep,1.206,34,752,spx_down_1M,34,15,0.4412,0.3469,9.4,0.1645,0.32,False,False,False,0.3644
+>= 1.206 (p85),steep,1.206,34,752,spx_down_3M,34,11,0.3235,0.2844,3.9,0.3668,2.39,False,False,False,0.3418
+>= 1.254 (p95),steep,1.254,25,251,spx_down_1M,25,8,0.32,0.3469,-2.7,0.6824,1.05,False,False,False,0.3785
+>= 1.254 (p95),steep,1.254,25,251,spx_down_3M,25,9,0.36,0.2844,7.6,0.2625,0.99,False,False,False,0.3865
+>= 1.10 (current RARE),steep_ref,1.1,15,2842,spx_down_1M,15,4,0.2667,0.3469,-8.0,0.8209,1.56,False,False,False,0.3533
+>= 1.10 (current RARE),steep_ref,1.1,15,2842,spx_down_3M,15,4,0.2667,0.2844,-1.8,0.6555,2.15,False,False,False,0.2827
+>= 1.20 (current EXTREME),steep_ref,1.2,35,832,spx_down_1M,35,16,0.4571,0.3469,11.0,0.1176,-0.13,True,True,False,0.3654
+>= 1.20 (current EXTREME),steep_ref,1.2,35,832,spx_down_3M,35,10,0.2857,0.2844,0.1,0.5566,2.85,False,False,False,0.337

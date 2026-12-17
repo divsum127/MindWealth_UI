@@ -32,6 +32,17 @@ LADDER_SLOT_LABELS = (
     "EMA200",
 )
 
+# Stop Loss column order differs from Targets (see STOP_COLUMN header).
+STOP_SLOT_LABELS = (
+    "RecentExtrema",
+    "Horizontal",
+    "FStack1",
+    "FStack2",
+    "FTrack1",
+    "FTrack2",
+    "EMA200",
+)
+
 _STOP_SKIP = re.compile(
     r"no\s+(?:stop\s+loss|support|f-track|f-stack|target|ema)",
     re.I,
@@ -59,15 +70,15 @@ def _parse_today_price(today_field: str) -> Optional[float]:
     return None
 
 
-def _parse_ladder(raw: Any) -> Dict[str, Optional[float]]:
-    slots: Dict[str, Optional[float]] = {label: None for label in LADDER_SLOT_LABELS}
+def _parse_ladder(raw: Any, labels: Tuple[str, ...] = LADDER_SLOT_LABELS) -> Dict[str, Optional[float]]:
+    slots: Dict[str, Optional[float]] = {label: None for label in labels}
     if raw is None or (isinstance(raw, float) and pd.isna(raw)):
         return slots
     text = str(raw).strip()
     if not text:
         return slots
     parts = text.split("/")
-    for i, label in enumerate(LADDER_SLOT_LABELS):
+    for i, label in enumerate(labels):
         if i >= len(parts):
             break
         part = parts[i].strip()
@@ -80,6 +91,60 @@ def _parse_ladder(raw: Any) -> Dict[str, Optional[float]]:
             except ValueError:
                 pass
     return slots
+
+
+def _parse_signal_price(compound: str) -> Optional[float]:
+    m = re.search(r"\(Price:\s*([\d.]+)\)", str(compound or ""), re.I)
+    if m:
+        try:
+            return float(m.group(1))
+        except ValueError:
+            return None
+    return None
+
+
+def _pct_move(level: float, base: float) -> Optional[float]:
+    """Signed % move from base to level; None when base is unusable."""
+    if not base or base <= 0:
+        return None
+    return (level - base) / base * 100.0
+
+
+def _fmt_level(value: float) -> str:
+    return f"{value:,.0f}" if abs(value) >= 1000 else f"{value:.4f}".rstrip("0").rstrip(".")
+
+
+def build_level_distance_lines(record: Dict[str, Any]) -> List[str]:
+    """Precomputed % distance of every numeric target/stop vs today and signal price.
+
+    The model must quote these instead of doing percent arithmetic itself; on
+    6-7 digit prices (KRW, JPY, INR) it mis-scales (e.g. target-today / 100).
+    """
+    compound = str(record.get(SYMBOL_SIGNAL_COMPOUND_COL, ""))
+    today = _parse_today_price(str(record.get(TODAY_PRICE_COLUMN, "")))
+    signal = _parse_signal_price(compound)
+    if today is None and signal is None:
+        return []
+    lines: List[str] = []
+    for kind, col, labels in (
+        ("Target", TARGET_COLUMN, LADDER_SLOT_LABELS),
+        ("Stop", STOP_COLUMN, STOP_SLOT_LABELS),
+    ):
+        slots = _parse_ladder(record.get(col, ""), labels)
+        for label in labels:
+            level = slots.get(label)
+            if level is None:
+                continue
+            parts = []
+            vs_today = _pct_move(level, today) if today else None
+            vs_signal = _pct_move(level, signal) if signal else None
+            if vs_today is not None:
+                parts.append(f"{vs_today:+.2f}% vs today ({_fmt_level(today)})")
+            if vs_signal is not None:
+                parts.append(f"{vs_signal:+.2f}% vs signal ({_fmt_level(signal)})")
+            if parts:
+                lines.append(f"{kind} {label} {_fmt_level(level)}: " + "; ".join(parts))
+    return lines
 
 
 def _first_numeric_stop(stop_slots: Dict[str, Optional[float]]) -> Optional[Tuple[str, float]]:
@@ -145,10 +210,89 @@ def build_entry_validation_section(df: pd.DataFrame) -> str:
         lines.append(f"- {sym}")
         for w in row_warnings:
             lines.append(f"  - {w}")
-    if not lines:
+    out = ""
+    if lines:
+        out += (
+            "=== SIGNAL LEVEL VALIDATION (auto-check) ===\n"
+            "Use these warnings when citing stops/targets. Each bullet is one signal row.\n"
+            + "\n".join(lines) + "\n"
+        )
+    dist_lines: List[str] = []
+    for idx, row in df.iterrows():
+        rec = row.to_dict()
+        row_dist = build_level_distance_lines(rec)
+        if not row_dist:
+            continue
+        sym = str(rec.get(SYMBOL_SIGNAL_COMPOUND_COL, f"row {idx}"))[:80]
+        dist_lines.append(f"- {sym}")
+        dist_lines.extend(f"  - {d}" for d in row_dist)
+    if dist_lines:
+        out += (
+            "\n=== PRECOMPUTED LEVEL DISTANCES (exact; quote, never recompute) ===\n"
+            "Signed % = (level - base) / base. Use these for every target % and stop/risk %.\n"
+            + "\n".join(dist_lines) + "\n"
+        )
+    return out
+
+
+EXIT_SIGNAL_COLUMN = "Exit Signal Date/Price[$]"
+_EXIT_CELL = re.compile(r"(\d{4}-\d{2}-\d{2}).*?Price:\s*(-?\d+(?:\.\d+)?)")
+
+
+def build_closed_trade_distance_lines(record: Dict[str, Any]) -> List[str]:
+    """Precomputed % distances for a closed trade: vs signal price and vs exit price.
+
+    Today's price says nothing about a closed trade, so it is never a base here.
+    BDGI.TO DELTADRIFT 2026-10-26 got "stop 0.29% below entry" from a today-based
+    field; vs signal the F-Stack 1 stop sat 1.49% below.
+    """
+    compound = str(record.get(SYMBOL_SIGNAL_COMPOUND_COL, ""))
+    signal = _parse_signal_price(compound)
+    m = _EXIT_CELL.search(str(record.get(EXIT_SIGNAL_COLUMN, "")))
+    exit_price = float(m.group(2)) if m else None
+    if signal is None:
+        return []
+    lines: List[str] = []
+    if exit_price is not None:
+        realized = _pct_move(exit_price, signal)
+        if _parse_direction(compound) == "Short" and realized is not None:
+            realized = -realized
+        if realized is not None:
+            lines.append(
+                f"Realized: exit {_fmt_level(exit_price)} on {m.group(1)} = {realized:+.2f}% vs signal ({_fmt_level(signal)})"
+            )
+    for kind, col, labels in (
+        ("Target", TARGET_COLUMN, LADDER_SLOT_LABELS),
+        ("Stop", STOP_COLUMN, STOP_SLOT_LABELS),
+    ):
+        slots = _parse_ladder(record.get(col, ""), labels)
+        for label in labels:
+            level = slots.get(label)
+            if level is None:
+                continue
+            parts = [f"{_pct_move(level, signal):+.2f}% vs signal ({_fmt_level(signal)})"]
+            if exit_price:
+                parts.append(f"{_pct_move(level, exit_price):+.2f}% vs exit ({_fmt_level(exit_price)})")
+            lines.append(f"{kind} {label} {_fmt_level(level)}: " + "; ".join(parts))
+    return lines
+
+
+def build_closed_trade_section(df: pd.DataFrame) -> str:
+    """Prompt appendix with precomputed distances for every closed (exit) row."""
+    if df is None or df.empty:
         return ""
-    header = (
-        "=== SIGNAL LEVEL VALIDATION (auto-check) ===\n"
-        "Use these warnings when citing stops/targets. Each bullet is one signal row.\n"
+    out: List[str] = []
+    for idx, row in df.iterrows():
+        rec = row.to_dict()
+        lines = build_closed_trade_distance_lines(rec)
+        if not lines:
+            continue
+        out.append(f"- {str(rec.get(SYMBOL_SIGNAL_COMPOUND_COL, f'row {idx}'))[:80]} (CLOSED)")
+        out.extend(f"  - {line}" for line in lines)
+    if not out:
+        return ""
+    return (
+        "=== PRECOMPUTED CLOSED-TRADE DISTANCES (exact; quote, never recompute) ===\n"
+        "Signed % = (level - base) / base. Bases are the signal and exit prices only; "
+        "today's price is not a base for a closed trade.\n" + "\n".join(out) + "\n"
     )
-    return header + "\n".join(lines) + "\n"

@@ -1,0 +1,142 @@
+- generic [ref=f21e3]:
+  - generic [ref=f21e4]:
+    - generic [ref=f21e5]:
+      - link "MindWealth" [ref=f21e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f21e8]:
+          - generic [ref=f21e9]: M
+          - generic [ref=f21e12]: i
+          - generic [ref=f21e15]: "n"
+          - generic [ref=f21e18]: d
+          - generic [ref=f21e21]: W
+          - generic [ref=f21e24]: e
+          - generic [ref=f21e27]: a
+          - generic [ref=f21e30]: l
+          - generic [ref=f21e33]: t
+          - generic [ref=f21e36]: h
+      - generic [ref=f21e39]:
+        - link "DASHBOARD" [ref=f21e40] [cursor=pointer]:
+          - /url: /dashboard
+        - link "SIGNALS · 104" [ref=f21e41] [cursor=pointer]:
+          - /url: /signals
+        - link "MACRO · RUNIC" [ref=f21e42] [cursor=pointer]:
+          - /url: /macro
+        - link "SUPER SENTIMENT" [ref=f21e43] [cursor=pointer]:
+          - /url: /sentiment
+        - link "CONVICTION" [ref=f21e44] [cursor=pointer]:
+          - /url: /conviction
+        - link "PORTFOLIO" [ref=f21e45] [cursor=pointer]:
+          - /url: /portfolio
+        - link "OVERWATCH" [ref=f21e46] [cursor=pointer]:
+          - /url: /overwatch
+      - generic [ref=f21e47]:
+        - generic [ref=f21e48]: CONVICTION ENGINE
+        - button "Refresh engine data" [ref=f21e50] [cursor=pointer]
+        - generic [ref=f21e52]: Sep 24, 04:00 PM EDT
+        - button "admin Signed in" [ref=f21e54] [cursor=pointer]:
+          - generic [ref=f21e55]: admin
+          - generic "Signed in" [ref=f21e56]
+    - generic [ref=f21e59]:
+      - generic [ref=f21e61]: CONVICTION ENGINE v5
+      - generic [ref=f21e63]:
+        - text: MAR
+        - generic [ref=f21e64]: +1 · CANCEL
+      - generic [ref=f21e66]:
+        - text: ZM
+        - generic [ref=f21e67]: +6 · TACTICAL
+      - generic [ref=f21e69]:
+        - text: CVS
+        - generic [ref=f21e70]: +2 · REDUCED
+      - generic [ref=f21e71]: SOURCE conviction_store live · as of 2026-09-24
+    - generic [ref=f21e73]:
+      - generic [ref=f21e74]:
+        - generic [ref=f21e75]:
+          - generic [ref=f21e76]: Views
+          - button "Signal status & depth" [ref=f21e77] [cursor=pointer]
+          - generic [ref=f21e81]:
+            - button "BQ" [ref=f21e82] [cursor=pointer]
+            - button "FS" [ref=f21e83] [cursor=pointer]
+            - button "fd" [ref=f21e84] [cursor=pointer]
+          - button "New signals Claude report" [ref=f21e85] [cursor=pointer]:
+            - generic [ref=f21e87]:
+              - generic [ref=f21e88]: New signals
+              - generic [ref=f21e89]: Claude report
+          - button "Portfolio positions held + conviction" [ref=f21e90] [cursor=pointer]:
+            - generic [ref=f21e92]:
+              - generic [ref=f21e93]: Portfolio positions
+              - generic [ref=f21e94]: held + conviction
+          - button "Contradictions quant vs conviction" [ref=f21e95] [cursor=pointer]:
+            - generic [ref=f21e97]:
+              - generic [ref=f21e98]: Contradictions
+              - generic [ref=f21e99]: quant vs conviction
+          - button "Safeguards & audit live store verification" [ref=f21e100] [cursor=pointer]:
+            - generic [ref=f21e102]:
+              - generic [ref=f21e103]: Safeguards & audit
+              - generic [ref=f21e104]: live store verification
+        - generic [ref=f21e105]:
+          - generic [ref=f21e106]: Engine Layers
+          - button "BQ Score 15 dims 7 auto + 8 manual" [ref=f21e107] [cursor=pointer]:
+            - generic [ref=f21e109]:
+              - generic [ref=f21e110]: BQ Score15 dims
+              - generic [ref=f21e111]: 7 auto + 8 manual
+          - button "Valuation Tax sector-calibrated" [ref=f21e112] [cursor=pointer]:
+            - generic [ref=f21e114]:
+              - generic [ref=f21e115]: Valuation Tax
+              - generic [ref=f21e116]: sector-calibrated
+          - button "FS Cap graduated sizing" [ref=f21e117] [cursor=pointer]:
+            - generic [ref=f21e119]:
+              - generic [ref=f21e120]: FS Cap
+              - generic [ref=f21e121]: graduated sizing
+          - button "Fundamental Direction 5-vote FD" [ref=f21e122] [cursor=pointer]:
+            - generic [ref=f21e124]:
+              - generic [ref=f21e125]: Fundamental Direction
+              - generic [ref=f21e126]: 5-vote FD
+          - button "Yield Trap 2-condition hard gate" [ref=f21e127] [cursor=pointer]:
+            - generic [ref=f21e129]:
+              - generic [ref=f21e130]: Yield Trap
+              - generic [ref=f21e131]: 2-condition hard gate
+        - generic [ref=f21e132]:
+          - generic [ref=f21e133]: Sizing Output
+          - generic [ref=f21e134]: ≥+8 → MAX 100%≥+5 → TACTICAL 75% (fd+ 85% / fd− 60%)≥+2 → REDUCED 40% (fd+ 50% / fd− 25%)<+2 → CANCEL 0%fd_direction modulates size within tier
+      - main [ref=f21e135]:
+        - heading "Conviction Detail" [level=1] [ref=f21e136]
+        - generic [ref=f21e137]: No data available
+    - generic [ref=f21e139]:
+      - generic [ref=f21e140]: YIELD TRAP · PFE, T.TO, UPS
+      - generic [ref=f21e142]: AVG CONVICTION · +2.6
+  - generic:
+    - button "Open AI Analyst" [ref=f21e144] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f21e146]: 💬
+    - complementary "AI Analyst panel":
+      - generic:
+        - generic: 💬
+        - generic:
+          - generic: AI ANALYST
+          - generic: On-demand · signals · macro · web
+        - generic:
+          - button "Start new chat": +
+          - button "Close": ✕
+      - generic:
+        - button "CHAT"
+        - button "ALERTS (0)"
+        - button "SIGNALS"
+        - button "MACRO"
+        - button "SYSTEM"
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic: 💬
+              - generic: AI ANALYST
+              - generic: Ask about signals, macro regime, portfolio sizing, or any ticker. Deep research and web search when needed.
+              - generic:
+                - button "Summarize today's outstanding signals"
+                - button "What's the current macro regime?"
+                - button "Which functions are drifting?"
+                - button "Review AAPL open positions"
+          - generic:
+            - generic:
+              - textbox "Ask about signals, regime, portfolio..."
+              - button "Send message" [disabled]:
+                - generic: ↑
+            - generic: Enter to send · Shift+Enter for new line

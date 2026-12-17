@@ -1,0 +1,299 @@
+- generic [ref=f13e3]:
+  - generic [ref=f13e4]:
+    - generic [ref=f13e5]:
+      - link "MindWealth" [ref=f13e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f13e8]:
+          - generic [ref=f13e9]: M
+          - generic [ref=f13e12]: i
+          - generic [ref=f13e15]: "n"
+          - generic [ref=f13e18]: d
+          - generic [ref=f13e21]: W
+          - generic [ref=f13e24]: e
+          - generic [ref=f13e27]: a
+          - generic [ref=f13e30]: l
+          - generic [ref=f13e33]: t
+          - generic [ref=f13e36]: h
+      - generic [ref=f13e39]:
+        - link "DASHBOARD" [ref=f13e40] [cursor=pointer]:
+          - /url: /dashboard
+        - link "SIGNALS · 104" [ref=f13e41] [cursor=pointer]:
+          - /url: /signals
+        - link "MACRO · RUNIC" [ref=f13e42] [cursor=pointer]:
+          - /url: /macro
+        - link "SUPER SENTIMENT" [ref=f13e43] [cursor=pointer]:
+          - /url: /sentiment
+        - link "CONVICTION" [ref=f13e44] [cursor=pointer]:
+          - /url: /conviction
+        - link "PORTFOLIO" [ref=f13e45] [cursor=pointer]:
+          - /url: /portfolio
+        - link "OVERWATCH" [ref=f13e46] [cursor=pointer]:
+          - /url: /overwatch
+      - generic [ref=f13e47]:
+        - generic [ref=f13e48]: F WK26 · C WK4
+        - button "Refresh engine data" [ref=f13e50] [cursor=pointer]
+        - generic [ref=f13e52]: Sep 24, 04:00 PM EDT
+        - button "admin Signed in" [ref=f13e54] [cursor=pointer]:
+          - generic [ref=f13e55]: admin
+          - generic "Signed in" [ref=f13e56]
+    - generic [ref=f13e59]:
+      - generic [ref=f13e61]: TAC EASY MONEY
+      - generic [ref=f13e62]:
+        - generic [ref=f13e64]:
+          - text: DOMINANT
+          - generic [ref=f13e65]: F
+        - generic [ref=f13e67]:
+          - text: ACTIVE
+          - generic [ref=f13e68]: F wk26 LON · C wk4 SHO
+        - generic [ref=f13e70]:
+          - text: WATCH
+          - generic [ref=f13e71]: D 1/3 · E 2/3
+        - generic [ref=f13e73]:
+          - text: C CANCEL
+          - generic [ref=f13e74]: 0/4
+        - generic [ref=f13e76]:
+          - text: CFTC
+          - generic [ref=f13e77]: PENDING CFTC
+        - generic [ref=f13e79]:
+          - text: WTI 4W
+          - generic [ref=f13e80]: +10.6%
+    - generic [ref=f13e81]:
+      - generic [ref=f13e82]:
+        - generic [ref=f13e83]:
+          - generic [ref=f13e84]: Active Combos
+          - button "Combo C Stagflation / Energy Shock wk 4 SHORT" [ref=f13e85] [cursor=pointer]:
+            - generic [ref=f13e87]:
+              - generic [ref=f13e88]: Combo CStagflation / Energy Shock
+              - generic [ref=f13e89]: wk 4 SHORT
+          - button "Combo F Recovery / Re-entry Signal wk 26 LONG" [ref=f13e90] [cursor=pointer]:
+            - generic [ref=f13e92]:
+              - generic [ref=f13e93]: Combo FRecovery / Re-entry Signal
+              - generic [ref=f13e94]: wk 26 LONG
+        - generic [ref=f13e95]: Watch
+        - generic [ref=f13e97]: Recently Resolved
+      - main [ref=f13e99]:
+        - heading "Macro · Runic" [level=1] [ref=f13e100]
+        - generic [ref=f13e101]:
+          - generic [ref=f13e103]:
+            - button "OVERVIEW" [ref=f13e104] [cursor=pointer]
+            - button "12 VARIABLES" [active] [ref=f13e105] [cursor=pointer]
+            - button "7 NAMED COMBOS" [ref=f13e106] [cursor=pointer]
+            - button "COMBO TRACKER" [ref=f13e107] [cursor=pointer]
+            - button "ANALOG TABLES" [ref=f13e108] [cursor=pointer]
+            - button "NIGHTLY BRIEF" [ref=f13e109] [cursor=pointer]
+          - generic "Macro analytical content, vertically scrollable" [ref=f13e110]:
+            - generic [ref=f13e261]:
+              - generic [ref=f13e262]:
+                - generic [ref=f13e263]:
+                  - generic [ref=f13e264]: 12-Variable Extreme Map · 2026-09-25
+                  - generic [ref=f13e265]: Hover for detail
+                - generic [ref=f13e266]:
+                  - generic [ref=f13e267]:
+                    - generic "NFCI -0.555 · NORMAL · 32th pctile" [ref=f13e268]: NFCI
+                    - generic "HY 2.800 · NORMAL · 26th pctile" [ref=f13e269]: HY
+                    - generic "WALCL 0.249 · NORMAL · 58th pctile" [ref=f13e270]: WALCL
+                    - generic "CNH -0.350 · NORMAL · 41th pctile" [ref=f13e271]: CNH
+                    - 'generic "WTI 4wk Δ: 10.6% · EXTREME · 88th pctile" [ref=f13e272]': WTI
+                    - generic "VIX 15.00 · NORMAL · 29th pctile" [ref=f13e273]: VIX
+                    - generic "VXTS 1.197 · RARE · 84th pctile" [ref=f13e274]: VXTS
+                    - generic "CFTC -311831.30 · NORMAL · 64th pctile" [ref=f13e275]: CFTC
+                    - generic "CURVE 31.00 · NORMAL · 31th pctile" [ref=f13e276]: CURVE
+                    - generic "CPI -0.104 · NORMAL · 32th pctile" [ref=f13e277]: CPI
+                    - generic "GSR -1.272 · NORMAL · 43th pctile" [ref=f13e278]: GSR
+                    - generic "CAPE 40.94× · EXTREME · 99th pctile" [ref=f13e279]: CAPE
+                  - generic [ref=f13e280]:
+                    - generic [ref=f13e281]: ▪ NORMAL
+                    - generic [ref=f13e282]: ▪ RARE / APPROACHING
+                    - generic [ref=f13e283]: ▪ EXTREME (pulsing)
+                    - generic [ref=f13e284]: ▪ PENDING (dashed)
+              - generic [ref=f13e285]: "CFTC: PENDING CFTC CONFIRM · Some variable sources are stale"
+              - generic [ref=f13e288]:
+                - generic [ref=f13e289]:
+                  - generic [ref=f13e290]: All 12 Variables · Sources · Current Levels · Thresholds
+                  - generic [ref=f13e291]: ⚠ Stale sources detected
+                - table [ref=f13e293]:
+                  - rowgroup [ref=f13e294]:
+                    - row [ref=f13e295]:
+                      - columnheader "#" [ref=f13e296]
+                      - columnheader "Variable" [ref=f13e297]
+                      - columnheader "Source" [ref=f13e298]
+                      - columnheader "Compute" [ref=f13e299]
+                      - columnheader "Current" [ref=f13e300]
+                      - columnheader "RARE Gate" [ref=f13e301]
+                      - columnheader "EXTREME Gate" [ref=f13e302]
+                      - columnheader "Today" [ref=f13e303]
+                      - columnheader "Combos" [ref=f13e304]
+                      - columnheader "Note" [ref=f13e305]
+                  - rowgroup [ref=f13e306]:
+                    - row [ref=f13e307]:
+                      - cell "01" [ref=f13e308]
+                      - cell "NFCI NORMAL" [ref=f13e309]: NFCINORMAL
+                      - 'cell "FRED: NFCI" [ref=f13e310]'
+                      - cell "Weekly level, 3yr pctile rank" [ref=f13e311]
+                      - cell "-0.555" [ref=f13e312]
+                      - cell ">+0.3 (tight) or <−0.3 (easy)" [ref=f13e313]
+                      - cell ">+0.8 or <−0.6" [ref=f13e314]
+                      - cell "NORMAL" [ref=f13e315]
+                      - cell "A, E" [ref=f13e317]
+                      - cell "—" [ref=f13e318]
+                    - row [ref=f13e319]:
+                      - cell "02" [ref=f13e320]
+                      - cell "HY NORMAL" [ref=f13e321]: HYNORMAL
+                      - 'cell "FRED: BAMLH0A0HYM2" [ref=f13e322]'
+                      - cell "Daily OAS bps, 3yr pctile rank" [ref=f13e323]
+                      - cell "2.800" [ref=f13e324]
+                      - cell ">400bps OR >+1.0 SD 3yr" [ref=f13e325]
+                      - cell ">500bps OR >+2.0 SD" [ref=f13e326]
+                      - cell "NORMAL" [ref=f13e327]
+                      - cell "A, B, F, G" [ref=f13e329]
+                      - cell "—" [ref=f13e330]
+                    - row [ref=f13e331]:
+                      - cell "03" [ref=f13e332]
+                      - cell "WALCL NORMAL" [ref=f13e333]: WALCLNORMAL
+                      - 'cell "FRED: WALCL" [ref=f13e334]'
+                      - cell "MoM % change, flat=±0.8%" [ref=f13e335]
+                      - cell "0.249" [ref=f13e336]
+                      - cell "±0.8% MoM" [ref=f13e337]
+                      - cell "±2.0% MoM" [ref=f13e338]
+                      - cell "NORMAL" [ref=f13e339]
+                      - cell "A, C" [ref=f13e341]
+                      - cell "—" [ref=f13e342]
+                    - row [ref=f13e343]:
+                      - cell "04" [ref=f13e344]
+                      - cell "CNH NORMAL" [ref=f13e345]: CNHNORMAL
+                      - 'cell "Yahoo Finance: USDCNH=X" [ref=f13e346]'
+                      - cell "4-week % change" [ref=f13e347]
+                      - cell "-0.350" [ref=f13e348]
+                      - cell "±1.5% in 4wks" [ref=f13e349]
+                      - cell "±3.5% in 4wks" [ref=f13e350]
+                      - cell "NORMAL" [ref=f13e351]
+                      - cell "A, C, G" [ref=f13e353]
+                      - cell "—" [ref=f13e354]
+                    - row [ref=f13e355]:
+                      - cell "05" [ref=f13e356]
+                      - cell "WTI EXTREME" [ref=f13e357]: WTIEXTREME
+                      - 'cell "Yahoo Finance: CL=F" [ref=f13e358]'
+                      - cell "(today − 28cd ago) ÷ 28cd ago daily" [ref=f13e359]
+                      - 'cell "4wk Δ: 10.6%" [ref=f13e360]'
+                      - 'cell "±6% in 4wks (fire: >+10%)" [ref=f13e361]'
+                      - cell "±10% in 4wks" [ref=f13e362]
+                      - cell "EXTREME" [ref=f13e363]
+                      - cell "C" [ref=f13e365]
+                      - 'cell "Direction: UP" [ref=f13e366]'
+                    - row [ref=f13e367]:
+                      - cell "06" [ref=f13e368]
+                      - cell "VIX NORMAL" [ref=f13e369]: VIXNORMAL
+                      - 'cell "Yahoo Finance: ^VIX" [ref=f13e370]'
+                      - cell "Daily close, 3yr pctile rank" [ref=f13e371]
+                      - cell "15.00" [ref=f13e372]
+                      - cell ">25 AND >80th pctile 3yr" [ref=f13e373]
+                      - cell ">35 AND >95th pctile" [ref=f13e374]
+                      - cell "NORMAL" [ref=f13e375]
+                      - cell "B, D, G" [ref=f13e377]
+                      - cell "—" [ref=f13e378]
+                    - row [ref=f13e379]:
+                      - cell "07" [ref=f13e380]
+                      - cell "VXTS RARE" [ref=f13e381]: VXTSRARE
+                      - 'cell "Yahoo: VIX3M (93-day) ÷ VIX (30-day)" [ref=f13e382]'
+                      - cell "Daily ratio · Macro convention; reciprocal of Sentiment VIX/VIX3M" [ref=f13e383]
+                      - cell "1.197" [ref=f13e384]
+                      - cell "<0.95 (backw.) or >1.10 (contango)" [ref=f13e385]
+                      - cell "<0.85 or >1.20" [ref=f13e386]
+                      - cell "RARE" [ref=f13e387]
+                      - cell "D, G" [ref=f13e389]
+                      - 'cell "Direction: UP · As of 2026-09-25" [ref=f13e390]'
+                    - row [ref=f13e391]:
+                      - cell "08" [ref=f13e392]
+                      - cell "CFTC NORMAL" [ref=f13e393]: CFTCNORMAL
+                      - cell "CFTC.gov TFF report" [ref=f13e394]
+                      - cell "Lev_Money + Asset_Mgr, 3yr pctile" [ref=f13e395]
+                      - cell "-311831.30" [ref=f13e396]
+                      - cell "<15th or >85th pctile" [ref=f13e397]
+                      - cell "<5th or >95th pctile" [ref=f13e398]
+                      - cell "NORMAL" [ref=f13e399]
+                      - cell "B, D, E, F" [ref=f13e401]
+                      - cell "CFTC.gov TFF · Lev Money net · data as of 2026-09-15, 10d lag vs report, expected Tue 2026-09-22 · as of Tue 15 Sept · Expected 2026-09-22" [ref=f13e402]
+                    - row [ref=f13e403]:
+                      - cell "09" [ref=f13e404]
+                      - cell "CURVE NORMAL" [ref=f13e405]: CURVENORMAL
+                      - 'cell "FRED: T10Y2Y" [ref=f13e406]'
+                      - cell "Spread bps + 4wk change rate" [ref=f13e407]
+                      - cell "31.00" [ref=f13e408]
+                      - cell "<−30bps OR steep >15bps/4wk" [ref=f13e409]
+                      - cell "<−80bps OR steep >40bps/4wk" [ref=f13e410]
+                      - cell "NORMAL" [ref=f13e411]
+                      - cell "A, E" [ref=f13e413]
+                      - cell "—" [ref=f13e414]
+                    - row [ref=f13e415]:
+                      - cell "10" [ref=f13e416]
+                      - cell "CPI NORMAL" [ref=f13e417]: CPINORMAL
+                      - cell "BLS.gov / FRED (actual), Investing.com (consensus)" [ref=f13e418]
+                      - cell "Actual minus consensus pp" [ref=f13e419]
+                      - cell "-0.104" [ref=f13e420]
+                      - cell "±0.2pp single" [ref=f13e421]
+                      - cell "±0.4pp OR 2× consec hot" [ref=f13e422]
+                      - cell "NORMAL" [ref=f13e423]
+                      - cell "C" [ref=f13e425]
+                      - cell "—" [ref=f13e426]
+                    - row [ref=f13e427]:
+                      - cell "11" [ref=f13e428]
+                      - cell "GSR NORMAL" [ref=f13e429]: GSRNORMAL
+                      - 'cell "Yahoo: GC=F ÷ SI=F" [ref=f13e430]'
+                      - cell "4-week % change of ratio" [ref=f13e431]
+                      - cell "-1.272" [ref=f13e432]
+                      - cell "4wk Δ >±5%" [ref=f13e433]
+                      - cell "4wk Δ >±8%" [ref=f13e434]
+                      - cell "NORMAL" [ref=f13e435]
+                      - cell "A+" [ref=f13e437]
+                      - cell "—" [ref=f13e438]
+                    - row [ref=f13e439]:
+                      - cell "12" [ref=f13e440]
+                      - cell "CAPE EXTREME" [ref=f13e441]: CAPEEXTREME
+                      - cell "multpl.com scrape / FRED CAPE" [ref=f13e442]
+                      - cell "Absolute level, monthly" [ref=f13e443]
+                      - cell "40.94×" [ref=f13e444]
+                      - cell ">28× or <16×" [ref=f13e445]
+                      - cell ">32× or <12×" [ref=f13e446]
+                      - cell "EXTREME" [ref=f13e447]
+                      - cell "E" [ref=f13e449]
+                      - cell "multpl.com Shiller CAPE · data as of 2026-09-18, 7d lag vs report · as of Fri 18 Sept" [ref=f13e450]
+    - generic [ref=f13e250]:
+      - generic [ref=f13e251]: COMBO F · WK 26
+      - generic [ref=f13e253]: COMBO C · WK 4
+      - generic [ref=f13e255]: F
+  - generic:
+    - button "Open AI Analyst" [ref=f13e257] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f13e259]: 💬
+    - complementary "AI Analyst panel":
+      - generic:
+        - generic: 💬
+        - generic:
+          - generic: AI ANALYST
+          - generic: On-demand · signals · macro · web
+        - generic:
+          - button "Start new chat": +
+          - button "Close": ✕
+      - generic:
+        - button "CHAT"
+        - button "ALERTS (433)"
+        - button "SIGNALS"
+        - button "MACRO"
+        - button "SYSTEM"
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic: 💬
+              - generic: AI ANALYST
+              - generic: Ask about signals, macro regime, portfolio sizing, or any ticker. Deep research and web search when needed.
+              - generic:
+                - button "Summarize today's outstanding signals"
+                - button "What's the current macro regime?"
+                - button "Which functions are drifting?"
+                - button "Review AAPL open positions"
+          - generic:
+            - generic:
+              - textbox "Ask about signals, regime, portfolio..."
+              - button "Send message" [disabled]:
+                - generic: ↑
+            - generic: Enter to send · Shift+Enter for new line

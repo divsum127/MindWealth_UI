@@ -49,12 +49,16 @@ def latest_observation_as_of(series: pd.Series, as_of: str) -> tuple[pd.Timestam
 
 def expected_latest_cftc_tuesday(as_of: str) -> pd.Timestamp:
     """Latest CFTC Tuesday position that should be published by report as_of (Fri = Tue + 3)."""
+    # Rohit 30 Nov decision 6 / R3: real release dates (holiday-delayed), not Tue + 3.
+    from src.macro_intelligence.data.cot_release import last_session_on_or_before, release_date
+
     as_of_ts = pd.Timestamp(as_of).normalize()
+    session = last_session_on_or_before(as_of_ts)
     d = as_of_ts
     for _ in range(60):
         while d.weekday() != 1:
             d -= pd.Timedelta(days=1)
-        if d + pd.Timedelta(days=3) <= as_of_ts:
+        if release_date(d) <= session:
             return d
         d -= pd.Timedelta(days=1)
     return as_of_ts - pd.Timedelta(days=7)
@@ -80,15 +84,18 @@ def cot_release_schedule(as_of: str, position_date: str | None) -> dict[str, Any
     }
     if not position_date:
         return out
+    from src.macro_intelligence.data.cot_release import release_date as _rel
+
     pos_ts = pd.Timestamp(position_date).normalize()
-    release_ts = pos_ts + pd.Timedelta(days=3)
-    next_ts = release_ts + pd.Timedelta(days=7)
-    # The nightly job runs before CFTC's 15:30 ET Friday release, so a Friday release counts
-    # as missed only once that Friday has passed, and "next release" can be today.
-    while next_ts < as_of_ts:
-        next_ts += pd.Timedelta(days=7)
+    # Real (holiday-delayed) release dates, Rohit 30 Nov decision 6 / R3.
+    release_ts = _rel(pos_ts)
+    nxt_pos = pos_ts + pd.Timedelta(days=7)
+    # A release counts as missed only once its day has passed, and "next release" can be today.
+    while _rel(nxt_pos) < as_of_ts:
+        nxt_pos += pd.Timedelta(days=7)
+    next_ts = _rel(nxt_pos)
     expected_pos = as_of_ts
-    while expected_pos.weekday() != 1 or expected_pos + pd.Timedelta(days=3) >= as_of_ts:
+    while expected_pos.weekday() != 1 or _rel(expected_pos) >= as_of_ts:
         expected_pos -= pd.Timedelta(days=1)
     missed = max(0, int((expected_pos - pos_ts).days // 7))
     fmt = lambda t: f"{t.strftime('%a')} {t.day} {t.strftime('%b')}"  # noqa: E731
@@ -97,7 +104,7 @@ def cot_release_schedule(as_of: str, position_date: str | None) -> dict[str, Any
         f"released {fmt(release_ts)}, next release {fmt(next_ts)}"
     )
     if missed:
-        due = expected_pos + pd.Timedelta(days=3)
+        due = _rel(expected_pos)
         note += f" · MISSED RELEASE ({missed}, last due {fmt(due)})"
     out.update(
         position_date=pos_ts.strftime("%Y-%m-%d"),

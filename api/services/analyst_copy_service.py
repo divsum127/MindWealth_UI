@@ -69,8 +69,9 @@ def generate_alert_copy(kind: AlertKind, context: dict[str, Any], fallback_html:
                 f"Context: {json.dumps(context, default=str)}"
             )
         msg = client.messages.create(
-            model=os.getenv("ANALYST_CLAUDE_MODEL", "claude-sonnet-4-5-20250929"),
+            model=os.getenv("ANALYST_CLAUDE_MODEL", "claude-sonnet-5-5"),
             max_tokens=_MAX_TOKENS,
+            extra_body={"thinking": {"type": "between_tools"}},  # sdk 0.43 has no thinking kwarg
             messages=[{"role": "user", "content": prompt}],
         )
         text = "".join(getattr(block, "text", "") for block in msg.content).strip()

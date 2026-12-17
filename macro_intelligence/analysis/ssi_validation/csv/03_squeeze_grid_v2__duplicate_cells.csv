@@ -1,0 +1,2 @@
+n_episodes,episodes,conditions
+2,"[""2019-11-05"", ""2026-06-02""]","[""FM_roll_pct<5 AND RM_roll_pct>60"", ""FM_roll_pct<5 AND RM_roll_pct>65""]"

@@ -1,0 +1,9 @@
+first_fire,last_fire,fire_days,guard_falling,guard_nfci,entry,entry_vs_first_pct,label,up3,r3_pct,r12_pct,dip_pct,days_to_low,local_bottom
+2015-08-21,2015-09-29,14,False,False,2015-09-15,0.4,LATE,True,2.2,7.5,-7.5,103,True
+2016-01-08,2016-02-12,11,False,False,2016-01-29,0.9,EARLY,True,6.4,17.6,-5.7,9,False
+2016-06-24,2016-06-24,1,False,False,2016-06-30,3.0,TIMELY,True,2.5,15.5,-0.7,89,True
+2019-01-03,2019-01-03,1,False,False,2019-01-07,4.2,LATE,True,13.6,27.0,0.0,0,True
+2020-02-25,2020-11-03,135,False,False,2020-04-06,-14.8,LATE,True,18.1,53.2,-0.2,1,True
+2022-06-16,2022-06-30,6,False,False,2022-07-06,4.9,EARLY,False,-1.4,14.4,-7.0,69,False
+2022-09-26,2022-10-13,9,False,False,2022-10-18,1.8,TIMELY,True,4.8,15.0,-1.5,2,True
+2025-04-07,2025-04-07,1,False,False,2025-04-24,8.3,LATE,True,16.5,30.8,0.0,0,True

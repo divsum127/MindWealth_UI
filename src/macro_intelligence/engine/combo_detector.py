@@ -14,6 +14,8 @@ from src.macro_intelligence.data.pull_all import get_readings_as_of, load_all_se
 from src.macro_intelligence.data.fred_pull import fetch_fred_series
 from src.macro_intelligence.data.yahoo_pull import spx_with_50wma
 from src.macro_intelligence.db.connection import get_connection
+from src.macro_intelligence.engine.combo_cards import B_CFTC_ALSO_MET
+from src.macro_intelligence.engine.evidence_wording import FM_HIGH
 from src.macro_intelligence.engine.percentiles import combo_pctile_from_reading, compute_pctile_for_series
 from src.macro_intelligence.models import ComboFire, DurationBucket, GateFlag, SignalTier
 
@@ -52,6 +54,79 @@ def _is_rare_or_extreme(reading: dict[str, Any] | None) -> bool:
     return tier in (SignalTier.RARE.value, SignalTier.EXTREME.value, "RARE", "EXTREME")
 
 
+def _reading_meta(reading: dict[str, Any] | None) -> dict[str, Any]:
+    raw = (reading or {}).get("meta_json")
+    if isinstance(raw, dict):
+        return raw
+    try:
+        return json.loads(raw) if raw else {}
+    except (TypeError, ValueError):
+        return {}
+
+
+def nfci_reading_is_tight(nfci_r: dict[str, Any] | None) -> bool:
+    """TIGHT RARE+ under the 30 Nov NFCI tiers (full pctile >= 85th OR 4-week change >= +0.075).
+
+    Recomputed from the reading's full-history percentile and stored 4-week change so a row tiered
+    under the old 20/80 rule cannot leak through; falls back to the stored tier when neither exists.
+    """
+    from src.macro_intelligence.engine.percentiles import nfci_is_tight
+
+    if not nfci_r:
+        return False
+    var_cfg = next((v for v in load_config().get("variables", []) if v.get("id") == "NFCI"), {})
+    pct = nfci_r.get("unconditional_pctile")
+    if pct is None:
+        pct = nfci_r.get("pctile_rank_3yr")
+    chg = _reading_meta(nfci_r).get("change_4wk")
+    if pct is None and chg is None:
+        return str(nfci_r.get("signal_tier") or "").upper() in ("RARE", "EXTREME") and nfci_r.get("direction") == "UP"
+    return nfci_is_tight(var_cfg, pct, chg)
+
+
+def spx_near_52w_high(as_of: str, pct: float = 2.0, sessions: int = 252) -> bool | None:
+    """SPX close within ``pct``% of its highest close over the last ``sessions`` sessions (D filter).
+
+    None when no SPX history is available (treated as not met).
+    """
+    try:
+        series = load_all_series()
+        spx = series.get("SPX_D")
+        if spx is None or len(spx) == 0:
+            return None
+        hist = spx.loc[: pd.Timestamp(as_of)].dropna()
+        if len(hist) < 2:
+            return None
+        hi = float(hist.tail(int(sessions)).max())
+        return float(hist.iloc[-1]) >= hi * (1.0 - float(pct) / 100.0)
+    except Exception:
+        return None
+
+
+def evaluate_combo_g_legs(
+    variant: str,
+    vxts: float | None,
+    hy_change_bps: float | None,
+    vix: float | None,
+    g_cfg: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    """G1 / G2 leg rows (value, gate, met). Rohit 30 Nov decision 5; all three required."""
+    g_cfg = g_cfg or load_config().get("named_combos", {}).get(variant, {})
+    weeks = int(g_cfg.get("hy_change_weeks", 4 if variant == "G1" else 13))
+    vxts_max = float(g_cfg.get("vxts_max", 1.0 if variant == "G1" else 1.05))
+    hy_min = float(g_cfg.get("hy_widen_bps", 30 if variant == "G1" else 40))
+    vix_max = float(g_cfg.get("vix_max", 20))
+    return [
+        {"leg": "VXTS", "value": None if vxts is None else round(float(vxts), 3),
+         "gate": f"< {vxts_max:.2f}", "met": vxts is not None and float(vxts) < vxts_max},
+        {"leg": f"HY {weeks}w", "value": None if hy_change_bps is None else round(float(hy_change_bps), 1),
+         "gate": f">= +{hy_min:g}bps", "met": hy_change_bps is not None and float(hy_change_bps) >= hy_min,
+         "unit": "bps"},
+        {"leg": "VIX", "value": None if vix is None else round(float(vix), 2),
+         "gate": f"<= {vix_max:g}", "met": vix is not None and float(vix) <= vix_max},
+    ]
+
+
 def evaluate_combo_b_legs(
     readings: dict[str, dict[str, Any]],
     b_cfg: dict[str, Any] | None = None,
@@ -76,11 +151,24 @@ def evaluate_combo_b_legs(
     return passed, pending
 
 
+def _b_legs_without_cftc(readings: dict[str, dict[str, Any]], b_cfg: dict[str, Any]) -> list[str]:
+    """B's VIX and HY legs alone (cftc_mode flag, when no CFTC reading exists for the date)."""
+    stub = dict(readings)
+    stub["CFTC"] = {"raw_value": None, "unconditional_pctile": None}
+    passed, _ = evaluate_combo_b_legs(stub, b_cfg)
+    return [v for v in passed if v != "CFTC"]
+
+
 def evaluate_combo_d_legs(
     readings: dict[str, dict[str, Any]],
     d_cfg: dict[str, Any] | None = None,
 ) -> tuple[list[str], list[str]]:
-    """Return (passed_legs, pending_legs) for Combo D gate."""
+    """Return (passed_legs, pending_legs) for the three Combo D / D-confirmed complacency legs.
+
+    Same three legs for D and D_CONF; only the gates differ (pass ``named_combos.D_CONF``). The
+    D "SPX within 2% of its 52-week high" filter is not a leg: see ``spx_near_52w_high``.
+    CFTC compares the unrounded percentile (a 94.87 reading is below 95 and fails).
+    """
     d_cfg = d_cfg or load_config().get("named_combos", {}).get("D", {})
     order = ["VXTS", "VIX", "CFTC"]
     vxts_r, vix_r, cftc_r = readings.get("VXTS"), readings.get("VIX"), readings.get("CFTC")
@@ -88,7 +176,7 @@ def evaluate_combo_d_legs(
         return [], order[:]
     # VIX leg uses ≤ max (matches threshold-sweep / production-score validation)
     vxts_ok = (vxts_r.get("raw_value") or 0) >= d_cfg.get("vxts_min", 1.18)
-    vix_ok = (vix_r.get("raw_value") or 99) <= d_cfg.get("vix_max", 13)
+    vix_ok = (vix_r.get("raw_value") or 99) <= d_cfg.get("vix_max", 15)
     cftc_ok = (combo_pctile_from_reading(cftc_r) or 0) >= d_cfg.get("cftc_min_pctile", 95)
     flags = {"VXTS": vxts_ok, "VIX": vix_ok, "CFTC": cftc_ok}
     passed = [v for v in order if flags[v]]
@@ -107,7 +195,11 @@ def evaluate_combo_e_legs(
     if not (cape_r and nfci_r and cftc_r):
         return [], order[:]
     cape_ok = (cape_r.get("raw_value") or 0) >= e_cfg.get("cape_min", 32)
-    nfci_ok = (nfci_r.get("raw_value") or 0) <= e_cfg.get("nfci_easy_max", -0.15)
+    if str(e_cfg.get("nfci_leg", "not_tight")) == "level":
+        nfci_ok = (nfci_r.get("raw_value") or 0) <= e_cfg.get("nfci_easy_max", -0.15)
+    else:
+        # Rohit 30 Nov decision 1: "NFCI not tight" = not TIGHT RARE+ under the new NFCI tiers.
+        nfci_ok = not nfci_reading_is_tight(nfci_r)
     cftc_ok = (combo_pctile_from_reading(cftc_r) or 0) >= e_cfg.get("cftc_min_pctile", 85)
     flags = {"CAPE": cape_ok, "NFCI": nfci_ok, "CFTC": cftc_ok}
     passed = [v for v in order if flags[v]]
@@ -230,9 +322,34 @@ def detect_named_combos(
     hy_r = readings.get("HY")
     cftc_r = readings.get("CFTC")
     b_passed, b_pending = evaluate_combo_b_legs(readings, b_cfg)
+    b_flag_mode = str(b_cfg.get("cftc_mode", "gate")) == "flag"
+    if b_flag_mode and vix_r and hy_r:
+        # Rohit 13 Dec point 2: live B without CFTC = VIX + HY, 2 of 2. CFTC <= 15th is a side flag
+        # ("B with CFTC also met" once B itself fires); a missing CFTC reading does not block B.
+        b_cftc_flag = "CFTC" in b_passed
+        b_passed = [v for v in b_passed if v != "CFTC"]
+        if not cftc_r:
+            b_passed = [v for v in ("VIX", "HY") if v in _b_legs_without_cftc(readings, b_cfg)]
+        b_pending = [v for v in ("VIX", "HY") if v not in b_passed]
+        flag_meta = {
+            "cftc_mode": "flag",
+            "cftc_flag": b_cftc_flag,
+            "cftc_flag_text": B_CFTC_ALSO_MET if b_cftc_flag and len(b_passed) == 2 else None,
+        }
+        if len(b_passed) == 2:
+            fires.append(ComboFire(
+                date=as_of, runic_combo="B", var_ids=["VIX", "HY"],
+                directions=[vix_r.get("direction"), hy_r.get("direction")], status="ACTIVE",
+                macro_regime={"confirmed_legs": b_passed, **flag_meta},
+            ))
+        elif len(b_passed) == 1:
+            fires.append(ComboFire(
+                date=as_of, runic_combo="B", var_ids=b_passed, directions=[None], status="WATCH",
+                macro_regime={"confirmed_legs": b_passed, "pending_legs": b_pending, **flag_meta},
+            ))
     b_count = len(b_passed)
-    b_fire = b_count == 3
-    b_watch = not b_fire and b_count >= 2
+    b_fire = not b_flag_mode and b_count == 3
+    b_watch = not b_flag_mode and not b_fire and b_count >= 2
 
     if b_fire:
         fires.append(
@@ -362,6 +479,15 @@ def detect_named_combos(
     d_min = int(d_cfg.get("min_of_three", 2))
     d_passed, d_pending = evaluate_combo_d_legs(readings, d_cfg)
     d_hits = len(d_passed)
+    # Rohit 30 Nov decision 4: recommended D also needs SPX within 2% of its 52-week high.
+    d_near = None
+    if d_cfg.get("require_near_high", False) and d_hits >= d_min:
+        d_near = spx_near_52w_high(
+            as_of, float(d_cfg.get("near_high_pct", 2.0)), int(d_cfg.get("near_high_sessions", 252))
+        )
+        if not d_near:
+            d_pending = d_pending + ["SPX near 52w high"]
+            d_hits = min(d_hits, d_min - 1) if d_min > 1 else 0
     _d_dir = {
         "VXTS": vxts_r.get("direction") if vxts_r else None,
         "VIX": vix_r.get("direction") if vix_r else None,
@@ -378,7 +504,7 @@ def detect_named_combos(
                 macro_regime={"confirmed_legs": d_passed, "pending_legs": d_pending},
             )
         )
-    elif d_hits >= 1 and vxts_r and vix_r and cftc_r:
+    elif len(d_passed) >= 1 and vxts_r and vix_r and cftc_r:
         fires.append(
             ComboFire(
                 date=as_of,
@@ -386,9 +512,37 @@ def detect_named_combos(
                 var_ids=d_passed,
                 directions=[_d_dir[v] for v in d_passed],
                 status="WATCH",
-                macro_regime={"confirmed_legs": d_passed, "pending_legs": d_pending},
+                macro_regime={"confirmed_legs": d_passed, "pending_legs": d_pending,
+                              "spx_near_52w_high": d_near},
             )
         )
+
+    # D-confirmed (Rohit 30 Nov decision 4): 3 of 3 at VXTS>=1.10 / CFTC>=95 / VIX<=18. Provisional.
+    dc_cfg = named.get("D_CONF") or {}
+    if dc_cfg and vxts_r and vix_r and cftc_r:
+        dc_passed, dc_pending = evaluate_combo_d_legs(readings, dc_cfg)
+        if len(dc_passed) >= int(dc_cfg.get("min_of_three", 3)):
+            fires.append(
+                ComboFire(
+                    date=as_of,
+                    runic_combo="D_CONF",
+                    var_ids=dc_passed,
+                    directions=[_d_dir[v] for v in dc_passed],
+                    status="ACTIVE",
+                    macro_regime={"confirmed_legs": dc_passed, "pending_legs": dc_pending},
+                )
+            )
+        elif len(dc_passed) >= 2:
+            fires.append(
+                ComboFire(
+                    date=as_of,
+                    runic_combo="D_CONF",
+                    var_ids=dc_passed,
+                    directions=[_d_dir[v] for v in dc_passed],
+                    status="WATCH",
+                    macro_regime={"confirmed_legs": dc_passed, "pending_legs": dc_pending},
+                )
+            )
 
     # Combo E — 3 of 3 (BEST PRODUCTION SCORE); WATCH when partial; ESCALATION when CFTC rises
     e_cfg = named.get("E", {})
@@ -397,8 +551,45 @@ def detect_named_combos(
     cftc_r = readings.get("CFTC")
     e_min = int(e_cfg.get("min_of_three", 3))
     e_passed, e_pending = evaluate_combo_e_legs(readings, e_cfg)
+    e_flag_mode = str(e_cfg.get("cftc_mode", "gate")) == "flag"
+    e_cftc_flag = "CFTC" in e_passed
+    if e_flag_mode:
+        # R2 test 5: CFTC >= 85 is a side flag; E = CAPE + NFCI not tight (2 of 2).
+        e_passed = [v for v in e_passed if v != "CFTC"]
+        e_pending = [v for v in e_pending if v != "CFTC"]
+        e_min = 2
     e_hits = len(e_passed)
-    if e_hits >= e_min and cape_r and nfci_r and cftc_r:
+    if e_flag_mode and e_hits >= e_min and cape_r and nfci_r:
+        esc = _combo_e_escalation(as_of, cftc_r, e_cfg) if cftc_r else {"escalation_alert": False}
+        fires.append(
+            ComboFire(
+                date=as_of,
+                runic_combo="E",
+                var_ids=e_passed,
+                directions=[None] * len(e_passed),
+                status="ESCALATION_ALERT" if esc.get("escalation_alert") else "ACTIVE",
+                macro_regime={
+                    "confirmed_legs": e_passed,
+                    "pending_legs": e_pending,
+                    "cftc_flag": e_cftc_flag,
+                    "cftc_flag_text": f"{FM_HIGH} (CFTC >= 85th)" if e_cftc_flag else None,
+                    "cftc_mode": "flag",
+                    **esc,
+                },
+            )
+        )
+    elif e_flag_mode and e_hits >= 1 and cape_r and nfci_r:
+        fires.append(
+            ComboFire(
+                date=as_of, runic_combo="E", var_ids=e_passed, directions=[None] * len(e_passed),
+                status="WATCH",
+                macro_regime={"confirmed_legs": e_passed, "pending_legs": e_pending,
+                              "cftc_flag": e_cftc_flag, "cftc_mode": "flag"},
+            )
+        )
+    elif e_flag_mode:
+        pass
+    elif e_hits >= e_min and cape_r and nfci_r and cftc_r:
         esc = _combo_e_escalation(as_of, cftc_r, e_cfg)
         e_status = "ESCALATION_ALERT" if esc.get("escalation_alert") else "CONFIRMED_3_OF_3"
         fires.append(
@@ -427,29 +618,33 @@ def detect_named_combos(
             )
         )
 
-    # Combo G — complacency + HY 4wk widening (v3 hy_widen_4wk_bps)
-    g_cfg = named.get("G", {})
+    # G1 / G2 (Rohit 30 Nov decision 5) replace the old G. Checked on every nightly run (daily).
+    # The lifecycle (ACTIVE/CONFIRMED/FAILED/...) lives in engine/g_lifecycle.py; this only says
+    # whether today's close meets all three legs.
     vxts_r = readings.get("VXTS")
     hy_r = readings.get("HY")
     vix_r = readings.get("VIX")
     if vxts_r and hy_r and vix_r:
-        hy_4wk_bps = _hy_4wk_change_bps(as_of)
-        hy_widen = hy_4wk_bps is not None and hy_4wk_bps >= g_cfg.get("hy_widen_4wk_bps", 30)
-        # Spec: "VIX ≤ 20" — inclusive boundary
-        if (
-            (vxts_r.get("raw_value") or 1) < g_cfg.get("vxts_max", 1.0)
-            and (vix_r.get("raw_value") or 99) <= g_cfg.get("vix_max", 20)
-            and hy_widen
-        ):
-            fires.append(
-                ComboFire(
-                    date=as_of,
-                    runic_combo="G",
-                    var_ids=["VXTS", "HY", "VIX"],
-                    directions=[vxts_r.get("direction"), hy_r.get("direction"), vix_r.get("direction")],
-                    status="ACTIVE",
-                )
+        for variant in ("G1", "G2"):
+            g_cfg = named.get(variant) or {}
+            if not g_cfg:
+                continue
+            weeks = int(g_cfg.get("hy_change_weeks", 4 if variant == "G1" else 13))
+            hy_chg = _hy_4wk_change_bps(as_of, variant) if weeks == 4 else _hy_change_bps(as_of, weeks * 7, variant)
+            legs = evaluate_combo_g_legs(
+                variant, vxts_r.get("raw_value"), hy_chg, vix_r.get("raw_value"), g_cfg
             )
+            if all(leg["met"] for leg in legs):
+                fires.append(
+                    ComboFire(
+                        date=as_of,
+                        runic_combo=variant,
+                        var_ids=["VXTS", "HY", "VIX"],
+                        directions=[vxts_r.get("direction"), hy_r.get("direction"), vix_r.get("direction")],
+                        status="ACTIVE",
+                        macro_regime={"confirmed_legs": ["VXTS", "HY", "VIX"], "legs": legs},
+                    )
+                )
 
     # Combo A — 2 of 4 rare+ with EASY_MONEY/TIGHT_MONEY direction vote (CONTESTED if tie)
     a_cfg = named.get("A", {})
@@ -482,7 +677,34 @@ def detect_named_combos(
     return _attach_macro_regime(fires, macro_regime)
 
 
-def _hy_4wk_change_bps(as_of: str) -> float | None:
+def _hy_change_bps(as_of: str, days: int, combo: str | None = None) -> float | None:
+    """HY OAS change over the last ``days`` calendar days, in bps (G2 uses 13 weeks = 91 days)."""
+    try:
+        from src.macro_intelligence.data import hy_release
+
+        if hy_release.known_at_close_enabled(combo):
+            return hy_release.change_known_at_close(hy_release.stored_by_observation(), as_of, days)
+        as_of_ts = pd.Timestamp(as_of)
+        with get_connection() as conn:
+            rows = conn.execute(
+                "SELECT date, raw_value FROM daily_readings WHERE var_id='HY' AND date <= ? "
+                "AND date >= ? AND raw_value IS NOT NULL ORDER BY date",
+                (as_of_ts.strftime("%Y-%m-%d"), (as_of_ts - pd.Timedelta(days=days + 40)).strftime("%Y-%m-%d")),
+            ).fetchall()
+        hy = pd.Series({pd.Timestamp(r["date"]): float(r["raw_value"]) for r in rows}).sort_index()
+        if len(hy) < 2:
+            return None
+        cur = float(hy.loc[:as_of_ts].iloc[-1])
+        prior_slice = hy.loc[: as_of_ts - pd.Timedelta(days=days)]
+        if prior_slice.empty:
+            return None
+        to_bps = lambda v: v * 100.0 if v < 50 else v  # noqa: E731
+        return to_bps(cur) - to_bps(float(prior_slice.iloc[-1]))
+    except Exception:
+        return None
+
+
+def _hy_4wk_change_bps(as_of: str, combo: str | None = None) -> float | None:
     """HY OAS change over the last 28 calendar days, in bps (Combo G leg).
 
     macro_tasks 5f (25 Oct): reads the stored ``daily_readings.HY`` series (real ICE OAS back to 1996
@@ -491,6 +713,10 @@ def _hy_4wk_change_bps(as_of: str) -> float | None:
     fire historically. Falls back to FRED only if the store has nothing for the date.
     """
     try:
+        from src.macro_intelligence.data import hy_release
+
+        if hy_release.known_at_close_enabled(combo):
+            return hy_release.change_known_at_close(hy_release.stored_by_observation(), as_of, 28)
         as_of_ts = pd.Timestamp(as_of)
         with get_connection() as conn:
             rows = conn.execute(
@@ -519,12 +745,20 @@ def _combo_a_direction_vote(readings: dict[str, dict[str, Any]], a_vars: list[st
     """Returns EASY_MONEY, TIGHT_MONEY, or CONTESTED per Combo A vote rules."""
     easy_money = tight_money = 0
     nfci = readings.get("NFCI", {})
-    if nfci:
+    a_cfg = load_config().get("named_combos", {}).get("A", {})
+    if nfci and str(a_cfg.get("nfci_vote", "tier")) == "level":
+        lvl = float(a_cfg.get("nfci_vote_level", 0.3))
         v = nfci.get("raw_value") or 0
-        if v < -0.3:
+        if v < -lvl:
             easy_money += 1
-        elif v > 0.3:
+        elif v > lvl:
             tight_money += 1
+    elif nfci:
+        # Rohit 30 Nov decision 1: NFCI votes on its new tier (TIGHT RARE+ / EASY RARE+), else abstains.
+        if nfci_reading_is_tight(nfci):
+            tight_money += 1
+        elif _is_rare_or_extreme(nfci) and nfci.get("direction") == "DOWN":
+            easy_money += 1
     hy = readings.get("HY", {})
     if hy and hy.get("direction") == "UP":
         tight_money += 1
@@ -683,6 +917,18 @@ def detect_all_combos(
     if persist:
         _persist_fires(all_fires)
     return all_fires
+
+
+def replace_detector_fires(as_of: str) -> int:
+    """Delete the detector's own rows (and their forward returns) for one date before a re-run.
+
+    The hand-seeded 'documented_analog' rows are not detector output and are kept.
+    """
+    where = "date = ? AND COALESCE(macro_regime, '') NOT LIKE '%documented_analog%'"
+    with get_connection() as conn:
+        conn.execute(f"DELETE FROM forward_returns WHERE combo_id IN (SELECT combo_id FROM combo_fires WHERE {where})",
+                     (as_of,))
+        return conn.execute(f"DELETE FROM combo_fires WHERE {where}", (as_of,)).rowcount
 
 
 def _persist_fires(fires: list[ComboFire]) -> None:

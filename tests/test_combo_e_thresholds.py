@@ -28,7 +28,49 @@ def _e_readings(
     }
 
 
+def _gate_mode():
+    from src.macro_intelligence.config import load_config
+
+    cfg = load_config()
+    e = dict(cfg["named_combos"]["E"])
+    e["cftc_mode"] = "gate"
+    return patch.dict(cfg["named_combos"], {"E": e})
+
+
+class TestComboEFlagMode(unittest.TestCase):
+    """R2 test 5 (3 Dec): CFTC >= 85 is a side flag; E = CAPE >= 32 AND NFCI not tight."""
+
+    def _e(self, **kw):
+        with patch("src.macro_intelligence.engine.combo_detector._combo_e_escalation",
+                   return_value={"escalation_alert": False}):
+            fires = detect_named_combos("2026-01-02", _e_readings(**kw), persist_state=False)
+        return [f for f in fires if f.runic_combo == "E"]
+
+    def test_fires_without_cftc(self) -> None:
+        e = self._e(cftc_pctile=20.0)
+        self.assertEqual(e[0].status, "ACTIVE")
+        self.assertFalse(e[0].macro_regime["cftc_flag"])
+
+    def test_cftc_shown_as_flag(self) -> None:
+        e = self._e(cftc_pctile=90.0)
+        self.assertTrue(e[0].macro_regime["cftc_flag"])
+        self.assertEqual(e[0].macro_regime["confirmed_legs"], ["CAPE", "NFCI"])
+
+    def test_nfci_tight_blocks(self) -> None:
+        readings = _e_readings()
+        readings["NFCI"] = {"raw_value": 0.7, "unconditional_pctile": 88.0, "signal_tier": "RARE", "direction": "UP"}
+        with patch("src.macro_intelligence.engine.combo_detector._combo_e_escalation",
+                   return_value={"escalation_alert": False}):
+            fires = detect_named_combos("2026-01-02", readings, persist_state=False)
+        self.assertEqual([f.status for f in fires if f.runic_combo == "E"], ["WATCH"])
+
+
 class TestComboEThresholds(unittest.TestCase):
+    def setUp(self) -> None:
+        p = _gate_mode()
+        p.start()
+        self.addCleanup(p.stop)
+
     def test_evaluate_legs_3_of_3(self) -> None:
         passed, pending = evaluate_combo_e_legs(_e_readings())
         self.assertEqual(passed, ["CAPE", "NFCI", "CFTC"])
@@ -41,7 +83,7 @@ class TestComboEThresholds(unittest.TestCase):
 
     def test_old_gates_no_longer_fire_on_2_of_3(self) -> None:
         # CAPE 30 / NFCI -0.35 / CFTC 82 would have fired under old 2-of-3 (28/-0.3/80)
-        # New gates need CAPE≥32, NFCI≤-0.15, CFTC≥85, all three
+        # Gate mode: CAPE≥32, NFCI not tight, CFTC≥85, all three
         readings = _e_readings(cape=30.0, nfci=-0.35, cftc_pctile=82.0)
         with patch(
             "src.macro_intelligence.engine.combo_detector._combo_e_escalation",

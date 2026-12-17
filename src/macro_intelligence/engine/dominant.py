@@ -65,10 +65,29 @@ def priority_ranking() -> list[dict[str, Any]]:
             "demoted_for_low_n": demotion_on and not validated,
         })
 
-    rows.sort(key=lambda r: (r["demoted_for_low_n"], -r["priority"], r["combo"]))
+    leaders = {str(x) for x in (cfg.get("lead_when_active") or [])}
+    for row in rows:
+        row["leads_when_active"] = row["combo"] in leaders
+        row["moves_posture"] = row["combo"] not in no_posture_set()
+        if row["leads_when_active"]:
+            row["demoted_for_low_n"] = False
+    rows.sort(key=lambda r: (not r["leads_when_active"], r["demoted_for_low_n"], -r["priority"], r["combo"]))
     for position, row in enumerate(rows, start=1):
         row["position"] = position
     return rows
+
+
+def no_posture_set() -> set[str]:
+    return {str(x) for x in (load_config().get("dominant", {}).get("no_posture") or [])}
+
+
+def moves_posture(combo: dict[str, Any]) -> bool:
+    """False for a lit combo that has shown no edge yet: on screen, but it cannot set the posture."""
+    letter = str(combo.get("combo") or "")
+    blocked = no_posture_set()
+    if letter == "A" and str(combo.get("a_vote") or "").upper() in ("TIGHT_MONEY", "FEARFUL"):
+        return "A_FEARFUL" not in blocked
+    return letter not in blocked
 
 
 def determine_dominant_combo(
@@ -91,11 +110,15 @@ def resolve_dominant(
     priority = dominant_cfg.get("PRIORITY", {})
     demotion_on = bool(dominant_cfg.get("low_n_demotion", True))
 
-    def _rank_key(c: dict[str, Any]) -> tuple[int, int, str]:
+    leaders = [str(x) for x in (dominant_cfg.get("lead_when_active") or [])]
+
+    def _rank_key(c: dict[str, Any]) -> tuple[int, int, int, str]:
         letter = c.get("combo", "")
+        # Rohit 30 Nov decision 7: "B leads when it fires" -- ahead of everything, low-n or not.
+        lead = 0 if letter in leaders else 1
         # Low-n combos sort last regardless of PRIORITY (Rohit 2026-08-06).
-        low_n = 1 if (demotion_on and not is_validated_combo(letter)) else 0
-        return (low_n, -int(priority.get(letter, 0)), letter)
+        low_n = 0 if lead == 0 else (1 if (demotion_on and not is_validated_combo(letter)) else 0)
+        return (lead, low_n, -int(priority.get(letter, 0)), letter)
 
     actives = [
         c
@@ -106,6 +129,14 @@ def resolve_dominant(
 
     if not actives:
         return None, "No active named combos.", "NEUTRAL"
+
+    on_screen_only = [c["combo"] for c in actives if not moves_posture(c)]
+    actives = [c for c in actives if moves_posture(c)]
+    if not actives:
+        return None, (
+            "No combo is moving the posture. Lit on screen only, no edge shown yet: "
+            f"{', '.join('Combo ' + c for c in on_screen_only)}."
+        ), "NEUTRAL"
 
     ranked = sorted(actives, key=_rank_key)
     top = ranked[0]
@@ -152,7 +183,7 @@ def _build_reason(dominant: str, top: dict[str, Any], others: list[dict[str, Any
         if delta is not None:
             esc_txt = f" CFTC FM pctile up {delta:+.1f} pts over lookback — escalation alert."
         else:
-            esc_txt = " CFTC FM crowding escalating."
+            esc_txt = " CFTC FM percentile rising."
     base = f"Combo {dominant} {status}{duration}. {hr_clause}{leg_txt}{esc_txt}"
 
     if others:

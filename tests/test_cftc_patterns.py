@@ -62,12 +62,22 @@ class TestCftcPatterns(unittest.TestCase):
             source_date="2026-07-29",
             expected_source_date="2026-07-29",
         )
-        # Placeholder cut: FM>=80, RM leg dropped. 60.0 RM would have failed the retired RM<30.
-        out = evaluate_cftc_positioning(85.0, 60.0, "2026-08-04")
+        # Rohit 17 Dec 3g: both legs, FM >= 80th AND RM below the 20th (3-year net/OI).
+        out = evaluate_cftc_positioning(85.0, 15.0, "2026-08-04")
         self.assertEqual(out["positioning_pattern"], "liquidity_exit")
         self.assertFalse(out["squeeze_setup"])
         self.assertTrue(out["liquidity_exit"])
         self.assertEqual(out["pattern_label"], "Liquidity Exit")
+        # FM alone no longer fires it: 8 Dec had FM 96th with RM 28th, so no flag.
+        out = evaluate_cftc_positioning(96.0, 28.0, "2026-08-04")
+        self.assertFalse(out["liquidity_exit"])
+
+    def test_liquidity_exit_is_provisional_squeeze_held(self):
+        from src.sentiment_superindex.data.cftc_patterns import pattern_signoff_block, pattern_status
+
+        self.assertEqual(pattern_status("liquidity_exit"), "PROVISIONAL")
+        self.assertEqual(pattern_status("squeeze"), "HELD")
+        self.assertEqual(pattern_signoff_block()["per_pattern"]["liquidity_exit"], "PROVISIONAL")
 
     @patch("src.sentiment_superindex.data.cftc_patterns.check_cftc_freshness")
     def test_waiting_for_friday_when_stale(self, mock_fresh):
@@ -118,15 +128,17 @@ class TestPatternRuleLegs(unittest.TestCase):
         # "FM<10" is strict, "display >=80" is inclusive -- the cuts are written that way.
         self.assertEqual(evaluate_cftc_positioning(10.0, 50.0, "2026-08-04")["positioning_pattern"], None)
         self.assertEqual(evaluate_cftc_positioning(9.99, 50.0, "2026-08-04")["positioning_pattern"], "squeeze")
-        self.assertEqual(evaluate_cftc_positioning(80.0, 50.0, "2026-08-04")["positioning_pattern"], "liquidity_exit")
-        self.assertEqual(evaluate_cftc_positioning(79.99, 50.0, "2026-08-04")["positioning_pattern"], None)
+        # Liquidity exit (Rohit 17 Dec 3g): FM >= 80 inclusive AND RM < 20 strict.
+        self.assertEqual(evaluate_cftc_positioning(80.0, 19.99, "2026-08-04")["positioning_pattern"], "liquidity_exit")
+        self.assertEqual(evaluate_cftc_positioning(79.99, 19.99, "2026-08-04")["positioning_pattern"], None)
+        self.assertEqual(evaluate_cftc_positioning(80.0, 20.0, "2026-08-04")["positioning_pattern"], None)
 
     def test_pattern_rules_published_for_the_ui(self):
         from src.sentiment_superindex.data.cftc_patterns import pattern_rules
 
         rules = pattern_rules()
         self.assertEqual(rules["squeeze"], {"fm_pctile_max": 10.0})
-        self.assertEqual(rules["liquidity_exit"], {"fm_pctile_min": 80.0})
+        self.assertEqual(rules["liquidity_exit"], {"fm_pctile_min": 80.0, "rm_pctile_max": 20.0})
 
 
 def test_cot_availability_follows_the_release_calendar():
@@ -151,3 +163,24 @@ def test_cot_availability_follows_the_release_calendar():
     assert raw == 2.0 and stale == 0
     raw, stale, _ = observation_as_of(s, pd.Timestamp("2026-12-03"), series_key="cftc_fm_net")
     assert raw == 2.0 and stale == 3  # 1 Dec report not out until Fri 4 Dec
+
+
+def test_unreleased_cot_report_is_not_used_before_its_release(monkeypatch):
+    """Rohit / orc 17 Dec: the 16 Dec SSI showed "as of 2026-12-14 positions, released 2026-12-18"
+    and a divergence from that week, although every scored input used 8 Dec."""
+    import pandas as pd
+
+    from src.sentiment_superindex.data import cftc_ssi
+
+    idx = pd.DatetimeIndex(["2026-12-01", "2026-12-08", "2026-12-14"])
+    monkeypatch.setattr(cftc_ssi, "rm_fm_divergence_series", lambda: pd.Series([-56.4, -67.9, -96.8], index=idx))
+    monkeypatch.setattr(cftc_ssi, "persist_cftc_snapshot", lambda as_of: type("S", (), {
+        "fm_pctile": 95.5, "rm_pctile": 27.6, "fm_net": -212746.1, "rm_net": 932054.3})())
+    monkeypatch.setattr(cftc_ssi, "evaluate_gross_net_divergence", lambda as_of: {})
+    monkeypatch.setattr(
+        "src.sentiment_superindex.data.cftc_patterns.fetch_cftc_fast_money_net",
+        lambda: pd.Series([-232336.7, -212746.1, -142243.0], index=idx),
+    )
+    out = cftc_ssi.cftc_layer3_snapshot("2026-12-16")
+    assert out["rm_fm_divergence"] == -67.9
+    assert out["position_date"] == "2026-12-08"

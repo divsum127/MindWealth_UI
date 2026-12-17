@@ -212,21 +212,19 @@ parts) were built instead:
 
 ---
 
-## 7. "Tavela" — open item, not resolved, interim proposal recorded
+## 7. "Tavela" — resolved as Tavily on 19 September 2026
 
 Rohit's note asks whether to "Use Tavela?" for CEO-tenure and insider-ownership sourcing
 for non-US names (WIPRO.NS, BPCL.NS, PERSISTENT.NS, 005930.KS, 000660.KS) where DEF14A
-(US) and SEC EDGAR/SEDI (US/Canada) don't apply. **This was not resolved** — there isn't
-enough information to determine whether "Tavela" is a specific data vendor, a typo for
-another product, or something else, and no code was built against an unverified guess.
+(US) and SEC EDGAR/SEDI (US/Canada) don't apply. Rohit has now confirmed that “Tavela”
+meant **Tavily**.
 
-**Interim proposal, recorded as a decision rather than a blocker**: reuse the existing
+**Recorded boundary**: reuse the existing
 Claude web-search agent pattern (already used for `ceo_quality`/`competitive_moat`/
 `macro_tailwind`) for these two dimensions in non-US markets too, since no structured
 filing API covers them today. Not implemented in this pass (out of the explicit 22-item
-scope Rohit signed off on) — flagged here so it isn't lost, and so the next developer
-knows to ask Rohit directly what "Tavela" refers to before building anything named after
-it.
+scope Rohit signed off on). Tavily is research/search evidence only; it is not an
+authoritative structured financial-data source.
 
 ---
 
@@ -290,7 +288,8 @@ oversights.
 
 - **Multi-segment tie-break rule** — which `business_type` wins when a company spans two
   GICS buckets. No rule given by either source doc; documented as a known gap.
-- **CEO tenure / insider ownership sourcing for non-US names** — see "Tavela" above.
+- **CEO tenure / insider ownership sourcing for non-US names** — Tavily is confirmed as the
+  intended research tool, but the production sourcing workflow remains unbuilt.
 - **Insurer and deep-value business types** — `coverage_incomplete` flag only, no real
   valuation module, per Rohit's explicit "post this project" framing.
 - **REIT and biotech** — dropped entirely, no code, per Rohit's explicit direction.

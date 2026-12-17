@@ -67,3 +67,28 @@ docs/memory/.mail_cache.json
 # Per-machine sync cursor, not a shared artifact. Tracking it would dirty the
 # tree on every sync and defeat scheduled runs.
 docs/memory/.sync_state.json
+
+# Raw call/meeting transcripts — verbatim, unscrubbed, personal asides.
+# The curated record in docs/memory/conversations/*.md is what gets committed.
+docs/memory/conversations/raw/
+tests/regression/.last_live.json
+logs/regression_*.txt
+logs/regression_nightly.log
+
+# Slack bots: own private repo github.com/divsum127/mw-slack-bots (nested checkout)
+slackbot/
+
+# FRED vintage / first-release dates cache (Rohit 17 Dec item 7), rebuilt nightly
+macro_intelligence/cache/
+
+# Local DB backups and caches (never commit; 2026-12-17)
+macro_intelligence/runic.db
+macro_intelligence/data/runic.bak-*.db
+macro_intelligence/data/runic.db.bak-*
+macro_intelligence/data/ssi/ssi.db.bak*
+macro_intelligence/data/ssi/ssi.db.*.bak
+macro_intelligence/data/proactive_scan_prices.pkl
+macro_intelligence/data/*.db-shm
+macro_intelligence/data/*.db-wal
+# separate project with its own git repo
+wealth-milestone-calculator/

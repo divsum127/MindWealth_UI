@@ -1,0 +1,11 @@
+card,episodes,hits,hit_rate,base_rate,measure,horizon,sample_start,sample_end,p_value,low_n,provisional_text
+A_BRAVE,13,11,0.8462,0.7395,SPX up at 6M,6M,2007-01-05,2026-12-02,0.3018,False,"Provisional (13 episodes, 85% vs 74% base)"
+A_FEARFUL,15,4,0.2667,0.2605,SPX down at 6M,6M,2007-01-05,2026-12-02,0.576,False,"Provisional (15 episodes, 27% vs 26% base)"
+B,7,7,1.0,0.7544,SPX up at 3M,3M,2009-06-12,2026-12-02,0.1391,True,"Provisional (7 episodes, 100% vs 75% base)"
+C,55,14,0.2545,0.2371,SPX down at 6M,6M,2003-01-31,2026-12-02,0.4311,False,"Provisional (55 episodes, 25% vs 24% base)"
+D,27,15,0.5556,0.3227,SPX down at 1M,1M,2009-06-12,2026-12-02,0.0105,False,"Provisional (27 episodes, 56% vs 32% base)"
+D_CONF,11,7,0.6364,0.3227,SPX down at 1M,1M,2009-06-12,2026-12-02,0.0324,False,"Provisional (11 episodes, 64% vs 32% base)"
+E,7,0,0.0,0.2239,SPX down at 12M,12M,1997-01-02,2026-12-02,1.0,True,"Provisional (7 episodes, 0% vs 22% base)"
+F,9,8,0.8889,0.7941,SPX up at 6M,6M,2009-06-12,2026-12-02,0.4187,False,"Provisional (9 episodes, 89% vs 79% base)"
+G1,10,4,0.4,0.3838,SPX fell 5% before rising 5% within 12M,12M,2007-01-03,2026-12-02,0.5762,False,"Provisional (10 episodes, 40% vs 38% base)"
+G2,14,8,0.5714,0.3838,SPX fell 5% before rising 5% within 12M,12M,2007-01-03,2026-12-02,0.1221,False,"Provisional (14 episodes, 57% vs 38% base)"

@@ -56,9 +56,30 @@ def log_coverage(payload: dict[str, Any]) -> bool:
     return healthy
 
 
+def _rbsa_detail_block(as_of: str | None) -> dict[str, Any] | None:
+    """Rohit 17 Dec item 4a/4c: raw RBSA beta, its window and extremes, and the bank sign check.
+
+    Display only; computed here (one Lasso pass) so the API never refits on a page load.
+    """
+    if not as_of:
+        return None
+    try:
+        from src.sentiment_superindex.data.rbsa_detail import rbsa_detail, sign_check
+
+        detail = rbsa_detail(as_of)
+        if detail is None:
+            return None
+        detail["sign_check"] = sign_check(as_of)
+        return detail
+    except Exception:
+        logger.warning("RBSA detail unavailable", exc_info=True)
+        return None
+
+
 def run_ssi_daily(as_of: str | None = None) -> dict[str, Any]:
     init_db()
     payload = build_positioning_payload(as_of)
+    payload["rbsa_detail"] = _rbsa_detail_block(payload.get("date"))
     path = write_positioning_json(payload)
     persist_daily(payload)
     payload["output_path"] = str(path)

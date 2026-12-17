@@ -228,10 +228,10 @@ def extract_memory_from_conversation(
         response = claude_client.messages.create(
             model=claude_model,
             max_tokens=300,
-            temperature=0.0,
+            extra_body={"thinking": {"type": "between_tools"}},  # sdk 0.43 has no thinking kwarg
             messages=[{"role": "user", "content": extraction_prompt}],
         )
-        raw = response.content[0].text.strip()
+        raw = "".join(b.text for b in response.content if getattr(b, "type", None) == "text").strip()
         # Strip accidental markdown fences
         raw = re.sub(r"^```(?:json)?\s*", "", raw)
         raw = re.sub(r"\s*```$", "", raw)

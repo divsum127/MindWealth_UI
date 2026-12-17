@@ -78,7 +78,8 @@ def _sample_payload() -> dict:
 class TestBriefingRenderer(unittest.TestCase):
     def test_sections_contain_spec_blocks(self) -> None:
         sections = build_briefing_sections(_sample_payload())
-        self.assertEqual(len(sections["combo_rows"]), 7)
+        # A, B, C, D, D_CONF, E, F, G1, G2 (Rohit 30 Nov: G1/G2 replace G, D-confirmed beside D)
+        self.assertEqual(len(sections["combo_rows"]), 9)
         self.assertEqual(sections["dominant_signal"], "C")
         self.assertIn("Stagflation", sections["dominant_label"])
         self.assertTrue(sections["system_recommendation"])
@@ -182,3 +183,27 @@ class TierBasisTests(unittest.TestCase):
             out = Path(d) / "b.pdf"
             render_pdf(self._payload(), out)
             self.assertGreater(out.stat().st_size, 1000)
+
+
+class TestBriefingRenderer30Nov(unittest.TestCase):
+    """Verifier 3 Dec: NORMAL rows carry no signal; CFTC row renders the four card values."""
+
+    def test_normal_blank_and_cftc_card(self):
+        from src.macro_intelligence.output.briefing_renderer import build_variable_rows
+
+        payload = {
+            "variables_dashboard": [
+                {"num": 1, "variable": "NFCI", "current": -0.407, "tier": "NORMAL", "direction": None, "pctile_3yr": 50.2},
+                {"num": 8, "variable": "CFTC", "current": -216621.7, "tier": "EXTREME", "direction": "UP",
+                 "direction_label": "HIGH", "pctile_3yr": 95.51},
+            ],
+            "cftc_card": {"fm_net": -216621.7, "open_interest": 2213109.6, "net_oi_pct": -9.79, "pctile_3y": 95.51,
+                          "pctile_full": 50.75, "tier": "EXTREME", "report_date": "2026-11-24", "release_date": "2026-11-30"},
+        }
+        rows = {r["variable"]: r for r in build_variable_rows(payload)}
+        self.assertEqual(rows["NFCI"]["direction"], "")
+        self.assertEqual(rows["CFTC"]["direction"], "HIGH")
+        self.assertIn("95.5% (3y)", rows["CFTC"]["pctile_3yr"])
+        for part in ("net -216,622", "OI 2,213,110", "net/OI -9.79%", "3y rank 95.5th", "full-history 50.8th", "EXTREME"):
+            self.assertIn(part, rows["CFTC"]["current"])
+

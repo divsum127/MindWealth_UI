@@ -1,0 +1,7 @@
+- main [ref=e4]:
+  - generic [ref=e6]:
+    - heading "Invite link unavailable" [level=1] [ref=e7]
+    - alert [ref=e8]: Missing or invalid invite link.
+    - paragraph [ref=e9]: Ask your administrator for a new invitation link. For your security, this page cannot activate an account without a current invite token.
+    - link "Return to sign in" [ref=e10] [cursor=pointer]:
+      - /url: /login

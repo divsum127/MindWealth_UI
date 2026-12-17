@@ -23,6 +23,7 @@ from email.message import EmailMessage
 from pathlib import Path
 from typing import Any, Mapping
 
+from src.macro_intelligence.output.alert_subjects import d_events, g_subject, join, variable_subject
 from src.macro_intelligence.output.email_delivery import (
     MacroEmailSettings,
     _connect,
@@ -39,7 +40,7 @@ DEFAULT_STATE_PATH = (
 _FORMATS = {
     "VXTS": "{:.2f}", "VIX": "{:.2f}", "CAPE": "{:.2f}", "NFCI": "{:.2f}",
     "HY": "{:.2f}%", "WTI": "{:+.2f}% 4wk", "GSR": "{:+.2f}% 4wk", "CNH": "{:+.2f}% 4wk",
-    "WALCL": "{:+.2f}% 4wk", "CURVE": "{:+.0f}bps", "CPI": "{:+.2f}pp", "CFTC": "{:,.0f}",
+    "WALCL": "{:+.2f}% 4wk", "CURVE": "{:+.0f}bps", "CPI": "{:+.2f}pp", "CFTC": "{:,.0f}", "USD": "{:.2f}",
 }
 
 
@@ -55,8 +56,58 @@ def format_value(variable: str, current: Any) -> str:
         return "n/a"
 
 
+def _window_labels() -> dict[str, str]:
+    """Variable id -> percentile window wording from CONFIG.
+
+    Rohit 26 Nov / 1 Dec: the alert said "CAPE ... 98th pctile 3yr" but CAPE (like NFCI, WALCL
+    and CURVE) is ranked on its full history, and CFTC is ranked on net / open interest, not on
+    the contracts number shown. The old label hardcoded "3yr" for every variable.
+    """
+    try:
+        from src.macro_intelligence.config import load_config
+
+        out: dict[str, str] = {}
+        for v in load_config().get("variables", []):
+            if not isinstance(v, dict) or not v.get("id"):
+                continue
+            if v.get("pctile_window") == "rolling_3y":
+                label = "3yr"
+            else:
+                start = str(v.get("pctile_start") or "")[:4]
+                label = f"full history since {start}" if start else "full history"
+            out[str(v["id"]).upper()] = label
+        return out
+    except Exception:
+        return {}
+
+
+def _pctile_label(name: str, pct: Any, windows: Mapping[str, str]) -> str:
+    if not isinstance(pct, (int, float)):
+        return ""
+    if name == "CFTC":
+        # One decimal: 95.51 is 95.5th (EXTREME), 94.87 is 94.9th (RARE); rounding hid the boundary.
+        return f"{float(pct):.1f}th pctile {windows.get(name, '3yr')} (net/OI)"
+    label = f"{_ordinal(round(pct))} pctile {windows.get(name, '3yr')}"
+    return label
+
+
+def _no_email_variables() -> set[str]:
+    """Variables whose CONFIG says ``tier_alert_email: false`` (USD, Rohit 17 Dec item 8: display only)."""
+    try:
+        from src.macro_intelligence.config import load_config
+
+        return {
+            str(v["id"]).upper()
+            for v in load_config().get("variables", [])
+            if isinstance(v, dict) and v.get("id") and v.get("tier_alert_email") is False
+        }
+    except Exception:
+        return set()
+
+
 def tier_flags(runic: Mapping[str, Any]) -> list[dict[str, Any]]:
     """Variables at RARE or EXTREME tier in the nightly dashboard, EXTREME first."""
+    windows = _window_labels()
     flags = []
     for row in runic.get("variables_dashboard") or []:
         if not isinstance(row, dict):
@@ -72,8 +123,10 @@ def tier_flags(runic: Mapping[str, Any]) -> list[dict[str, Any]]:
             "current": row.get("current"),
             "display": format_value(name, row.get("current")),
             "direction": row.get("direction"),
+            # Rohit 30 Nov check 1: "CAPE EXTREME UP" -> "CAPE EXTREME HIGH" (expensive, not a call).
+            "direction_label": row.get("direction_label") or _direction_label(name, row.get("direction")),
             "pctile_3yr": pct,
-            "pctile_label": f"{_ordinal(round(pct))} pctile 3yr" if isinstance(pct, (int, float)) else "",
+            "pctile_label": _pctile_label(name, pct, windows),
         })
     flags.sort(key=lambda f: f["tier"] != "EXTREME")
     return flags
@@ -85,11 +138,20 @@ def tier_alert_events(
 ) -> list[dict[str, Any]]:
     """Flags that are new or escalated versus ``previous_tiers`` ({variable: tier})."""
     events = []
+    quiet = _no_email_variables()
     for flag in flags:
+        if flag["variable"] in quiet:
+            continue
         before = str(previous_tiers.get(flag["variable"]) or "NORMAL").upper()
         if _TIER_RANK.get(flag["tier"], 0) > _TIER_RANK.get(before, 0):
             events.append({**flag, "previous_tier": before})
     return events
+
+
+def new_tier_events(runic: Mapping[str, Any], path: Path | None = None) -> list[dict[str, Any]]:
+    """Tonight's new or escalated variables, EXTREME first. Read before the alert email saves its state."""
+    path = path or Path(os.environ.get("MACRO_TIER_ALERT_STATE", str(DEFAULT_STATE_PATH)))
+    return tier_alert_events(tier_flags(runic), load_state(path).get("tiers") or {})
 
 
 def load_state(path: Path) -> dict[str, Any]:
@@ -107,10 +169,17 @@ def save_state(path: Path, date: str, flags: list[dict[str, Any]]) -> None:
     )
 
 
+def _direction_label(name: str, direction: Any) -> str | None:
+    from src.macro_intelligence.engine.percentiles import direction_label
+
+    return direction_label(name, direction)
+
+
 def _flag_line(flag: Mapping[str, Any]) -> str:
     bits = [f"{flag['variable']} {flag['display']}", flag["tier"]]
-    if flag.get("direction"):
-        bits[-1] += f" {flag['direction']}"
+    label = flag.get("direction_label") or _direction_label(flag["variable"], flag.get("direction"))
+    if label:
+        bits[-1] += f" {label}"
     if flag.get("pctile_label"):
         bits.append(flag["pctile_label"])
     return " · ".join(bits)
@@ -126,6 +195,34 @@ def macro_page_url() -> str:
     return os.environ.get("MACRO_SITE_URL", "").strip() or DEFAULT_MACRO_PAGE_URL
 
 
+G_ALERT_EVENTS = ("FIRE", "REFIRE", "STATE_CHANGE", "EXPIRY")
+
+
+def g_alert_events(runic: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """G1/G2 lifecycle events that email (Rohit 30 Nov: fire, re-fire, state change, expiry only)."""
+    from src.macro_intelligence.engine.evidence_wording import outcome_label, refire_text
+
+    out = []
+    for variant in ("G1", "G2"):
+        sig = (runic.get("g_signals") or {}).get(variant) or {}
+        ev = sig.get("event_today")
+        if ev not in G_ALERT_EVENTS:
+            continue
+        what = {
+            "FIRE": "FIRED",
+            "REFIRE": refire_text(sig.get("refire_count")).upper() or "RE-FIRED",
+            "STATE_CHANGE": f"now {sig.get('state_display') or sig.get('state')}",
+            "EXPIRY": f"card closed: {outcome_label(sig.get('outcome') or 'EXPIRED', sig.get('confirmed_date'))}",
+        }[ev]
+        line = (f"{sig.get('name')} ({variant}) {what}. "
+                f"Trigger {sig.get('first_trigger_date')} at {sig.get('trigger_spx_close')}; SPX now "
+                f"{sig.get('spx_now')} ({sig.get('spx_vs_trigger_pct')}% vs trigger); "
+                f"on screen until {sig.get('on_screen_until') or sig.get('expiry_date') or '-'}. {sig.get('wording') or ''}")
+        out.append({"variant": variant, "event": ev, "state": sig.get("state"), "line": line,
+                    "subject": g_subject(variant, sig)})
+    return out
+
+
 def build_tier_alert_message(
     *,
     report_date: str,
@@ -133,18 +230,30 @@ def build_tier_alert_message(
     flags: list[dict[str, Any]],
     settings: MacroEmailSettings,
     site_url: str | None = None,
+    g_events: list[dict[str, Any]] | None = None,
+    d_fires: list[dict[str, Any]] | None = None,
+    close_lines: list[str] | None = None,
 ) -> EmailMessage:
     site_url = site_url or macro_page_url()
-    names = ", ".join(f"{e['variable']} {e['tier']}" for e in events)
+    g_events = g_events or []
+    d_fires, close_lines = d_fires or [], close_lines or []
+    ranked = sorted(events, key=lambda e: e["tier"] != "EXTREME")
+    headline = join([x["subject"] for x in [*d_fires, *g_events]] + [variable_subject(e) for e in ranked])
     message = EmailMessage()
     message["From"] = settings.sender
     message["To"] = ", ".join(settings.recipients)
-    message["Subject"] = f"MindWealth macro alert - {names} - {report_date}"
+    message["Subject"] = f"MindWealth macro alert: {headline} - {report_date}"
 
-    text_lines = [f"MindWealth macro tier alert for {report_date}.", "", "New or escalated:"]
-    text_lines += [
-        f"- {_flag_line(e)} (was {e['previous_tier']})" for e in events
-    ]
+    text_lines = [f"MindWealth macro tier alert for {report_date}.", ""]
+    if d_fires:
+        text_lines += ["Combo D (dip warning, not a top):"] + [f"- {d['line']}" for d in d_fires] + [""]
+    if close_lines:
+        text_lines += ["Intraday flashes at the close:"] + [f"- {c}" for c in close_lines] + [""]
+    if g_events:
+        text_lines += ["G1 / G2 (dip warning, not a short call):"] + [f"- {g['line']}" for g in g_events] + [""]
+    if events:
+        text_lines += ["New or escalated:"]
+        text_lines += [f"- {_flag_line(e)} (was {e['previous_tier']})" for e in events]
     text_lines += ["", "All variables at RARE/EXTREME tonight:"]
     text_lines += [f"- {_flag_line(f)}" for f in flags]
     text_lines += ["", f"Macro page: {site_url}"]
@@ -155,16 +264,27 @@ def build_tier_alert_message(
         return (
             f"<li><b>{html.escape(flag['variable'])}</b> {html.escape(flag['display'])} · "
             f"<span style=\"color:{color};font-weight:600\">{html.escape(flag['tier'])}"
-            f"{' ' + html.escape(str(flag['direction'])) if flag.get('direction') else ''}</span>"
+            f"{' ' + html.escape(str(lab)) if (lab := flag.get('direction_label') or _direction_label(flag['variable'], flag.get('direction'))) else ''}</span>"
             f"{' · ' + html.escape(flag['pctile_label']) if flag.get('pctile_label') else ''}"
             f"{html.escape(suffix)}</li>"
         )
 
+    def ul(title: str, lines: list[str]) -> str:
+        return (f"<p><b>{html.escape(title)}</b></p><ul>" + "".join(f"<li>{html.escape(x)}</li>" for x in lines)
+                + "</ul>") if lines else ""
+
+    g_html = ul("Combo D (dip warning, not a top)", [d["line"] for d in d_fires])
+    g_html += ul("Intraday flashes at the close", close_lines)
+    g_html += (
+        "<p><b>G1 / G2 (dip warning, not a short call)</b></p><ul>"
+        + "".join(f"<li>{html.escape(g['line'])}</li>" for g in g_events) + "</ul>"
+    ) if g_events else ""
     body = (
         f"<p>MindWealth macro tier alert for <b>{html.escape(report_date)}</b>.</p>"
-        "<p><b>New or escalated</b></p><ul>"
-        + "".join(li(e, f" (was {e['previous_tier']})") for e in events)
-        + "</ul><p><b>All variables at RARE/EXTREME tonight</b></p><ul>"
+        + g_html
+        + ("<p><b>New or escalated</b></p><ul>"
+           + "".join(li(e, f" (was {e['previous_tier']})") for e in events) + "</ul>" if events else "")
+        + "<p><b>All variables at RARE/EXTREME tonight</b></p><ul>"
         + "".join(li(f) for f in flags)
         + f"</ul><p><a href=\"{html.escape(site_url)}\">Open the Macro page</a></p>"
     )
@@ -184,21 +304,28 @@ def send_tier_alert_email(
     report_date = str(runic.get("date") or "").strip()
     flags = tier_flags(runic)
     events = tier_alert_events(flags, load_state(path).get("tiers") or {})
+    g_events = g_alert_events(runic)
+    d_fires = d_events(runic)
+    close_lines = [str(x) for x in runic.get("intraday_close_lines") or []]
 
     result: dict[str, Any] = {
         "date": report_date,
         "flags": [f"{f['variable']} {f['tier']}" for f in flags],
         "events": [f"{e['variable']} {e['previous_tier']}->{e['tier']}" for e in events],
+        "g_events": [g["subject"] for g in g_events],
+        "d_events": [d["subject"] for d in d_fires],
     }
-    if not events:
+    if not (events or g_events or d_fires):  # HELD / FADED lines ride along, they never send an email
         result["status"] = "no_change"
     elif dry_run or os.environ.get("MINDWEALTH_SKIP_EMAIL") == "1":
         result["status"] = "skipped"
     else:
         resolved = settings or load_email_settings(_tier_alert_env())
         message = build_tier_alert_message(
-            report_date=report_date, events=events, flags=flags, settings=resolved,
+            report_date=report_date, events=events, flags=flags, settings=resolved, g_events=g_events,
+            d_fires=d_fires, close_lines=close_lines,
         )
+        result["subject"] = message["Subject"]
         server, transport = _connect(resolved)
         try:
             server.send_message(message)

@@ -1,0 +1,7 @@
+series,horizon,n_weeks,corr_with_next_spx
+RBSA weekly change (raw beta),1w,391,-0.098
+RBSA weekly change (raw beta),4w,388,-0.105
+RBSA weekly change (raw beta),12w,380,-0.097
+Fast Money weekly change ($bn),1w,391,0.03
+Fast Money weekly change ($bn),4w,388,-0.027
+Fast Money weekly change ($bn),12w,380,0.086

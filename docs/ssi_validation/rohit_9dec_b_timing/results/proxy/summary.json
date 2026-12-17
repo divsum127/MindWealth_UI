@@ -1,0 +1,364 @@
+{
+ "info": {
+  "legacy_first": "1993-01-26",
+  "legacy_last": "2010-12-28",
+  "reports_per_year": {
+   "1993": 49,
+   "1994": 52,
+   "1995": 52,
+   "1996": 53,
+   "1997": 53,
+   "1998": 52,
+   "1999": 52,
+   "2000": 52,
+   "2001": 53,
+   "2002": 52,
+   "2003": 52,
+   "2004": 52,
+   "2005": 52,
+   "2006": 52,
+   "2007": 53,
+   "2008": 52,
+   "2009": 52,
+   "2010": 52
+  },
+  "overlap_combined": {
+   "days": 388,
+   "rank_corr": 0.57,
+   "real_low_days": 62,
+   "proxy_low_days": 0,
+   "both_low": 0,
+   "either_low": 62
+  },
+  "overlap_big_only": {
+   "days": 388,
+   "rank_corr": 0.75,
+   "real_low_days": 62,
+   "proxy_low_days": 102,
+   "both_low": 43,
+   "either_low": 121
+  }
+ },
+ "results": {
+  "live | no CFTC | 2009-06 on | HY same-day": {
+   "episodes": 8,
+   "matured": 8,
+   "up3m": "7",
+   "normal_pct": 75.4,
+   "edge_pts": 12.1,
+   "avg3m": 8.2,
+   "p": 0.38,
+   "T1_timely": "6 of 8"
+  },
+  "live | no CFTC | 1997 on | HY same-day": {
+   "episodes": 20,
+   "matured": 20,
+   "up3m": "12",
+   "normal_pct": 68.2,
+   "edge_pts": -8.2,
+   "avg3m": 1.5,
+   "p": 0.85,
+   "T1_timely": "7 of 20"
+  },
+  "live | no CFTC | 1997 to Jun 2009 | HY same-day": {
+   "episodes": 12,
+   "matured": 12,
+   "up3m": "5",
+   "normal_pct": 58.3,
+   "edge_pts": -16.6,
+   "avg3m": -3.0,
+   "p": 0.93,
+   "T1_timely": "1 of 12"
+  },
+  "live | CFTC real | 2009-06 on | HY same-day": {
+   "episodes": 4,
+   "matured": 4,
+   "up3m": "4",
+   "normal_pct": 75.4,
+   "edge_pts": 24.6,
+   "avg3m": 8.8,
+   "p": 0.32,
+   "T1_timely": "3 of 4"
+  },
+  "live | CFTC proxy+real (combined) | 1997 on | HY same-day": {
+   "episodes": 10,
+   "matured": 10,
+   "up3m": "8",
+   "normal_pct": 68.2,
+   "edge_pts": 11.8,
+   "avg3m": 6.1,
+   "p": 0.34,
+   "T1_timely": "4 of 10"
+  },
+  "live | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY same-day": {
+   "episodes": 6,
+   "matured": 6,
+   "up3m": "4",
+   "normal_pct": 58.3,
+   "edge_pts": 8.4,
+   "avg3m": 4.3,
+   "p": 0.51,
+   "T1_timely": "1 of 6"
+  },
+  "live | CFTC proxy+real (big_only) | 1997 on | HY same-day": {
+   "episodes": 12,
+   "matured": 12,
+   "up3m": "8",
+   "normal_pct": 68.2,
+   "edge_pts": -1.6,
+   "avg3m": 4.2,
+   "p": 0.68,
+   "T1_timely": "4 of 12"
+  },
+  "live | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY same-day": {
+   "episodes": 8,
+   "matured": 8,
+   "up3m": "4",
+   "normal_pct": 58.3,
+   "edge_pts": -8.3,
+   "avg3m": 2.0,
+   "p": 0.8,
+   "T1_timely": "1 of 8"
+  },
+  "text | no CFTC | 2009-06 on | HY same-day": {
+   "episodes": 12,
+   "matured": 11,
+   "up3m": "9",
+   "normal_pct": 75.4,
+   "edge_pts": 6.4,
+   "avg3m": 6.2,
+   "p": 0.47,
+   "T1_timely": "4 of 11"
+  },
+  "text | no CFTC | 1997 on | HY same-day": {
+   "episodes": 27,
+   "matured": 26,
+   "up3m": "18",
+   "normal_pct": 68.2,
+   "edge_pts": 1.0,
+   "avg3m": 1.7,
+   "p": 0.55,
+   "T1_timely": "8 of 26"
+  },
+  "text | no CFTC | 1997 to Jun 2009 | HY same-day": {
+   "episodes": 15,
+   "matured": 15,
+   "up3m": "9",
+   "normal_pct": 58.3,
+   "edge_pts": 1.7,
+   "avg3m": -1.5,
+   "p": 0.56,
+   "T1_timely": "4 of 15"
+  },
+  "text | CFTC real | 2009-06 on | HY same-day": {
+   "episodes": 7,
+   "matured": 7,
+   "up3m": "7",
+   "normal_pct": 75.4,
+   "edge_pts": 24.6,
+   "avg3m": 7.1,
+   "p": 0.14,
+   "T1_timely": "3 of 7"
+  },
+  "text | CFTC proxy+real (combined) | 1997 on | HY same-day": {
+   "episodes": 15,
+   "matured": 15,
+   "up3m": "13",
+   "normal_pct": 68.2,
+   "edge_pts": 18.4,
+   "avg3m": 7.0,
+   "p": 0.1,
+   "T1_timely": "6 of 15"
+  },
+  "text | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY same-day": {
+   "episodes": 8,
+   "matured": 8,
+   "up3m": "6",
+   "normal_pct": 58.3,
+   "edge_pts": 16.7,
+   "avg3m": 6.8,
+   "p": 0.28,
+   "T1_timely": "3 of 8"
+  },
+  "text | CFTC proxy+real (big_only) | 1997 on | HY same-day": {
+   "episodes": 16,
+   "matured": 16,
+   "up3m": "12",
+   "normal_pct": 68.2,
+   "edge_pts": 6.8,
+   "avg3m": 4.3,
+   "p": 0.39,
+   "T1_timely": "5 of 16"
+  },
+  "text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY same-day": {
+   "episodes": 9,
+   "matured": 9,
+   "up3m": "5",
+   "normal_pct": 58.3,
+   "edge_pts": -2.7,
+   "avg3m": 2.2,
+   "p": 0.7,
+   "T1_timely": "2 of 9"
+  },
+  "live | no CFTC | 2009-06 on | HY lagged": {
+   "episodes": 6,
+   "matured": 6,
+   "up3m": "5",
+   "normal_pct": 75.4,
+   "edge_pts": 7.9,
+   "avg3m": 7.7,
+   "p": 0.54,
+   "T1_timely": "4 of 6"
+  },
+  "live | no CFTC | 1997 on | HY lagged": {
+   "episodes": 18,
+   "matured": 18,
+   "up3m": "9",
+   "normal_pct": 68.2,
+   "edge_pts": -18.2,
+   "avg3m": -0.2,
+   "p": 0.97,
+   "T1_timely": "4 of 18"
+  },
+  "live | no CFTC | 1997 to Jun 2009 | HY lagged": {
+   "episodes": 12,
+   "matured": 12,
+   "up3m": "4",
+   "normal_pct": 58.3,
+   "edge_pts": -24.9,
+   "avg3m": -4.1,
+   "p": 0.98,
+   "T1_timely": "0 of 12"
+  },
+  "live | CFTC real | 2009-06 on | HY lagged": {
+   "episodes": 3,
+   "matured": 3,
+   "up3m": "3",
+   "normal_pct": 75.4,
+   "edge_pts": 24.6,
+   "avg3m": 9.7,
+   "p": 0.43,
+   "T1_timely": "2 of 3"
+  },
+  "live | CFTC proxy+real (combined) | 1997 on | HY lagged": {
+   "episodes": 8,
+   "matured": 8,
+   "up3m": "6",
+   "normal_pct": 68.2,
+   "edge_pts": 6.8,
+   "avg3m": 5.1,
+   "p": 0.51,
+   "T1_timely": "2 of 8"
+  },
+  "live | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY lagged": {
+   "episodes": 5,
+   "matured": 5,
+   "up3m": "3",
+   "normal_pct": 58.3,
+   "edge_pts": 1.7,
+   "avg3m": 2.3,
+   "p": 0.65,
+   "T1_timely": "0 of 5"
+  },
+  "live | CFTC proxy+real (big_only) | 1997 on | HY lagged": {
+   "episodes": 9,
+   "matured": 9,
+   "up3m": "6",
+   "normal_pct": 68.2,
+   "edge_pts": -1.6,
+   "avg3m": 4.8,
+   "p": 0.69,
+   "T1_timely": "2 of 9"
+  },
+  "live | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY lagged": {
+   "episodes": 6,
+   "matured": 6,
+   "up3m": "3",
+   "normal_pct": 58.3,
+   "edge_pts": -8.3,
+   "avg3m": 2.3,
+   "p": 0.8,
+   "T1_timely": "0 of 6"
+  },
+  "text | no CFTC | 2009-06 on | HY lagged": {
+   "episodes": 12,
+   "matured": 11,
+   "up3m": "9",
+   "normal_pct": 75.4,
+   "edge_pts": 6.4,
+   "avg3m": 7.1,
+   "p": 0.47,
+   "T1_timely": "5 of 11"
+  },
+  "text | no CFTC | 1997 on | HY lagged": {
+   "episodes": 28,
+   "matured": 27,
+   "up3m": "19",
+   "normal_pct": 68.2,
+   "edge_pts": 2.1,
+   "avg3m": 2.5,
+   "p": 0.5,
+   "T1_timely": "8 of 27"
+  },
+  "text | no CFTC | 1997 to Jun 2009 | HY lagged": {
+   "episodes": 16,
+   "matured": 16,
+   "up3m": "10",
+   "normal_pct": 58.3,
+   "edge_pts": 4.2,
+   "avg3m": -0.6,
+   "p": 0.47,
+   "T1_timely": "3 of 16"
+  },
+  "text | CFTC real | 2009-06 on | HY lagged": {
+   "episodes": 7,
+   "matured": 7,
+   "up3m": "7",
+   "normal_pct": 75.4,
+   "edge_pts": 24.6,
+   "avg3m": 7.1,
+   "p": 0.14,
+   "T1_timely": "3 of 7"
+  },
+  "text | CFTC proxy+real (combined) | 1997 on | HY lagged": {
+   "episodes": 15,
+   "matured": 15,
+   "up3m": "13",
+   "normal_pct": 68.2,
+   "edge_pts": 18.4,
+   "avg3m": 7.0,
+   "p": 0.1,
+   "T1_timely": "6 of 15"
+  },
+  "text | CFTC proxy+real (combined) | 1997 to Jun 2009 | HY lagged": {
+   "episodes": 8,
+   "matured": 8,
+   "up3m": "6",
+   "normal_pct": 58.3,
+   "edge_pts": 16.7,
+   "avg3m": 6.8,
+   "p": 0.28,
+   "T1_timely": "3 of 8"
+  },
+  "text | CFTC proxy+real (big_only) | 1997 on | HY lagged": {
+   "episodes": 16,
+   "matured": 16,
+   "up3m": "12",
+   "normal_pct": 68.2,
+   "edge_pts": 6.8,
+   "avg3m": 4.3,
+   "p": 0.39,
+   "T1_timely": "5 of 16"
+  },
+  "text | CFTC proxy+real (big_only) | 1997 to Jun 2009 | HY lagged": {
+   "episodes": 9,
+   "matured": 9,
+   "up3m": "5",
+   "normal_pct": 58.3,
+   "edge_pts": -2.7,
+   "avg3m": 2.2,
+   "p": 0.7,
+   "T1_timely": "2 of 9"
+  }
+ }
+}

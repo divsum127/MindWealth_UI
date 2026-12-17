@@ -21,6 +21,553 @@ Reference deploy skill: `.cursor/skills/prod-pull-and-details/SKILL.md`
 | `[PROD-ACTION]` | Manual step on server after git merge (secrets, systemd, bootstrap) |
 | `[DONE]` | Completed on prod (date in notes) |
 
+## 2026-12-17 — Reply-status Slack bot (private app MW Replies, repo divsum127/mw-slack-bots) `[PENDING]`
+
+Host-side ops tool, not part of the API/Nuxt deploy. Code lives in its own private repo checked out at `MindWealth_UI/slackbot/` (gitignored here). Runs from the git clone.
+- MindWealth_UI git files: `.claude/settings.json` (PostToolUse hook), `.claude/skills/slack-*/SKILL.md`, `deploy/systemd/mindwealth-replybot.service`, `.gitignore`, `.env.example`.
+- Runtime (never in git): `.env` REPLYBOT_USER_TOKEN (xoxp-), REPLYBOT_APP_TOKEN (xapp-), JIRA_EMAIL, JIRA_API_TOKEN (scoped, read:jira-work) via `bash slackbot/set-tokens.sh`; `~/.mw-replies/registry.db`.
+- systemd: `/etc/systemd/system/mindwealth-replybot.service` installed 2026-12-17, not enabled. Go live: `sudo systemctl enable --now mindwealth-replybot`.
+- Slack: app A0CTM9L9U76 → Install App (user token) + App-Level Token (connections:write). No bot user, nothing to invite.
+- Smoke: in your self-DM type `? help`; forward Rohit's 17 Dec 9:25 AM message to yourself -> expect READY 2026-12-17#7 with both versions in a thread; `python3 -m slackbot.replies health`; `python3 -m slackbot.replies jira-check MW-38`.
+
+## 2026-12-16 — Claude report F-Track short fixes: level parse, entry anchor, target > 0, reference dates, break-level field (MW-38) `[PENDING]`
+
+- **Core repo `/home/ubuntu/MindWealth` (branch `main`, uncommitted):** `helper_functions/claude_lateness_metrics.py`, `util.py` (additive hunks only), `helper_functions/fib_ret.py`, `constant.py` (one prompt glossary entry, additive), `tests/test_ftrack_short_report_fixes.py` (new), `tests/test_claude_lateness_metrics.py`. Commit only these hunks; `util.py`, `constant.py` and `send_email.py` carry other sessions' uncommitted work.
+- **No UI repo code change:** the API (`api/services/signal_enrichment_service.py`, `src/utils/quality_refresh.py`) imports `claude_lateness_metrics` from core, so it picks the fix up on the next API restart.
+- **Live already:** the core nightly cron (22:00 UTC, `emailscript.sh`) runs from the same tree, so the 16 Dec nightly uses these changes. `[PROD-ACTION]` restart `mindwealth-api.service` so the API's in-process copy reloads.
+- **Open-bar re-dating (follow-up, same day):** new `helper_functions/open_bar_signal_dates.py` + `tests/test_open_bar_signal_dates.py`, one hook at the top of `util.final_reorder_column`. Runtime store `trade_store/US/open_bar_signals/*.json` created and seeded on the core host (gitignored, never commit). INDIA store starts empty.
+- **Smoke tests:** `cd /home/ubuntu/MindWealth && venv/bin/python -m pytest -p no:dash tests/test_ftrack_short_report_fixes.py tests/test_claude_lateness_metrics.py tests/test_open_bar_signal_dates.py`. 16 Dec new-signal list: NVDA Q short not listed as new; outstanding shows it dated 2026-12-14. In the 16 Dec Claude report: no theoretical_entry_price of 50 / 78.6 / 88.6, no negative function target, F-Track rows state level and price vs level, reference high dated on its real day.
+
+## 2026-12-16 — Rohit 11 Dec unblocked cards: Friday/nightly cron timing, stage log, hit rates, D wording, macro-watch in signal emails, intraday dry run `[PENDING]`
+
+- **Git files (UI repo, merge chatbot-dev → chatbot-prod):** `api/services/macro_service.py` (list + detail combo record), `testing/macro_th_exp/run_d6_smoke_tests.py`, `src/macro_intelligence/output/structured_brief.py`, `src/macro_intelligence/engine/combo_detector.py`, `src/macro_intelligence/jobs/stage_log.py` (new), `src/macro_intelligence/jobs/nightly_run.py`, `scripts/run_macro_nightly.py`, `scripts/install_aws_cron.sh`, `scripts/install_aws_cron_dual.sh`, `tests/test_nightly_stage_log.py` (new), `tests/conftest.py`. Needs the 14 Dec engine block (`friday_pull.py` session guard) merged with it.
+- **Vue (`MindwealthUI_Vue`, ui-dev → prod):** `utils/runic-g-display.ts`, `utils/runic-combo-display.ts`, `utils/runic-regime.ts`, `types/api.ts`, `constants/terminal-configs.ts`, `server/utils/runic-mock-data.ts`; Nuxt rebuild.
+- **Core repo `/home/ubuntu/MindWealth/send_email.py`:** macro-watch block, OFF until `export MW_MACRO_WATCH_BLOCK=1` is added to `emailscript.sh` (user's yes). `[PROD-ACTION]` after the UI merge, point `MW_MACRO_WATCH_MODULE` at `/home/ubuntu/uiv2/prod/MindWealth_UI/api/services/macro_watch.py` so the block reads prod's runic_output.json. `[DEV-ONLY]` until then it reads the dev clone.
+- **Crontab `[PROD-ACTION]`:** prod lines still `30 17 * * 5` (Friday, before the close) and `0 18 * * 1-5` (nightly, mid-session). After merge: Friday `45 22 * * 5`, nightly `30 20,21 * * 1-5 ... --at-et 16:30` (decide whether prod nightly also emails). Dev lines changed 16 Dec.
+- **Intraday scan:** dev cron in `--dry-run`. `[PROD-ACTION]` prod line only after live switch-on is approved; one emitter only (dev or prod, not both) to avoid double flash emails.
+- **Smoke tests:** `pytest tests/test_nightly_stage_log.py`; after the first prod nightly, `nightly_stages.jsonl` has one run with `email_report ok`; Fri 22:45 UTC `friday_pull.log` shows a stored date (not SKIPPED); `/macro/combos` B shows 0.875 n=8 TESTED; macro page has no "crowded fast money" / "FOMO".
+
+## 2026-12-08 — Sentiment VXTS row in Rohit's 30 Nov wording `[PENDING]`
+
+- **MindWealth_UI (chatbot-dev → chatbot-prod):** `api/services/reports_service.py`, `tests/test_sentiment_vxts_macro_context.py`.
+- **Vue (ui-dev → main):** `server/utils/sentiment-mapper.ts`, `test/sentiment-page-fixes-20261206.spec.ts`, `test/sentiment-audit-regressions.spec.ts`.
+- **Depends on:** the 2026-12-06 Sentiment page and SSI blocks, and Runic `edge_text` / `tier_basis` on prod.
+- **Host:** API restart; Nuxt build + restart.
+- **No DEV-ONLY revert.**
+- **Smoke:** the Sentiment VXTS row has no "contango"; it shows "(context only)"; at RARE/EXTREME it carries the Macro edge sentence.
+
+## 2026-12-07 — SECURITY: BFF routes must validate the session cookie `[PENDING]` (urgent)
+
+- **Prod is exposed now:** `curl -b 'mw_access_token=x' https://www.mindwealth.co/api/<route>` returns live data (8512 confirmed 2026-12-07 with a placeholder cookie).
+- **Vue (ui-dev → main):** `server/middleware/bff-auth.ts`, `server/utils/session-check.ts`, `test/bff-session-check.spec.ts`.
+- **Host:** prod Nuxt `npm run build` + restart. No env change: it uses the existing `NUXT_API_BASE_URL` / `NUXT_API_KEY`.
+- **No DEV-ONLY revert.**
+- **Smoke:** a placeholder cookie gives 401 on `/api/sentiment`; a real login loads Dashboard, Sentiment and Portfolio; `/api/landing-stats` is still public.
+
+## 2026-12-06 — SSI rows stamped with their close, COT release calendar, CNN pre-open guard `[PENDING]`
+
+- **Git (chatbot-dev → chatbot-prod):** `src/sentiment_superindex/engine/positioning.py`, `src/sentiment_superindex/data/staleness.py`, `src/sentiment_superindex/engine/superindex.py`, `src/sentiment_superindex/data/cnn_fear_greed.py`, `tests/test_ssi_regime_block.py`, `tests/test_cftc_patterns.py`, `docs/mindwealth-api-docs/changelog.md`, `docs/ssi_validation/rohit_cot_layer3_decision_20261206/`.
+- **Prod data step (after merge):** back up prod `macro_intelligence/data/ssi/ssi.db`, run `scripts/rebuild_ssi_history.py --start 2015-01-01` in the prod clone (deploy step), then `scripts/run_ssi_daily.py`; re-attach live Layer 4 blocks one session back if wanted (dev used a scratchpad script). Needs Divyanshu's go-ahead: it moves every stored prod SSI value.
+- **Cron:** unchanged (08:00 UTC Mon-Fri); the job now writes the previous session.
+- **No DEV-ONLY revert.**
+- **Smoke:** `positioning.date` equals the last NYSE close; `inputs_meta.layer3_cftc.release_date` is the Monday in a Thanksgiving week; `missed_releases` 0 on a Friday-morning run.
+
+## 2026-12-06 — SSI Sentiment page display-only fixes (template rows, Liquidity Exit HELD, per-leg size, of 5, SKEW row, COT release date) `[PENDING]`
+
+- **MindWealth_UI (chatbot-dev → chatbot-prod):** `src/sentiment_superindex/engine/superindex.py` (`history_stats` → `hist_pctile`), `src/sentiment_superindex/engine/positioning.py` and `src/sentiment_superindex/data/cftc_patterns.py` (holiday-aware COT `release_date` / `next_release`), tests `tests/test_cftc_patterns.py`, `tests/test_positioning_cftc_meta.py`. Display fields only; no score change.
+- **MindwealthUI_Vue (ui-dev → main):** `server/utils/sentiment-mapper.ts`, `components/sentiment/SentimentLayerDetail.vue`, `pages/sentiment.vue`, `constants/terminal-configs.ts`, `types/api.ts`, tests `test/sentiment-mapper.spec.ts`, `test/sentiment-audit-regressions.spec.ts`, new `test/sentiment-page-fixes-20261206.spec.ts`, fixture `test/fixtures/sentiment-layers-dev-20261204.json`.
+- **Depends on:** the 2026-12-02 VXTS block (labels and `structure`/`tier` fields) and prod running the current SSI code (prod still shows "of 6", COVERAGE_INCOMPLETE and SKEW voting).
+- **Host:** Nuxt `npm run build` + restart the prod UI service; API restart; percentile and release-date fields appear after the next 08:00 UTC SSI run.
+- **No DEV-ONLY revert.**
+- **Smoke:** Sentiment page Layer 3 shows Liquidity exit HELD; composite header shows the per-leg size; Layer 2 header "≥2 OF 5"; SKEW row shows its value; every Layer 1/2/3 row has "as of" and an ⓘ.
+
+## 2026-12-03 — Rohit 30 Nov Macro Runic email (NFCI tiers, CFTC card, D/D_CONF, G1/G2 lifecycle, COT release rule, PPI, intraday scan, site banner) `[PENDING]`
+
+- Git files (UI repo): `macro_intelligence/CONFIG.yaml`; `src/macro_intelligence/` engine/data/db/jobs/output files listed in job status 2026-12-03 #1; `api/routers/macro.py`, `api/services/{macro_service,macro_watch,macro_intraday_scan,analyst_service}.py`; `chatbot/{macro_context,llm_router}.py`; `scripts/macro_intraday_scan.py`; tests; `docs/ssi_validation/rohit_30nov_runic/**` (research results the engine reads: `g/`, `bed_cards/`, `vxts_cot/` `results/decisions.json`). Vue repo: new `components/runic/{RunicGTracker,RunicGSignalCard,RunicGChips,RunicComboEvidence,RunicComboExtraCard,RunicIntradayFlash,RunicVolCftcStrip}.vue`, `components/SiteMacroBanner.vue`, `components/analyst/AnalystMacroAdvisoryCard.vue`, `composables/useRunicG.ts`, `server/api/macro/{runic-g,site-banner}.get.ts`, `server/utils/runic-g-mappers.ts`, `utils/macro-advisory.ts`, plus edits to `pages/macro.vue`, `layouts/terminal.vue`, `RunicOverviewPanel.vue`, `RunicCombosPanel.vue`, `RunicVariablesPanel.vue`, `runic-mappers.ts`, `types/api.ts`, `composables/useOverwatch.ts`, `AnalystAlertsView.vue`, `utils/{macro-tier-flags,tier-notify}.ts`, `test/runic-30nov-g.spec.ts`. Ship API and Nuxt together.
+- Core repo (`/home/ubuntu/MindWealth`): macro watch block in `send_email.py` is NOT live; tested in `dev_email/send_email_dev.py`. Copy into live `send_email.py` only on the user's go.
+- Dev-only to revert: none. (`.output.prev` in the Vue repo is a local backup, delete after sign-off.)
+- Runtime on prod: back up `runic.db`; run `db/migrate.py` (new G lifecycle tables) and the G backfill; run the CFTC release-date replay (159 rows) and PPI backfill; run `scripts/run_macro_nightly.py` once; restart `mindwealth-api`; build Nuxt, restart `mindwealth-ui`. Optional cron (market hours): `*/15 13-21 * * 1-5 cd <repo> && .venv/bin/python scripts/macro_intraday_scan.py >> macro_intelligence/logs/intraday_scan.log 2>&1`. Set `MACRO_SITE_URL` as for tier alerts.
+- Smoke tests: `/macro` shows G2 card with state/legs/history and G1 grey; D and D-confirmed separate cards; CFTC card four values + full rank; `/api/v1/macro/site-banner` 200; `/api/v1/macro/intraday/vol` shows close + intraday with times; briefing NFCI NORMAL row has no signal; chatbot "is G2 live" answers with confirm date 19 Nov.
+
+## 2026-12-02 — SSI VIX ratio is VXTS (VIX3M ÷ VIX) `[PENDING]`
+
+- Git files: see job status 2026-12-02 #1 (SSI engine, `SSI_CONFIG.yaml`, tests, API docs) and the Nuxt files in `MindwealthUI_Vue`. Ship API and Nuxt together: the field name `vix_ratio` is unchanged but its value is the reciprocal.
+- Dev-only to revert: none.
+- Runtime on prod: back up `ssi.db`, run `scripts/rebuild_ssi_history.py` then `scripts/run_ssi_daily.py`, restart `mindwealth-api`, build Nuxt, restart `mindwealth-ui`.
+- Smoke test: Sentiment Layer 2 row reads `VXTS (VIX3M ÷ VIX)` and equals the Macro VXTS for the same close; below 1 reads backwardation.
+
+## 2026-12-01 — [W64] CEG, VST, BE, TLN, NEE, GEV, CAT added to the asset universe (core repo) `[PENDING]`
+
+- Git files (MindWealth_UI): none. Core repo `/home/ubuntu/MindWealth` (uncommitted): `data/stake.csv`, `data/observationstake.csv`, `fetch_missing_ipo_dates.py`, `success_rates/INDIA/*-Forward-Testing.json`.
+- Dev-only to revert: none. The core repo is the live host, so the change is already live; no prod-clone merge needed.
+- Runtime / host: `mindwealth-app.service` restarted 2026-12-01 (Dash, port 8505).
+- Smoke test: tonight's 22:00 UTC nightly run (emailscript.sh) lists signals for the seven; Dash shows them. Mark `[DONE]` after that.
+
+## 2026-12-01 — Tier alert percentile label shows each variable's real window (CAPE "since 1881", CFTC "(net/OI)") `[PENDING]`
+
+- Git files (modified): `src/macro_intelligence/output/tier_alerts.py`, `tests/test_macro_tier_flags.py`.
+- Why: Rohit 26 Nov / 1 Dec: the alert and AI Analyst flag printed "pctile 3yr" for every variable; CAPE, NFCI, WALCL, CURVE rank on full history.
+- Runtime / host: none. Takes effect on the next nightly macro run (alert email, AI Analyst `tier_flags`, chatbot flag lines).
+- Smoke test: after the next run, the alert or AI Analyst shows `CAPE ... 98th pctile since 18xx` and `CFTC ... pctile 3yr (net/OI)`.
+
+## 2026-12-01 — Retired Claude model id -> claude-sonnet-5-5 `[PENDING]`
+
+- **URGENT, prod chatbot is failing now**: prod default `CLAUDE_MODEL` (`chatbot/config.py`) is the retired `claude-sonnet-4-5-20250929` and prod `.env` has `MACRO_CLAUDE_MODEL=claude-sonnet-4-20250514` (also 404).
+- Git files to merge: `chatbot/config.py`, `chatbot/chatbot_engine.py`, `chatbot/memory_manager.py`, `src/macro_intelligence/claude/_client.py`, `api/services/analyst_copy_service.py`, `macro_intelligence/CONFIG.yaml`, `.env.example`.
+- `[PROD-ACTION]` edit prod `.env`: set `MACRO_CLAUDE_MODEL=claude-sonnet-5-5` (not in git); check no `CLAUDE_MODEL` override. Then `bash scripts/prod-pull-and-restart.sh`.
+- Core repo `/home/ubuntu/MindWealth` changes are on the host already (not part of this branch).
+- Smoke: one chatbot question on prod, macro nightly run, `journalctl -u mindwealth-api` shows `Calling claude-sonnet-5-5`, no 404/400.
+
+## 2026-11-24 — Chatbot live price check: system price vs market price ([W59]) `[PENDING]`
+
+- **Git files (MindWealth_UI, chatbot-dev, uncommitted):** new `chatbot/live_price_check.py`; `chatbot/chatbot_engine.py` (block appended in the single-query path after the closed-trade section and in the HYBRID path before SOURCE C; `live_price_check` added to both metadata dicts); new `tests/test_live_price_check.py` (14); `tests/conftest.py` (`LIVE_PRICE_CHECK_ENABLED=false` default for unit tests); `scripts/regression_check.sh` (fast tier list); `tests/regression/live/cases.py` (cases `live_price_meta_mtm`, `live_price_multi`, `live_price` check on `hold_reduce_meta`); `tests/regression/live/test_chatbot_battery.py` (`live_price` check, live prices count as grounded).
+- **Runtime / env:** none required. Optional env knobs: `LIVE_PRICE_CHECK_ENABLED` (default true), `LIVE_PRICE_MATERIAL_PCT` (1.0), `LIVE_PRICE_CACHE_TTL_SECS` (600), `LIVE_PRICE_TIMEOUT_SECS` (4), `LIVE_PRICE_TOTAL_BUDGET_SECS` (6), `LIVE_PRICE_MAX_TICKERS` (8), `LIVE_PRICE_TAVILY_FALLBACK` (true). Needs outbound access to Yahoo (yfinance already in requirements) and the existing `TAVILY_API_KEY`.
+- **Host:** restart `mindwealth-api.service` after the merge (deploy step).
+- **Depends on:** the same merge as the 24 Nov chatbot fixes (engine file carries both); do not cherry-pick this hunk alone.
+- **Smoke:** on prod, ask "should I hold or reduce META?" in the evening ET before the nightly sync finishes: the answer must show System price (last sync close) and Market price (yfinance, date) and MTM on the market price; `live_price_check` in the job metadata lists META. After the sync it shows IN_LINE.
+
+## 2026-11-24 — SSI Q1 HYG/LQD 4-week change + Q2 plain z for CNN F&G and VIX/VIX3M + /ssi/summary posture follows the level-or-percentile rule (SKEW stays information only) `[PENDING]`
+- Git files (merge `chatbot-dev` -> `chatbot-prod`): `src/sentiment_superindex/data/pull_all.py`, `src/sentiment_superindex/engine/superindex.py`, `src/sentiment_superindex/engine/layer2.py`, `macro_intelligence/SSI_CONFIG.yaml`, `api/services/macro_service.py`, `tests/test_ssi_spec_alignment.py`, `tests/test_ssi_contract.py`, `tests/test_ssi_layer2.py`, `tests/test_sentiment_layers_gate_votes.py`. Merge after (or with) the 2026-11-23 SSI block.
+- Runtime: back up prod `ssi.db`, then run `scripts/rebuild_ssi_history.py` (history changes from 2015) and `scripts/run_ssi_daily.py`; the score of every stored date moves. No DEV-ONLY revert, no systemd change; restart `mindwealth-api.service`.
+- Frontend (Parth, Nuxt repo): HYG/LQD row label "4-week change", raw value is a % change; CNN/VIX rows no longer band-mapped (`band_mapped` false).
+- Also `tests/test_ssi_summary_posture.py` (new).
+- Smoke: `/api/v1/macro/ssi/summary` posture RISK_ON and long_signal_active true whenever positioning.json long is active (e.g. pct <= 20); ssi_percentile_5y for 2026-11-20 in `/history` = 8.0; skew row `info_only` with the complacency reading; `layers.layer2.components.hyg_lqd.label` = "HYG/LQD 4-week change"; `vix_ratio.sign_flipped` true; multiplier equals Regime Grid.
+- Status: dev done 2026-11-24, uncommitted.
+
+## 2026-11-23 — Macro daily close, CAPE refresh, CURRENT units, percentile labels, alert link (W32, W47, W39, macro_tasks [22]) `[PENDING]`
+
+- **Git files (MindWealth_UI, chatbot-dev, uncommitted):** `src/macro_intelligence/data/yahoo_pull.py` (drops today's unfinished Yahoo bar before 16:20 ET), `macro_intelligence/CONFIG.yaml` (`source_freshness.cape_max_lag_days` 7 to 1), `src/macro_intelligence/output/briefing_renderer.py` (units in CURRENT for all 12, percentile capped 0 to 100, window label per variable, header "Percentile (window)"), `src/macro_intelligence/output/tier_alerts.py` (alert link), `chatbot/macro_context.py` (percentile window labelled per variable, CAPE no longer "3 years"), tests in `tests/test_macro_tier_flags.py` and `tests/test_chatbot_macro_regime_context.py`. Data work: `docs/ssi_validation/rohit_29oct_runic/combos_dg/build_overlap_tables.py` and `d_dconfirmed_episode_tables.md`.
+- **DEV-ONLY, revert at prod cutover:** the alert email link defaults to `http://51.20.53.218:8514/macro` (dev Nuxt, the only reachable app). When `www.mindwealth.co` points at the Nuxt app, set `MACRO_SITE_URL=https://www.mindwealth.co/macro` in the nightly environment (or change `DEFAULT_MACRO_PAGE_URL`). www.mindwealth.co/macro still returns 404 (Hostinger WordPress); DNS not touched.
+- **Host/cron:** the nightly runs at 18:00 UTC (13:00 ET), before the close. With the bar drop it now stores the previous close; the **dev** cron was moved to 21:30 UTC (nightly) and 21:45 UTC (emission vectors) on 2026-11-27, which gives same-day closes. **Prod cron still 18:00 / 18:15 UTC: change both prod lines at cutover** (do not run `install_aws_cron_dual.sh` for this, it rewrites everything). The nightly email on dev now arrives about 03:00 IST.
+- **Restart:** dev API for the chatbot context change; the briefing and yahoo changes load on the next nightly run.
+- **Smoke:** next nightly PDF/email Current column shows units for every row, VXTS percentile at most 100%, CAPE/NFCI/WALCL/CURVE show "(since YYYY)"; alert email link opens the dev Macro page.
+
+## 2026-11-23 — [W38] SSI block in the Claude nightly report (core repo) `[PENDING]`
+- Core `/home/ubuntu/MindWealth`: `send_email.py`, `constant.py`, `tests/test_regime_context.py`. Core has one checkout, so the 22:00 UTC cron uses it immediately; no chatbot-prod merge needed. It reads the dev clone's `positioning.json`.
+- No DEV-ONLY revert, no systemd change. Smoke: next `trade_store/US/<date>_claude_signals_report.txt` Section A shows "SSI SCORE: … | 5Y PERCENTILE: …" and no "Not provided".
+- Status: code done 2026-11-23, waits on the first cron run; commit pending the user's OK.
+
+## 2026-11-23 — SSI: StockCharts NAAIM/AAII, NAAIM restored, macro SSI multiplier = gate value, live-regime stamp `[PENDING]`
+- Git files (merge `chatbot-dev` -> `chatbot-prod`): `src/sentiment_superindex/data/stockcharts.py` (new), `src/sentiment_superindex/data/naaim_pull.py`, `src/sentiment_superindex/data/aaii_pull.py`, `src/sentiment_superindex/engine/positioning.py`, `src/macro_intelligence/output/json_writer.py`, `src/macro_intelligence/output/briefing_renderer.py`, `tests/test_ssi_stockcharts_sources.py` (new), `tests/test_ssi_contract.py`, `tests/test_ssi_known_gaps.py`. Depends on the 2026-11-05 SSI block above.
+- Data: `macro_intelligence/data/ssi/naaim_exposure.csv` is tracked in git, so the NAAIM backfill (2026-08-26..2026-11-18) travels with the merge; commit it with the code. `ssi.db` is not tracked: back up prod `ssi.db`, then let the 08:00 UTC `run_ssi_daily.py` cron write the new row.
+- No DEV-ONLY revert. No systemd change. Restart `mindwealth-api.service` after the pull.
+- Smoke: `/api/v1/macro/sentiment/positioning` -> `layers.layer1.components.naaim_exposure.excluded_from_score` false, `inputs_meta.layer1.naaim_exposure.source` absent/as_of a Wednesday within 13 days; `/macro/ssi/summary` multiplier == Regime Grid SSI pill on `/macro`; no "expired" string in the payload.
+- Status: dev done 2026-11-23; user said no prod push for now.
+
+## 2026-11-19 — Slack task bot (`slackbot/`, systemd `mindwealth-slackbot`) `[PENDING]`
+- **Git files (new, uncommitted on chatbot-dev):** `slackbot/__init__.py`, `app.py`, `cli.py`, `config.py`, `extract.py`, `prompt.md`, `rows.py`, `service.py`, `sheet.py`, `manifest.yaml`, `requirements.txt`, `slackbot/tests/test_rows.py`, `slackbot/tests/test_extract.py`, `deploy/systemd/mindwealth-slackbot.service`.
+- `[PROD-ACTION]` **Runtime, not in git:** `.env` keys `SLACK_BOT_TOKEN` (xoxb), `SLACK_APP_TOKEN` (xapp, `connections:write`), `SLACKBOT_ALLOWED_USERS`; optional `SLACKBOT_MODEL`, `SLACKBOT_SHEET_TAB`. Uses existing `ANTHROPIC_API_KEY` and `~/.google-sheets-mcp/token.json`. Venv: `python3 -m venv slackbot/.venv && slackbot/.venv/bin/pip install -r slackbot/requirements.txt` in the clone that runs it.
+- `[PROD-ACTION]` **systemd:** `sudo cp deploy/systemd/mindwealth-slackbot.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now mindwealth-slackbot`.
+- `[DEV-ONLY]` **Unit paths point at the git clone.** At cutover: stop the dev unit, point `WorkingDirectory`/`EnvironmentFile`/`ExecStart` at `/home/ubuntu/uiv2/prod/MindWealth_UI`, build its venv, restart. Never run both: one Slack app = one Socket Mode process.
+- **Sheet:** `slack tasks` tab already exists (gid 2097631878); nothing to create on prod.
+- **Smoke test:** `slackbot/.venv/bin/python -m pytest -q slackbot/tests`; `python -m slackbot.cli --text "test" ` (dry run); `journalctl -u mindwealth-slackbot -n 20` shows "starting Slack task bot"; tag the bot in a test thread → ✅ reply with `[S1]` link, row coloured red (Not started).
+
+## 2026-11-19 — Chatbot SOURCE C: entry list labelled Long/Short, not "BUY candidates" `[PENDING]`
+- **Git files (uncommitted on chatbot-dev):** `chatbot/conviction_context.py`, `tests/test_conviction_context_labels.py` (new).
+- **Dev-only to revert:** none.
+- **[PROD-ACTION]:** none beyond merge + `prod-pull-and-restart.sh` (chatbot runs in the API process). Prod currently has the same "Ranked BUY candidates" label.
+- **Smoke test:** ask the prod chatbot "sftby what is the view" → it says "#2 among … SHORT entry candidates" (or the current rank) and never "BUY candidates"; conviction shown in its own section.
+
+## 2026-11-05 — Combo C live-state guard (`persist_state`) `[PENDING]`
+- **Git files, UI repo (uncommitted on chatbot-dev):** `src/macro_intelligence/engine/combo_detector.py`, `src/macro_intelligence/engine/post_event_transition.py`, `scripts/replay_cftc_combo_fires.py`, `scripts/backfill_named_combo_fires.py`, `scripts/rebackfill_cpi_combos.py`, `scripts/backfill_macro_history.py`, `scripts/analyze_combo_g_b_cascade.py`, `tests/test_combo_c_entry_invariant.py`.
+- **Prod data:** prod `combo_c_cancel` has no entry_date column yet (older schema) and prod shows only F active — no data fix needed on prod. **Dev-only to revert:** none.
+- **Host:** none beyond the normal API restart. **Smoke test:** after the next prod nightly, `GET /api/v1/macro/combos/C` → INACTIVE unless WTI >+10%, CPI ≥+0.2 and WALCL <+0.8% all hold.
+
+## 2026-11-05 — 16 Oct call tasks: Runic/SSI/signals display fixes + layer-crossing alert `[PENDING]`
+- **Git files, UI repo (uncommitted on chatbot-dev):** `api/services/macro_service.py` (HY SD in bps, CONTESTED display as counts, combo `episode_check` in description), `api/services/analyst_service.py` (`layer_crossings` alert), `api/schemas/analyst.py`, `src/macro_intelligence/engine/analogs.py` (untracked; `last_fire`, `history_through`, 9M/12M), `src/macro_intelligence/engine/combo_metadata.py`, `tests/test_call_1016_followups.py` (new), `tests/test_macro_overview_issue_regressions.py`. Studies/scripts are docs only.
+- **Git files, Nuxt repo `/home/ubuntu/MindwealthUI_Vue` (uncommitted on ui-dev → presentation-prod):** `server/utils/runic-mappers.ts`, `server/utils/sentiment-mapper.ts`, `utils/signals.ts`, `utils/tier-notify.ts`, `utils/runic-analog.ts`, `composables/useOverwatch.ts`, `components/runic/RunicOverviewPanel.vue`, `components/runic/RunicVariablesPanel.vue`, `components/runic/PercentileTrack.vue` (new), `components/sentiment/SentimentLayerDetail.vue`, `pages/signals.vue`, `types/api.ts`, `test/call-1016-followups.spec.ts` (new), `test/sentiment-audit-regressions.spec.ts`.
+- **Dev-only to revert:** none. **Runtime:** none.
+- **Host:** restart `mindwealth-api.service`; Nuxt `npm run build` + restart `mindwealth-ui.service`.
+- **Smoke test:** `GET /api/v1/macro/analogs/A` → `analog_table.last_fire` 2024-11-29 and `history_through`; `GET /api/v1/analytics/analyst/alerts` contains a `layer_crossings` alert when L2 confirms; site: Macro → Analog shows one row per episode, no LIVE; Overview opens with combos; 12 Variables shows sliders; Signals 68.2% is gold; Sentiment banner says "Data quality".
+
+## 2026-11-05 — Conviction on-demand research (agents + Tavily) `[PENDING]`
+- **Git files, UI repo (uncommitted on chatbot-dev):** `src/conviction_engine/on_demand_research.py` (new), `src/conviction_engine/engine.py` (company_name, provenance `on_demand`), `api/routers/conviction.py`, `api/services/conviction_service.py`, `api/schemas/conviction.py` (`ResearchRequest`), `tests/test_conviction_on_demand_research.py` (new). Depends on the FD-votes block below.
+- **Git files, Nuxt repo `/home/ubuntu/MindwealthUI_Vue` (uncommitted on ui-dev → presentation-prod):** `components/conviction/ConvictionResearchButton.vue` (new), `components/conviction/ConvictionFdVoteResearch.vue` (new), `server/api/conviction/research/[ticker].post.ts`, `server/api/conviction/research/job/[id].get.ts`, `server/api/conviction/research/estimate.get.ts` (new), `components/conviction/ConvictionBqDimGrid.vue`, `ConvictionRowDrawer.vue`, `ConvictionDepthPanel.vue`, `server/utils/mindwealth-data.ts`, `types/conviction.ts`.
+- **Dev-only to revert:** none.
+- **[PROD-ACTION]:** prod `.env` needs `ANTHROPIC_API_KEY` and `TAVILY_API_KEY` (check, do not copy dev values blindly); optional `CONVICTION_RESEARCH_JOB_USD` / `CONVICTION_RESEARCH_DAILY_USD` (defaults 5 / 20). Prod API must run a single worker (job threads live in-process; state is on disk, so multi-worker polling works but a restart kills a running job). `conviction_store/research_jobs/` and `research_spend.jsonl` are runtime data, not git. Restart `mindwealth-api.service`; Nuxt `npm run build` + restart `mindwealth-ui.service`.
+- **Decide before prod:** who may spend (no per-user auth on the button yet).
+- **Smoke test:** `GET /api/v1/conviction/research/estimate?dimensions=ceo_quality` → `typical_usd`; `POST .../tickers/AMD/research {"fields":["fcf"]}` → 202, poll `GET /research/{id}` to `done`, record has `fd_research_context.fcf.sources`. On the site: AMD card → BQ tab shows Research on not-run tiles; FD tab shows Check source under votes.
+
+## 2026-11-05 — Conviction FD votes: SEC quarterly depth, margin in bp, buyback label `[PENDING]`
+- **Git files (uncommitted on chatbot-dev):** `src/conviction_engine/sec_quarterly.py` (new), `src/conviction_engine/fundamentals_enriched.py`, `src/conviction_engine/fd_votes.py`, `tests/test_sec_quarterly.py` (new).
+- **Dev-only to revert:** none.
+- **[PROD-ACTION]:** none beyond merge + `prod-pull-and-restart.sh`. Optional: set `SEC_EDGAR_USER_AGENT` with a real contact (already read by `pe_history_sec`). Stored FD votes refresh on next full recalc; force with `POST /api/v1/conviction/tickers/{t}/recalculate` or the nightly run.
+- **Behaviour change:** BQ `gross_margin_trend` threshold ±0.02 now means ±200bp absolute (was relative). Some names move ±1 BQ.
+- **Smoke test:** `GET /api/v1/conviction/tickers/AMD?fields=full` → `fd_votes.margins.rationale` contains "bp vs prior year"; `fd_votes.fcf.rationale` starts "FCF $"; `fd_votes.buybacks.rationale` contains "repurchased".
+
+## 2026-11-07 — Rules a-e: 3-episode floor + low-n flag (Runic combos, CFTC studies) `[PENDING]`
+- **Git files (uncommitted on chatbot-dev):** `src/macro_intelligence/engine/episodes.py`, `src/macro_intelligence/engine/combo_metadata.py`, `api/services/macro_service.py` (episode-floor lines only), `src/sentiment_superindex/analysis/{cftc_netoi_rerun,cftc_runic_bde_retest}.py`, `scripts/cot_item8_rerun.py`, `docs/ssi_validation/rohit_29oct_runic/cftc/cftc_29oct_analysis.py`, study outputs under `docs/ssi_validation/`.
+- **Dev-only to revert:** none.
+- **Runtime:** none. Restart `mindwealth-api.service` after merge.
+- **Nuxt (separate repo, not done):** show `low_n_flag` ("low n, n episodes") on combo cards.
+- **Smoke test:** Runic combo `evidence` block (`macro_service._combo_evidence`, served with the macro summary) has `validated_minimum_n: 3`, `low_n_below: 8`, `low_n_flag` true for a combo with 3-7 matured episodes; no text "below the 8-episode floor".
+
+## 2026-11-05 — SSI: daily / weekly / total scores + CBOE SKEW information-only `[PENDING]`
+- **Git files (uncommitted on chatbot-dev):** `macro_intelligence/SSI_CONFIG.yaml`, `src/sentiment_superindex/engine/{superindex,layer2,positioning}.py`, `src/sentiment_superindex/db/{schema.sql,connection.py}`, `api/services/macro_service.py` (`get_ssi_summary`, `get_ssi_history` only), `scripts/export_ssi_history_csv.py`, `tests/test_ssi_split_scores.py` (new), `tests/test_ssi_{spec_alignment,layer2,contract}.py`, `tests/test_sentiment_layers_gate_votes.py`.
+- **Depends on:** the 2026-09-28 "SSI sign, weights and normalized CTA RBSA" and 2026-10-13 "SSI Rohit 12 Oct" blocks below. Prod is on the 2026-08-20 code, so promote those first; this block assumes their config.
+- **Dev-only to revert:** none.
+- **[PROD-ACTION]:** back up prod `macro_intelligence/data/ssi/ssi.db`; the score columns are added in place on first write; then `python scripts/rebuild_ssi_history.py --start 2015-01-01` so history carries the new scores and the 5-gate Layer 2. Restart `mindwealth-api.service`.
+- **Nuxt (separate repo, not done):** SKEW row label "information only" and "tail-hedging demand high/low"; optional daily/weekly score tiles.
+- **Smoke test:** `GET /api/v1/macro/ssi/summary` has `ssi_daily_score`, `ssi_weekly_score`, `ssi_total_score` (= `ssi_level`); `/macro/ssi/history?days=5` rows carry them; `layer2_gate_label` reads "of 5"; SKEW vote has `info_only: true`.
+
+## 2026-11-05 — Nightly PDF signals table headers + Fwd/Target/Stop (core repo) `[PENDING]`
+- **Repo:** core `/home/ubuntu/MindWealth` (not the UI repo). File: `send_email.py` (uncommitted; shares the file with other uncommitted edits there).
+- **Prod step:** commit/deploy `send_email.py` wherever the nightly cron runs it; no `chatbot-prod` merge, no restart, no env/systemd change. DEV-ONLY revert: none.
+- **Smoke test:** next nightly PDF p.3 shows a header row and filled Fwd WR / Target / Stop; compare R:R with (Target−Price)/(Price−Stop).
+
+## 2026-11-05 — Chatbot: exited trades no longer served as open + serve-time repricing + DATA AS-OF `[PENDING]`
+
+- **Git files (uncommitted on chatbot-dev):** `chatbot/smart_data_fetcher.py`, `src/utils/mtm_pricing.py`, `chatbot/chatbot_engine.py`, `chatbot/agents/synthesis_agent.py`, `prompts/engine.py`, `tests/test_exited_entry_rows.py` (new). `smart_data_fetcher.py` / `chatbot_engine.py` also hold another session's canonical-outstanding hunks — commit together or split by hunk.
+- **Dev-only to revert:** none. **Runtime artifacts:** none.
+- **Host:** restart `mindwealth-api.service` after pull (system prompt is a module constant).
+- **Smoke test:** ask "BDGI.TO DELTADRIFT long — profit and stop exit?" → answer says closed 2026-10-28 at 89.08, no "pipeline stale" claim; a ticker with open signals shows the latest close as Today. `[PENDING]`
+- **Open-book rule and prune: REVERTED on dev 2026-11-11, do NOT ship.** Merge only the batch upsert + dedup-key fix in `chatbot/convert_signals_to_data_structure.py` and the core `/home/ubuntu/MindWealth/yahoo.py` Date header (core repo, shared by every clone). No `entry_closed_archive.csv` on prod and no prune. Prod `entry.csv` was never pruned and still holds the trades past core's 5-day window (e.g. META DELTADRIFT 2026-10-27). Smoke: converter step finishes in minutes; META question on prod serves `entry_csv` with ladder. `[PENDING]`
+- **Added same day (closed-trade presentation):** `chatbot/signal_level_validator.py`, `chatbot/chatbot_engine.py`, `prompts/engine.py`, `tests/test_closed_trade_presentation.py`, `tests/test_signal_level_validator.py` also merge. Restart `mindwealth-api.service`. Smoke: BDGI.TO question → "+4.76% realized in 2 days", F-Stack 1 stop 1.49% below entry, no today-based stop distance. `[PENDING]`
+
+## 2026-11-05 — Chatbot target % precompute (KRW/JPY/INR high-price fix) `[PENDING]`
+
+- **Git files (uncommitted on chatbot-dev):** `chatbot/signal_level_validator.py`, `prompts/chatbot_system.txt`, `tests/test_signal_level_validator.py`.
+- **Dev-only to revert:** none.
+- **Runtime artifacts:** none. **Host:** restart `mindwealth-api.service` after pull (prompt file read at start).
+- **Smoke test:** ask chatbot for DELTADRIFT longs incl. `005930.KS`, `000660.KS`; target % must be single-digit and match the PRECOMPUTED block. `[PENDING]`
+
+## 2026-11-04 — Macro Runic: Rohit 29 Oct decisions (CFTC net/OI, WTI spot, A+, incident tables, similar conditions, CPI source) `[PENDING]`
+
+- **Git files (MindWealth_UI, uncommitted on chatbot-dev):** `src/macro_intelligence/data/{fred_pull,pull_all,cftc_pull,macro_calendar}.py`, `src/macro_intelligence/engine/{combo_detector,combo_cancel_probability,analogs}.py`, `src/macro_intelligence/engine/early_warning.py` (new), `src/macro_intelligence/jobs/nightly_run.py`, `src/macro_intelligence/output/structured_brief.py`, `api/services/macro_service.py`, `api/routers/macro.py` (new `GET /macro/similar-conditions`), `macro_intelligence/CONFIG.yaml` (`early_warnings.A_PLUS`), `scripts/rebuild_cftc_netoi_pctiles.py` (new), `scripts/backfill_named_combo_fires.py` (`--only`), `tests/test_macro_29oct_rohit.py` (new). Depends on the earlier uncommitted macro_tasks blocks (analogs.py, structured_brief.py etc.).
+- **Nuxt (`/home/ubuntu/MindwealthUI_Vue`, ui-dev, uncommitted):** `server/api/macro/similar-conditions.get.ts`, `utils/runic-early-warning.ts`, `test/runic-29oct-bindings.spec.ts` (new); `types/api.ts`, `server/utils/{runic-mappers,mindwealth-data}.ts`, `composables/useRunicMacro.ts`, `utils/runic-combo-display.ts`, `constants/regime-strip.ts`, `components/runic/{RunicCombosPanel,RunicOverviewPanel,RunicAnalogPanel,RunicVariablesPanel,RunicStructuredBrief,RunicTrackerPanel,MacroTierFlags}.vue`.
+- **[PROD-ACTION] data, in order, after merge (back up prod runic.db first):** `python scripts/rebuild_cftc_netoi_pctiles.py --apply` → `python scripts/backfill_named_combo_fires.py --from 2007-01-05 --only G` → `python scripts/replay_cftc_combo_fires.py --db macro_intelligence/data/runic.db --apply`. Remove CPI rows 2024-01-11 and 2026-05-20 from `pending_releases` and the 2026-05-20 line from prod's untracked `macro_intelligence/data/cpi_consensus.csv` / `cpi_surprises.csv` if present.
+- **Restarts:** `sudo systemctl restart mindwealth-api.service`; Nuxt prod build + restart per fetch-and-reload skill.
+- **Smoke:** `/api/v1/macro/combos` has `early_warnings["A+"]` and `incident_table` on B/C/G; `/api/v1/macro/similar-conditions` available after one nightly; 12 Variables CFTC row shows "% of open interest" and "net/OI … decides · full history … (context)"; WTI source "FRED: DCOILWTICO"; CPI `source_note` lists consensus sources by period.
+- No DEV-ONLY shortcuts.
+
+## 2026-09-02 — Conviction: agentic dimension provenance, issuer adjusted EPS, dividend series rebuild (`2a804c709`) `[PENDING]`
+
+Back-filled 2026-10-25 (this commit never had a block; gap flagged 11 Sep).
+
+- **Git files:** `src/conviction_engine/{adjusted_eps,adjusted_eps_sources,agent_dims,capital_allocation,dividend_series,dividend_yield,engine,fundamentals_enriched,models,scoring}.py`, `api/services/conviction_service.py`, `scripts/conviction_coverage_report.py`, `scripts/dividend_cut_diff_report.py`, tests. Nuxt companion `a9b94a6` (agent provenance in the dimension grid).
+- **What it brings:** agent-dimension provenance (ran / skipped / no_api_key), B1–B4 adjusted EPS with `adjusted_eps_source`, the 20% unidentified-income size cap, month-end dividend yield series with frequency history, sell ladder with `sell_reason_code`, deal-delay 4x gate, policy_reset half penalty.
+- **Prod:** ships with the 2026-10-25 conviction block below (same files, later state). Prod data changes only after the ops recalculation listed there.
+- **No env keys, no DEV-ONLY reverts.** Smoke test: a prod record after recalc carries `agent_dim_provenance` and `adjusted_eps_source`.
+
+## 2026-10-25 — Conviction Engine: Rohit 21/24 Sep decisions, dividend specials, P/E tiers, any-ticker lookup (dev) `[PENDING]`
+
+Uncommitted on dev as of 2026-10-25.
+
+- **Git files:** `config/conviction_business_type_overrides.json` (new), `src/conviction_engine/{models,scoring,engine,fundamentals,fundamentals_enriched,dividend_series,capital_allocation,pe_history_core,agent_dims}.py`, `api/services/conviction_service.py`, `api/routers/conviction.py`, `scripts/{dividend_cut_diff_report,conviction_store_diff,conviction_universe_export,conviction_agent_pilot}.py`, tests (`test_conviction_business_type_overrides.py`, `test_conviction_pe_history_tiers.py`, `test_conviction_dividend_specials.py`, `test_conviction_agent_request.py`, `test_api_conviction_lookup.py`, `test_conviction_engine.py`), `reports/conviction_recalc_2026-10-25/`.
+- **Depends on:** the earlier conviction blocks (27 Aug adjusted EPS, 2 Sep `2a804c709`, 17/19/22 Sep audit API) — prod is still on the 20 Aug merge, so promote together.
+- **Prod actions (human/ops — agents may not write prod data):**
+  1. Merge `chatbot-dev` → `chatbot-prod`; `bash scripts/prod-pull-and-restart.sh`.
+  2. Snapshot prod `conviction_store/*.json`, move `conviction_store/pe_history_cache/*_sec.json` aside, then `python scripts/update_conviction_fundamentals.py --mode full --include-existing-records --pe-history-report`.
+  3. `python scripts/conviction_store_diff.py --before <snapshot> --after conviction_store --out-dir reports/conviction_recalc_prod_<date>` and send the list to Rohit (his G3 ask) before relying on prod numbers.
+- **Core repo (`/home/ubuntu/MindWealth`, ships separately):** `send_email.py` `_load_conviction_lookup` now maps `market_cap`, `pe_ratio`, `fundamental_anomaly_flag`, `fundamental_anomaly_reasons` (CE-10). Additive; the same file also carries ~800 lines of unrelated uncommitted work — commit only these lines, or coordinate.
+- **Overlay CSV columns added (CE-10):** `market_cap`, `pe_ttm`, `pe_ttm_adjusted`, `adjusted_eps_basis`, `one_off_pct_of_ni`, `one_off_review_needed`, `pe_history_confidence`, `fundamental_anomaly_flag`, `fundamental_anomaly_reasons`. First nightly after deploy fills them.
+- **Added 2026-10-26:** `src/conviction_engine/segments.py`, `src/conviction_engine/ceo_tenure.py` (SEC 10-K segment mix, DEF 14A CEO start dates). The prod full recalc will call SEC (≈3 requests per US equity, rate-limited, cached in `conviction_store/pe_history_cache/`); set `SEC_EDGAR_USER_AGENT` on prod if not already. CEO quality starts scoring TSR for names with a dated CEO change — expect BQ moves of −1/+2 on ~10 US names (see `reports/conviction_recalc_2026-10-25/ce24_ce06_us_pass/`).
+- **Nuxt (2026-10-26, uncommitted on `ui-dev`):** conviction-page changes listed in `docs/instruction_docs/conviction_engine_issues/parth_conviction_ui_handoff_2026-10-25.md` (Update section); Parth to review, commit and build for 8512.
+- **Do NOT** set `apply_dividend_cut_penalty` or `CONVICTION_RUN_AGENT_DIMS=1` on prod until Rohit approves the dividend diff / agent pilot result.
+- **No DEV-ONLY reverts.** No new env keys (optional `CONVICTION_AGENT_MODEL`, `CONVICTION_AGENT_EFFORT`).
+- **Nuxt (Parth):** COVERAGE INCOMPLETE chip for `telco`/`regulated_utility`/`holding_company`, provisional P/E label from `pe_history_confidence`, `business_type_label`, lookup input calling `GET /api/v1/conviction/lookup/{ticker}`.
+- **Smoke tests:** `GET /api/v1/conviction/lookup/SBUX` → `business_type_label` "mature/transitioning compounder"; `/lookup/CNU.NZ` → `if_buy_signal.verdict` "COVERAGE INCOMPLETE"; `/conviction/audit` → `policies.short_history_pe_policy` = `tiered_20y_full_10y_provisional_under_10y_neutral`; prod PYPL no longer shows `last_full_recalc=None`.
+
+## 2026-10-24 — Macro Runic `macro_tasks` not-started rows (dev) `[PENDING]`
+
+Uncommitted on dev as of 2026-10-24. One bullet group per sheet row; all prod-pending.
+
+### Row 4.4 HY units + SD leg
+- Git files: `src/macro_intelligence/engine/percentiles.py`, `src/macro_intelligence/data/pull_all.py`, `src/macro_intelligence/jobs/nightly_run.py`, `api/services/macro_service.py`, `macro_intelligence/CONFIG.yaml` (HY `sd_3y`), `tests/test_macro_percentiles.py`.
+- Prod: restart `mindwealth-api.service`; HY tier/SD fields appear after next nightly. Stored HY tiers are not rewritten.
+
+### Row 4.10 CURVE
+- Git files: `src/macro_intelligence/data/fred_pull.py`, `src/macro_intelligence/engine/percentiles.py`, `src/macro_intelligence/jobs/nightly_run.py`, `src/macro_intelligence/claude/nightly_briefing.py`, `tests/test_curve_steepen.py`.
+- Prod: restart `mindwealth-api.service`; effect from next nightly. Historical regime labels not rewritten.
+
+### Row 5c.2 tier basis label
+- Git files: `src/macro_intelligence/engine/percentiles.py`, `src/macro_intelligence/jobs/nightly_run.py`, `src/macro_intelligence/claude/nightly_briefing.py`, `src/macro_intelligence/output/briefing_renderer.py`, `api/services/macro_service.py`, `tests/test_briefing_renderer.py`.
+- Frontend (Nuxt, done on dev 2026-10-24, uncommitted on ui-dev): `types/api.ts`, `server/utils/runic-mappers.ts`, `components/runic/RunicVariablesPanel.vue`, `test/runic-15oct-bindings.spec.ts` — merge ui-dev to presentation-prod, `npm ci && npm run build`, restart `mindwealth-ui` (confirm with user first).
+- Prod: restart `mindwealth-api.service`; effect from next nightly.
+
+### Row 4.12 CAPE tile
+- No backend files. Frontend `assets/css/main.css` change by Parth, then dev->prod Nuxt build; see the Parth doc.
+- Done on dev 2026-10-24 (uncommitted on ui-dev): `assets/css/main.css` `pu-glow` pulse for `.heat-ext`. Promote with the Nuxt files above.
+
+### Row 5e flip conditions + Combo F
+- Git files: `src/macro_intelligence/engine/combo_legs.py`, `src/macro_intelligence/engine/combo_detector.py`, `src/macro_intelligence/jobs/nightly_run.py`, `src/macro_intelligence/claude/nightly_briefing.py`, `macro_intelligence/CONFIG.yaml` (briefing.combo_direction.A), `scripts/combo_f_reclaim_rule_compare.py`, `tests/test_flip_conditions.py`, `tests/test_combo_legs.py`.
+- Prod: restart API; F entry rule changes live behaviour at the next F reclaim. Stored F history unchanged.
+
+### Row 3a.4 Combo A split
+- Git files: `src/macro_intelligence/engine/combo_a_split.py`, `src/macro_intelligence/engine/combo_metadata.py`, `api/services/macro_service.py`, `src/macro_intelligence/jobs/nightly_run.py`, `macro_intelligence/CONFIG.yaml`, `scripts/combo_a_brave_fearful_split.py`, `src/macro_intelligence/engine/combo_detector.py`.
+- Runtime: `macro_intelligence/data/combo_a_split.json` is generated (run the script once on prod or wait for nightly); verify it is not git-ignored before relying on it.
+- Prod: restart `mindwealth-api.service`.
+
+### Row 2c.2 C cancel probability
+- Git files: `src/macro_intelligence/engine/combo_cancel_probability.py`, `src/macro_intelligence/jobs/nightly_run.py`, `api/services/macro_service.py`, `tests/test_combo_cancel_probability.py`.
+- Prod: restart `mindwealth-api.service`; prod runic.db still has the fabricated CPI rows (see 15 Oct block) so clean them first or the conditional would count them.
+
+### Row 1e B/D/E CFTC re-test
+- Analysis only; zero prod impact (new module + report docs).
+- Docs: `docs/ssi_validation/rohit_15oct_runic/bde_cftc_retest.md`.
+
+### Row 2f three-leg replay
+- No files changed; zero prod impact.
+
+### Row 7a.1 MR-001..MR-080 status
+- Docs only; zero prod impact.
+
+### Row 1g.2 Runic stored CFTC history back-fill
+- Runtime step (not git): run `scripts/backfill_runic_cftc_2006.py --apply` against the prod `runic.db` after the CFTC restatement and `rebuild_cftc_stored_history.py` are on prod; back up first.
+- Git files: `scripts/backfill_runic_cftc_2006.py`, `api/services/macro_service.py`, `src/macro_intelligence/jobs/nightly_run.py`, `macro_intelligence/CONFIG.yaml`.
+
+### Row 1g.4 one sample start + warm-up
+- Git files: `docs/ssi_validation/SAMPLE_START.md`, `src/sentiment_superindex/analysis/cftc_netoi_rerun.py`, `macro_intelligence/CONFIG.yaml`, `src/macro_intelligence/jobs/nightly_run.py`, `api/services/macro_service.py`, `tests/test_cftc_unit_basis.py`.
+
+### Row 1a CFTC restated / same pull
+- No new files. Prod order: merge, re-export CSV, rebuild stored history, back-fill 2006-2010, restart API.
+
+### Row 7a.1 MR status re-verified, mail drafted
+- Docs only; zero prod impact.
+
+### Row 2b Recently Resolved + C monitor
+- Git: files above (backend + Nuxt). Prod: restart API, rebuild Nuxt; recently_resolved follows the next nightly snapshot.
+
+### Row 2d CPI/PPI data-leg pairing
+- Git: `src/macro_intelligence/engine/combo_c_cancel.py`, `tests/test_combo_c_cancel.py`. Prod: clean CPI rows first (15 Oct block).
+
+### Rows 3a.1/3a.2/3a.3 episode rule + PROVISIONAL
+- Git: files above. Prod: B card and dominance change as described; restart API.
+
+### Row 5e F history + MR-052
+- Prod data: run `replace_combo_f_history_reclaim.py --apply` after the CFTC rebuild and back-fill (back up first).
+
+### Row 5f Combo G
+- Git: files above. Prod: restart API.
+
+### Rows 5d + 5g.1 analogs and five-part brief
+- Git: files above (backend + Nuxt). Prod: restart API + rebuild Nuxt; brief appears after the first nightly.
+
+### Row 7b daily export
+- Git: files above. Prod: only if the email moves to the prod cron (see merge checklist).
+
+### Rows 4.5, 7a.2, 7c, 2f (prepared, not executed)
+- Docs only; zero prod impact.
+
+### Row 7a.2 MR rows into v2_TODOs
+- Sheet only; zero prod impact.
+
+
+## 2026-10-15 — Macro Runic 14 Oct mail: engine, API and CPI data fixes `[PENDING]`
+
+Uncommitted on dev as of 2026-10-15.
+
+### Git files to promote (MindWealth_UI, chatbot-dev → chatbot-prod)
+- `api/services/macro_service.py` (CFTC schedule note, data/signal status, variable display fields, `runic_stamp`, base-rate block, C/F text removals, F week cap + MTM), `api/services/reports_service.py` (`load_runic_nightly` uses the enriched loader)
+- `src/macro_intelligence/data/source_freshness.py` (`cot_release_schedule`), `src/macro_intelligence/jobs/nightly_run.py` (schedule note, F MTM, no Combo C fallback, `spx_forward_source`, `combo_leg_table`, base rates)
+- `src/macro_intelligence/engine/combo_detector.py` (C WALCL flat-or-shrinking), `src/macro_intelligence/engine/combo_legs.py` (new), `src/macro_intelligence/engine/hit_rates.py` (base-rate helpers)
+- `src/macro_intelligence/claude/nightly_briefing.py` (leg table, base rates, no-combo line, guide fixes)
+- `src/macro_intelligence/data/bls_pull.py`, `src/macro_intelligence/data/investing_cpi_consensus.py` (no fabricated CPI rows, no consensus pre-fill)
+- `scripts/runic_cftc_decile_report.py` (new); tests `test_cot_release_schedule.py`, `test_combo_legs.py`, `test_cpi_actual_attach.py`, `test_spx_base_rate.py` (new), `test_combo_c_fire.py`, `test_macro_overview_issue_regressions.py`
+- Docs: `docs/MACRO_INTELLIGENCE_MASTER.md`, `docs/ssi_validation/SAMPLE_START.md`, `docs/ssi_validation/00_methodology.md`, `docs/ssi_validation/rohit_15oct_runic/`
+
+### Runtime steps on prod (not in git) `[PROD-ACTION]`
+- Clean prod `macro_intelligence/data/runic.db` CPI rows the same way, **after a backup**: delete `pending_releases` CPI rows with source `BLS+investing_consensus` or `FRED_PROXY`; null `actual`/`surprise_pp` on CPI rows dated after today; set 2026-09-11 consensus to 0.4. Review the 2026-05-20 `csv` and 2024-01-11 rows with the user first.
+- Restart `mindwealth-api.service`; the nightly-only fields appear after the next 18:00 UTC run.
+
+### Frontend (`/home/ubuntu/MindwealthUI_Vue` ui-dev → `/home/ubuntu/MindwealthUI_Vue_prod`) — done on dev 2026-10-15
+- Modified: `server/utils/runic-mappers.ts`, `types/api.ts`, `utils/macro-variables.ts`, `utils/runic-combo-display.ts`, `constants/regime-strip.ts`, `components/AppTopbar.vue`, `components/runic/RunicVariablesPanel.vue`, `RunicBriefPanel.vue`, `RunicTrackerPanel.vue`, `RunicCombosPanel.vue`, `RunicOverviewPanel.vue`; new `test/runic-15oct-bindings.spec.ts`.
+- Binds: 12 Variables display fields; CFTC data/signal labels (top strip + brief); `runic_stamp` in topbar on macro tab; F EXPIRED badge + final move; base rate + edge on combo cards and overview; overview KPI cards (NONE / C leg facts / F EXPIRED).
+- Promote together with the backend block above (the mappers read the new API fields). Prod build: `npm run build` in the prod tree, restart `mindwealth-ui`.
+- Dev-only, do not promote: test account `claude-dev-check@dev.mindwealth.co` in dev `config/users.json`.
+
+### Smoke tests
+- `GET /api/v1/macro/data/freshness` CFTC note reads "positions as of Tue …, released Fri …, next release Fri …".
+- `GET /api/v1/macro/combo-c/cancel` → `if_cancelled` null; `GET /api/v1/macro/combo-f/window` → `weeks_elapsed` 26, `cancel_condition` null.
+- After a nightly: `runic_output.json` has `combo_leg_table` (7 rows), `base_rates`, `combo_f_mtm_pct`; `spx_3m_hit_rate` null when no combo is active.
+- `SELECT source, COUNT(*) FROM pending_releases WHERE release_type='CPI' GROUP BY source` has no `BLS+investing_consensus` rows after a nightly.
+
+## 2026-10-15 — Rohit WhatsApp 15 Oct: web Nightly Brief formatting, RARE/EXTREME flags, tier alerts `[PENDING]`
+
+Uncommitted on dev (both repos) as of 2026-10-15.
+
+### Git files to promote (MindWealth_UI, chatbot-dev → chatbot-prod)
+- `api/services/analyst_service.py` (new `tier_flags` macro alert), `api/schemas/analyst.py` (`tier_flags` literal — required or `/analytics/analyst/alerts` returns 500)
+- `chatbot/macro_context.py` (all RARE/EXTREME variables in SOURCE D)
+- `src/macro_intelligence/claude/nightly_briefing.py` (VXTS contango/backwardation wording rule)
+- `src/macro_intelligence/output/tier_alerts.py` (new), `scripts/run_macro_nightly.py` (`--tier-alerts`)
+- `tests/test_macro_tier_flags.py` (new), `.gitignore` (`tier_alert_state.json`)
+
+### Frontend (`/home/ubuntu/MindwealthUI_Vue`, ui-dev → prod tree `/home/ubuntu/MindwealthUI_Vue_prod`)
+- New: `utils/nightly-brief-format.ts`, `utils/macro-tier-flags.ts`, `utils/tier-notify.ts`, `components/runic/NightlyBriefNarrative.vue`, `components/runic/MacroTierFlags.vue`, `test/nightly-brief-format.spec.ts`, `test/tier-notify.spec.ts`, `test/fixtures-nightly-narrative-20261014.json`
+- Modified: `components/runic/RunicBriefPanel.vue`, `components/runic/RunicOverviewPanel.vue`, `components/analyst/AnalystMacroAlertCard.vue`, `composables/useOverwatch.ts`, `types/api.ts`, `assets/css/main.css`
+- Promote together with the backend (the frontend reads `tier_flags` from the alert payload).
+
+### Runtime steps on prod (not in git) `[PROD-ACTION]`
+- Optional `.env`: `MACRO_TIER_ALERT_RECIPIENTS=<comma list>` (defaults to the macro report recipients file).
+- Cron: 2026-10-15 user approved `--email --tier-alerts` on the **dev** nightly line (the dev clone is the single sender for now). At prod cutover, **move** both flags to the prod line and remove them from dev, never both. Prod needs its own `MACRO_EMAIL_RECIPIENTS` in `.env`. Its first run emails every current RARE/EXTREME flag once (no state file yet); to avoid that, copy dev's `tier_alert_state.json`.
+- Restart `mindwealth-api.service`; rebuild + restart `mindwealth-ui.service` (confirm with user).
+
+### Smoke tests `[PENDING]`
+- `GET /api/v1/analytics/analyst/alerts?channel=macro` → contains `type: tier_flags` with `tier_flags[]` (no 500).
+- Macro > Overview: "RARE / EXTREME readings" strip under the regime pills; "Enable desktop alerts" button.
+- Macro > Nightly Brief: narrative shows five titled sections, one line per combo with a status badge, RARE/EXTREME badges.
+- AI Analyst → Macro tab: the narrative is formatted the same way, and the RARE/EXTREME card is present.
+- `python scripts/run_macro_nightly.py --no-claude --tier-alerts` with `MINDWEALTH_SKIP_EMAIL=1` → `--- tier alerts ---` status `skipped`/`no_change`.
+
+### Status: `[PENDING]` dev verified 2026-10-15 (API :8507 + UI :8514 rebuilt); nothing committed; prod not started.
+
+## 2026-10-13 — SSI Rohit 12 Oct: RM directional, missed-release staleness, capped redistribution, per-leg multiplier `[PENDING]`
+
+Depends on the `2026-10-03 — SSI sign, weights and normalized CTA RBSA` block (promote together, same files).
+
+### Git files to promote (MindWealth_UI, chatbot-dev → chatbot-prod)
+- `macro_intelligence/SSI_CONFIG.yaml` (weekly cap 13, penalties 1.0, `release_period_days`, `redistribution:`)
+- `src/sentiment_superindex/config.py`, `src/sentiment_superindex/data/staleness.py`, `scraper_utils.py`, `yahoo_inputs.py`, `gross_net_flag.py`
+- `src/sentiment_superindex/engine/superindex.py`, `src/sentiment_superindex/engine/positioning.py`
+- `src/sentiment_superindex/analysis/hyg_lqd_study.py`, `gross_net_divergence.py`
+- tests: `test_ssi_staleness.py`, `test_ssi_superindex.py`, `test_ssi_contract.py`, `test_positioning_cftc_meta.py`, `test_ssi_leg_size_mult.py` (new)
+- docs/scripts (no runtime effect): `docs/ssi_validation/{08,14,SAMPLE_START}.md`, `docs/ssi_validation/rohit_12oct/`, `scripts/ssi_redistribution_cap_sweep.py`, `scripts/ssi_rohit12oct_*.py`
+
+### Frontend (`/home/ubuntu/MindwealthUI_Vue`, ui-dev → presentation-prod)
+- `server/utils/sentiment-mapper.ts`, `components/sentiment/SentimentLayerDetail.vue`, `types/api.ts`, `test/sentiment-mapper.spec.ts`
+
+### Runtime steps on prod (not in git)
+- Back up prod `macro_intelligence/data/ssi/ssi.db`, then `scripts/rebuild_ssi_history.py` and `scripts/run_ssi_daily.py` (history must be recomputed — Rohit item 16).
+- Prod CFTC CSV is still the pre-restatement series: run `scripts/export_cftc_restated_series.py` (needs the 2026-10-03 block's restatement code) before rebuilding.
+- Restart `mindwealth-api.service`; rebuild + restart `mindwealth-ui.service` (confirm with user).
+
+### Smoke tests `[PENDING]`
+- `GET /api/v1/macro/sentiment/positioning`: `layers.layer3.signal_coverage.effective_weights.rbsa_cta == 0.15`; `cftc_rm_net.norm < 0` when `z_raw > 0`; `staleness_policy.redistribution.cap_multiple == 1.5`; `signals.size_mult_basis` present.
+- Sentiment page: RM row reads negative signed value with raw z; Put/Call row shows 5-year mean/SD; Layer 1 header shows layer share; Layer 4 multiplier row text; gross/net card "4-week change".
+
+### Status: `[PENDING]` dev verified 2026-10-13; prod not started (GitHub token invalid, needs approval).
+
+## 2026-10-07 — R:R flag-only tiering and shortlist payload tiers `[PENDING]`
+
+### Dev state
+
+- [x] MindWealth core: `compute_signal_tier()` no longer consumes `rr_static`; the live Claude prompt treats low/missing `rr_dynamic` as a review flag and never as a Tier-A exclusion or downgrade. `rr_original`, `rr_dynamic` and the deprecated `rr_static` compatibility field remain available.
+- [x] MindWealth API: fallback tier computation uses composite, remaining window, alpha and forward WR only. Canonical API docs describe R:R as informational.
+- [x] MindwealthUI_Vue: existing commit `9235f1c` renders the payload tier rather than hardcoding every shortlist row to `tA`.
+- [x] Dev API `:8507` and Nuxt `:8514` rebuilt/restarted. Live smoke: API 1.18.1 health `ok`; shortlist `110` rows with `tA=12`, `best=22`, `tierc=22`, `exit=54`; AMZN/WPM retain Tier A at `rr_dynamic=0.76/0.70`; UI HTTP 200; no warning-level service logs.
+
+### Files to promote
+
+| Repository | Paths / commit | Notes |
+|---|---|---|
+| MindWealth core | local commit `a591f1c91` | Core cron working tree is already using this on dev/runtime; upstream push is outside the allowlisted dev workflow. |
+| MindWealth_UI | `api/services/signal_enrichment_service.py`, `tests/test_api_signals_surface.py`, canonical signals API docs | Behavior change only; response field shapes remain additive/unchanged. |
+| MindwealthUI_Vue | commit `9235f1c` | Preserve payload tier aliases and the mixed-distribution regression fixture. |
+
+### Verification and production smoke `[PENDING]`
+
+- Core: 108/108 maintained tests passed. API focused: 40 passed, 1 data-dependent skip. Vue: 121 passed, 1 documented TODO; `npm run build` passed.
+- Broad API: 1,073 passed; three unrelated SSI-history results remain red in the shared dirty dev tree. Vue typecheck also has pre-existing unrelated shared-tree errors; neither set touches the tier path.
+- [ ] After promotion, confirm at least one row from each available tier renders the matching pill and exit rows remain exits.
+- [ ] Confirm a Tier-A row with `rr_dynamic < 1.0` keeps Tier A while displaying the review warning.
+- [ ] Confirm shortlist membership count is unchanged and no browser-side composite threshold determines tier.
+- [ ] Confirm production API and Nuxt continue to use production data/config; do not copy dev runtime databases or `.env` files.
+
+**Dev-only configuration:** none introduced. **Production is untouched.**
+
+**Repository sync:** Vue commit `9235f1c` is already on remote `ui-dev`; API docs commit `bff2539` is pushed. Core commit `a591f1c91` is local/live but deliberately not pushed to protected `ahiliitb` upstream. Backend commits `394a63ce8` and `c00de197f` are committed locally and live on `:8507`, but remote push is pending refreshed `divsum127/MindWealth_UI` write credentials (both stored PATs were rejected; available SSH access is read-only for that repo). **Update 2026-10-25:** `git push --dry-run origin chatbot-dev` now authenticates for `divsum127/MindWealth_UI` (would push `b8569b024..c00de197f`), so backend pushes are unblocked. The Vue `ui-dev` PAT notes below were not re-tested.
+
+## 2026-10-08 — Macro nightly PDF email delivery `[DEV-ONLY — AWAITING APPROVAL]`
+
+### Dev files staged
+
+- [x] `src/macro_intelligence/output/email_delivery.py`: multipart HTML + validated PDF attachment, environment/file credential loading, Gmail SSL/TLS transport.
+- [x] `scripts/run_macro_nightly.py`: opt-in `--email` delivery after successful persisted generation.
+- [x] `src/macro_intelligence/claude/nightly_briefing.py`: completion marker and bounded retry; never publish a token-truncated narrative.
+- [x] `.env.example`, `macro_intelligence/README_MAINTENANCE.md`, `tests/test_macro_email_delivery.py`.
+- [x] One-recipient approval send to Divyanshu completed over SMTP SSL with the 7 October four-page PDF.
+
+### Approval and dev activation boundary
+
+- [x] Divyanshu approved switching on (2026-10-15).
+- [x] 2026-10-15: user approved. `--email` added to the **dev** 18:00 nightly cron only. NOTE: host TZ is UTC, so it runs at 18:00 UTC (14:00 ET). Recipients come from dev `.env` `MACRO_EMAIL_RECIPIENTS` (Rohit, mindwealth0011, Divyanshu), not `receiver.txt`.
+- [ ] Run the first scheduled dev delivery smoke check (Fri 2026-10-16 18:00 UTC): one message only, correct report date, PDF opens, final Section 5 sentence and dashboard present.
+- [x] Checked-in cron installers and the live host crontab remain unchanged during the approval test; no full-recipient mail was sent.
+
+### Production later (explicitly deferred)
+
+- [ ] Merge the listed source/tests/docs from `chatbot-dev` to `chatbot-prod` only after dev approval and a clean scheduled smoke check.
+- [ ] Decide whether prod replaces dev as the single email authority before adding `--email`; never enable both schedules at once.
+- [ ] Confirm the production runtime can read the sender/recipient files or configure `MACRO_EMAIL_SENDER`, `MACRO_EMAIL_PASSWORD`, and `MACRO_EMAIL_RECIPIENTS` outside git.
+- [ ] Production smoke: generate current HTML/PDF, validate the PDF, send one message, and confirm no duplicate from dev.
+
+### Status: `[DEV-ONLY — AWAITING APPROVAL]` Code and direct test delivery are complete in dev; all-recipient scheduling and every production action are intentionally pending.
+
+## 2026-10-08 — Nightly PDF human-readable appendix `[DONE — CORE RUNTIME]`
+
+### MindWealth core runtime
+
+- [x] `/home/ubuntu/MindWealth/send_email.py`: add structured Section B–D extraction and PDF-only appendix pagination for detailed Tier A theses/action steps, the Tier A summary table, non-Tier-A watchlist and Tier C review.
+- [x] `/home/ubuntu/MindWealth/send_email.py`: keep the HTML email on the concise eight-page path with `include_appendix=False`; render the attached PDF with `include_appendix=True`.
+- [x] `/home/ubuntu/MindWealth/tests/test_claude_report_pdf.py`: cover appendix completeness, dynamic numbering, machine-payload exclusion and concise email/PDF separation.
+- [x] No UI/API source, database, cache, environment variable, systemd unit, Nuxt build or protected production-checkout change is required. The installed nightly cron executes the MindWealth core working tree directly.
+
+### Verification and smoke check
+
+- [x] Focused PDF suite passed 7/7; maintained core suite passed 107/107.
+- [x] Real 2026-10-06 data rendered a 29-page full PDF containing 11 Tier A action narratives, 15 non-Tier-A exclusion explanations and the Tier C summary, with no machine JSON/schema/glossary.
+- [x] Separate email-body render remained eight pages; representative appendix and index pages were visually inspected without clipping.
+- [ ] Confirm the next scheduled recipient attachment opens with the appendix ranges shown on the index and reaches the final Tier C page. This is an operational delivery check only.
+
+### Status: `[DONE — CORE RUNTIME]` No merge or service restart is needed; the next nightly run uses the updated core source. The scheduled-delivery smoke check remains pending.
+
+## 2026-10-07 — Nightly Claude report PDF attachment `[DONE — CORE RUNTIME]`
+
+### MindWealth core runtime
+
+- [x] `/home/ubuntu/MindWealth/send_email.py`: render a fixed-layout institutional brief with dynamic index, overview KPIs, executive/regime dashboard, one-page ranked shortlist, three-per-page signal profiles, deterministic risk register, methodology/disclaimer, branding and page numbers; exclude machine JSON/routing data and the raw ~90-column export.
+- [x] `/home/ubuntu/MindWealth/util.py`: add backward-compatible generic MIME file attachments.
+- [x] `/home/ubuntu/MindWealth/tests/test_claude_report_pdf.py`: cover Markdown/routing cleanup, real Chrome PDF generation and decoded MIME attachment bytes.
+- [x] No MindWealth UI/API source, database, cache, environment variable, systemd unit or Nuxt build is required.
+- [x] No protected production checkout was edited. The installed cron runs `/home/ubuntu/MindWealth/emailscript.sh`, which executes this core working tree directly.
+
+### Runtime prerequisites and smoke check
+
+- [x] `/usr/bin/google-chrome` is installed and produced a valid PDF from the real 2026-10-06 report.
+- [x] `scripts/verify_email_cron.sh` confirms `0 22 * * * ... emailscript.sh` is installed (18:00 US Eastern during daylight time).
+- [x] Focused tests passed 10/10; maintained core suite passed 106/106. The 6 October fixture renders eight A4-landscape pages, 285,175 bytes, all 11 authoritative shortlist symbols, valid title metadata, no machine JSON/raw schema, and no clipped table/profile content.
+- [ ] After the next US trading-day run, confirm the recipient received `YYYY-MM-DD_claude_signals_report.pdf`, open it, and verify the first page plus the last ranked signal. This is a delivery smoke check, not a code promotion step.
+
+### Status: `[DONE — CORE RUNTIME]` Source and scheduler are active in the cron-executed core tree. SMTP/PDF attachment delivery was confirmed through two user-requested test messages; the final eight-page redesign still needs its first scheduled-delivery smoke check.
+
+## 2026-10-03 — SSI sign, weights and normalized CTA RBSA `[PENDING]`
+
+### Git changes to promote together
+
+**MindWealth_UI, `chatbot-dev` to `chatbot-prod`:**
+
+- `macro_intelligence/SSI_CONFIG.yaml`, `requirements.txt`
+- `src/sentiment_superindex/config.py`
+- `src/sentiment_superindex/data/{cftc_ssi,pull_all,yahoo_inputs}.py`
+- `src/sentiment_superindex/db/connection.py`
+- `src/sentiment_superindex/engine/{layer2,positioning,superindex}.py`
+- `api/main.py`, `api/routers/macro.py`, `api/services/macro_service.py`
+- SSI regression tests, memory/master docs and `docs/ssi_validation/rbsa_cta_last_12m_2026-10-02.csv`
+- canonical API docs submodule changes for API 1.18.1
+
+**MindwealthUI_Vue, `ui-dev` to the production UI branch:**
+
+- `server/utils/sentiment-mapper.ts`
+- `test/sentiment-mapper.spec.ts`
+
+### Production actions and smoke checks
+
+- [ ] Install the updated Python requirements so `scikit-learn` is available.
+- [ ] Run the SSI daily job once to create/update the `GC=F`, `CL=F`, and `TLT` Yahoo caches.
+- [ ] Back up production `ssi.db`, then rebuild all history from 2015-01-01. This is retroactive: old SSI levels, percentiles, Layer 2 tallies and Layer 3 values change.
+- [ ] Build/restart production API and Nuxt only after both code repos and API docs are promoted together.
+- [ ] Verify 2026-09-28 shows 3 long / 2 short, exact nominal weights, normalized RBSA label/method, and separate effective weight.
+- [ ] Verify fresh-Friday Layer 3 uses 15% RBSA effective weight and stale CFTC dates explain any renormalization.
+- [ ] Run stored-history contract, API health/layers/history curls, Nuxt mapper suite/build and prod isolation smoke.
+
+### Boundary and known caveats
+
+- Dev is fixed and live on 8507/8514; production is untouched.
+- Do not copy the dev database or Yahoo cache blindly to prod. Rebuild against the promoted production code after backup.
+- The NAAIM public feed remains a separate known Layer 1 gap. Yahoo continuous futures have no source-specified roll adjustment.
+- No scoped task commit exists yet because the shared dev trees contain overlapping unrelated changes. Separate/stage carefully before promotion.
+
 ## 2026-09-25 — Signals audit fixes and regression suite `[PENDING]`
 
 ### Frontend files to promote
@@ -4157,6 +4704,175 @@ Copy for each new dev feature:
 
 ### Status: [PENDING] production promotion. Dev verified 2026-09-26; production untouched; remote push blocked by invalid PAT.
 
+## 2026-09-29 — Claude report SBI breadth stance output
+
+### MindWealth core rollout
+
+- [x] Updated `/home/ubuntu/MindWealth/send_email.py` to read the producer's `signal_label` contract and distinguish inactive from unavailable data.
+- [x] Renamed the emitted field from `SSI breadth stance` to `SBI breadth stance` so it names the Combined Signal Breadth Indicator source correctly.
+- [x] Added `/home/ubuntu/MindWealth/tests/test_regime_context.py`; focused and complete core suites pass.
+- [x] No MindWealth UI files, environment variables, runtime data copies, systemd units or Nuxt builds are required.
+- [x] No dev-only setting needs reverting. The nightly cron runs from the MindWealth core working tree, so the fix is effective for the next run.
+
+### Smoke test
+
+- [x] Deterministic regime-context reproduction prints `SBI breadth stance: Long` for the current active payload shape.
+- [x] Confirmed in `/home/ubuntu/MindWealth/trade_store/US/2026-09-30_claude_signals_report.txt`: the next generated report shows `SBI breadth stance: Long` for the active `signal_label` and no longer falls back to `not available`.
+
+### Status: [DONE] next-nightly artifact confirmed 2026-10-03; code and tests were verified 2026-09-29.
+
+## 2026-09-29 — SBI percentile strength and active-level website fix
+
+### Git (`ui-dev` → production UI release)
+
+- [ ] Promote frontend source: `utils/sbi-breadth.ts`, `server/utils/mindwealth-data.ts`, `server/utils/mock-data.ts`, `server/utils/unavailable-data.ts`, `types/api.ts`, `pages/signals.vue`, `test/sbi-breadth.spec.ts`.
+- [ ] Include updated frontend contract/status docs: `docs/FRONTEND_DATA_CONTRACT.md`, `docs/SIGNALS_BACKEND_REQUIREMENTS.md`, `docs/DASHBOARD_BACKEND_REQUIREMENTS.md`, `docs/URGENT_ITEMS_BACKEND_VS_FRONTEND.md`.
+- [ ] Include UI-repo semantic correction: `docs/documentation/REPORTS.md`.
+
+### Dev-only / runtime changes
+
+- [x] None. No environment variable, database, cache, runtime file, systemd unit or backend API change is required. The existing generic reports endpoint already serves `breadth_entry.csv`.
+
+### Production smoke tests
+
+- [ ] Open Signals → SBI and reconcile the Combined row with the latest `breadth.csv`: long/short counts, top-decile levels and percentiles must match exactly.
+- [ ] On a `<=10` Combined long day, require `EXTREME LONG BREADTH`, exact `count vs level`, and “lower is stronger”; require equivalent short behavior on a short trigger.
+- [ ] Reconcile the Active S&P 500 Stance direction/date/price with `breadth_entry.csv` and confirm a persisted stance remains distinct from today's new-trigger status.
+- [ ] Check desktop and 390px layouts, API errors and browser console. Confirm the removed fabricated “asset breadth” and bearish inversion do not reappear.
+
+### Status: [PENDING] production promotion. Source, 118-test suite and production build verified 2026-09-29; no service or production checkout changed.
+
+## 2026-10-03 - Macro Runic A to E evidence, state and wording corrections
+
+### Git (`chatbot-dev` to production API release)
+
+- [ ] Isolate and commit the task-specific hunks from the dirty development tree. Required source paths: `macro_intelligence/CONFIG.yaml`, `api/services/macro_service.py`, `src/macro_intelligence/db/migrate.py`, `src/macro_intelligence/db/schema.sql`, `src/macro_intelligence/engine/combo_detector.py`, `src/macro_intelligence/engine/combo_c_cancel.py`, `src/macro_intelligence/engine/combo_metadata.py`, `src/macro_intelligence/jobs/nightly_run.py`, `src/macro_intelligence/output/briefing_renderer.py`, and `src/macro_intelligence/output/json_writer.py`.
+- [ ] Include focused regressions: `tests/test_combo_metadata.py`, `tests/test_combo_c_entry_invariant.py`, `tests/test_macro_overview_issue_regressions.py`, plus only the task-related fixture hunks in `tests/test_api_macro.py`.
+- [ ] Include the reconciled methodology/status docs: `docs/MACRO_INTELLIGENCE_MASTER.md`, `docs/mindwealth_ui_job_status.md`, `docs/mindwealth_ui_repo_job_status_details.md`, and this migration block.
+- [ ] Push `chatbot-dev`, merge through the normal `chatbot-prod` process, then pull into the protected production clone. Do not hand-edit `/home/ubuntu/uiv2/prod/`.
+
+### Database and runtime state
+
+- [ ] Back up the production Runic SQLite database before schema/state work.
+- [ ] Run the normal database initializer/migration so `combo_c_cancel.entry_date` exists.
+- [ ] Re-run the nightly job through the approved operational path. Require an invalid legacy Combo C row with no recorded valid entry to resolve inactive; do not manually manufacture an `entry_date`.
+- [ ] Confirm Combo F is `EXPIRED` after week 26 and does not silently restart while SPX remains in the same above-50WMA cycle.
+- [x] No new environment variable, secret or dev-only configuration is required.
+
+### Frontend release
+
+- [ ] Promote the task-specific Nuxt source with the backend: `components/runic/RunicCombosPanel.vue`, `utils/runic-combo-display.ts`, `server/utils/runic-mappers.ts`, `server/utils/runic-mock-data.ts`, the Macro contract hunk in `types/api.ts`, and `test/macro-audit-regressions.spec.ts`.
+- [ ] Rebuild and restart the frontend only through the standard deployment workflow after the production API is updated.
+
+### Smoke tests
+
+- [x] Source TestClient checks returned 200 for `/api/v1/macro/combos`, `/api/v1/macro/status`, and `/api/v1/macro/overview/kpis`.
+- [x] Focused Macro regression suite: 81 passed; complete API suite: 195 passed, 1 skipped.
+- [x] Full MindWealth core suite: 100 passed.
+- [x] Full Nuxt suite: 121 passed, 1 todo; production build passed.
+- [x] Authenticated dev API check: A says `EASY MONEY OR TIGHT MONEY`; B says `74.8%`, 3M, `n=274`; C is inactive with the hot-CPI entry rule and no invalid 2026-09-04 episode; D says `56.5%` at 1W and `43.5%` at 2W, both `n=46`; E says pending with one unmet CFTC leg and no `18.3%` badge.
+- [ ] Repeat the authenticated API check against production after promotion.
+- [ ] Authenticated browser check on the Macro page at desktop and 390px: verify the same A to E content, no `CFTC PENDING CFTC`, no stale `BRAVE OR FEARFUL`, no duplicate metric, and a clean console.
+- [ ] Confirm the next generated Claude report says `SBI breadth stance` and resolves a valid active `signal_label` rather than `not available`.
+
+### Status: [PENDING] production promotion and authenticated browser verification. API `:8507` and UI `:8514` are deployed and active on dev; production is untouched on 2026-10-03. Local commits are backend `d58f0c7b5`, frontend `a0eabc2`, and API docs `38a957e`; all three remote pushes are blocked by the invalid stored `divsum127` PAT.
+
+
+## 2026-11-05 — Macro HY chip shows triggering leg
+
+- Git files (chatbot-dev → chatbot-prod): `api/services/macro_service.py`, `tests/test_macro_tier_flags.py`.
+- Nuxt files to promote: `types/api.ts`, `server/utils/runic-mappers.ts`, `utils/macro-tier-flags.ts`, `test/runic-29oct-bindings.spec.ts`.
+- Dev-only config: none. Runtime artifacts, env keys, systemd changes: none.
+- Host steps: restart prod API, rebuild and restart prod Nuxt via the standard workflow.
+- Smoke: pytest tests/test_macro_tier_flags.py tests/test_api_macro.py (55 passed, 2026-11-05); vitest runic bindings (18 passed); dev API row shows `trigger_legs: []`, `flag_display: null` for NORMAL HY.
+- Status: [PENDING] prod promotion; verify a RARE HY chip once HY next crosses +1.0 SD or 400bps.
+
+
+## 2026-11-05 — Brief colours, sidebar groups, CFTC release dates
+
+- Git files: `src/macro_intelligence/output/briefing_renderer.py`, `api/services/macro_service.py`, `tests/test_macro_tier_flags.py`.
+- Nuxt files: `utils/runic-nav.ts`, `components/SideNav.vue`, `constants/terminal-configs.ts`, `constants/regime-strip.ts`, `server/utils/runic-mappers.ts`, `types/api.ts`, `test/runic-29oct-bindings.spec.ts`.
+- Dev-only config, env keys, systemd changes: none. Prod needs API restart, Nuxt rebuild and restart; the next prod nightly brief picks up the colours.
+- Smoke: pytest 57 passed, Nuxt vitest 153 passed, dev build OK, `/macro/status` returns `cftc_release`.
+- Status: [PENDING] prod promotion; check Watch lists E and the top bar shows release dates on dev :8514.
+
+## 2026-11-19 — Phone UI fixes U1–U9 (phone audit, Nuxt only)
+
+- Git files: none in this repo (docs only).
+- Nuxt files (`/home/ubuntu/MindwealthUI_Vue`, `ui-dev`, commit `1255c62`, not pushed): `composables/usePageAlerts.ts`, `components/ClaudePanel.vue`, `components/mobile/MobileTerminalLayout.vue`, `assets/css/mobile.css`, `pages/admin/users.vue`, `pages/conviction/index.vue`, `components/runic/RunicVariablesPanel.vue`. `pages/conviction/index.vue` and `RunicVariablesPanel.vue` still carry other sessions' uncommitted edits (not in `1255c62`).
+- Dev-only config, env keys, runtime files, systemd changes: none. No API change.
+- Prod: commit on `ui-dev` → merge to `presentation-prod` → `scripts/fetch-and-reload.sh` (prod rebuild + restart of `mindwealth-ui`, confirm first).
+- Smoke on prod (phone 390 + 360): /portfolio shows alert pill, no full-screen sheet; desktop still auto-opens; tables show "Swipe →"; top bars collapse on scroll; /admin/users cards fit; conviction business types readable.
+- Status: [PENDING] push + prod promotion. Committed `1255c62` on `ui-dev`; dev :8514 built and verified 2026-11-19.
+
+## 2026-11-23 — U10 New Signals Surface chart on phones (Nuxt only) `[PENDING]`
+
+- **Git (Nuxt `MindwealthUI_Vue`, `ui-dev`, commit 59e4255, not pushed):** `components/signals/SignalSurfaceChart.vue`, `utils/signals.ts`, `test/signal-row-xf-nan.spec.ts` (new). Promote together with the U1–U9 block above (`1255c62`).
+- **Dev-only:** none. **Runtime/host:** none beyond the usual Nuxt build + `mindwealth-ui` restart on prod (:8512).
+- **User instruction 2026-11-21:** no prod push for now; fixes live on dev :8514 only.
+- **Smoke on prod after promotion (real iPhone Safari):** Signals → New Signals → Display: Surface: all points visible at the right edge, no crop, list of signals under the chart, tap opens detail; Tables shows no "nan" in Cross-Function Exit.
+
+
+## 2026-11-24 — mindwealth.co domain / alert link (host change, no git files yet) `[PENDING]`
+
+- Finding: `https://www.mindwealth.co/macro` (alert link, `src/macro_intelligence/output/tier_alerts.py:125`) returns 404; mindwealth.co still resolves to the old Hostinger WordPress/PHP site (A 191.101.79.86), not EC2 51.20.53.218.
+- Host changes at cutover (per `mindwealth-hosting` skill): DNS A record to 51.20.53.218, nginx site, certbot SSL, then the alert link works unchanged. Until then the alert link needs to point at a reachable app URL (code/config change, owner chat not yet done).
+- Hostinger hosting plan for mindwealth.co expires 2026-11-29 (renewal declined 22 Nov); keep domain registration and DNS active. Decision with Rohit/Ahil.
+- Smoke test after cutover: `curl -I https://www.mindwealth.co/macro` returns 200/302 to login, not 404.
+
+## 2026-11-24 — Chatbot false "I fabricated" confession + battery fixes (Rohit WhatsApp 24 Nov, [W53]/[W56]/[W57]) `[PENDING]`
+
+- Git files (chatbot-dev → chatbot-prod):
+  - new `chatbot/prior_turn_guard.py`, new `tests/test_prior_turn_guard.py`
+  - `chatbot/chatbot_engine.py` (dispute → re-fetch re-route, provenance note, `refresh_stored_system_prompt`, claude_report text on the parallel HYBRID path, precomputed outstanding inventory, `_no_data_message` for untracked tickers)
+  - `chatbot/smart_data_fetcher.py` (`_keep_source_tag`: `Signal Data Source` no longer null)
+  - `chatbot/macro_context.py` (SSI = Super Sentiment Index field note)
+  - `prompts/engine.py` (SYSTEM_PROMPT rules 8 and 9)
+  - new `chatbot/data_as_of.py`, `chatbot/agents/synthesis_agent.py` ([W56] as-of = last trading bar); `chatbot/smart_data_fetcher.py` also drops `exit_fired` rows ([W57]) and `chatbot/chatbot_engine.py` has the follow-up date-window / expansion / default-column fixes
+- Also: `chatbot/agents/llm_router.py` (macro / recommendation / level questions never stay CONVERSATIONAL).
+- Also: `chatbot/prior_turn_guard.py` `build_ssi_focus_block` (SSI questions lead with the Super Sentiment Index) and the regression suite (`tests/regression/`, `scripts/regression_check.sh`, `scripts/regression_nightly.sh`, `.githooks/pre-commit`); tests only, no runtime change on prod. Run `scripts/regression_check.sh full` against dev before the merge.
+- Dev-host only (not for prod): crontab line for `scripts/regression_nightly.sh` (04:30 UTC Tue-Sat), `git config core.hooksPath .githooks` in the git clone, dev `.env` `REGRESSION_EMAIL_RECIPIENTS`. Do not add the nightly cron for the prod clone (live tier must never target prod).
+- Core repo (not part of this merge, already live on the host): `/home/ubuntu/MindWealth/emailscript.sh` reordered so prod then dev sync first ([W58]); check the next `emailscript_cron.log` timestamps.
+- Prod (`59e351294`, 20 Aug) has the same three root flaws: CONVERSATIONAL route answers from data-stripped history, session system prompt frozen at creation, source tag dropped before finalize. Merging only these files onto a 20 Aug base is not safe (engine diverged since); promote with the full `chatbot-dev` merge.
+- Dev-only config: none. Runtime files, env keys, systemd changes: none.
+- Host steps: merge `chatbot-dev` → `chatbot-prod`, then on prod `bash scripts/prod-pull-and-restart.sh` (pip install + `sudo systemctl restart mindwealth-api.service`).
+- Smoke after deploy: `pytest tests/test_prior_turn_guard.py`; in the prod chatbot ask "please check msft and meta outstanding signals" then "what ??? you got confused" — second answer must re-check the rows (route INTERNAL, `rerouted_from: CONVERSATIONAL`) and never say it fabricated; "how many outstanding signals do we have in total, long vs short?" must match the report's No Exit Yet count; "what is the claude report saying today?" must quote the report, no Anthropic web pages; "open signals for ZZQX" must say not in universe.
+- Status: [PENDING] — on dev API :8507 since 2026-11-24, uncommitted.
+
+## 2026-11-24 — Runic macro backlog now in git (prerequisite for every macro block) `[PENDING]`
+
+- **Git:** `chatbot-dev` `19b7bdede` (macro code + tests), `4467c11af` (research scripts, reference only), `3891e8e34` (docs); Nuxt `ui-dev` `b43584e` (runic UI). Committed, not pushed. Earlier macro `[PENDING]` blocks now resolve to these commits.
+- **Dev-only:** none. **Runtime (not in git):** `runic.db`, `ssi.db`, `runic_output.json`, `macro_intelligence/data/*.csv`; optional `.env` `MACRO_EMAIL_*` keys (see `.env.example`); `macro_intelligence/output/tier_alert_state.json` is written at runtime.
+- **Host:** standard `prod-pull-and-restart.sh`; Nuxt rebuild for ui-dev → prod.
+- **Smoke:** `pytest tests/test_api_macro*.py tests/test_macro_*.py tests/test_proactive_scan.py`; `GET /api/v1/macro/similar-conditions` 200; Macro page brief shows structured sections and tier flags.
+
+## 2026-11-24 — [W40] Runic proactive scan: nightly step, scan_findings, /macro/findings, RUNIC NOTICED tab `[PENDING]`
+
+- **Git (chatbot-dev → chatbot-prod):** new `src/macro_intelligence/engine/proactive_scan.py`, `scripts/run_proactive_scan.py`, `tests/test_proactive_scan.py`; modified `src/macro_intelligence/db/schema.sql`, `src/macro_intelligence/jobs/nightly_run.py`, `src/macro_intelligence/output/structured_brief.py`, `api/services/macro_service.py`, `api/routers/macro.py`. (`scripts/runic_scan_proto/` is reference only; no need to promote.)
+- **Git (Nuxt `ui-dev` → `presentation-prod`):** new `components/runic/RunicFindingsPanel.vue`, `server/api/macro/findings.get.ts`, `test/runic-findings-panel.spec.ts`, `test/fixtures/macro-findings-20261124.json`; modified `types/api.ts`, `server/utils/mindwealth-data.ts`, `constants/runic-macro-data.ts`, `pages/macro.vue`.
+- **Dev-only:** none. **Runtime:** `scan_findings` is created on first run (`ensure_table`), no manual migration; first nightly downloads ~12k rows × 39 tickers from yfinance into `macro_intelligence/data/proactive_scan_prices.pkl` (not in git). Needs outbound internet to Yahoo from prod (already used by yahoo_pull).
+- **Host:** prod API restart (`prod-pull-and-restart.sh`), Nuxt build + `mindwealth-ui` restart. Cron unchanged (runs inside `run_macro_nightly.py`).
+- **Smoke after deploy:** `python scripts/run_proactive_scan.py --dry-run` prints cards; after the next nightly `GET /api/v1/macro/findings` returns `available: true`; Macro → RUNIC NOTICED shows cards with chart, stats table, episodes; brief shows SECTION 6 on days with a NEW card.
+- **[W50] addendum (2026-11-24):** same file `proactive_scan.py` (+ `tests/test_proactive_scan.py`): every card carries a `seasonality` block and its text in the headline; Technology vs S&P 500 (`SPY/XLK`) is pinned as its own card when it passes the gate. No schema change, no UI change. Smoke: `python scripts/run_proactive_scan.py --date 2026-11-05 --dry-run` shows a card `#5 SPY/XLK` ("Technology fell 14.5% relative to S&P 500 ...") with a Seasonality sentence.
+- Commits (not pushed): `chatbot-dev` `8e5ed92db`, Nuxt `ui-dev` `448ec6d`. The brief SECTION 6 hook is in untracked `structured_brief.py` and ships with that backlog, not with `8e5ed92db`. On HEAD the nightly hook sits before `regime_grid`; the working tree has it after `similar_conditions`. When the macro backlog is committed the working-tree version wins and the hook appears once.
+- Status: [PENDING] — on dev API :8507 / UI :8514 since 2026-11-24. Awaiting Rohit's view on the design before promotion.
+
+## 2026-11-24 — [W49] NVDA relative-value speed watch (extends W40) `[PENDING]`
+
+- **Git (chatbot-dev, uncommitted, on top of `8e5ed92db`):** `src/macro_intelligence/engine/proactive_scan.py`, `src/macro_intelligence/db/schema.sql` (scan_watch), `tests/test_proactive_scan.py`.
+- **Git (Nuxt ui-dev, uncommitted, on top of `448ec6d`):** `components/runic/RunicFindingsPanel.vue`, `types/api.ts`, `test/runic-findings-panel.spec.ts`, new `test/fixtures/macro-findings-w49-20261124.json`.
+- **Runtime:** `scan_watch` table auto-created; price cache re-downloads (adds 9 tickers). No env/systemd change.
+- **Smoke:** `python scripts/run_proactive_scan.py --dry-run --json | jq '.watch[].series'` lists NVDA, NVDA/SOXX, NVDA/^NDX, NVDA/SPY; RUNIC NOTICED tab shows the Watch list section.
+
+
+
+## 2026-11-25 — Claude report: exits never reinforce entries (core repo, nightly send_email.py) `[PENDING]`
+
+- **Core git files (new/modified, /home/ubuntu/MindWealth):** new `helper_functions/cross_function_reinforcement.py`, `tests/test_cross_function_reinforcement.py`; modified `constant.py` (GOOD_SIGNAL_QUERY 5.4/5.4b), `send_email.py`, `regen_claude_report.py`.
+- **UI git files:** new `tests/regression/fast/test_cross_function_reinforcement.py`; modified `tests/regression/golden/test_golden_platform.py`.
+- **Dev-only:** none. Runtime: none (no env, systemd). Test runs use core `venv` with `-p no:dash`.
+- **Smoke:** after the next nightly report, `scripts/regression_check.sh golden` (test_claude_report_never_says_an_exit_reinforces) and look for `[cross_function] WARNING` in the send_email log. Core already runs this code on its own nightly run; no prod UI deploy needed.
+
 ## 2026-11-27 — Chatbot macro variable history + intraday beside close ([W63]) `[PENDING]`
 
 - Git files (chatbot-dev → chatbot-prod): new `chatbot/macro_history.py`, new `tests/regression/fast/test_macro_history.py`; modified `chatbot/macro_context.py`, `chatbot/chatbot_engine.py` (MACRO HISTORY short circuit), `chatbot/agents/llm_router.py` (aliases + `apply_macro_history_web_off`), `tests/regression/live/cases.py`, `tests/regression/live/test_chatbot_battery.py`, `.claude/skills/test-chatbot/SKILL.md`.
@@ -4165,3 +4881,112 @@ Copy for each new dev feature:
 - Host steps: merge, then on prod `bash scripts/prod-pull-and-restart.sh`.
 - Smoke after deploy: `pytest tests/regression/fast/test_macro_history.py`; in the prod chatbot ask "what was the lowest VXTS this week?" (session-dated close + intraday low, no "no signal data for VXTS"), "what was CAPE on 24 Nov?" (38.21, source 23 Nov, no web figure), "VXTS now vs the last close?" (intraday labelled when the session is open, else "closed").
 - Status: [PENDING] — on dev API :8507 since 2026-11-27, uncommitted.
+
+## 2026-12-01 — Runic Yahoo closes: early-close settle cutoff, holiday VIX bar, source_date, backfill script `[PENDING]`
+
+- Git files (chatbot-dev → chatbot-prod): new `src/macro_intelligence/data/us_market_calendar.py`, new `scripts/backfill_runic_yahoo_closes.py`; modified `src/macro_intelligence/data/yahoo_pull.py`, `src/macro_intelligence/data/pull_all.py`, `tests/test_macro_tier_flags.py`, `tests/regression/golden/test_golden_platform.py`.
+- Depends on: the 2026-11-05/24 block above that first added `drop_unfinished_bar` (prod has no bar drop at all yet) and its prod cron move 18:00 → 21:30 UTC.
+- Dev-only config: none. Runtime files / env / systemd: none.
+- Host steps: merge, `bash scripts/prod-pull-and-restart.sh`, move prod cron lines (see the earlier block). Prod `runic.db` backfill is a separate step needing the owner's OK: the script refuses `/uiv2/prod/` paths, so it must be run deliberately with that guard reviewed, after a backup.
+- Yearly: extend NYSE holiday / early-close tables in `us_market_calendar.py` each December (covers 2024 to 2028).
+- Smoke after deploy: `pytest tests/test_macro_tier_flags.py -k "yahoo or nyse"`; after the next nightly, `sqlite3 macro_intelligence/data/runic.db "select date,var_id,raw_value,meta_json from daily_readings where var_id in ('VIX','VXTS') order by date desc limit 4"` shows `source_date` equal to the run date on a session day; on 24 Dec 2026 (early close) the row holds that day's close.
+- Status: [PENDING] — dev only, uncommitted; dev runic.db backfill applied 2026-12-01 (192 rows, backup `runic.bak-20261201_154749-yahoo-backfill.db`). Prod backfill not done.
+
+
+## 2026-12-05 — Deep-dive completeness check ignores exit_fired rows `[PENDING]`
+
+- Merge `chatbot-dev` → `chatbot-prod`: `chatbot/smart_data_fetcher.py` (`_drop_exit_fired_rows` staticmethod; `compute_missing_open_entry_keys` applies it), `tests/test_deep_dive_completeness.py`, `tests/test_prior_turn_guard.py`.
+- No runtime files, env keys or systemd changes. Restart `mindwealth-api.service` on deploy.
+- Smoke test: `scripts/regression_check.sh fast` passes; a TSLA deep dive logs no "open all_signal row(s) missing" ERROR.
+
+
+## [PENDING] 2026-12-10 — Empty-CSV sync crash fix (atomic_io)
+- Git: modify `src/utils/atomic_io.py` (`read_csv_optional_locked` tolerates `EmptyDataError`). Without it prod's `update_trade_data.sh` keeps crashing on the empty Claude shortlist CSV and prod Conviction stays at 30 Nov.
+- Optional: `scripts/check_data_freshness.py` + `tests/test_data_freshness_check.py` (new; 11 Dec: also flags "truncated upstream" group outputs).
+- Core (not this repo, already live for the 22:00 cron): `/home/ubuntu/MindWealth/claudeai_agent.py` streams Claude calls at `max_tokens=64000` (11 Dec). It is uncommitted in the core repo. No prod UI deploy is needed for it, because prod reads the same core output. Dev-only cron `45 5 * * 2-6` is NOT to be copied blindly; add a prod line only if wanted.
+- Smoke: after deploy, next nightly sync log has no `EmptyDataError`; `conviction_store/daily` gets a new dated folder.
+
+## [PENDING] 2026-12-15 — NVDA P/E history split-adjust fix (S18, uncommitted) [PROD-ACTION]
+
+- **Git files `chatbot-dev` to `chatbot-prod`:** `src/conviction_engine/pe_history_core.py`, `pe_history_sec.py`, `pe_history_sec_legacy.py`, `fundamentals_enriched.py`; (`fundamentals_enriched.py` also carries the 15 Dec SEC-gate fix: history fetched even without a Yahoo quarterly EPS row); tests `tests/test_pe_history_split_adjust.py` (new), `tests/test_pe_history_sec_legacy.py`.
+- **PROD-ACTION:** after the merge, run a full recalc of the SEC-sourced tickers on prod, only after Rohit has seen the tier changes. On dev the real recalc gave 9 changes: NVDA to MAX, AMZN, BRK-B, NKE, DIS, BNS.TO to REDUCED, BAC and AVGO to TACTICAL, UBER MAX to TACTICAL; GOOG and BRK-B neutral; NFLX stays REDUCED. Dev store already recalculated (backup `conviction_store/_backups/20261215_preSECrecalc/`). Cache schema bump refetches SEC data automatically. No conviction cron exists, so it is manual.
+- Dev-only to revert: none. systemd: none. Nuxt: S19 label fix (`mapVerdict`) is a separate change in bug-fix-ssi-complete; track it there.
+- Smoke: NVDA `pe_history_meta.split_adjusted` true, `pe_percentile_20y` under 20, earliest value in `pe_20y_array` above 5. Status `[PENDING]` 2026-12-15.
+
+## [PENDING] 2026-12-15 — Conviction page sell verdicts (S19, Vue, uncommitted)
+
+- **Repo `MindwealthUI_Vue` to `presentation-prod`:** `server/utils/mindwealth-data.ts`, `types/conviction.ts`, `utils/conviction-display.ts`, `components/conviction/ConvictionStatusChips.vue`, `ConvictionDepthPanel.vue`, `ConvictionLookupPanel.vue`, `pages/conviction/index.vue`, `assets/css/main.css` (rules added at end), new `test/conviction-sell-verdicts.spec.ts` and `test/fixtures/conviction-score-sheet-20261214.json`. `mindwealth-data.ts` also holds other sessions' uncommitted edits: review the diff before committing.
+- No backend change. Host: Node 20 `npm run build` and restart the Nuxt service (:8512 for prod; dev already done on 8514).
+- Dev-only to revert: none.
+- Smoke on 8512 logged in: Conviction chips show NVDA SHORT, PARTIAL EXIT, keep 50%; CANCEL count drops by the number of sell rows; yield-trap view says "not fired". Status `[PENDING]` 2026-12-15.
+
+## [PENDING] 2026-12-15 — S1 report PDF layout fix + freshness PDF check (uncommitted)
+
+- **Core (runs in place, no prod merge):** `send_email.py`, `tests/test_claude_report_pdf.py`. Tonight's 22:00 UTC cron (15 Dec) is the first live run; confirm the 16 Dec PDF (tiles filled, real headline, Analysed count).
+- **UI git files to merge `chatbot-dev` to `chatbot-prod`:** `scripts/check_data_freshness.py`, `tests/test_data_freshness_check.py` (with the existing `176f70ecd` block).
+- Dev-only to revert: none. Runtime: none. systemd: none.
+- Smoke: open 16 Dec PDF; run `scripts/check_data_freshness.py`, expect OK. Status `[PENDING]` 2026-12-15.
+- Prod Conviction store stuck at 30 Nov until `atomic_io.py` fix deploys.
+
+## [PENDING] 2026-12-15 — pending asset adds (core repo only)
+
+- **Core repo, not UI:** `data/stake.csv` (214), `data/observationstake.csv`, `success_rates/{US,INDIA}`, new `scripts/run_success_rate_new_symbols.py`, `fetch_missing_ipo_dates.py`; `mindwealth-app.service` restarted on 8505. Skill `~/.claude/skills/update-asset-list/SKILL.md` edited (machine-level). No UI merge, no prod clone edit.
+- Smoke: after the 15 Dec 22:00 UTC run, check BKNG, ES3.SI, MELI, CIFR, WULF, VRT, DRAM and BE, TLN, NEE, GEV, CAT in the signals. Status `[PENDING]`.
+
+## [PENDING] 2026-12-14 — Rohit 11/13 Dec macro engine points (uncommitted)
+- Git: macro engine, service, API and chatbot files changed by the pass, including new `hy_release.py`, `evidence_wording.py`, `rebuild_friday_fires_from_closes.py`, and `docs/ssi_validation/rohit_11dec_runic/` (G cards read `g/evidence.json`).
+- Host: move prod's Friday cron (also 17:30 UTC) to `15 22 * * 5` in the same deploy, or that job skips every week. Dev line also not yet installed.
+- Data: back up prod `runic.db`, then rebuild it separately (rebuild scripts refuse prod paths).
+- Restart the API. Confirm with Ahil that blank forward-return fields are handled.
+
+## [PENDING] 2026-12-14 — 15-minute intraday scan (Rohit 11 Dec point 7, uncommitted)
+- Git: new `api/services/macro_intraday_store.py`, changed `api/services/macro_intraday_scan.py`, `scripts/macro_intraday_scan.py`, `tests/regression/fast/test_macro_intraday_point7.py` and its `data/`; `test_macro_runic_30nov.py` edited.
+- Host (not installed anywhere yet): on prod run `--backfill` once and add the `*/15 13-21 * * 1-5` cron with the prod path; turn the dev cron's email off so alerts are not sent twice. Restart the API.
+- Smoke: `--replay 2026-12-10` gives one flash at 13:00 (works only until about early Feb 2027, Yahoo keeps about 60 days).
+
+## [PENDING] 2026-12-14 — SSI with/without COT (`cot_comparison`)
+- Git: `src/sentiment_superindex/engine/without_cot.py` (new), `api/services/reports_service.py`, `tests/test_ssi_without_cot.py`, plus the Vue `server/utils/sentiment-mapper.ts` change (rebuild).
+- Depends on commit `34ef37a50`. No config or data step.
+
+## [PENDING] 2026-12-10 — Slack S5: interim Combo B without CFTC (`named_combos.B.cftc_mode: flag`)
+- Git: modify `macro_intelligence/CONFIG.yaml` (B `cftc_mode: flag`, `no_cftc_card_source`), `src/macro_intelligence/engine/combo_detector.py`, `combo_legs.py`, `combo_cards.py`, `src/macro_intelligence/jobs/nightly_run.py`, `api/services/macro_service.py`; new `tests/test_combo_b_no_cftc.py`; research `docs/ssi_validation/rohit_9dec_b_timing/` (script + results; card reads `docs/ssi_validation/rohit_30nov_runic/bed_cards/results/full_results.json`, which must also be on prod).
+- Depends on the Runic backlog block (2026-11-24) being on prod.
+- **14 Dec update:** hold removed. Rohit's 13 Dec email (msg 1a26f182565e7915) confirms B = live detector without CFTC, so `cftc_mode: flag` is the live rule; `gate` still reverts. Open (does not block the merge): with HY as known at the close, B has 6 episodes, not 8 (question to Rohit).
+- 14 Dec, same files changed again (card grade, "B with CFTC also met" line, pre-2009 caveat; `tests/test_combo_b_no_cftc.py` extended); new research scripts `docs/ssi_validation/rohit_9dec_b_timing/{b_proxy_test,cape_5y_forward}.py`. `full_results.json` must be on prod and the API restarted. New card text appears after the next nightly run.
+- Side effect: B ACTIVE turns on the VIX bypass, so the bypass fires on more days.
+- Restart `mindwealth-api.service` after deploy (static B text read at import).
+- Smoke: `/macro` B card shows "8 episodes, 88% vs 75% base" and gate text with "CFTC <= 15th shown as a side flag"; nightly B WATCH shows "x/2 legs".
+
+## [PENDING] 2026-12-16 — SSI page factor scale lines (Vue only)
+- Vue `ui-dev` (uncommitted): `server/utils/sentiment-mapper.ts`, `types/api.ts`, `components/sentiment/SentimentLayerDetail.vue`, `test/sentiment-factor-scales-20261216.spec.ts`.
+- No API, config or data change. Prod step: merge to the prod Vue checkout, `npm run build`, restart `mindwealth-ui` (8512).
+- Smoke: Sentiment page, every Layer 1-3 factor row shows an italic "Raw scale: ..." line; CNN F&G reads "0 (extreme fear) to 100 (extreme greed)".
+
+## [PENDING] 2026-12-17 — Rohit 17 Dec P1: SSI v2 card, header chip, COT effect line (Vue only)
+- Vue `ui-dev` (uncommitted): `server/utils/sentiment-mapper.ts`, `types/api.ts`, `pages/sentiment.vue`, `constants/regime-strip.ts`, `test/sentiment-page-fixes-20261206.spec.ts`.
+- Needs the API `cot_comparison` field (block "SSI with/without COT", 2026-12-14) on prod first.
+- Smoke: Sentiment page shows 5 KPI cards with "SSI v2 · EX-COT (SHADOW)"; header strip has "SSI v2 (EX-COT)"; Layer 3 starts with "COT effect on SSI".
+- P2 study (`scripts/ssi_v2_history_study.py`, docs) has no prod step.
+
+## 2026-12-17 - MW-41 USD 13th Macro variable + MW-43 Macro row dates [PENDING]
+
+- Git (MindWealth_UI): macro_intelligence/CONFIG.yaml, src/macro_intelligence/data/release_dates.py (new), src/macro_intelligence/data/pull_all.py, src/macro_intelligence/engine/percentiles.py, src/macro_intelligence/jobs/nightly_run.py, src/macro_intelligence/output/tier_alerts.py, src/macro_intelligence/output/alert_subjects.py, src/macro_intelligence/claude/nightly_briefing.py, api/services/macro_service.py, .gitignore (macro_intelligence/cache/), tests/test_macro_usd_and_dates.py.
+- Vue (MindwealthUI_Vue): components/runic/RunicVariablesPanel.vue, server/utils/runic-mappers.ts, types/api.ts, test/macro-dates-usd.spec.ts.
+- Runtime on prod: FRED API key already in .env (no new key). `macro_intelligence/cache/` is created by the nightly. Optional: seed the `variables` row (`_seed_variables`) on prod runic.db.
+- Prod impact: the prod nightly email will show a 13th row and USD in flagged variables (EXTREME HIGH today); no USD tier-alert email (tier_alert_email: false).
+- Smoke: `/api/v1/macro/variables/heatmap` returns 13 rows, each with `dates`; /macro Variables tab shows the Dates column and "13-Variable Extreme Map".
+
+## [PENDING] 2026-12-17 — Rohit 17 Dec item 3 (CFTC on 3y net/OI, liquidity exit provisional, release-aware COT) + 9b cron
+- Git: macro_intelligence/SSI_CONFIG.yaml (`history_years_by_input`), macro_intelligence/CONFIG.yaml (`positioning_patterns_provisional`, liquidity_exit RM leg), src/sentiment_superindex/engine/superindex.py, engine/positioning.py, data/pull_all.py, data/cftc_ssi.py, data/cftc_patterns.py, api/services/reports_service.py, scripts/rebuild_ssi_history.py, 6 test files; Vue sentiment-mapper.ts + specs.
+- Prod data step: back up prod ssi.db, then `scripts/rebuild_ssi_history.py --start 2015-01-01` (~20 min) and `scripts/run_ssi_daily.py`; restart mindwealth-api.
+- Prod cron (9b): `30 6 * * 2-6 ... /home/ubuntu/uiv2/prod/MindWealth_UI/.venv/bin/python scripts/run_ssi_daily.py` beside the 08:00 run.
+- Smoke: Sentiment Layer 3 FM row "96th pctile · rolling 3y", card 96th; RM 27th leans short; divergence -68; liquidity exit row "(provisional)"; no "14 Dec positions" before its release.
+
+## [PENDING] 2026-12-17 — Rohit 17 Dec item 7 (Sentiment row dates)
+- Git: src/sentiment_superindex/engine/row_dates.py (new), api/services/reports_service.py, tests/test_ssi_row_dates.py; Vue sentiment-mapper.ts, types/api.ts, components/sentiment/SentimentLayerDetail.vue, test/sentiment-row-dates-20261217.spec.ts.
+- No data step. Smoke: each Layer 1-3 input row shows "Data for … · published … · picked up …".
+
+## [PENDING] 2026-12-17 — Rohit 17 Dec item 4 (RBSA raw, bank log, sign check)
+- Git: src/sentiment_superindex/data/rbsa_detail.py, src/sentiment_superindex/jobs/daily_run.py, api/services/reports_service.py, scripts/rbsa_tracking_test.py, tests/test_rbsa_detail.py, docs/ssi_validation/rohit_17dec_rbsa/; Vue sentiment-mapper.ts + spec.
+- Runtime file to copy to prod (hand-kept data): macro_intelligence/data/ssi/cta_bank_estimates.csv. Run run_ssi_daily.py once after deploy.
+- Smoke: RBSA row shows "raw beta … · 3y range … · sign check: …".

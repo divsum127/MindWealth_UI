@@ -1,0 +1,95 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]: MindWealth · Alpha Terminal
+      - heading "Systematic discipline. Macro intelligence. One platform." [level=1] [ref=e7]: Systematic discipline.Macro intelligence.One platform.
+      - paragraph [ref=e8]: A rules-based quant model with a 10-year backtested track record — layered with a live macro intelligence engine, a 13-signal Super Sentiment Index, and a fundamental Conviction Engine. Built for serious capital.
+      - generic [ref=e9]:
+        - generic [ref=e10]:
+          - generic [ref=e11]: 75.92%
+          - text: AVG WIN RATE
+        - generic [ref=e12]:
+          - generic [ref=e13]: 10.9%
+          - text: AVG 10YR CAGR
+        - generic [ref=e14]:
+          - generic [ref=e15]: "9"
+          - text: FUNCTIONS
+        - generic [ref=e16]:
+          - generic [ref=e17]: "7"
+          - text: MACRO COMBOS
+      - generic [ref=e18]:
+        - generic [ref=e19]: Runic Macro Engine
+        - generic [ref=e20]: Super Sentiment Index · 13 signals
+        - generic [ref=e21]: Conviction Engine v5
+        - generic [ref=e22]: Systematic + Fundamental
+        - generic [ref=e23]: 2-Layer Overwatch
+        - generic [ref=e24]: Agentic Morning Brief
+      - link "Enter Alpha Terminal →" [ref=e25] [cursor=pointer]:
+        - /url: /dashboard
+    - generic [ref=e26]:
+      - generic [ref=e27]: WHAT MAKES IT DIFFERENT
+      - generic [ref=e28]:
+        - generic [ref=e29]: 01 · SIGNAL ENGINE
+        - generic [ref=e30]: 10 Backtested Strategy Functions
+        - generic [ref=e31]:
+          - text: FractalTrack, TrendPulse, DeltaDrift, BandMatrix, SigmaShell, PulseGauge, SBI, AltitudeAlpha, OscillatorDelta, BaselineDivergence. Each independently backtested. Forward-test monitored live.
+          - emphasis [ref=e32]: Price-action rules. No discretion.
+      - generic [ref=e33]:
+        - generic [ref=e34]: 02 · RUNIC MACRO AGENT
+        - generic [ref=e35]: Macro Pattern Library — Historical Analog Tables
+        - generic [ref=e36]:
+          - text: 12 macro variables at extrema. "This setup occurred 5 times since 1990 — here's the forward return table at 1W/1M/2M/3M." Rare (≤8 instances, ≥80% hit rate) AND z-score extreme.
+          - emphasis [ref=e37]: Macro-only. Does not replicate existing functions.
+      - generic [ref=e38]:
+        - generic [ref=e39]: 03 · SUPER SENTIMENT INDEX
+        - generic [ref=e40]: 13-Signal Composite Sentiment Score
+        - generic [ref=e41]:
+          - text: AAII + NAAIM + Put/Call EMA + CNN F&G + VIX term structure + %200DMA + McClellan + NH/NL + HY spreads + COT Real/Fast Money + DBMF intraday CTA proxy. Score −3 to +3.
+          - emphasis [ref=e42]: Separate long/short entry rules.
+      - generic [ref=e43]:
+        - generic [ref=e44]: 04 · CONVICTION ENGINE v5
+        - generic [ref=e45]: 15-Dimension Fundamental Modifier
+        - generic [ref=e46]:
+          - text: BQ score, valuation tax, FS cap, yield trap hard gate. Modifies position sizing per signal.
+          - emphasis [ref=e47]: Where systematic discipline meets Graham's margin of safety.
+      - generic [ref=e48]:
+        - generic [ref=e49]: 05 · PORTFOLIO SIZER + OVERWATCH
+        - generic [ref=e50]: Cluster Budgets + Regime-Aware Sizing + 2-Layer Monitoring
+        - generic [ref=e51]:
+          - text: "VIX regime (low/normal/stress) sets cluster budgets. PulseGauge multiplier adjusts further. Layer 1: BT vs FWD performance. Layer 2: data pipeline + auto-correction."
+          - emphasis [ref=e52]: Never fails silently.
+  - generic:
+    - button "Open AI Analyst" [ref=e53] [cursor=pointer]:
+      - generic [aria-hidden] [ref=e55]: 💬
+    - complementary "AI Analyst panel":
+      - generic:
+        - generic: 💬
+        - generic:
+          - generic: AI ANALYST
+          - generic: On-demand · signals · macro · web
+        - generic:
+          - button "Start new chat": +
+          - button "Close": ✕
+      - generic:
+        - button "CHAT"
+        - button "ALERTS (0)"
+        - button "SIGNALS"
+        - button "MACRO"
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic: 💬
+              - generic: AI ANALYST
+              - generic: Ask about signals, macro regime, portfolio sizing, or any ticker. Deep research and web search when needed.
+              - generic:
+                - button "Summarize today's outstanding signals"
+                - button "What's the current macro regime?"
+                - button "Which functions are drifting?"
+                - button "Review AAPL open positions"
+          - generic:
+            - generic:
+              - textbox "Ask about signals, regime, portfolio..."
+              - button "Send message" [disabled]:
+                - generic: ↑
+            - generic: Enter to send · Shift+Enter for new line

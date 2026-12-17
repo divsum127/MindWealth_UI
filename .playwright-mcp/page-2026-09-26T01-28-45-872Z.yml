@@ -1,0 +1,285 @@
+- generic [ref=f19e3]:
+  - generic [ref=f19e4]:
+    - generic [ref=f19e5]:
+      - link "MindWealth" [ref=f19e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f19e8]:
+          - generic [ref=f19e9]: M
+          - generic [ref=f19e12]: i
+          - generic [ref=f19e15]: "n"
+          - generic [ref=f19e18]: d
+          - generic [ref=f19e21]: W
+          - generic [ref=f19e24]: e
+          - generic [ref=f19e27]: a
+          - generic [ref=f19e30]: l
+          - generic [ref=f19e33]: t
+          - generic [ref=f19e36]: h
+      - generic [ref=f19e39]:
+        - link "DASHBOARD" [ref=f19e40] [cursor=pointer]:
+          - /url: /dashboard
+        - link "SIGNALS · 104" [ref=f19e41] [cursor=pointer]:
+          - /url: /signals
+        - link "MACRO · RUNIC" [ref=f19e42] [cursor=pointer]:
+          - /url: /macro
+        - link "SUPER SENTIMENT" [ref=f19e43] [cursor=pointer]:
+          - /url: /sentiment
+        - link "CONVICTION" [ref=f19e44] [cursor=pointer]:
+          - /url: /conviction
+        - link "PORTFOLIO" [ref=f19e45] [cursor=pointer]:
+          - /url: /portfolio
+        - link "OVERWATCH" [ref=f19e46] [cursor=pointer]:
+          - /url: /overwatch
+      - generic [ref=f19e47]:
+        - generic [ref=f19e48]: CONVICTION ENGINE
+        - button "Refresh engine data" [ref=f19e50] [cursor=pointer]
+        - generic [ref=f19e52]: Sep 24, 04:00 PM EDT
+        - button "admin Signed in" [ref=f19e54] [cursor=pointer]:
+          - generic [ref=f19e55]: admin
+          - generic "Signed in" [ref=f19e56]
+    - generic [ref=f19e59]:
+      - generic [ref=f19e61]: CONVICTION ENGINE v5
+      - generic [ref=f19e63]:
+        - text: MAR
+        - generic [ref=f19e64]: +1 · CANCEL
+      - generic [ref=f19e66]:
+        - text: ZM
+        - generic [ref=f19e67]: +6 · TACTICAL
+      - generic [ref=f19e69]:
+        - text: CVS
+        - generic [ref=f19e70]: +2 · REDUCED
+      - generic [ref=f19e71]: SOURCE conviction_store live · as of 2026-09-24
+    - generic [ref=f19e73]:
+      - generic [ref=f19e74]:
+        - generic [ref=f19e75]:
+          - generic [ref=f19e76]: Views
+          - button "Signal status & depth" [ref=f19e77] [cursor=pointer]
+          - generic [ref=f19e81]:
+            - button "BQ" [active] [ref=f19e82] [cursor=pointer]
+            - button "FS" [ref=f19e83] [cursor=pointer]
+            - button "fd" [ref=f19e84] [cursor=pointer]
+          - button "New signals Claude report" [ref=f19e85] [cursor=pointer]:
+            - generic [ref=f19e87]:
+              - generic [ref=f19e88]: New signals
+              - generic [ref=f19e89]: Claude report
+          - button "Portfolio positions held + conviction" [ref=f19e90] [cursor=pointer]:
+            - generic [ref=f19e92]:
+              - generic [ref=f19e93]: Portfolio positions
+              - generic [ref=f19e94]: held + conviction
+          - button "Contradictions quant vs conviction" [ref=f19e95] [cursor=pointer]:
+            - generic [ref=f19e97]:
+              - generic [ref=f19e98]: Contradictions
+              - generic [ref=f19e99]: quant vs conviction
+          - button "Safeguards & audit live store verification" [ref=f19e100] [cursor=pointer]:
+            - generic [ref=f19e102]:
+              - generic [ref=f19e103]: Safeguards & audit
+              - generic [ref=f19e104]: live store verification
+        - generic [ref=f19e105]:
+          - generic [ref=f19e106]: Engine Layers
+          - button "BQ Score 15 dims 7 auto + 8 manual" [ref=f19e107] [cursor=pointer]:
+            - generic [ref=f19e109]:
+              - generic [ref=f19e110]: BQ Score15 dims
+              - generic [ref=f19e111]: 7 auto + 8 manual
+          - button "Valuation Tax sector-calibrated" [ref=f19e112] [cursor=pointer]:
+            - generic [ref=f19e114]:
+              - generic [ref=f19e115]: Valuation Tax
+              - generic [ref=f19e116]: sector-calibrated
+          - button "FS Cap graduated sizing" [ref=f19e117] [cursor=pointer]:
+            - generic [ref=f19e119]:
+              - generic [ref=f19e120]: FS Cap
+              - generic [ref=f19e121]: graduated sizing
+          - button "Fundamental Direction 5-vote FD" [ref=f19e122] [cursor=pointer]:
+            - generic [ref=f19e124]:
+              - generic [ref=f19e125]: Fundamental Direction
+              - generic [ref=f19e126]: 5-vote FD
+          - button "Yield Trap 2-condition hard gate" [ref=f19e127] [cursor=pointer]:
+            - generic [ref=f19e129]:
+              - generic [ref=f19e130]: Yield Trap
+              - generic [ref=f19e131]: 2-condition hard gate
+        - generic [ref=f19e132]:
+          - generic [ref=f19e133]: Sizing Output
+          - generic [ref=f19e134]: ≥+8 → MAX 100%≥+5 → TACTICAL 75% (fd+ 85% / fd− 60%)≥+2 → REDUCED 40% (fd+ 50% / fd− 25%)<+2 → CANCEL 0%fd_direction modulates size within tier
+      - main [ref=f19e135]:
+        - heading "Conviction Detail" [level=1] [ref=f19e390]
+        - generic [ref=f19e391]:
+          - generic [ref=f19e392]:
+            - link "← Back to breadth" [ref=f19e393] [cursor=pointer]:
+              - /url: /conviction?ticker=MAR
+            - generic [ref=f19e394]: Full conviction depth · MAR
+          - generic [ref=f19e395]:
+            - generic [ref=f19e396]: Signal status
+            - generic [ref=f19e397]:
+              - button "MAR CANCEL +1" [ref=f19e398] [cursor=pointer]:
+                - generic [ref=f19e399]: MAR
+                - generic [ref=f19e400]: CANCEL
+                - generic [ref=f19e401]: "+1"
+              - button "ZM TACTICAL +6" [ref=f19e402] [cursor=pointer]:
+                - generic [ref=f19e403]: ZM
+                - generic [ref=f19e404]: TACTICAL
+                - generic [ref=f19e405]: "+6"
+              - button "CVS REDUCED +2" [ref=f19e406] [cursor=pointer]:
+                - generic [ref=f19e407]: CVS
+                - generic [ref=f19e408]: REDUCED
+                - generic [ref=f19e409]: "+2"
+              - button "CSU.TO TACTICAL +5" [ref=f19e410] [cursor=pointer]:
+                - generic [ref=f19e411]: CSU.TO
+                - generic [ref=f19e412]: TACTICAL
+                - generic [ref=f19e413]: "+5"
+              - button "CSCO CANCEL 0" [ref=f19e414] [cursor=pointer]:
+                - generic [ref=f19e415]: CSCO
+                - generic [ref=f19e416]: CANCEL
+                - generic [ref=f19e417]: "0"
+              - button "C6L.SI CANCEL 0" [ref=f19e418] [cursor=pointer]:
+                - generic [ref=f19e419]: C6L.SI
+                - generic [ref=f19e420]: CANCEL
+                - generic [ref=f19e421]: "0"
+              - button "CNU.NZ CANCEL -5" [ref=f19e422] [cursor=pointer]:
+                - generic [ref=f19e423]: CNU.NZ
+                - generic [ref=f19e424]: CANCEL
+                - generic [ref=f19e425]: "-5"
+          - generic [ref=f19e426]:
+            - generic [ref=f19e428]:
+              - generic [ref=f19e429]:
+                - generic [ref=f19e430]: Business quality
+                - heading "MAR" [level=3] [ref=f19e431]
+                - generic [ref=f19e432]: compounder
+              - generic [ref=f19e433]:
+                - generic [ref=f19e434]: "+1"
+                - generic [ref=f19e435]: conviction
+            - generic [ref=f19e436]:
+              - generic [ref=f19e437]:
+                - generic [ref=f19e438]: BQ
+                - generic [ref=f19e439]: "+6"
+              - generic [ref=f19e440]:
+                - generic [ref=f19e441]: Tax
+                - generic [ref=f19e442]: "-5"
+              - generic [ref=f19e443]:
+                - generic [ref=f19e444]: FS
+                - generic [ref=f19e445]: moderate-high
+              - generic [ref=f19e446]:
+                - generic [ref=f19e447]: FD
+                - generic [ref=f19e448]: → sta
+            - generic [ref=f19e464]:
+              - generic "Balance Sheet · auto · -1" [ref=f19e465]:
+                - generic [ref=f19e466]:
+                  - generic [ref=f19e467]: Balance Sheet
+                  - generic [ref=f19e468]: auto
+                - generic [ref=f19e469]: "-1"
+              - generic "Capital Return Flags · auto · 0" [ref=f19e476]:
+                - generic [ref=f19e477]:
+                  - generic [ref=f19e478]: Capital Return Flags
+                  - generic [ref=f19e479]: auto
+                - generic [ref=f19e480]: "0"
+              - generic "Ceo Quality · auto · 0" [ref=f19e486]:
+                - generic [ref=f19e487]:
+                  - generic [ref=f19e488]: Ceo Quality
+                  - generic [ref=f19e489]: auto
+                - generic [ref=f19e490]: not run — scored 0 by absence
+                - generic [ref=f19e492]: "0"
+              - generic "Competitive Moat · auto · 0" [ref=f19e498]:
+                - generic [ref=f19e499]:
+                  - generic [ref=f19e500]: Competitive Moat
+                  - generic [ref=f19e501]: auto
+                - generic [ref=f19e502]: not run — scored 0 by absence
+                - generic [ref=f19e504]: "0"
+              - generic "Deal Delay Risk · auto · 0" [ref=f19e510]:
+                - generic [ref=f19e511]:
+                  - generic [ref=f19e512]: Deal Delay Risk
+                  - generic [ref=f19e513]: auto
+                - generic [ref=f19e514]: not run — scored 0 by absence
+                - generic [ref=f19e516]: "0"
+              - generic "Debt Maturity Risk · auto · 0" [ref=f19e522]:
+                - generic [ref=f19e523]:
+                  - generic [ref=f19e524]: Debt Maturity Risk
+                  - generic [ref=f19e525]: auto
+                - generic [ref=f19e526]: "0"
+              - generic "Divergence Signal · auto · 0" [ref=f19e532]:
+                - generic [ref=f19e533]:
+                  - generic [ref=f19e534]: Divergence Signal
+                  - generic [ref=f19e535]: auto
+                - generic [ref=f19e536]: "0"
+              - generic "Gross Margin Trend · auto · 0" [ref=f19e542]:
+                - generic [ref=f19e543]:
+                  - generic [ref=f19e544]: Gross Margin Trend
+                  - generic [ref=f19e545]: auto
+                - generic [ref=f19e546]: "0"
+              - generic "Growth Trajectory · auto · 0" [ref=f19e552]:
+                - generic [ref=f19e553]:
+                  - generic [ref=f19e554]: Growth Trajectory
+                  - generic [ref=f19e555]: auto
+                - generic [ref=f19e556]: "0"
+              - generic "Insider Ownership · auto · +2" [ref=f19e562]:
+                - generic [ref=f19e563]:
+                  - generic [ref=f19e564]: Insider Ownership
+                  - generic [ref=f19e565]: auto
+                - generic [ref=f19e566]: "+2"
+              - generic "Macro Tailwind · auto · 0" [ref=f19e573]:
+                - generic [ref=f19e574]:
+                  - generic [ref=f19e575]: Macro Tailwind
+                  - generic [ref=f19e576]: auto
+                - generic [ref=f19e577]: not run — scored 0 by absence
+                - generic [ref=f19e579]: "0"
+              - generic "Margin Quality · auto · 0" [ref=f19e585]:
+                - generic [ref=f19e586]:
+                  - generic [ref=f19e587]: Margin Quality
+                  - generic [ref=f19e588]: auto
+                - generic [ref=f19e589]: "0"
+              - generic "Mgmt Capital Allocation · auto · +2" [ref=f19e595]:
+                - generic [ref=f19e596]:
+                  - generic [ref=f19e597]: Mgmt Capital Allocation
+                  - generic [ref=f19e598]: auto
+                - generic [ref=f19e599]: "+2"
+              - generic "Reinvestment Runway · auto · 0" [ref=f19e606]:
+                - generic [ref=f19e607]:
+                  - generic [ref=f19e608]: Reinvestment Runway
+                  - generic [ref=f19e609]: auto
+                - generic [ref=f19e610]: not run — scored 0 by absence
+                - generic [ref=f19e612]: "0"
+              - generic "Revenue Quality · auto · +2" [ref=f19e618]:
+                - generic [ref=f19e619]:
+                  - generic [ref=f19e620]: Revenue Quality
+                  - generic [ref=f19e621]: auto
+                - generic [ref=f19e622]: "+2"
+              - generic "Roic Wacc Spread · auto · +1" [ref=f19e629]:
+                - generic [ref=f19e630]:
+                  - generic [ref=f19e631]: Roic Wacc Spread
+                  - generic [ref=f19e632]: auto
+                - generic [ref=f19e633]: "+1"
+    - generic [ref=f19e381]:
+      - generic [ref=f19e382]: YIELD TRAP · PFE, T.TO, UPS
+      - generic [ref=f19e384]: AVG CONVICTION · +2.6
+  - generic:
+    - button "Open AI Analyst" [ref=f19e386] [cursor=pointer]:
+      - generic [aria-hidden] [ref=f19e388]: 💬
+    - complementary "AI Analyst panel":
+      - generic:
+        - generic: 💬
+        - generic:
+          - generic: AI ANALYST
+          - generic: On-demand · signals · macro · web
+        - generic:
+          - button "Start new chat": +
+          - button "Close": ✕
+      - generic:
+        - button "CHAT"
+        - button "ALERTS (433)"
+        - button "SIGNALS"
+        - button "MACRO"
+        - button "SYSTEM"
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic: 💬
+              - generic: AI ANALYST
+              - generic: Ask about signals, macro regime, portfolio sizing, or any ticker. Deep research and web search when needed.
+              - generic:
+                - button "Summarize today's outstanding signals"
+                - button "What's the current macro regime?"
+                - button "Which functions are drifting?"
+                - button "Review AAPL open positions"
+          - generic:
+            - generic:
+              - textbox "Ask about signals, regime, portfolio..."
+              - button "Send message" [disabled]:
+                - generic: ↑
+            - generic: Enter to send · Shift+Enter for new line

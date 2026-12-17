@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import json
 import re
 from datetime import datetime, timezone
@@ -626,6 +627,52 @@ def _build_tier_flag_alerts(runic: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 
+def _build_macro_advisory_alerts(runic: dict[str, Any]) -> list[dict[str, Any]]:
+    """Proactive pop-up (Rohit 30 Nov: the chatbot "must be able to PROACTIVELY ADVISE via pop up").
+
+    One card while the engine's event-day ``site_banner`` shows (G/D fire, re-fire, state change)
+    or today's intraday flash (VIX > 25 / VXTS < 0.95) is active. ``macro.variant`` = "advisory",
+    ``advisory.items`` carries the same lines as the site banner plus live G1/G2 states.
+    """
+    try:
+        banner = macro_svc.get_site_banner()
+    except Exception:
+        return []
+    if not banner.get("show"):
+        return []
+    items = banner.get("items") or []
+    chips = {c.get("variant"): c for c in banner.get("g_chips") or []}
+    lines = [f"• {html.escape(str(i.get('text') or ''))}" for i in items if i.get("text")]
+    for variant, chip in chips.items():
+        if chip.get("wording"):
+            lines.append(f"<i>{html.escape(str(chip['wording']))}</i>")
+    flash = banner.get("intraday_flash")
+    as_of = banner.get("date") or runic.get("date") or ""
+    kinds = sorted({str(i.get("kind")) for i in items if i.get("kind")})
+    # Each new flash time is a new card, or a second flash on the same day would reuse a dismissed id.
+    # Scan flashes only: the page's own live reading moves its time on every new high.
+    stamp = str(flash.get("time") or "") if flash and flash.get("source") == "scan" else ""
+    flash_at = "".join(ch for ch in stamp[11:16] if ch.isdigit())
+    return [{
+        "id": f"macro-advisory-{as_of}-{'-'.join(kinds) or 'banner'}" + (f"-{flash_at}" if flash_at else ""),
+        "type": "macro_advisory",
+        "channel": "macro",
+        "label": "AI ANALYST · MACRO · PROACTIVE ADVISORY" + (f" · {as_of}" if as_of else ""),
+        "html": "<br>".join(lines),
+        "created_at": _utc_now_iso(),
+        "border_color": "#C0392B" if flash else "#E67E22",
+        "severity": "breach" if flash else "watch",
+        "macro": {"variant": "advisory", "reason": "; ".join(str(i.get("text")) for i in items)},
+        "advisory": {
+            "items": items,
+            "intraday_flash": flash,
+            "g_chips": list(chips.values()),
+            "link": "/macro",
+        },
+        "summary": "; ".join(str(i.get("text")) for i in items),
+    }]
+
+
 def _load_runic_safe() -> dict[str, Any]:
     try:
         return reports_svc.load_runic_nightly()
@@ -752,6 +799,7 @@ def get_panel_alerts(
                 panel_alerts.extend(_build_regime_warning_alerts(runic))
             if runic:
                 panel_alerts.extend(_build_tier_flag_alerts(runic))
+            panel_alerts.extend(_build_macro_advisory_alerts(runic))
             if include_persistence:
                 persistence = runic.get("persistence_signals") or []
                 if not persistence:

@@ -1,0 +1,159 @@
+{
+  "test_id": "13_stoch_mcclellan",
+  "stoch_only": {
+    "n_events": 181,
+    "1w": {
+      "n": 180,
+      "avg": 0.1284,
+      "median": 0.5335,
+      "win_pct": 60.0,
+      "worst": -17.9666,
+      "sharpe": 0.3095
+    },
+    "2w": {
+      "n": 179,
+      "avg": 0.6194,
+      "median": 1.3,
+      "win_pct": 65.92,
+      "worst": -20.3228,
+      "sharpe": 0.771
+    },
+    "1m": {
+      "n": 0,
+      "avg": null,
+      "median": null,
+      "win_pct": null,
+      "worst": null,
+      "sharpe": null
+    },
+    "3m": {
+      "n": 0,
+      "avg": null,
+      "median": null,
+      "win_pct": null,
+      "worst": null,
+      "sharpe": null
+    },
+    "6m": {
+      "n": 0,
+      "avg": null,
+      "median": null,
+      "win_pct": null,
+      "worst": null,
+      "sharpe": null
+    },
+    "12m": {
+      "n": 0,
+      "avg": null,
+      "median": null,
+      "win_pct": null,
+      "worst": null,
+      "sharpe": null
+    }
+  },
+  "mcclellan_only": {
+    "n_events": 290,
+    "1w": {
+      "n": 290,
+      "avg": 0.2508,
+      "median": 0.4378,
+      "win_pct": 60.34,
+      "worst": -9.7936,
+      "sharpe": 0.7599
+    },
+    "2w": {
+      "n": 289,
+      "avg": 0.5461,
+      "median": 0.6674,
+      "win_pct": 61.94,
+      "worst": -12.2291,
+      "sharpe": 0.879
+    },
+    "1m": {
+      "n": 0,
+      "avg": null,
+      "median": null,
+      "win_pct": null,
+      "worst": null,
+      "sharpe": null
+    },
+    "3m": {
+      "n": 0,
+      "avg": null,
+      "median": null,
+      "win_pct": null,
+      "worst": null,
+      "sharpe": null
+    },
+    "6m": {
+      "n": 0,
+      "avg": null,
+      "median": null,
+      "win_pct": null,
+      "worst": null,
+      "sharpe": null
+    },
+    "12m": {
+      "n": 0,
+      "avg": null,
+      "median": null,
+      "win_pct": null,
+      "worst": null,
+      "sharpe": null
+    }
+  },
+  "combo": {
+    "n_events": 14,
+    "1w": {
+      "n": 14,
+      "avg": -0.2041,
+      "median": 0.0584,
+      "win_pct": 50.0,
+      "worst": -3.6128,
+      "sharpe": -0.6183
+    },
+    "2w": {
+      "n": 13,
+      "avg": 0.4496,
+      "median": 0.6653,
+      "win_pct": 61.54,
+      "worst": -4.2814,
+      "sharpe": 0.8332
+    },
+    "1m": {
+      "n": 0,
+      "avg": null,
+      "median": null,
+      "win_pct": null,
+      "worst": null,
+      "sharpe": null
+    },
+    "3m": {
+      "n": 0,
+      "avg": null,
+      "median": null,
+      "win_pct": null,
+      "worst": null,
+      "sharpe": null
+    },
+    "6m": {
+      "n": 0,
+      "avg": null,
+      "median": null,
+      "win_pct": null,
+      "worst": null,
+      "sharpe": null
+    },
+    "12m": {
+      "n": 0,
+      "avg": null,
+      "median": null,
+      "win_pct": null,
+      "worst": null,
+      "sharpe": null
+    }
+  },
+  "n_stoch": 181,
+  "n_mcc": 290,
+  "n_combo": 14
+}

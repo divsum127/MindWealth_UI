@@ -84,6 +84,7 @@ def build_macro_report_message(
     pdf_path: Path,
     settings: MacroEmailSettings,
     extra_attachments: list[Path] | None = None,
+    headline: str | None = None,
 ) -> EmailMessage:
     """Build a multipart message containing the HTML report and PDF attachment."""
     if not html_path.is_file():
@@ -98,7 +99,7 @@ def build_macro_report_message(
     message = EmailMessage()
     message["From"] = settings.sender
     message["To"] = ", ".join(settings.recipients)
-    message["Subject"] = f"{settings.subject_prefix} - {report_date}"
+    message["Subject"] = f"{settings.subject_prefix} - {report_date}" + (f": {headline}" if headline else "")
     extras = [Path(p) for p in (extra_attachments or []) if Path(p).is_file()]
     message.set_content(
         f"MindWealth macro nightly report for {report_date}. "
@@ -146,6 +147,17 @@ def _connect(settings: MacroEmailSettings):
             ) from tls_error
 
 
+def _headline(nightly_result: Mapping[str, Any]) -> str | None:
+    """What fired or what is live, for the subject. A wording problem must never stop the report."""
+    try:
+        from src.macro_intelligence.output.alert_subjects import nightly_headline
+        from src.macro_intelligence.output.tier_alerts import new_tier_events
+
+        return nightly_headline(nightly_result, new_tier_events(nightly_result))
+    except Exception:
+        return None
+
+
 def send_macro_report_email(
     nightly_result: Mapping[str, Any],
     *,
@@ -169,6 +181,7 @@ def send_macro_report_email(
         pdf_path=pdf_path,
         settings=resolved_settings,
         extra_attachments=extra_attachments,
+        headline=_headline(nightly_result),
     )
 
     if os.environ.get("MINDWEALTH_SKIP_EMAIL") == "1":

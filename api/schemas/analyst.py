@@ -54,6 +54,7 @@ PanelAlertType = Literal[
     "sentiment_warning",
     "persistence",
     "tier_flags",
+    "macro_advisory",
     "layer_crossings",
     "system",
 ]
@@ -75,6 +76,7 @@ class OverwatchPanelMacroDetail(BaseModel):
         "regime_warning",
         "sentiment",
         "persistence",
+        "advisory",
     ] = "dominant"
     historical_analogs: HistoricalAnalogsBlock | None = None
 

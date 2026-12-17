@@ -16,8 +16,11 @@ import pandas as pd
 from src.macro_intelligence.config import load_config
 from src.macro_intelligence.engine.combo_detector import (
     _hy_4wk_change_bps,
+    _hy_change_bps,
     _hy_oas_bps,
     _is_rare_or_extreme,
+    nfci_reading_is_tight,
+    spx_near_52w_high,
 )
 from src.macro_intelligence.engine.percentiles import combo_pctile_from_reading
 
@@ -28,7 +31,10 @@ DIRECTION = {
     "D": "BEARISH TACTICAL",
     "E": "BEARISH (slow-burn valuation)",
     "F": "BULLISH (recovery)",
+    "D_CONF": "BEARISH TACTICAL (second-leg warning, 2W-1M)",
     "G": "TIMING WARNING (no return hit rate)",
+    "G1": "DIP WARNING, not a short call (fast credit jump)",
+    "G2": "DIP WARNING, not a short call (slow credit deterioration)",
 }
 
 
@@ -123,8 +129,13 @@ def build_combo_leg_table(
     ok, gap = _ge(hy_bps, hy_min)
     b_legs.append(_leg("HY", hy_bps, f">= {hy_min}bps AND >= 80th pctile", ok and (hy_p or 0) >= 80, gap, "bps"))
     ok, gap = _le(cftc_p, cftc_max)
-    b_legs.append(_leg("CFTC FM pctile", cftc_p, f"<= {cftc_max}th", ok, gap, "pctile pts"))
-    rows.append(("B", b_legs, 3))
+    b_cftc_leg = _leg("CFTC FM pctile", cftc_p, f"<= {cftc_max}th", ok, gap, "pctile pts")
+    if str(b.get("cftc_mode", "gate")) == "flag":
+        # Rohit 13 Dec point 2: live B without CFTC; CFTC <= 15th is a side flag.
+        rows.append(("B", b_legs, 2, {**b_cftc_leg, "leg": "CFTC FM pctile (side flag: B with CFTC also met)"}))
+    else:
+        b_legs.append(b_cftc_leg)
+        rows.append(("B", b_legs, 3))
 
     # C: all three (WALCL flat or shrinking)
     c = cfg.get("C", {})
@@ -144,11 +155,28 @@ def build_combo_leg_table(
     d_legs = []
     ok, gap = _ge(vxts, d.get("vxts_min", 1.18))
     d_legs.append(_leg("VXTS", vxts, f">= {d.get('vxts_min', 1.18)}", ok, gap))
-    ok, gap = _le(vix, d.get("vix_max", 13))
-    d_legs.append(_leg("VIX", vix, f"<= {d.get('vix_max', 13)}", ok, gap))
+    ok, gap = _le(vix, d.get("vix_max", 15))
+    d_legs.append(_leg("VIX", vix, f"<= {d.get('vix_max', 15)}", ok, gap))
     ok, gap = _ge(cftc_p, d.get("cftc_min_pctile", 95))
     d_legs.append(_leg("CFTC FM pctile", cftc_p, f">= {d.get('cftc_min_pctile', 95)}th", ok, gap, "pctile pts"))
-    rows.append(("D", d_legs, int(d.get("min_of_three", 2))))
+    d_row = ("D", d_legs, int(d.get("min_of_three", 2)))
+    if d.get("require_near_high"):
+        near = spx_near_52w_high(as_of, float(d.get("near_high_pct", 2.0)), int(d.get("near_high_sessions", 252)))
+        d_row = ("D", d_legs, int(d.get("min_of_three", 2)),
+                 _leg("SPX within 2% of 52-week high (required filter)", near, "required", bool(near)))
+    rows.append(d_row)
+
+    # D-confirmed: 3 of 3 (Rohit 30 Nov decision 4)
+    dc = cfg.get("D_CONF", {})
+    if dc:
+        dc_legs = []
+        ok, gap = _ge(vxts, dc.get("vxts_min", 1.10))
+        dc_legs.append(_leg("VXTS", vxts, f">= {dc.get('vxts_min', 1.10)}", ok, gap))
+        ok, gap = _le(vix, dc.get("vix_max", 18))
+        dc_legs.append(_leg("VIX", vix, f"<= {dc.get('vix_max', 18)}", ok, gap))
+        ok, gap = _ge(cftc_p, dc.get("cftc_min_pctile", 95))
+        dc_legs.append(_leg("CFTC FM pctile", cftc_p, f">= {dc.get('cftc_min_pctile', 95)}th", ok, gap, "pctile pts"))
+        rows.append(("D_CONF", dc_legs, int(dc.get("min_of_three", 3))))
 
     # E: 3 of 3
     e = cfg.get("E", {})
@@ -156,11 +184,21 @@ def build_combo_leg_table(
     e_legs = []
     ok, gap = _ge(cape, e.get("cape_min", 32))
     e_legs.append(_leg("CAPE", cape, f">= {e.get('cape_min', 32)}", ok, gap))
-    ok, gap = _le(nfci, e.get("nfci_easy_max", -0.15))
-    e_legs.append(_leg("NFCI", nfci, f"<= {e.get('nfci_easy_max', -0.15)}", ok, gap))
+    if str(e.get("nfci_leg", "not_tight")) == "level":
+        ok, gap = _le(nfci, e.get("nfci_easy_max", -0.15))
+        e_legs.append(_leg("NFCI", nfci, f"<= {e.get('nfci_easy_max', -0.15)}", ok, gap))
+    else:
+        tight = nfci_reading_is_tight(readings.get("NFCI"))
+        e_legs.append(_leg("NFCI not tight", nfci, "not TIGHT RARE+ (pctile < 85th AND 4-wk change < +0.075)",
+                           readings.get("NFCI") is not None and not tight))
     ok, gap = _ge(cftc_p, e.get("cftc_min_pctile", 85))
-    e_legs.append(_leg("CFTC FM pctile", cftc_p, f">= {e.get('cftc_min_pctile', 85)}th", ok, gap, "pctile pts"))
-    rows.append(("E", e_legs, int(e.get("min_of_three", 3))))
+    cftc_leg = _leg("CFTC FM pctile", cftc_p, f">= {e.get('cftc_min_pctile', 85)}th", ok, gap, "pctile pts")
+    if str(e.get("cftc_mode", "gate")) == "flag":
+        # R2 test 5: CFTC is a side flag on E, not a gate.
+        rows.append(("E", e_legs, 2, {**cftc_leg, "leg": "CFTC FM pctile (side flag: Fast Money least short in 3 years)"}))
+    else:
+        e_legs.append(cftc_leg)
+        rows.append(("E", e_legs, int(e.get("min_of_three", 3))))
 
     # F: reclaim (Rohit 15 Oct 5e): first weekly close back above the 50WMA after >=1 weekly close
     # below it, weekly gain >= +3%, CFTC <= 50th.
@@ -180,24 +218,30 @@ def build_combo_leg_table(
     f_legs.append(_leg("CFTC FM pctile", cftc_p, f"<= {f.get('cftc_max_pctile', 50)}th", ok, gap, "pctile pts"))
     rows.append(("F", f_legs, 3))
 
-    # G: all three
-    g = cfg.get("G", {})
-    try:
-        hy_4wk = _hy_4wk_change_bps(as_of)
-    except Exception:
-        hy_4wk = None
-    g_legs = []
-    ok, gap = _lt(vxts, g.get("vxts_max", 1.0))
-    g_legs.append(_leg("VXTS", vxts, f"< {g.get('vxts_max', 1.0)}", ok, gap))
-    ok, gap = _ge(hy_4wk, g.get("hy_widen_4wk_bps", 30))
-    g_legs.append(_leg("HY 4-week widening", None if hy_4wk is None else round(hy_4wk, 1),
-                       f">= +{g.get('hy_widen_4wk_bps', 30)}bps", ok, gap, "bps"))
-    ok, gap = _le(vix, g.get("vix_max", 20))
-    g_legs.append(_leg("VIX", vix, f"<= {g.get('vix_max', 20)}", ok, gap))
-    rows.append(("G", g_legs, 3))
+    # G1 / G2: all three (Rohit 30 Nov decision 5)
+    for variant in ("G1", "G2"):
+        g = cfg.get(variant, {})
+        if not g:
+            continue
+        weeks = int(g.get("hy_change_weeks", 4 if variant == "G1" else 13))
+        try:
+            hy_chg = _hy_4wk_change_bps(as_of, variant) if weeks == 4 else _hy_change_bps(as_of, weeks * 7, variant)
+        except Exception:
+            hy_chg = None
+        g_legs = []
+        ok, gap = _lt(vxts, g.get("vxts_max", 1.0))
+        g_legs.append(_leg("VXTS", vxts, f"< {g.get('vxts_max', 1.0)}", ok, gap))
+        ok, gap = _ge(hy_chg, g.get("hy_widen_bps", 30))
+        g_legs.append(_leg(f"HY {weeks}-week widening", None if hy_chg is None else round(hy_chg, 1),
+                           f">= +{g.get('hy_widen_bps', 30)}bps", ok, gap, "bps"))
+        ok, gap = _le(vix, g.get("vix_max", 20))
+        g_legs.append(_leg("VIX", vix, f"<= {g.get('vix_max', 20)}", ok, gap))
+        rows.append((variant, g_legs, 3))
 
     out = []
-    for combo, legs, required in rows:
+    for row in rows:
+        combo, legs, required = row[0], row[1], row[2]
+        extra = row[3] if len(row) > 3 else None
         met = sum(1 for leg in legs if leg["met"])
         unmet = [leg for leg in legs if not leg["met"] and leg["distance_to_gate"] is not None]
         nearest = min(unmet, key=lambda leg: leg["distance_to_gate"]) if unmet else None
@@ -215,6 +259,7 @@ def build_combo_leg_table(
                      "distance_to_gate": nearest["distance_to_gate"], "unit": nearest["unit"]}
                     if nearest else None
                 ),
+                **({"filter" if "filter" in extra["leg"] else "side_flag": extra} if extra else {}),
             }
         )
     return out
@@ -225,9 +270,10 @@ def build_combo_leg_table(
 # bullish combo under bearish flips, or say a NEUTRAL posture would "strengthen".
 # ---------------------------------------------------------------------------------------------
 _BULLISH = {"B", "F"}
-_BEARISH = {"C", "D", "E"}
-_NAMES = {"A": "Liquidity", "B": "Capitulation", "C": "Stagflation/Energy Shock", "D": "FOMO Top",
-          "E": "Valuation Extreme", "F": "Recovery", "G": "Hidden Stress"}
+_BEARISH = {"C", "D", "D_CONF", "E"}
+_NAMES = {"A": "Liquidity", "B": "Capitulation", "C": "Stagflation/Energy Shock", "D": "Complacency (dip warning)",
+          "E": "Valuation Extreme", "F": "Recovery", "G": "Hidden Stress",
+          "D_CONF": "Complacency (dip warning) – confirmed", "G1": "Fast credit jump", "G2": "Slow credit deterioration"}
 
 
 def posture_side(posture: str | None) -> str:
@@ -271,9 +317,15 @@ def build_flip_conditions(
     """
     side = posture_side(posture)
     by = {r["combo"]: r for r in leg_table}
+    from src.macro_intelligence.engine.dominant import no_posture_set
+
+    blocked = no_posture_set()  # no edge shown yet: cannot flip or strengthen the posture
+    bearish, bullish = _BEARISH - blocked, _BULLISH - blocked
+    a_bearish = "A_FEARFUL" not in blocked
     inactive = lambda c: by.get(c, {}).get("status") not in ("ACTIVE", "PARTIAL", "CONFIRMED", "CONFIRMED_3_OF_3")  # noqa: E731
     a_note = ("A fires on 2 of 4 variables at RARE or EXTREME; the side is set by the leg vote "
-              f"(current vote: {a_vote or 'n/a'}). Easy money pushes bullish, tight money pushes bearish.")
+              f"(current vote: {a_vote or 'n/a'}). Easy money pushes bullish, "
+              + ("tight money pushes bearish." if a_bearish else "tight money is on screen only and does not move the posture."))
 
     def items(combos: set[str], push: str, with_a: bool) -> list[dict[str, Any]]:
         out = [_flip_item(by[c], push) for c in sorted(combos) if c in by and inactive(c)]
@@ -285,15 +337,16 @@ def build_flip_conditions(
     flip: list[dict[str, Any]] = []
     strengthen: list[dict[str, Any]] = []
     if side == "BULLISH":
-        flip = items(_BEARISH, "BEARISH", True)
-        strengthen = items(_BULLISH, "BULLISH", True)
+        flip = items(bearish, "BEARISH", a_bearish)
+        strengthen = items(bullish, "BULLISH", True)
     elif side == "BEARISH":
-        flip = items(_BULLISH, "BULLISH", True)
-        strengthen = items(_BEARISH, "BEARISH", True)
+        flip = items(bullish, "BULLISH", True)
+        strengthen = items(bearish, "BEARISH", a_bearish)
     else:
-        flip = items(_BULLISH, "BULLISH", True) + items(_BEARISH, "BEARISH", False)
-    g = by.get("G")
-    warning = _flip_item(g, "WARNING") if g and inactive("G") else None
+        flip = items(bullish, "BULLISH", True) + items(bearish, "BEARISH", False)
+    g = by.get("G2") or by.get("G")
+    gk = "G2" if by.get("G2") else "G"
+    warning = _flip_item(g, "WARNING") if g and inactive(gk) else None
     out: dict[str, Any] = {"posture_side": side, "flip": flip, "timing_warning_G": warning,
                            "rules": ["No duration rules except C's 4-Friday cancel and F's 26-week window.",
                                      "B is bullish. A is two-way. G is a timing warning, not a directional flip."]}
