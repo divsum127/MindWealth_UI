@@ -5,6 +5,8 @@ import importlib.util
 import sys
 from pathlib import Path
 
+import pytest
+
 from src.utils.atomic_io import read_csv_optional_locked
 
 _spec = importlib.util.spec_from_file_location(
@@ -75,3 +77,24 @@ def test_blank_analysed_tile_flagged():
     filled = "Analysed      Best available\n\n   71            5\nPage 1 of 10 Tier C review"
     assert any("analysed" in p for p in cdf.pdf_text_problems(blank))
     assert cdf.pdf_text_problems(filled) == []
+
+
+@pytest.mark.parametrize(
+    "argv, problems, code, emails",
+    [
+        (["--dry-run"], ["stale"], 1, 0),
+        (["--dry-run"], [], 0, 0),
+        ([], ["stale"], 1, 1),
+        ([], [], 0, 0),
+    ],
+)
+def test_dry_run_never_emails(monkeypatch, capsys, argv, problems, code, emails):
+    sent, ran = [], []
+    monkeypatch.setattr(cdf, "last_completed_session", lambda: "2026-12-08")
+    monkeypatch.setattr(cdf, "check", lambda session: ran.append("data") or list(problems))
+    monkeypatch.setattr(cdf, "check_pdf", lambda session: ran.append("pdf") or [])
+    monkeypatch.setattr(cdf, "send_alert", sent.append)
+    assert cdf.main(argv) == code
+    assert ran == ["data", "pdf"]
+    assert len(sent) == emails
+    assert ("STALE" if problems else "OK: data current") in capsys.readouterr().out
